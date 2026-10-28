@@ -14,7 +14,8 @@
         "CFBundleLocalizations": [
           "ar"
         ]
-      }
+      },
+      "appleTeamId": "V97T4V7LTZ"
     },
     "android": {
       "adaptiveIcon": {
@@ -43,7 +44,23 @@
             "ar"
           ]
         }
-      ]
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "18.0"
+          }
+        }
+      ],
+      [
+        "react-native-device-activity",
+        {
+          "appGroup": "group.com.raedouerfelli.mkhayakh",
+          "copyToTargetFolder": false
+        }
+      ],
+      "expo-asset"
     ]
   }
 }

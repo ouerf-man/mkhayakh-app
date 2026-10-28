@@ -72,16 +72,18 @@ The Apple account is the **partner's** paid account (D-018). Steps marked (partn
 **Interfaces:**
 - Produces: a dev build on the device with 3 extensions; `targets/` committed and owned by us.
 
-- [ ] **Step 1: Install**
+- [x] **Step 1: Install**
 
 ```bash
 npx expo install react-native-device-activity expo-build-properties expo-device expo-asset
 npm install -D @resvg/resvg-js
 ```
 
+With the dynamic `app.config.ts`, Expo installs the packages but reports it cannot automatically write plugins. Apply the plugin entries manually in Step 2 (including `expo-asset`), then run the dev-dependency install separately. This is a config-writing limitation, not a library installation failure.
+
 The library has not been tested by its author on Expo SDK 58 / RN 0.88. If install or build fails, record the exact error in `docs/qa/wave-2-spike.md` and stop — tell the owner before trying workarounds.
 
-- [ ] **Step 2: `app.json`**
+- [x] **Step 2: `app.json`**
 
 Add to `expo.ios`: `"appleTeamId": "<TEAM_ID from the owner>"`. Add to `expo.plugins` (keep the existing entries):
 
@@ -92,7 +94,7 @@ Add to `expo.ios`: `"appleTeamId": "<TEAM_ID from the owner>"`. Add to `expo.plu
 
 The library's targets default to `IPHONEOS_DEPLOYMENT_TARGET = 18.0`; keep it.
 
-- [ ] **Step 3: Prebuild and check the generated project**
+- [x] **Step 3: Prebuild and check the generated project**
 
 ```bash
 npx expo prebuild --platform ios --clean
@@ -100,7 +102,7 @@ npx expo prebuild --platform ios --clean
 
 Check: `targets/ActivityMonitorExtension`, `targets/ShieldAction`, `targets/ShieldConfiguration` exist, each with `Shared.swift`; the Xcode workspace has the 3 extension targets; every target's `.entitlements` has `com.apple.developer.family-controls` and the App Group.
 
-- [ ] **Step 4: Freeze the Swift copy**
+- [x] **Step 4: Freeze the Swift copy**
 
 Change the plugin option to `"copyToTargetFolder": false` so later prebuilds stop overwriting our Swift edits (Task 3). Commit `targets/` (it is ours from now on).
 
@@ -112,7 +114,7 @@ npx expo run:ios --device
 
 Expected: the app installs and opens on the phone (it still uses fake data — `createUsageSource` changes in Task 8). Run `npm test && npm run typecheck && npm run lint`.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "chore(ios): add react-native-device-activity, extensions and iOS 18 target"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "chore(ios): add react-native-device-activity, extensions and iOS 18 target"`
 
 ---
 
