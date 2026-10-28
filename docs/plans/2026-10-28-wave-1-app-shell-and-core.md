@@ -1725,7 +1725,9 @@ Run `npx expo run:ios` (a rebuild is needed after `app.json` changes). In `app/i
 - Consumes: `Mood`, `moodColors`
 - Produces: `Mascot({ mood: Mood; size: number; onPress?: () => void; accessibilityLabel: string })` — breathing loop, squash-and-bounce on press, static when Reduce Motion is on. `testID` is `mascot-<mood>`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
+
+RNTL 14 requires async test callbacks and awaited `render` / `fireEvent` calls; the test below uses the current API. Preserve `__esModule: true` in the Reanimated Jest factory so its default Animated export remains intact.
 
 ```tsx
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -1733,22 +1735,22 @@ import { Mascot } from '@/src/ui/mascot/Mascot';
 import type { Mood } from '@/src/core/types';
 
 describe('Mascot', () => {
-  test.each<Mood>(['happy', 'ok', 'tired', 'rotting', 'yogurt'])('renders %s', (mood) => {
-    render(<Mascot mood={mood} size={120} accessibilityLabel="m" />);
+  test.each<Mood>(['happy', 'ok', 'tired', 'rotting', 'yogurt'])('renders %s', async (mood) => {
+    await render(<Mascot mood={mood} size={120} accessibilityLabel="m" />);
     expect(screen.getByTestId(`mascot-${mood}`)).toBeTruthy();
   });
-  test('calls onPress', () => {
+  test('calls onPress', async () => {
     const onPress = jest.fn();
-    render(<Mascot mood="happy" size={120} onPress={onPress} accessibilityLabel="tap" />);
-    fireEvent.press(screen.getByLabelText('tap'));
+    await render(<Mascot mood="happy" size={120} onPress={onPress} accessibilityLabel="tap" />);
+    await fireEvent.press(screen.getByLabelText('tap'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/ui/mascot.test.tsx` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/ui/mascot.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/ui/mascot/Mascot.tsx`**
+- [x] **Step 3: Implement `src/ui/mascot/Mascot.tsx`**
 
 The drawing matches `identity/` and the canvas `Mascot` board (viewBox −64 −60 128 128). SVG coordinates stay left/right as drawn; only the layout around it is RTL.
 
@@ -1885,13 +1887,13 @@ export function Mascot({ mood, size, onPress, accessibilityLabel }: {
 }
 ```
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 5: Look at it**
+- [x] **Step 5: Look at it**
 
 Temporarily render all 5 moods in `app/index.tsx`, run in the simulator, compare against the canvas `Brand` board, then remove the temporary code.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(ui): mascot with 5 moods, breathing and tap bounce"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(ui): mascot with 5 moods, breathing and tap bounce"`
 
 ---
 
