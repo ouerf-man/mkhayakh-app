@@ -61,13 +61,13 @@ __tests__/…                        mirrors src/
 
 **Files:**
 - Create: Expo project files at the repo root (`package.json`, `app.json`, `tsconfig.json`, `app/`, …)
-- Create: `.eslintrc.js`, `jest.setup.ts`, `__tests__/smoke.test.ts`
+- Create: `eslint.config.js`, `jest.setup.ts`, `__tests__/smoke.test.ts`
 - Modify: `.gitignore`
 
 **Interfaces:**
 - Produces: `npm test`, `npm run typecheck`, `npm run lint`, `npx expo run:ios` all work.
 
-- [ ] **Step 1: Make the repo a git repo (skip if `git status` already works)**
+- [x] **Step 1: Make the repo a git repo (skip if `git status` already works)**
 
 ```bash
 git init
@@ -75,7 +75,7 @@ git add AGENTS.md CLAUDE.md docs identity
 git commit -m "docs: decisions, roadmap, research, identity, spec and wave 1 plan"
 ```
 
-- [ ] **Step 2: Create the Expo app in a temp folder and move it to the root**
+- [x] **Step 2: Create the Expo app in a temp folder and move it to the root**
 
 The repo root already holds `docs/` and `identity/`, so scaffold next to it:
 
@@ -85,18 +85,20 @@ rsync -a --exclude .git .expo-tmp/ ./
 rm -rf .expo-tmp
 ```
 
-Then in `app.json` set `"name": "مخيّخ"`, `"slug": "mkhayakh"`, `"scheme": "mkhayakh"`, `"ios": { "bundleIdentifier": "com.raedouerfelli.mkhayakh", "supportsTablet": false }`, `"userInterfaceStyle": "light"`. (Ask the owner if a different bundle identifier is wanted; it must match the one used for the Family Controls entitlement request.)
+Use `app.config.ts` to read `ar.appName` from `src/core/copy/ar-TN.ts` (minimal copy file created now; expanded in Task 6); Arabic must not be duplicated in config. Then in `app.json` set `"name": "مخيّخ"`, `"slug": "mkhayakh"`, `"scheme": "mkhayakh"`, `"ios": { "bundleIdentifier": "com.raedouerfelli.mkhayakh", "supportsTablet": false }`, `"userInterfaceStyle": "light"`. (Ask the owner if a different bundle identifier is wanted; it must match the one used for the Family Controls entitlement request.)
 
-- [ ] **Step 3: Install dependencies**
+- [x] **Step 3: Install dependencies**
 
 ```bash
 npx expo install expo-router expo-linking expo-constants expo-status-bar react-native-safe-area-context react-native-screens react-native-svg react-native-reanimated react-native-mmkv expo-font expo-splash-screen expo-dev-client @expo-google-fonts/baloo-bhaijaan-2 @expo-google-fonts/ibm-plex-sans-arabic
 npm install -D jest jest-expo @testing-library/react-native @types/jest eslint eslint-config-expo typescript
 ```
 
-Set `"main": "expo-router/entry"` in `package.json` and add `"plugins": ["expo-router", "expo-font"]` to `app.json`. Delete the template's `App.tsx` and `index.ts` if present. Follow the react-native-reanimated install notes for the installed version (Babel plugin or worklets plugin).
+Set `"main": "expo-router/entry"` in `package.json` and add `"plugins": ["expo-router", "expo-font"]` to `app.json`. Delete the template's `App.tsx` and `index.ts` if present. Also install `react-native-worklets` (Reanimated 4), `react-native-nitro-modules` (MMKV 4), and use Node 22.22 (`.nvmrc`). Follow the react-native-reanimated install notes for the installed version (Babel plugin or worklets plugin).
 
-- [ ] **Step 4: Scripts, TypeScript, Jest**
+- [x] **Step 4: Scripts, TypeScript, Jest**
+
+SDK 58 uses TypeScript 6 and Jest 30. Use `setupFilesAfterEnv`, Reanimated's Jest resolver and `setUpTests()`, plus the `useReducedMotion` override. Add `allowImportingTsExtensions` for the dynamic Expo config's explicit `.ts` import; drop deprecated `baseUrl` (paths are root-relative), and explicitly include `types: ["jest", "node", "react"]`. Pin `react-dom` to `19.3.0` to match Expo's React version (npm otherwise selects an incompatible newer peer). Install `@react-native/jest-preset` and RNTL 14's `test-renderer` peer dependency.
 
 In `package.json`:
 
@@ -104,13 +106,15 @@ In `package.json`:
 "scripts": {
   "start": "expo start --dev-client",
   "ios": "expo run:ios",
-  "test": "jest",
+  "test": "jest --runInBand",
   "typecheck": "tsc --noEmit",
   "lint": "eslint ."
 },
 "jest": {
   "preset": "jest-expo",
-  "setupFiles": ["./jest.setup.ts"],
+  "setupFilesAfterEnv": ["./jest.setup.ts"],
+  "resolver": "react-native-reanimated/jest/resolver",
+  "moduleNameMapper": { "^@/(.*)$": "<rootDir>/$1" },
   "transformIgnorePatterns": [
     "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|react-native-svg)"
   ]
@@ -122,41 +126,72 @@ In `package.json`:
 ```json
 {
   "extends": "expo/tsconfig.base",
-  "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true, "baseUrl": ".", "paths": { "@/*": ["./*"] } },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    "types": [
+      "jest",
+      "node",
+      "react"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
 }
 ```
 
 `jest.setup.ts` (Reanimated 3 mock; for Reanimated 4 use the setup the library's testing docs give, keeping the `useReducedMotion` override):
 
 ```ts
+import { setUpTests } from 'react-native-reanimated';
+setUpTests();
 jest.mock('react-native-reanimated', () => ({
-  ...require('react-native-reanimated/mock'),
+  ...jest.requireActual('react-native-reanimated'),
   useReducedMotion: () => false,
 }));
-jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
+jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default);
 ```
 
-- [ ] **Step 5: ESLint with the "no Arabic outside copy" rule**
+- [x] **Step 5: ESLint 9 flat config (`eslint-config-expo/flat`) with the "no Arabic outside copy" rule**
 
-`.eslintrc.js`:
+`eslint.config.js`:
 
 ```js
-module.exports = {
-  extends: 'expo',
-  rules: {
-    'no-restricted-syntax': [
-      'error',
-      { selector: 'Literal[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
-      { selector: 'TemplateElement[value.raw=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
-      { selector: 'JSXText[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
-    ],
+const { defineConfig } = require('eslint/config');
+const expoConfig = require('eslint-config-expo/flat');
+
+module.exports = defineConfig([
+  expoConfig,
+  { ignores: ['ios/**', 'android/**', 'dist/**', '.expo/**', 'design/**'] },
+  {
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Literal[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
+        { selector: 'TemplateElement[value.raw=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
+        { selector: 'JSXText[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
+      ],
+    },
   },
-  overrides: [{ files: ['src/core/copy/**', '__tests__/**'], rules: { 'no-restricted-syntax': 'off' } }],
-};
+  { files: ['src/core/copy/ar-TN.ts'], rules: { 'no-restricted-syntax': 'off' } },
+  {
+    files: ['src/core/**'],
+    rules: { 'no-restricted-imports': ['error', { patterns: ['react', 'react-native', 'react-native/*', 'expo', 'expo-*', '**/platform/**'] }] },
+  },
+]);
 ```
 
-- [ ] **Step 6: Smoke test**
+- [x] **Step 6: Smoke test**
 
 `__tests__/smoke.test.ts`:
 
@@ -168,7 +203,7 @@ test('jest runs', () => {
 
 Run: `npm test && npm run typecheck && npm run lint` — Expected: all pass.
 
-- [ ] **Step 7: Temporary root screen and simulator run**
+- [x] **Step 7: Temporary root screen and simulator run**
 
 `app/_layout.tsx`:
 
@@ -188,9 +223,9 @@ export default function Index() {
 }
 ```
 
-Run: `npx expo run:ios` — Expected: the app opens in the simulator with a cream screen. (Expo Go is not supported: MMKV and, later, Screen Time need a dev build.)
+Run: `npx expo run:ios` — Expected: the app opens in the simulator with a cream screen. Verified on the dedicated Mkhayakh Wave 1 / iPhone 16 Pro simulator, iOS 18.4 (the existing iOS 26.3 simulator became unresponsive). Native build: 0 errors, 5 upstream warnings. (Expo Go is not supported: MMKV and, later, Screen Time need a dev build.)
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 `.gitignore` must include `node_modules/`, `.expo/`, `ios/`, `android/`, `*.log`.
 
