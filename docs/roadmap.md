@@ -15,7 +15,7 @@
 ## Delivery status (D-014)
 
 - [x] **Wave 1 — app shell + core on mock data:** simulator QA complete on 2026-10-28; see [checklist](qa/wave-1-simulator-checklist.md) and D-015. Mock usage is dev-only (D-016).
-- [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** start with the real-device spike in spec §9.
+- [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** plan `plans/2026-10-28-wave-2-ios-screen-time.md` (D-017); starts with owner prerequisites (Task 0) and a device spike.
 - [ ] **Wave 3 — copy review and App Store release.**
 
 ## Later (backlog — don't forget)
@@ -40,8 +40,16 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Dark mode ("Tunis night")** — tokens already in `identity/colors.md`; wave 1 ships light only.
 - [ ] **Mascot blink and mood-change shake** — specified in `identity/motion.md`, not in wave 1.
 - [ ] **Editable quiet hours and "5 more minutes" count** — display-only in wave 1; editable once notifications exist (wave 2).
-- [ ] **Evening summary with HP** — wave 2 sends minutes only, because the score runs in the app, not the iOS extension.
+- [ ] **Evening summary with minutes/HP** — wave 2 sends static text (D-017); needs a Swift patch to fill numbers from the App Group counters.
+- [ ] **Per-app minutes on iOS** — needs our own `DeviceActivityReport` extension (library has none); display-only view embedded in home.
 - [ ] **Reels-only tracking on Android** — tell Instagram Reels apart from DMs via AccessibilityService (Play policy review risk).
+
+### Money ideas (not decided — the core stays free, D-001)
+
+- [ ] **Ba9chich donations (owner's choice, Tunisian payments)** — the link lives **outside the app**: owner's Instagram/TikTok bios and a simple website. Inside the app, only a «تابع مخيّخ» link to the owner's Instagram profile (no donation wording, no payment link). Reason: App Store rule 3.1.1 rejects in-app donation buttons/links that bypass In-App Purchase (outside the US storefront), and Google Play has similar billing rules. Apple IAP isn't an option for the owner today (no payouts to a Tunisian personal account).
+- [ ] **Cosmetic mascot accessories** — optional paid outfits for مخيّخ (pairs with "Mascot accessories"); nothing that affects tracking or the score.
+- [ ] **Creator-side support** — Ko-fi / Buy Me a Coffee link in the owner's social bios (outside the app, no Apple rules).
+- [ ] **Local sponsor** — one tasteful "supported by" line from a fitting Tunisian brand (books, sport, cafés). Would supersede part of D-001 ("no ads"); owner decision needed.
 
 ## Not planned
 

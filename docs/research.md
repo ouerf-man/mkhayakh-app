@@ -29,6 +29,21 @@ Sources: [App Store](https://apps.apple.com/us/app/brainrot-screen-time-control/
 
 Sources: [Apple forums – Family Controls](https://developer.apple.com/forums/tags/family-controls), [Apple forums – Device Activity](https://developer.apple.com/forums/tags/device-activity), [library overview](https://awesome.ecosyste.ms/projects/github.com%2Fkingstinct%2Freact-native-device-activity)
 
+### Library check against our features (2026-10-28, README only, not tested on a device)
+
+| Feature | Library supports it? | Wave 2 impact |
+|---|---|---|
+| Threshold events → minute counters | Yes (named events, "not built for time tracking out of the box") | As planned; event reporting can be unreliable, so test early |
+| Notifications from the monitor extension | Yes | As planned |
+| Shield title, subtitle, buttons, colors | Yes | As planned; text uses the iOS system font, not our brand fonts |
+| Shield icon = **our mascot image** | No — SF Symbols only | Custom Swift `ShieldConfiguration` (Apple's API accepts a `UIImage`) |
+| «5 دقايق زادة» timed unblock | Not documented (only `defer` / `close`) | Custom Swift in the shield action: unblock, then re-block 5 min later |
+| Per-app minutes (TikTok vs Instagram) | Not directly | Needs one event set per app, or Apple's `DeviceActivityReport` view embedded in the app (display-only); else show the total only (spec §9) |
+| Max 20 monitors at once | Limit | Our plan uses ~4 (day, 2 night windows, evening) |
+| App picker | Yes, but can crash | Needs a fallback / retry UI |
+
+Sources: [react-native-device-activity README](https://github.com/kingstinct/react-native-device-activity)
+
 ## Android platform notes (for later)
 
 - `UsageStatsManager` (user grants usage access in settings) gives per-app minutes, sessions and opens.
@@ -43,3 +58,14 @@ Sources: [Play full-screen intent policy](https://support.google.com/googleplay/
 - Short-form video: the 2025 Psychological Bulletin meta-analysis "Feeds, Feelings, and Focus" linked heavier short-form video use to poorer attention and inhibitory control.
 - Limiting use: Hunt et al. 2018 (University of Pennsylvania) — limiting social media to 30 min/day reduced loneliness and depression. Basis for the 30 min/day target.
 - Night use: late-night screen use is linked to worse sleep — basis for counting night minutes double.
+
+## Wave 2 library API (react-native-device-activity 0.6.1, read from the package source, 2026-10-28)
+
+- Config plugin: `["react-native-device-activity", { appGroup, copyToTargetFolder }]`; Team ID comes from `ios.appleTeamId`. Creates targets `ActivityMonitorExtension`, `ShieldConfiguration`, `ShieldAction` (bundle IDs `<app>.<Target>`), each with a copy of the library's `Shared.swift` (global `userDefaults` = App Group store). Extensions default to iOS 18.0. `copyToTargetFolder` overwrites `targets/` on every prebuild unless set to `false`.
+- Authorization: `requestAuthorization('individual')` returns nothing and throws on denial; `getAuthorizationStatus()` → `0` not determined, `1` denied, `2` approved (can read `0` briefly after the user answers).
+- Picker: `DeviceActivitySelectionView` → `onSelectionChange(e)` with `e.nativeEvent.familyActivitySelection` (token), `applicationCount`, `categoryCount`. Save with `setFamilyActivitySelectionId({ id, familyActivitySelection })`; read with `getFamilyActivitySelectionId(id)` (sync). Known issues: picker crashes (#96, README), iOS 26 turns picked apps into a category (#95), `onSelectionChange` sometimes silent (#66).
+- Monitoring: `startMonitoring(name, { intervalStart, intervalEnd, repeats }, events[])`, each event `{ eventName, familyActivitySelection: token, threshold: { hour, minute }, includesPastActivity? }`; `stopMonitoring(names?)`. Apple: max 20 activities, interval ≥ 15 min, ≤ 1 week. Events per activity: no documented limit (spike checks 120). `getEvents()` keeps only the **last** fire time per event. Names must not contain `_`.
+- Background actions: `configureActions({ activityName, callbackName, eventName?, actions })`, callbacks `intervalDidStart`, `intervalDidEnd`, `eventDidReachThreshold` (+ warnings). Actions include `blockSelection { familyActivitySelectionId, shieldId }`, `unblockSelection`, `sendNotification { payload: { title, body } }`, `startMonitoring { activityName, deviceActivityEvents, intervalStartDelayMs, intervalEndDelayMs }`. Notification text has no data placeholders. Thresholds may not fire 100% reliably (#77, #79).
+- Shield: `updateShieldWithId(config, { primary, secondary? }, id)`; config fields `title`, `subtitle`, colors `{ red, green, blue }`, `iconAppGroupRelativePath` (PNG copied into `getAppGroupFileDirectory()` with `copyFile`), button labels. Buttons: `{ behavior: 'close' | 'defer', actions? }`. `openApp` doesn't work (#81). No remaining-count placeholder → one prepared shield per remaining count.
+- Shared storage: `userDefaultsGet/Set/All`, `getAppGroupFileDirectory`, `copyFile(src, dest, overwrite)`.
+- No `DeviceActivityReport` support (PR #20 unfinished).

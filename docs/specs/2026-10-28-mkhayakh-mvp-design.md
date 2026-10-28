@@ -42,7 +42,7 @@ assets/fonts, assets/shield/
 Rules:
 - `src/core` never imports from `react-native`, `expo-*` or `src/platform`. It's unit-tested with Jest in Node.
 - Screens get data only through `src/state`, which talks to one `UsageSource`.
-- The `UsageSource` is chosen at startup by `createUsageSource()` (`src/platform/index.ts`): `IosUsageSource` on a real device (wave 2), `MockUsageSource` in dev builds only. Release builds without authorization show the onboarding permission screen. In wave 1 there is no real source yet, so `createUsageSource()` throws in release builds instead of silently showing fake data.
+- The `UsageSource` is chosen at startup by `createUsageSource()` (`src/platform/index.ts`): `IosUsageSource` on a real device (wave 2), `MockUsageSource` in dev builds only. Release builds without authorization show the onboarding permission screen. On a real iPhone it returns `IosUsageSource` in dev and release builds; in the simulator, dev builds get `MockUsageSource`; anything else throws instead of silently showing fake data (D-017).
 
 ## 3. Data model
 
@@ -86,7 +86,7 @@ export interface Settings {
 export interface UsageSource {
   requestAuthorization(): Promise<'granted' | 'denied'>;
   authorizationStatus(): Promise<'granted' | 'denied' | 'notDetermined'>;
-  pickApps(): Promise<boolean>;            // opens the platform picker; true if ≥1 app picked
+  hasPickedApps(): Promise<boolean>;       // true once ≥1 app is picked; picking is a screen (app/pick-apps.tsx) rendering the platform picker
   getUsage(date: DateKey): Promise<DailyUsage>;
   getShieldTaps(date: DateKey): Promise<ShieldTaps>;
   applyPlan(plan: InterventionPlan): Promise<void>; // schedules, thresholds, messages
@@ -170,7 +170,7 @@ Match the canvas boards. Notes per screen:
 | Onboarding 3 | Baseline explainer, 7-day progress | Saves `onboardedAt`, `baselineEndsOn`. |
 | Home | Greeting, scene with mascot + speech bubble, HP + mood chip, trend, today's usage bar | Usage bar fills right-to-left; over the limit it turns `pinkDeep` and says «فتّ الحدّ بـ X دقيقة». During baseline it shows «النهار X من 7» instead of a limit. Per-app split only if `minutesByApp` exists. Tap mascot → random `bubble.{mood}` line + bounce. |
 | Stats | Tabs اليوم / الشهر / الكل, month card, calendar (week starts Monday), best day, overall | Calendar cells: mood color + HP, today outlined, future days dashed. |
-| Settings | Tracked apps (reopens picker), daily limit stepper + next-week preview, extra taps per day, quiet hours, notifications, «تقفيص مخيّخ», privacy note, "fun estimate, not medical" line | |
+| Settings | Tracked apps (opens `app/pick-apps.tsx`), daily limit stepper + next-week preview, extra taps per day, notifications, «تقفيص مخيّخ», privacy note, "fun estimate, not medical" line | |
 | Shield (native, wave 2) | Mascot PNG by tap count, title, subtitle, «نرجع», «5 دقايق زادة (باقيلك N)» | Apple fixes the layout: icon, title, subtitle, 2 buttons. |
 | Notifications (wave 2) | 50/80/100%, evening summary | See §9. |
 
@@ -178,20 +178,24 @@ Scene background by mood: day sky for `happy`/`ok`, dusk for `tired`, night with
 
 ## 9. iOS integration (wave 2)
 
-Built on `react-native-device-activity`. **Step 0 of wave 2 is a spike on a real device** that confirms each assumption below; anything that fails changes this section before more code is written.
+Revised 2026-10-28 after reading `react-native-device-activity` v0.6.1 (D-017). Plan: `docs/plans/2026-10-28-wave-2-ios-screen-time.md`. Wave 2 starts with a device spike that proves each point below.
 
-- **Authorization:** FamilyControls `.individual`.
-- **Picker:** the library's picker view; the selection is stored in the App Group.
-- **Usage schedule:** a daily repeating window 00:00–23:59 with threshold events every 5 min of total usage, up to 600 min. Each event writes `usage.<DateKey>.minutes = N` (keep the max) into App Group storage.
-- **Night schedules:** two windows, 23:00–23:59 and 00:00–05:00, with the same 5-min events writing `usage.<DateKey>.night`.
-- **Limit events:** at `ceil(limit × 0.5)`, `ceil(limit × 0.8)` and `limit` minutes. 50% and 80% send a notification from the plan's messages; 100% sends one and turns on the shield for the selection.
-- **Shield:** custom configuration (mascot PNG by `taps.extra`, plan strings). «نرجع» closes the app and increments `taps.back`. «5 دقايق زادة» increments `taps.extra`, lifts the shield, and schedules a new limit event 5 min later. When `taps.extra == extraTapsPerDay`, the secondary button is hidden.
-- **Reset:** nothing to reset — all keys include the date. At 00:00 the shield is lifted.
-- **Evening summary:** a 21:00 schedule whose start sends a notification with today's minutes («اليوم: 45 دقيقة. حلّ مخيّخ تشوف كيفاش حالو»). It can't show HP, because the score engine runs only in the app.
-- **Quiet hours:** no notification is sent between `quietHours.start` and `end`; the shield still works.
-- **Messages:** the app calls `applyPlan` on every launch and every foreground event, with fresh message variants chosen by `pickTone`.
-- **Per-app split:** only if the spike shows it fits within event limits (one event set per app). Otherwise `minutesByApp` stays undefined and the home screen shows the total only.
-- **Assumptions to verify in the spike:** maximum events per schedule; whether the library can configure "send notification" and "shield" actions from JS; custom shield images and fonts; that two night windows work; behavior of `eventDidReachThreshold` on the current iOS version.
+- **Library:** `react-native-device-activity` provides the 3 extensions (activity monitor, shield configuration, shield action) and the JS API. Its Swift is copied once into `targets/` and owned by us from then on (`copyToTargetFolder: false`).
+- **Deployment target:** iOS 18.0 for the app and extensions.
+- **Authorization:** FamilyControls `.individual`. The status can read "not determined" for a moment after the user answers, so the app polls briefly.
+- **Picker:** Apple's picker view inside our own screen `app/pick-apps.tsx`, used by onboarding and settings. The selection is saved in the App Group under the id `tracked`.
+- **Monitors** (7 of Apple's max 20; names without `_`):
+  - `mkday` 00:00–23:59, repeating: events `m5`…`m600` every 5 min of total use, plus `l50`, `l80`, `l100` at 50/80/100% of the limit (no `l*` events during the baseline week).
+  - `mknighta` 23:00–23:59 and `mknightb` 00:00–04:59: events every 5 min for night minutes.
+  - `mkeve` 21:00–21:15: the evening notification.
+  - `mkx2`, `mkx1`, `mkx0`: short delayed monitors started by «5 دقايق زادة» (see shield).
+- **Per-day counters (our Swift patch):** the library only remembers the last time each event fired, so `MkCounters.swift` in the extensions writes `mk.min.<date>`, `mk.nighta.<date>`, `mk.nightb.<date>` (max minutes reached) and `mk.back.<date>`, `mk.extra.<date>` (shield taps). `IosUsageSource` reads them. Usage is known in 5-minute steps.
+- **Background actions** (configured from the app, run by the extension with the app closed): `l50`/`l80` send a notification; `l100` sends one and blocks the apps with shield `s3`; `mkday` start (midnight) unblocks; `mkeve` start sends the evening notification. Notification text is fixed when configured (one variant per day, chosen by `pickTone`), so it can't contain live numbers.
+- **Shield:** 4 prepared shields `s3`→`s0`, each with the mascot PNG from the App Group (`shield-tired.png`, `shield-rotting.png`, `shield-yogurt.png`), our colors, the day's title, and «نرجع (+2 HP)». `s3`–`s1` add «5 دقايق زادة (… باقيلك N)»: it unblocks now and starts the next `mkx` monitor 5 minutes later, whose start re-blocks with the next shield. `s0` has no extra button and shows «كمّلت الـ 5 دقايق…». Shield text uses the iOS system font.
+- **Restarts:** the app re-sends shields and actions on every launch, but restarts the monitors only when the limit or the picked apps change (a restart resets Apple's counting window; events use `includesPastActivity` so the day's earlier use still counts).
+- **Evening summary:** static darija text inviting the user to open the app; no minutes or HP in it.
+- **Not on iOS for now:** per-app minutes (the library has no report extension); quiet hours (limit notifications only fire while the user is inside a tracked app).
+- **Known edge:** a «5 دقايق زادة» tapped just before midnight re-blocks a few minutes into the new day. Accepted for the MVP.
 
 ## 10. Edge cases
 

@@ -105,3 +105,27 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-10-28 · Status: active
 - Decision: App shell + core shipped on MockUsageSource in development builds. Release builds throw until wave 2 (D-016). Checklist and simulator evidence: `docs/qa/wave-1-simulator-checklist.md`. Next: wave 2 (iOS Screen Time), starting with the device spike in spec §9.
 - Validation: 19 suites / 116 tests, typecheck and lint pass; native simulator build succeeds. Fresh install, RTL, fonts, onboarding, persistence, baseline/post-baseline screens, mascot motion and Reduce Motion checked on iPhone 16 Pro / iOS 18.4.
+
+## D-017 — Wave 2 design after checking the Screen Time library
+- Date: 2026-10-28 · Status: active (owner confirmed dropping quiet hours, 2026-10-28)
+- Decision:
+  1. Use `react-native-device-activity` v0.6.x for the 3 iOS extensions; its Swift is copied once into `targets/` and owned by us.
+  2. A small Swift patch (`MkCounters.swift`) writes per-day minutes, night minutes and shield taps to the App Group, because the library only keeps the last time each event fired.
+  3. iOS 18.0 minimum (the library's extension default; covers iPhone XS/XR and newer).
+  4. App picking moves to an in-app screen (`app/pick-apps.tsx`); `UsageSource.pickApps()` becomes `hasPickedApps()`.
+  5. `createUsageSource()` returns `IosUsageSource` on a real iPhone (dev and release), the mock only in the simulator in dev builds. Supersedes the "release throws" part of D-016.
+  6. On iOS, home shows total minutes only (no per-app split: the library has no report extension).
+  7. The evening notification has static text, without minutes or HP (extension notifications can't insert live numbers).
+  8. Quiet hours are dropped: limit notifications only fire while the user is inside TikTok/Instagram, so they never wake anyone. The settings row is removed.
+  9. «5 دقايق زادة» = unblock now + a monitor that starts 5 minutes later and re-blocks with the next of 4 prepared shields (`s3`→`s0`).
+- Why: verified against the library source and Apple docs; see `docs/research.md` → "Wave 2 library API".
+- Plan: `docs/plans/2026-10-28-wave-2-ios-screen-time.md`. Spec §2, §3, §8 and §9 updated.
+
+## D-018 — Publish through a partner's Apple Developer account
+- Date: 2026-10-28 · Status: active
+- Decision: The owner doesn't pay the $99/year Apple Developer Program for now. A person with a paid account publishes مخيّخ and holds the Family Controls entitlement. Free Personal Teams can't use Family Controls, so a paid team is required even for device testing.
+- Consequences:
+  - The App Store shows the partner as the seller. The partner's Team ID goes in `app.json` (`ios.appleTeamId`); App IDs, App Group and the entitlement request live in the partner's team. Our bundle ID `com.raedouerfelli.mkhayakh` can stay.
+  - Device builds: best if the partner's account is an **Organization** account and adds the owner as a team member (Developer role), so the owner builds with their own Apple ID. Individual accounts can't add team members; then the partner registers the owner's iPhone and makes the builds (or shares signing through EAS).
+  - Agree in writing that the app and its code belong to the owner, and that the partner will transfer the app (App Store Connect → App Transfer) when the owner has their own account. After a transfer, the Family Controls entitlement must be requested again on the new team.
+- Note: the wave 2 plan's "wave 2 done" entry moves to the next free D-number.
