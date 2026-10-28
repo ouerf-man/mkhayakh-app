@@ -1338,7 +1338,7 @@ export function createMmkvStore(): KeyValueStore {
   - `syncHistory(o: { source: UsageSource; repo: HistoryRepo; settings: Settings; today: DateKey }): Promise<{ settings: Settings; history: HistoryMap }>`
   - `completeOnboarding(s: Settings, today: DateKey): Settings`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `__tests__/platform/mockSource.test.ts`:
 
@@ -1425,9 +1425,9 @@ test('not onboarded → nothing synced', async () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/platform __tests__/core/sync.test.ts` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/platform __tests__/core/sync.test.ts` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/platform/mock/MockUsageSource.ts`**
+- [x] **Step 3: Implement `src/platform/mock/MockUsageSource.ts`**
 
 ```ts
 import type { AuthStatus, DailyUsage, DateKey, InterventionPlan, ShieldTaps, UsageSource } from '../../core/types';
@@ -1486,7 +1486,7 @@ export class MockUsageSource implements UsageSource {
 }
 ```
 
-- [ ] **Step 4: Implement `src/core/sync.ts`** (spec §10, "App not opened for days")
+- [x] **Step 4: Implement `src/core/sync.ts`** (spec §10, "App not opened for days")
 
 ```ts
 import { addDays, daysBetween } from './dates';
@@ -1525,9 +1525,9 @@ export async function syncHistory(o: {
 }
 ```
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 5: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat: mock usage source and history sync"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat: mock usage source and history sync"`
 
 ---
 
