@@ -50,7 +50,8 @@
     "web": "expo start --web",
     "test": "jest --runInBand",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "icons:shield": "node scripts/build-shield-icons.mjs"
   },
   "private": true
 }

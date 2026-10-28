@@ -885,9 +885,11 @@ Note: if the spike showed a lower per-monitor event cap than 123, change `STEP`/
 **Interfaces:**
 - Produces: `installShieldIcons(): Promise<void>` — copies the 3 PNGs into the App Group folder as `shield-tired.png`, `shield-rotting.png`, `shield-yogurt.png` (names used by `setup.ts`).
 
-- [ ] **Step 1: SVG sources** — copy the three mood drawings exactly from `design/mockups/source/Mascot.dc.html` (the `isTired`, `isRotting`, `isYogurt` `<svg>` blocks), each as a standalone file with `xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="-64 -60 128 128"` and no `role`/`aria-label`. They are plain SVG with fixed colors, so no conversion is needed.
+Validation added: first run `node scripts/build-shield-icons.mjs` and `npx jest __tests__/platform/shieldIcons.test.ts` before implementation (missing builder/installer fails). Installer tests verify all three destination paths and the missing-App-Group case. Inspect each generated PNG against Brand.png.
 
-- [ ] **Step 2: `scripts/build-shield-icons.mjs`**
+- [x] **Step 1: SVG sources** — copy the three mood drawings exactly from `design/mockups/source/Mascot.dc.html` (the `isTired`, `isRotting`, `isYogurt` `<svg>` blocks), each as a standalone file with `xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="-64 -60 128 128"` and no `role`/`aria-label`. They are plain SVG with fixed colors, so no conversion is needed.
+
+- [x] **Step 2: `scripts/build-shield-icons.mjs`**
 
 ```js
 import { Resvg } from '@resvg/resvg-js';
@@ -903,7 +905,7 @@ for (const mood of ['tired', 'rotting', 'yogurt']) {
 
 Add `"icons:shield": "node scripts/build-shield-icons.mjs"` to `package.json` scripts, run it, open the 3 PNGs and compare them with `design/mockups/png/Brand.png`. Commit the PNGs.
 
-- [ ] **Step 3: `src/platform/ios/shieldIcons.ts`**
+- [x] **Step 3: `src/platform/ios/shieldIcons.ts`**
 
 ```ts
 import { Asset } from 'expo-asset';
@@ -922,17 +924,17 @@ export async function installShieldIcons(): Promise<void> {
   for (const [mood, mod] of Object.entries(ICONS)) {
     const asset = Asset.fromModule(mod);
     await asset.downloadAsync();
-    const src = (asset.localUri ?? asset.uri).replace(/^file:\/\//, '');
-    copyFile(src, `${dir}/shield-${mood}.png`, true);
+    const src = (asset.localUri ?? asset.uri);
+    copyFile(src, `${dir.replace(/\/$/, '')}/shield-${mood}.png`, true);
   }
 }
 ```
 
-If the spike showed `copyFile` needs `file://` URIs instead of paths, keep the prefix and note it in the spike report.
+Installed-source API correction: `copyFile` constructs Foundation URLs with `URL(string:)`; `getAppGroupFileDirectory()` returns a file URL. Preserve `file://` on the source and destination and normalize the directory trailing slash. The installer regression test verifies this contract. Device icon rendering still needs the spike.
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): mascot shield icons and App Group installer"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): mascot shield icons and App Group installer"`
 
 ---
 

@@ -21,3 +21,7 @@ Run the spike checks in the plan after a paid partner team can sign all four App
 ## Counters — pending
 
 On device verify mk.min.<today> = 10 after ten minutes of tracked use, and mk.back.<today> / mk.extra.<today> = 1 after one tap each. Midnight attribution and night windows remain unverified.
+
+## Installed-source API check
+
+The 0.6.1 native getAppGroupFileDirectory returns container.absoluteString; copyFile builds both URLs with URL(string:). The installer preserves file:// on asset and App Group URLs, with a regression test. This corrects the plan's path-stripping snippet; icon rendering on device is still pending.
