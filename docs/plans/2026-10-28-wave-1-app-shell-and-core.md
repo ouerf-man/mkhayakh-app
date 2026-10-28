@@ -1195,7 +1195,7 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
 - Consumes: `DayRecord`, `HistoryMap`, `Settings`
 - Produces: `interface KeyValueStore { getString(key: string): string | undefined; set(key: string, value: string): void; delete(key: string): void; getAllKeys(): string[] }`; `createMemoryStore(): KeyValueStore`; `class HistoryRepo { constructor(kv: KeyValueStore); getAll(): HistoryMap; get(date: DateKey): DayRecord | undefined; put(r: DayRecord): void; getSettings(): Settings; saveSettings(s: Settings): void }`; `createMmkvStore(): KeyValueStore`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { createMemoryStore } from '@/src/core/history/store';
@@ -1233,9 +1233,9 @@ describe('HistoryRepo', () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/core/repo.test.ts` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/core/repo.test.ts` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/core/history/store.ts`**
+- [x] **Step 3: Implement `src/core/history/store.ts`**
 
 ```ts
 export interface KeyValueStore {
@@ -1256,7 +1256,7 @@ export function createMemoryStore(): KeyValueStore {
 }
 ```
 
-- [ ] **Step 4: Add `HistoryRepo` to `src/core/history/repo.ts`** (keep `defaultSettings` from Task 5)
+- [x] **Step 4: Add `HistoryRepo` to `src/core/history/repo.ts`** (keep `defaultSettings` from Task 5)
 
 ```ts
 import type { DateKey, DayRecord, HistoryMap, Settings } from '../types';
@@ -1300,28 +1300,28 @@ export class HistoryRepo {
 }
 ```
 
-- [ ] **Step 5: Implement `src/platform/mmkvStore.ts`**
+- [x] **Step 5: Implement `src/platform/mmkvStore.ts`**
 
-Written for react-native-mmkv v3 (`new MMKV`). If v4+ is installed, use `createMMKV({ id })` instead — the four methods are the same.
+Written for react-native-mmkv v3 (`new MMKV`). If v4+ is installed, use `createMMKV({ id })` instead — `delete` is now `remove` (returns a boolean; adapt to the void store interface).
 
 ```ts
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 import type { KeyValueStore } from '../core/history/store';
 
 export function createMmkvStore(): KeyValueStore {
-  const mmkv = new MMKV({ id: 'mkhayakh' });
+  const mmkv = createMMKV({ id: 'mkhayakh' });
   return {
     getString: (k) => mmkv.getString(k),
     set: (k, v) => mmkv.set(k, v),
-    delete: (k) => mmkv.delete(k),
+    delete: (k) => void mmkv.remove(k),
     getAllKeys: () => mmkv.getAllKeys(),
   };
 }
 ```
 
-- [ ] **Step 6: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 6: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 7: Commit** — `git add -A && git commit -m "feat(core): key-value store and history repository"`
+- [x] **Step 7: Commit** — `git add -A && git commit -m "feat(core): key-value store and history repository"`
 
 ---
 
