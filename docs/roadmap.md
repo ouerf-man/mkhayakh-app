@@ -12,6 +12,12 @@
 8. **Evening summary:** one notification around 21:00 with the day's HP and the mascot's reaction.
 9. **Settings:** change tracked apps, override the limit, quiet hours.
 
+## Delivery status (D-014)
+
+- [x] **Wave 1 — app shell + core on mock data:** simulator QA complete on 2026-10-28; see [checklist](qa/wave-1-simulator-checklist.md) and D-015. Mock usage is dev-only (D-016).
+- [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** start with the real-device spike in spec §9.
+- [ ] **Wave 3 — copy review and App Store release.**
+
 ## Later (backlog — don't forget)
 
 Ordered by rough priority. Move an item into a spec before building it.

@@ -3121,34 +3121,34 @@ Quiet hours and extra taps per day are display-only in wave 1 (fixed at the defa
 - Create: `docs/qa/wave-1-simulator-checklist.md`
 - Modify: `docs/decisions.md` (append), `docs/roadmap.md` (tick wave 1)
 
-- [ ] **Step 1: Full test run** — `npm test && npm run typecheck && npm run lint` — Expected: all PASS. Paste the summary line into the checklist.
+- [x] **Step 1: Full test run** — `npm test && npm run typecheck && npm run lint` — Expected: all PASS. Paste the summary line into the checklist.
 
-- [ ] **Step 2: Write `docs/qa/wave-1-simulator-checklist.md` and walk through it in the simulator**
+- [x] **Step 2: Write `docs/qa/wave-1-simulator-checklist.md` and walk through it in the simulator**
 
 ```markdown
 # Wave 1 simulator checklist
 
 Device: iPhone simulator, iOS ___ · Build: `npx expo run:ios` · Date: ___
 
-- [ ] Fresh install (delete the app first) opens on welcome; text is right-aligned and reads right-to-left
-- [ ] Fonts: titles in Baloo Bhaijaan 2, body in IBM Plex Sans Arabic (not the system font)
-- [ ] Permissions → baseline → home; relaunching skips onboarding
-- [ ] Home during baseline shows «النهار 1 من 7 · مازلنا نتعرّفو», no limit, trend «مازال بكري على المقارنة»
-- [ ] Mascot breathes; tapping it bounces and changes the speech bubble
-- [ ] Settings → Accessibility → Reduce Motion on: the mascot is still
-- [ ] Usage bar fills from the right
-- [ ] Stats: month tab calendar starts on Monday (ن on the right), today outlined, future dashed
-- [ ] Settings: stepper hidden during baseline; toggles persist after relaunch
-- [ ] Background the app and bring it back: the screen refreshes without a crash
-- [ ] Every screen compared with the canvas board; differences listed below
+- [x] Fresh install (delete the app first) opens on welcome; text is right-aligned and reads right-to-left
+- [x] Fonts: titles in Baloo Bhaijaan 2, body in IBM Plex Sans Arabic (not the system font)
+- [x] Permissions → baseline → home; relaunching skips onboarding
+- [x] Home during baseline shows «النهار 1 من 7 · مازلنا نتعرّفو», no limit, trend «مازال بكري على المقارنة»
+- [x] Mascot breathes; tapping it bounces and changes the speech bubble
+- [x] Settings → Accessibility → Reduce Motion on: the mascot is still
+- [x] Usage bar fills from the right
+- [x] Stats: month tab calendar starts on Monday (ن on the right), today outlined, future dashed
+- [x] Settings: stepper hidden during baseline; toggles persist after relaunch
+- [x] Background the app and bring it back: the screen refreshes without a crash
+- [x] Every screen compared with the canvas board; differences listed below
 
 Differences from the canvas:
 -
 ```
 
-To see post-baseline screens in the simulator, temporarily change `completeOnboarding`'s call in `app/(onboarding)/baseline.tsx` to pass a date 20 days ago (`toDateKey(new Date(Date.now() - 20 * 86_400_000))`), reinstall, check, then revert. Do not commit that change.
+To see post-baseline screens in the disposable QA simulator, temporarily seed the root MMKV store initializer in `app/_layout.tsx` with `new HistoryRepo(kv).saveSettings(completeOnboarding(defaultSettings(), addDays(toDateKey(new Date()), -20)))`, clearing only that test store first. The onboarding completion call is owned by AppProvider, not the baseline screen. Let normal chronological sync populate history, then restore the initializer before reloading. Use temporary `MockUsageSource.setUsage()` fixtures for home mood comparisons; restore the root source initializer afterward. Do not commit fixture code. Keep `createUsageSource()` unchanged (D-016).
 
-- [ ] **Step 3: Record the result**
+- [x] **Step 3: Record the result**
 
 Append to `docs/decisions.md`:
 
@@ -3158,4 +3158,4 @@ Append to `docs/decisions.md`:
 - Decision: App shell + core shipped on MockUsageSource. Checklist: `docs/qa/wave-1-simulator-checklist.md`. Next: wave 2 (iOS Screen Time), starting with the device spike in spec §9.
 ```
 
-- [ ] **Step 4: Commit** — `git add -A && git commit -m "docs: wave 1 simulator checklist and status"`
+- [x] **Step 4: Commit** — `git add -A && git commit -m "docs: wave 1 simulator checklist and status"`

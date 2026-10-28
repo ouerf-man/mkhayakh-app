@@ -100,3 +100,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-10-28 · Status: active
 - Decision: (1) fake usage data only in dev builds, via `createUsageSource()`; release builds throw until wave 2. (2) Mascot speech bubbles follow the D-007 tone rule through `pickBubbles` (an improving user is never roasted, even on a bad day). (3) Shield title and subtitle get ≥3 variants per tone, picked once per day; shield button labels stay fixed.
 - Spec §2 and §7 and plan Tasks 6, 12 and 13 updated to match. (D-015 stays reserved for "wave 1 done", per the plan's Task 16.)
+
+## D-015 — Wave 1 done
+- Date: 2026-10-28 · Status: active
+- Decision: App shell + core shipped on MockUsageSource in development builds. Release builds throw until wave 2 (D-016). Checklist and simulator evidence: `docs/qa/wave-1-simulator-checklist.md`. Next: wave 2 (iOS Screen Time), starting with the device spike in spec §9.
+- Validation: 19 suites / 116 tests, typecheck and lint pass; native simulator build succeeds. Fresh install, RTL, fonts, onboarding, persistence, baseline/post-baseline screens, mascot motion and Reduce Motion checked on iPhone 16 Pro / iOS 18.4.
