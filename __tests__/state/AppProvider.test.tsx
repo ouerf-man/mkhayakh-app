@@ -1,0 +1,58 @@
+import { act, render, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
+import { Text } from 'react-native';
+import { AppProvider, useApp } from '@/src/state/AppProvider';
+import { createMemoryStore } from '@/src/core/history/store';
+import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
+
+let api: ReturnType<typeof useApp>;
+function Probe() {
+  const current = useApp();
+  useEffect(() => { api = current; }, [current]);
+  return <Text testID="hp">{current.todayRecord ? String(current.todayRecord.hp) : 'none'}</Text>;
+}
+
+const now = () => new Date(2026, 9, 28, 10, 0);
+
+test('not onboarded → ready with no record', async () => {
+  await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.onboarded).toBe(false);
+  expect(screen.getByTestId('hp').props.children).toBe('none');
+});
+
+test('finishOnboarding syncs today and applies a plan', async () => {
+  const source = new MockUsageSource();
+  source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  await act(() => api.finishOnboarding());
+  expect(api.onboarded).toBe(true);
+  expect(api.todayRecord?.hp).toBe(90);
+  expect(api.mood).toBe('happy');
+  expect(source.lastPlan?.limitMinutes).toBeNull(); // baseline week
+});
+
+test('lost authorization is flagged and nothing is synced', async () => {
+  const source = new MockUsageSource();
+  const store = createMemoryStore();
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  await act(() => api.finishOnboarding());
+  source.setAuth('denied');
+  await act(() => api.refresh());
+  expect(api.accessLost).toBe(true);
+});
+
+test('an onboarded dev session resumes after the mock authorization restarts', async () => {
+  const store = createMemoryStore();
+  const first = await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  await first.unmount();
+  const source = new MockUsageSource({ auth: 'notDetermined' });
+  source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.accessLost).toBe(false);
+  expect(api.todayRecord?.hp).toBe(90);
+});

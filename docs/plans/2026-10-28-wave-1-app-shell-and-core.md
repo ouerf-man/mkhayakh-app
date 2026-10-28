@@ -1930,10 +1930,11 @@ function AppProvider(props: { source: UsageSource; store: KeyValueStore; now?: (
 function useApp(): AppState & AppActions
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```tsx
 import { act, render, screen, waitFor } from '@testing-library/react-native';
+import { useEffect } from 'react';
 import { Text } from 'react-native';
 import { AppProvider, useApp } from '@/src/state/AppProvider';
 import { createMemoryStore } from '@/src/core/history/store';
@@ -1941,14 +1942,15 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 
 let api: ReturnType<typeof useApp>;
 function Probe() {
-  api = useApp();
-  return <Text testID="hp">{api.todayRecord ? String(api.todayRecord.hp) : 'none'}</Text>;
+  const current = useApp();
+  useEffect(() => { api = current; }, [current]);
+  return <Text testID="hp">{current.todayRecord ? String(current.todayRecord.hp) : 'none'}</Text>;
 }
 
 const now = () => new Date(2026, 9, 28, 10, 0);
 
 test('not onboarded → ready with no record', async () => {
-  render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   expect(api.onboarded).toBe(false);
   expect(screen.getByTestId('hp').props.children).toBe('none');
@@ -1957,7 +1959,7 @@ test('not onboarded → ready with no record', async () => {
 test('finishOnboarding syncs today and applies a plan', async () => {
   const source = new MockUsageSource();
   source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
-  render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   await act(() => api.finishOnboarding());
   expect(api.onboarded).toBe(true);
@@ -1969,18 +1971,33 @@ test('finishOnboarding syncs today and applies a plan', async () => {
 test('lost authorization is flagged and nothing is synced', async () => {
   const source = new MockUsageSource();
   const store = createMemoryStore();
-  render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   await act(() => api.finishOnboarding());
   source.setAuth('denied');
   await act(() => api.refresh());
   expect(api.accessLost).toBe(true);
 });
+
+test('an onboarded dev session resumes after the mock authorization restarts', async () => {
+  const store = createMemoryStore();
+  const first = await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  await first.unmount();
+  const source = new MockUsageSource({ auth: 'notDetermined' });
+  source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.accessLost).toBe(false);
+  expect(api.todayRecord?.hp).toBe(90);
+});
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/state` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/state` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/state/AppProvider.tsx`**
+- [x] **Step 3: Implement `src/state/AppProvider.tsx`**
+
+Use awaited RNTL 14 rendering and expose the test probe from an effect (current React lint forbids assigning a module global during render). Add the relaunch regression above: an onboarded source that restarts as `notDetermined` must request authorization before syncing; `denied` still shows the lost-access state. This fixes the mock cold-start behavior without changing the D-016 factory.
 
 ```tsx
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -2036,7 +2053,9 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
       setState((s) => ({ ...s, status: 'ready', onboarded: false, today, settings: stored }));
       return;
     }
-    if ((await source.authorizationStatus()) !== 'granted') {
+    let authorization = await source.authorizationStatus();
+    if (authorization === 'notDetermined') authorization = await source.requestAuthorization();
+    if (authorization !== 'granted') {
       const history = repo.getAll();
       setState((s) => ({ ...s, status: 'ready', onboarded: true, accessLost: true, today, settings: stored, history }));
       return;
@@ -2086,9 +2105,9 @@ export function useApp() {
 }
 ```
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(state): AppProvider with sync, plan and settings actions"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(state): AppProvider with sync, plan and settings actions"`
 
 ---
 
