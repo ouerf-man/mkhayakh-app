@@ -1,0 +1,39 @@
+# مخيّخ (Mkhayakh)
+
+Free iOS-first (Android later) React Native app that helps users cut TikTok / Instagram use.
+It tracks usage, turns it into a daily "Brain HP" score, and shows it through a brain mascot
+named مخيّخ. All UI text is Tunisian darija written in Arabic script (RTL).
+
+Several AI agents (Claude Code, Codex) and the owner work on this repo. The files in `docs/`
+are the shared memory between them — keep them current.
+
+## Read before working
+
+| File | What it holds |
+|---|---|
+| `docs/decisions.md` | Every product/tech decision made so far, with the reason. Source of truth. |
+| `docs/roadmap.md` | MVP scope, the "later" backlog, and what is explicitly not planned. |
+| `docs/research.md` | Competitor review, iOS/Android platform limits, research behind the score. |
+| `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md`. |
+| `docs/plans/` | Implementation plans, task by task. Current: `2026-10-28-wave-1-app-shell-and-core.md`. |
+| `docs/qa/` | Test checklists (simulator, device). |
+| `identity/` | Brand identity: colors, type, logo, imagery, icons, motion. UI must match it. |
+| `design/mockups/` | Approved screen mockups: `png/` to look at, `source/` for exact values. See its README. |
+
+## Working on a plan
+
+- Do the tasks in order. Tick each checkbox in the plan file as you finish the step, so the next agent sees where you stopped.
+- One commit per task, with the message the plan gives.
+- `npm test`, `npm run typecheck` and `npm run lint` must pass before a task counts as done.
+- If a plan step is wrong (an API changed, a test expectation is off), fix it in code, then correct the plan file in the same commit and say so in the commit message.
+
+## Rules for agents
+
+- Do not contradict `docs/decisions.md`. To change a decision, ask the owner, then add a new
+  entry that supersedes the old one (keep the old entry, mark it superseded).
+- When the owner makes a new decision, append it to `docs/decisions.md` in the same session.
+- New feature ideas go to the "Later" section of `docs/roadmap.md`, not straight into code.
+- Never hardcode user-facing strings; all darija copy lives in the i18n files.
+- Platform code stays behind the shared `UsageSource` interface (see decisions D-004) so
+  Android can be added without touching the core.
+- No backend, no accounts, no ads, no analytics that send usage data off the device.

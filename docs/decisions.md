@@ -1,0 +1,102 @@
+# Decision log
+
+Append-only. Newest at the bottom. To change a decision, add a new entry with
+`Supersedes: D-xxx` and mark the old one `Status: superseded by D-yyy`.
+
+---
+
+## D-001 — Free app, no paywall
+- Date: 2026-10-28 · Status: active
+- Decision: The app is free. No subscription, no ads.
+- Why: Main competitor (Brainrot) hides everything behind a hard paywall; users complain. Being free is the core positioning.
+- Consequence: Zero running cost. No backend, no accounts; all data stays on the device.
+
+## D-002 — iOS first, Android later
+- Date: 2026-10-28 · Status: active
+- Decision: Build and ship iOS first. Android follows soon after.
+- Why: Owner's choice.
+- Consequence: The architecture must be Android-ready from day one (see D-004).
+
+## D-003 — Stack: React Native + Expo dev client + react-native-device-activity
+- Date: 2026-10-28 · Status: active (approach A chosen over B "own Swift Expo module" and C "bare RN + hand-written Swift"; can move to B later behind `UsageSource`)
+- Decision: React Native with Expo (custom dev client, `expo prebuild`; Expo Go cannot be used). iOS Screen Time access through `react-native-device-activity`. Custom Swift only where the library falls short.
+- Why: Keeps ~85% of the code in TypeScript. The library already ships the Screen Time extensions and an Expo config plugin.
+- Requires: Apple Developer Program ($99/yr), Family Controls distribution entitlement for the app and every extension (request early, approval takes days–weeks), a real iPhone (Screen Time APIs don't work in the simulator), iOS 16+.
+
+## D-004 — Platform-agnostic usage layer
+- Date: 2026-10-28 · Status: active
+- Decision: All tracking goes through one `UsageSource` interface that returns normalized `DailyUsage` data. The score engine, storage and UI are shared TypeScript and never call platform APIs directly.
+- Shape: `{ date, minutesByApp, nightMinutes, longestSessionMin?, opens? }`. Optional fields are Android-only; the score engine skips them when missing.
+- Layout: `src/core` (score, storage, i18n), `src/platform/ios`, later `src/platform/android`.
+
+## D-005 — Language: Tunisian darija in Arabic script
+- Date: 2026-10-28 · Status: active
+- Decision: All copy in Tunisian darija (tounsi), written in Arabic letters. No Latin 3arbizi.
+- Consequence: Full RTL layout (`I18nManager.forceRTL`, `start`/`end` styles, charts and bars fill right-to-left). Bundled Arabic font (candidates: IBM Plex Sans Arabic, Tajawal, Cairo). Western digits (45, not ٤٥). The native iOS shield screen needs the same text and font set up in Swift.
+
+## D-006 — Limit behavior: soft block
+- Date: 2026-10-28 · Status: active
+- Decision: When the daily limit is reached, show the iOS shield with مخيّخ. Main button «نرجع» closes the app (+2 HP). Secondary button «5 دقايق زادة» gives 5 more minutes, costs −5 HP, max 3 per day; after the 3rd it disappears until midnight.
+- Why: Real friction without "bricking" the phone (a top complaint about Brainrot).
+- Implementation: `ShieldAction` extension counts taps in the App Group; `ShieldConfiguration` picks the mascot image by count; the monitor resets at midnight.
+
+## D-007 — Tone: roast + praise
+- Date: 2026-10-28 · Status: active
+- Decision: Funny Tunisian roast when the user scrolls too much; warm praise when improving. Picked by the HP trend: a user whose HP is going up is never roasted.
+- Rules: Roast the habit, never the person (no looks, family, religion). Several variants per message, picked at random. The owner or a native Tunisian speaker reviews all copy.
+
+## D-008 — Mascot: code-drawn SVG, 5 moods
+- Date: 2026-10-28 · Status: active
+- Decision: The mascot is drawn in code (`react-native-svg`), animated with Reanimated (breathing, blinking, mood fade, tap reactions). Still PNG exports per mood for the iOS shield. Pro art can replace it later without code changes.
+- Moods by Brain HP:
+  | HP | Mood | Look |
+  |---|---|---|
+  | 80–100 | مخّ فرحان | pink, happy eyes, sparkles |
+  | 60–79 | لاباس | light pink, neutral |
+  | 40–59 | تعبان | beige, droopy eyes, sweat drop |
+  | 20–39 | يتعفّن | green, spiral eyes, flies |
+  | 0–19 | ولّى ياغورت | melted puddle, X eyes |
+
+## D-009 — Name: مخيّخ (Mkhayakh)
+- Date: 2026-10-28 · Status: active
+- Decision: The app and the mascot are both called مخيّخ ("little brain"). Planned App Store title: «مخيّخ – Brain Rot» so English searches find it.
+
+## D-010 — Brain HP score (draft formula)
+- Date: 2026-10-28 · Status: active — exact rules in `docs/specs/2026-10-28-mkhayakh-mvp-design.md` §4 (one binge penalty max, since only the longest session is known)
+- Decision: Brain HP starts at 100 each day and drops with use:
+  - −0.25 per minute on tracked apps
+  - −5 per continuous session over 30 min (Android only)
+  - minutes between 23:00 and 05:00 count double
+  - −0.5 per open beyond 10 (Android only)
+  - +10 if the day ends under the limit
+  - shield buttons: +2 for «نرجع», −5 for «5 دقايق زادة»
+- Month = average daily HP. Overall = rolling average. Trend = last 7 days vs the previous 7.
+- Labeled in-app as a fun estimate, not medical advice (App Store health-claim rules).
+- On iOS, usage is known only in 5-minute steps (threshold events), and opens can't be counted.
+
+## D-011 — Daily limit: baseline week, then taper
+- Date: 2026-10-28 · Status: active
+- Decision: For the first 7 days the app only measures, with no blocking. The starting limit is the baseline average; it drops 15% per week until it reaches 30 min/day. The user can override it in settings.
+- Why: Hunt et al. 2018 (30 min/day of social media reduced loneliness and depression).
+
+## D-012 — MVP scope
+- Date: 2026-10-28 · Status: active
+- Decision: The MVP scope is the list in `docs/roadmap.md` → "MVP". Everything else waits.
+
+## D-013 — Brand identity v1 + screen mockups
+- Date: 2026-10-28 · Status: draft, under owner review
+- Decision: Visual identity lives in `identity/` (logo, colors, typography, imagery, iconography, motion). Look: Sidi Bou blue `#1D5C9E` as primary, jasmine cream `#FBF6EE` background, pink mascot. Fonts: Baloo Bhaijaan 2 (display) + IBM Plex Sans Arabic (body). Green is never "success" (green = rot).
+- Mockups of every MVP screen: Design canvas https://claude.ai/artifact/TGQSC2sxg1VjgpNNvt8USz (shared publicly, read-only, on 2026-10-28). Copies in the repo for agents: `design/mockups/png/` (screenshots) and `design/mockups/source/` (board sources).
+- Open: owner's per-screen feedback (what's OK, what's not).
+
+## D-014 — MVP spec and delivery in 3 waves
+- Date: 2026-10-28 · Status: active
+- Decision: The MVP follows `docs/specs/2026-10-28-mkhayakh-mvp-design.md`. Delivered in waves: **1** app shell + core logic on fake data (simulator, no Apple entitlement needed) → **2** real iOS Screen Time, shield, notifications (needs the entitlement and a real iPhone) → **3** copy review and App Store release.
+- Wave 1 plan: `docs/plans/2026-10-28-wave-1-app-shell-and-core.md`, handed to Codex.
+- Why: Apple's Family Controls approval takes days to weeks; wave 1 doesn't depend on it.
+- Note: the taper gives 60 → 50 (not 51 as the settings mockup shows); the code is right, the mockup text is off.
+
+## D-016 — Fixes from Codex's pre-start review
+- Date: 2026-10-28 · Status: active
+- Decision: (1) fake usage data only in dev builds, via `createUsageSource()`; release builds throw until wave 2. (2) Mascot speech bubbles follow the D-007 tone rule through `pickBubbles` (an improving user is never roasted, even on a bad day). (3) Shield title and subtitle get ≥3 variants per tone, picked once per day; shield button labels stay fixed.
+- Spec §2 and §7 and plan Tasks 6, 12 and 13 updated to match. (D-015 stays reserved for "wave 1 done", per the plan's Task 16.)

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>مخيّخ brand sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1240px; height: 760px; box-sizing: border-box; background: #FBF6EE; color: #24161D; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; padding: 48px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr) 340px; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<span style="font-size: 13px; font-weight: 600; color: #6B5A62">Logo</span>
+<div style="display: flex; gap: 18px; align-items: center">
+<div style="width: 132px; height: 132px; border-radius: 30px; overflow: hidden">
+<svg width="132" height="132" viewBox="0 0 1024 1024" role="img" aria-label="App icon"><rect width="1024" height="1024" fill="#1D5C9E"></rect><path d="M232 1024 V420 a280 280 0 0 1 560 0 V1024 z" fill="#2A6DB3"></path><g transform="translate(512 560) scale(5)"><g stroke="#B34A72" stroke-width="5" fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle></g><g fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle><circle cx="0" cy="6" r="24"></circle></g><path d="M0 -44 C-6 -30 6 -22 0 -12" stroke="#B34A72" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0" stroke="#24161D" stroke-width="3.2" fill="none" stroke-linecap="round"></path><path d="M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="3.2" fill="none" stroke-linecap="round"></path><circle cx="-22" cy="13" r="4" fill="#E86A97"></circle><circle cx="22" cy="13" r="4" fill="#E86A97"></circle><path d="M44 -46 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F2B33D"></path></g></svg>
+</div>
+<div style="width: 44px; height: 44px; border-radius: 10px; overflow: hidden">
+<svg width="44" height="44" viewBox="0 0 1024 1024" role="img" aria-label="App icon at small size"><rect width="1024" height="1024" fill="#1D5C9E"></rect><g transform="translate(512 540) scale(6)"><g stroke="#B34A72" stroke-width="5" fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle></g><g fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle><circle cx="0" cy="6" r="24"></circle></g><path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0 M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="4" fill="none" stroke-linecap="round"></path></g></svg>
+</div>
+</div>
+<span dir="rtl" style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 72px; line-height: 80px; color: #1D5C9E">مخيّخ</span>
+<span style="font-size: 14px; line-height: 21px; color: #6B5A62">Sidi Bou blue, jasmine cream, a cheeky pink brain.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #6B5A62">Colour</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 72px; border-radius: 14px; background: {{s.hex}}; border: 1px solid #E9DFD3"></div>
+<span style="font-size: 14px; font-weight: 600">{{s.name}}</span>
+<span style="font-size: 12px; color: #6B5A62">{{s.hex}} · {{s.note}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px" dir="rtl">
+<span dir="ltr" style="font-size: 13px; font-weight: 600; color: #6B5A62">Type</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 48px">صباح الخير يا بطل</span>
+<span dir="ltr" style="font-size: 12px; color: #6B5A62">Baloo Bhaijaan 2 · 800 · display, numbers</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 17px; line-height: 27px">أنا المخّ متاعك. كل ما تسكرولي برشا، نتعب. خلّيني نعاونك نرجع فرحان.</span>
+<span dir="ltr" style="font-size: 12px; color: #6B5A62">IBM Plex Sans Arabic · 400 · body 17/26</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 64px; line-height: 64px">86</span>
+<span style="font-size: 17px; font-weight: 600; color: #6B5A62">HP</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #6B5A62">Mascot moods (Brain HP)</span>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #E9DFD3; border-radius: 20px; padding: 14px 8px">
+<dc-import name="Mascot" mood="{{m.id}}" size="130" hint-size="130px,130px"></dc-import>
+<span dir="rtl" style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">{{m.label}}</span>
+<span style="font-size: 13px; color: #6B5A62">{{m.range}} HP</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+swatches: [
+{ name: 'Sidi Bou blue', hex: '#1D5C9E', note: 'primary' },
+{ name: 'Blue tint', hex: '#DCE8F6', note: 'chips, info' },
+{ name: 'Jasmine cream', hex: '#FBF6EE', note: 'background' },
+{ name: 'Card', hex: '#FFFFFF', note: 'surfaces' },
+{ name: 'Ink', hex: '#24161D', note: 'text' },
+{ name: 'Ink 2', hex: '#6B5A62', note: 'secondary text' },
+{ name: 'Brain pink', hex: '#B8386E', note: 'praise, alerts' },
+{ name: 'Jasmine sun', hex: '#F2B33D', note: 'sparkles, fill only' }
+],
+moods: [
+{ id: 'happy', label: 'مخّ فرحان', range: '80–100' },
+{ id: 'ok', label: 'لاباس', range: '60–79' },
+{ id: 'tired', label: 'تعبان', range: '40–59' },
+{ id: 'rotting', label: 'يتعفّن', range: '20–39' },
+{ id: 'yogurt', label: 'ولّى ياغورت', range: '0–19' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

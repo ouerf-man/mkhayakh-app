@@ -1,0 +1,29 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-10-28T12:00:00Z"},
+  "title": "مخيّخ screens",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 2444, "w": 390, "h": 844, "title": "Home — مخّ فرحان (tap mascot to change mood)", "is_interactive": true},
+    "Mascot.dc.html": {"x": 1320, "y": 0, "w": 240, "h": 240, "title": "Mascot component"},
+    "Brand.dc.html": {"x": 0, "y": 0, "w": 1240, "h": 760, "title": "Brand sheet"},
+    "Onboard1.dc.html": {"x": 0, "y": 1180, "w": 390, "h": 844, "title": "Onboarding 1 — welcome"},
+    "Onboard2.dc.html": {"x": 470, "y": 1180, "w": 390, "h": 844, "title": "Onboarding 2 — permissions"},
+    "Onboard3.dc.html": {"x": 940, "y": 1180, "w": 390, "h": 844, "title": "Onboarding 3 — baseline week"},
+    "HomeRot.dc.html": {"x": 470, "y": 2444, "w": 390, "h": 844, "title": "Home — يتعفّن (over limit)"},
+    "HomeYogurt.dc.html": {"x": 940, "y": 2444, "w": 390, "h": 844, "title": "Home — ولّى ياغورت"},
+    "Stats.dc.html": {"x": 0, "y": 3708, "w": 390, "h": 844, "title": "Stats — month"},
+    "Shield.dc.html": {"x": 470, "y": 3708, "w": 390, "h": 844, "title": "Block screen (iOS shield) — tap the buttons", "is_interactive": true},
+    "Notifications.dc.html": {"x": 940, "y": 3708, "w": 390, "h": 844, "title": "Notifications (lock screen)"},
+    "Settings.dc.html": {"x": 1410, "y": 3708, "w": 390, "h": 844, "title": "Settings"}
+  },
+  "order": ["Brand.dc.html", "Mascot.dc.html", "Onboard1.dc.html", "Onboard2.dc.html", "Onboard3.dc.html", "Main.dc.html", "HomeRot.dc.html", "HomeYogurt.dc.html", "Stats.dc.html", "Shield.dc.html", "Notifications.dc.html", "Settings.dc.html"],
+  "notes": {
+    "t_brand": {"x": 0, "y": -300, "text": "Brand identity", "kind": "title1", "maxW": 1560},
+    "t_onb": {"x": 0, "y": 880, "text": "Onboarding", "kind": "title1", "maxW": 1330},
+    "t_home": {"x": 0, "y": 2144, "text": "Home: three moods", "kind": "title1", "maxW": 1330},
+    "t_more": {"x": 0, "y": 3408, "text": "Stats, block screen, notifications, settings", "kind": "title1", "maxW": 1800}
+  },
+  "designSystems": []
+}

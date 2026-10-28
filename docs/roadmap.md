@@ -1,0 +1,46 @@
+# Roadmap
+
+## MVP (iOS) — approved 2026-10-28
+
+1. **Onboarding (~5 screens):** مخيّخ introduces itself → Screen Time permission → pick TikTok and Instagram in Apple's picker (optional extras: YouTube, Snapchat, Facebook) → notification permission → explain the baseline week «جمعة نتعرّفو عليك».
+2. **Baseline week:** 7 days of measuring only, no blocking. The average sets the starting limit.
+3. **Home screen:** background, مخيّخ in its current mood, today's HP, trend arrow (vs last week), minutes used vs today's limit.
+4. **Stats screen:** today / this month / overall, calendar with one mascot face per day.
+5. **Score engine:** Brain HP formula (D-010), shared TypeScript, unit-tested.
+6. **Suggested limit:** baseline, then −15% per week down to 30 min/day (D-011).
+7. **Interventions:** darija notifications at 50%, 80%, 100% of the limit (roast or praise by trend, D-007); soft block shield at 100% (D-006).
+8. **Evening summary:** one notification around 21:00 with the day's HP and the mascot's reaction.
+9. **Settings:** change tracked apps, override the limit, quiet hours.
+
+## Later (backlog — don't forget)
+
+Ordered by rough priority. Move an item into a spec before building it.
+
+- [ ] **Android version** — Kotlin module around `UsageStatsManager` behind `UsageSource` (D-004). First Android release: tracking + notifications only.
+- [ ] **Android fake call** — full-screen overlay where مخيّخ "calls" you while scrolling. Needs `SYSTEM_ALERT_WINDOW` or a user-granted full-screen intent (Android 14+). iOS can't do this.
+- [ ] **Home-screen widget** — mascot + HP. Needs a WidgetKit (Swift) extension on iOS.
+- [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing.
+- [ ] **Darija voice clips** — recorded by a Tunisian voice actor; used as notification sounds (≤30 s on iOS) and on the shield.
+- [ ] **Brain gym** — 60-second memory/math challenge that earns HP back.
+- [ ] **Bedtime mode** — stricter rules between 23:00 and 05:00.
+- [ ] **Ramadan mode** — schedule and copy adapted to Ramadan.
+- [ ] **Mascot accessories** — unlocked by streaks.
+- [ ] **Streaks** — days in a row under the limit.
+- [ ] **Duo mode** — a friend is notified when you break your limit (needs some sync; check it doesn't break "no backend").
+- [ ] **Alternatives suggestions** — darija ideas instead of scrolling («عيّط لأمّك», walk, read).
+- [ ] **Permission-revoked detection** — sad مخيّخ notification if the user turns off Screen Time access.
+- [ ] **Multiple block groups / schedules** — different apps blocked at different times (Brainrot users complain they can't).
+- [ ] **Pro mascot art** — replace the code-drawn SVG with an illustrator's version.
+- [ ] **Dark mode ("Tunis night")** — tokens already in `identity/colors.md`; wave 1 ships light only.
+- [ ] **Mascot blink and mood-change shake** — specified in `identity/motion.md`, not in wave 1.
+- [ ] **Editable quiet hours and "5 more minutes" count** — display-only in wave 1; editable once notifications exist (wave 2).
+- [ ] **Evening summary with HP** — wave 2 sends minutes only, because the score runs in the app, not the iOS extension.
+- [ ] **Reels-only tracking on Android** — tell Instagram Reels apart from DMs via AccessibilityService (Play policy review risk).
+
+## Not planned
+
+- Accounts, backend server, cloud sync
+- Ads, paywall, subscriptions
+- Fake phone calls on iOS (Apple rejects CallKit for non-VoIP use)
+- Real phone calls (Twilio etc.) — costs money per call
+- Analytics that send usage data off the device
