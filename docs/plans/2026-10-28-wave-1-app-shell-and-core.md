@@ -1542,7 +1542,7 @@ export async function syncHistory(o: {
 - Consumes: `Mood`
 - Produces: `colors`, `moodColors: Record<Mood, { fill: string; stroke: string }>`, `fonts`, `type` (text style presets), `space`, `radius`; components `Screen({ children, scroll? })`, `Button({ label, onPress, variant?: 'primary' | 'ghost', accessibilityLabel? })`, `Card({ children, style? })`
 
-- [ ] **Step 1: Write the failing test** (guards the tokens against drift from `identity/colors.md`)
+- [x] **Step 1: Write the failing test** (guards the tokens against drift from `identity/colors.md`)
 
 ```ts
 import { colors, moodColors } from '@/src/ui/theme';
@@ -1560,9 +1560,9 @@ test('mood colors match D-008', () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/ui/theme.test.ts` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/ui/theme.test.ts` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/ui/theme/index.ts`**
+- [x] **Step 3: Implement `src/ui/theme/index.ts`**
 
 ```ts
 import type { TextStyle } from 'react-native';
@@ -1608,7 +1608,7 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 28 } as const;
 export const radius = { sm: 10, md: 16, lg: 20, xl: 28, pill: 999 } as const;
 ```
 
-- [ ] **Step 4: Shared components**
+- [x] **Step 4: Shared components**
 
 `src/ui/components/Screen.tsx`:
 
@@ -1670,12 +1670,12 @@ export function Card({ children, style }: { children: ReactNode; style?: ViewSty
 }
 ```
 
-- [ ] **Step 5: Fonts and RTL in `app/_layout.tsx`**
+- [x] **Step 5: Fonts and RTL in `app/_layout.tsx`**
 
-In `app.json` add (Expo's localization config forces RTL for the whole app; check the current Expo "Localization / RTL" docs if the keys changed):
+Install `expo-localization` with `npx expo install expo-localization`. In SDK 58 the RTL keys belong to its config plugin, not `extra` ([Expo localization docs](https://docs.expo.dev/guides/localization/)). In `app.json` add:
 
 ```json
-"extra": { "supportsRTL": true, "forcesRTL": true },
+"plugins": [["expo-localization", { "supportsRTL": true, "forcesRTL": true, "supportedLocales": ["ar"] }]],
 "ios": { "infoPlist": { "CFBundleDevelopmentRegion": "ar", "CFBundleLocalizations": ["ar"] } }
 ```
 
@@ -1705,13 +1705,13 @@ export default function RootLayout() {
 }
 ```
 
-- [ ] **Step 6: Verify RTL in the simulator**
+- [x] **Step 6: Verify RTL in the simulator**
 
 Run `npx expo run:ios` (a rebuild is needed after `app.json` changes). In `app/index.tsx` temporarily render a row `<View style={{ flexDirection: 'row' }}><Text>1</Text><Text>2</Text></View>` — Expected: "1" appears on the right. Remove the temporary row afterwards.
 
-- [ ] **Step 7: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+- [x] **Step 7: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
 
-- [ ] **Step 8: Commit** — `git add -A && git commit -m "feat(ui): theme tokens, fonts, RTL and base components"`
+- [x] **Step 8: Commit** — `git add -A && git commit -m "feat(ui): theme tokens, fonts, RTL and base components"`
 
 ---
 

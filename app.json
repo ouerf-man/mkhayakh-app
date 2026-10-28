@@ -8,7 +8,13 @@
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.raedouerfelli.mkhayakh",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "ar",
+        "CFBundleLocalizations": [
+          "ar"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -27,7 +33,17 @@
       "expo-router",
       "expo-font",
       "expo-status-bar",
-      "expo-splash-screen"
+      "expo-splash-screen",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true,
+          "supportedLocales": [
+            "ar"
+          ]
+        }
+      ]
     ]
   }
 }

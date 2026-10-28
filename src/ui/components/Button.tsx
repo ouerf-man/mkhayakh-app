@@ -1,0 +1,21 @@
+import { Pressable, Text } from 'react-native';
+import { colors, fonts, radius } from '../theme';
+
+export function Button({ label, onPress, variant = 'primary', accessibilityLabel }: {
+  label: string; onPress: () => void; variant?: 'primary' | 'ghost'; accessibilityLabel?: string;
+}) {
+  const primary = variant === 'primary';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        height: 56, borderRadius: radius.xl, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch',
+        backgroundColor: primary ? (pressed ? colors.blueDark : colors.blue) : 'transparent',
+      })}
+    >
+      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, color: primary ? colors.card : colors.blue }}>{label}</Text>
+    </Pressable>
+  );
+}
