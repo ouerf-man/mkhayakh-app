@@ -2122,7 +2122,7 @@ export function useApp() {
 - Consumes: `AppProvider`, `useApp`, `MockUsageSource`, `createMmkvStore`, `Mascot`, `Button`, `Card`, `Screen`, `ar`, theme
 - Produces: `createUsageSource(isDev?: boolean): UsageSource`; routes `/welcome`, `/permissions`, `/baseline`, `/(tabs)`; `app/index.tsx` redirects to `/welcome` when not onboarded, else `/(tabs)`
 
-- [ ] **Step 1: Dev-only source factory (spec §2) — test first**
+- [x] **Step 1: Dev-only source factory (spec §2) — test first**
 
 `__tests__/platform/createUsageSource.test.ts`:
 
@@ -2153,7 +2153,7 @@ export function createUsageSource(isDev: boolean = __DEV__): UsageSource {
 
 Run it again — Expected: PASS.
 
-- [ ] **Step 1b: Wire the provider in `app/_layout.tsx`**
+- [x] **Step 1b: Wire the provider in `app/_layout.tsx`**
 
 Add inside `RootLayout`, replacing the bare `<Stack />` return.
 
@@ -2175,7 +2175,7 @@ return (
 );
 ```
 
-- [ ] **Step 2: `app/index.tsx` gate**
+- [x] **Step 2: `app/index.tsx` gate**
 
 ```tsx
 import { Redirect } from 'expo-router';
@@ -2199,7 +2199,9 @@ export default function OnboardingLayout() {
 }
 ```
 
-- [ ] **Step 3: Write the failing test `__tests__/screens/onboarding.test.tsx`**
+- [x] **Step 3: Write the failing test `__tests__/screens/onboarding.test.tsx`**
+
+Use async test callbacks and await the render helper and events for RNTL 14.
 
 ```tsx
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -2218,36 +2220,37 @@ const wrap = (ui: React.ReactElement, source = new MockUsageSource({ auth: 'notD
 
 beforeEach(() => mockPush.mockClear());
 
-test('welcome → permissions', () => {
-  wrap(<Welcome />);
-  fireEvent.press(screen.getByText(ar.onboarding.welcomeCta));
+test('welcome → permissions', async () => {
+  await wrap(<Welcome />);
+  await fireEvent.press(screen.getByText(ar.onboarding.welcomeCta));
   expect(mockPush).toHaveBeenCalledWith('/permissions');
 });
 
 test('permissions granted → baseline', async () => {
-  wrap(<Permissions />);
-  fireEvent.press(screen.getByText(ar.onboarding.permCta));
+  await wrap(<Permissions />);
+  await fireEvent.press(screen.getByText(ar.onboarding.permCta));
   await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/baseline'));
 });
 
 test('permissions denied → explains and offers retry', async () => {
-  wrap(<Permissions />, new MockUsageSource({ auth: 'denied' }));
-  fireEvent.press(screen.getByText(ar.onboarding.permCta));
+  await wrap(<Permissions />, new MockUsageSource({ auth: 'denied' }));
+  await fireEvent.press(screen.getByText(ar.onboarding.permCta));
   await waitFor(() => expect(screen.getByText(ar.onboarding.permDenied)).toBeTruthy());
   expect(screen.getByText(ar.onboarding.retry)).toBeTruthy();
   expect(mockPush).not.toHaveBeenCalled();
 });
 ```
 
-- [ ] **Step 4: Run** `npx jest __tests__/screens/onboarding.test.tsx` — Expected: FAIL.
+- [x] **Step 4: Run** `npx jest __tests__/screens/onboarding.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 5: `app/(onboarding)/welcome.tsx`**
+- [x] **Step 5: `app/(onboarding)/welcome.tsx`**
 
 ```tsx
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { Button } from '@/src/ui/components/Button';
+import { OnboardingProgress } from '@/src/ui/components/OnboardingProgress';
 import { Screen } from '@/src/ui/components/Screen';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { colors, type } from '@/src/ui/theme';
@@ -2262,6 +2265,7 @@ export default function Welcome() {
         </View>
         <Text style={[type.display, { textAlign: 'center', marginTop: 12 }]}>{ar.onboarding.welcomeTitle}</Text>
         <Text style={[type.body, { textAlign: 'center', color: colors.ink2 }]}>{ar.onboarding.welcomeBody}</Text>
+        <OnboardingProgress step={0} />
         <View style={{ flex: 1 }} />
         <Button label={ar.onboarding.welcomeCta} onPress={() => router.push('/permissions')} />
         <Text style={[type.caption, { color: colors.ink2 }]}>{ar.onboarding.free}</Text>
@@ -2271,7 +2275,7 @@ export default function Welcome() {
 }
 ```
 
-- [ ] **Step 6: `app/(onboarding)/permissions.tsx`**
+- [x] **Step 6: `app/(onboarding)/permissions.tsx`**
 
 Order per spec §8: Screen Time authorization → app picker → notifications (notifications are wave 2; in wave 1 that step is display-only).
 
@@ -2336,7 +2340,7 @@ export default function Permissions() {
 
 Note: the test presses `ar.onboarding.permCta` first; after a denial the same button shows `ar.onboarding.retry`.
 
-- [ ] **Step 7: `app/(onboarding)/baseline.tsx`**
+- [x] **Step 7: `app/(onboarding)/baseline.tsx`**
 
 ```tsx
 import { useRouter } from 'expo-router';
@@ -2345,6 +2349,7 @@ import { ar } from '@/src/core/copy/ar-TN';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
 import { Card } from '@/src/ui/components/Card';
+import { OnboardingProgress } from '@/src/ui/components/OnboardingProgress';
 import { Screen } from '@/src/ui/components/Screen';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { colors, type } from '@/src/ui/theme';
@@ -2371,6 +2376,7 @@ export default function Baseline() {
           </View>
           <Text style={[type.caption, { color: colors.ink2 }]}>{ar.onboarding.baselineNote}</Text>
         </Card>
+        <OnboardingProgress step={2} />
         <View style={{ flex: 1 }} />
         <Button label={ar.onboarding.baselineCta} onPress={done} />
       </View>
@@ -2379,9 +2385,9 @@ export default function Baseline() {
 }
 ```
 
-- [ ] **Step 8: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Then `npx expo run:ios`: fresh install shows welcome → permissions → baseline → (tabs) (the tabs route is added in Task 13; until then the last step may show a "not found" screen).
+- [x] **Step 8: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Visual comparison: restore the approved three-dot indicator on welcome and baseline via `OnboardingProgress` (decorative, RTL). Native status/safe-area insets account for the vertical offset from the PNGs. Then `npx expo run:ios`: fresh install shows welcome → permissions → baseline → (tabs) (the tabs route is added in Task 13; until then the last step may show a "not found" screen).
 
-- [ ] **Step 9: Commit** — `git add -A && git commit -m "feat(onboarding): gate, welcome, permissions and baseline screens"`
+- [x] **Step 9: Commit** — `git add -A && git commit -m "feat(onboarding): gate, welcome, permissions and baseline screens"`
 
 ---
 

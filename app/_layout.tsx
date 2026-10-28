@@ -3,8 +3,11 @@ import { IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansA
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { I18nManager } from 'react-native';
+import { createUsageSource } from '@/src/platform';
+import { createMmkvStore } from '@/src/platform/mmkvStore';
+import { AppProvider } from '@/src/state/AppProvider';
 
 SplashScreen.preventAutoHideAsync();
 I18nManager.allowRTL(true);
@@ -16,6 +19,8 @@ export default function RootLayout() {
     IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold,
   });
   useEffect(() => { if (loaded) SplashScreen.hideAsync(); }, [loaded]);
+  const source = useMemo(() => createUsageSource(), []);
+  const store = useMemo(() => createMmkvStore(), []);
   if (!loaded) return null;
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return <AppProvider source={source} store={store}><Stack screenOptions={{ headerShown: false }} /></AppProvider>;
 }
