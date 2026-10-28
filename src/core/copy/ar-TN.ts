@@ -4,6 +4,7 @@ type Variants = readonly string[];
 type ToneVariants = Record<Tone, Variants>;
 
 export const ar = {
+  hp: 'HP',
   appName: 'مخيّخ',
   moods: { happy: 'مخّ فرحان', ok: 'لاباس', tired: 'تعبان', rotting: 'يتعفّن', yogurt: 'ولّى ياغورت' } satisfies Record<Mood, string>,
   // (no `as const` on this object: the nested `satisfies` checks are the type guard)
@@ -34,6 +35,9 @@ export const ar = {
     accessLost: 'مخيّخ ما عادش يشوف الوقت. عاود اعطيه الإذن.',
     regrant: 'نعطي الإذن',
     minutesShort: '{n} د',
+    appTiktok: 'TikTok',
+    appInstagram: 'Instagram',
+    appUsage: '{n} د · {app}',
   },
   tabs: { home: 'الرئيسية', stats: 'الإحصائيات', settings: 'الإعدادات' },
   onboarding: {

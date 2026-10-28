@@ -5,12 +5,12 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
 import type { Mood } from '../../core/types';
-import { moodColors } from '../theme';
+import { colors, moodColors } from '../theme';
 
 const LOBES: [number, number, number][] = [[-28, -10, 22], [0, -22, 24], [28, -10, 22], [-20, 14, 22], [20, 14, 22]];
 const DY: Record<Exclude<Mood, 'yogurt'>, number> = { happy: 0, ok: 0, tired: 3, rotting: 5 };
-const FACE = '#24161D';
-const ROT_FACE = '#33380F';
+const FACE = colors.ink;
+const ROT_FACE = colors.rotInk;
 
 function Brain({ mood }: { mood: Exclude<Mood, 'yogurt'> }) {
   const { fill, stroke } = moodColors[mood];
@@ -37,9 +37,9 @@ function Face({ mood }: { mood: Mood }) {
           <Path d="M-38 -18 q8 -4 12 4 M30 -22 q6 4 2 10" stroke={moodColors.happy.stroke} strokeWidth={2} fill="none" strokeLinecap="round" />
           <Path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
           <Path d="M-10 14 q10 11 20 0" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
-          <Circle cx={-22} cy={13} r={4} fill="#E86A97" />
-          <Circle cx={22} cy={13} r={4} fill="#E86A97" />
-          <Path d="M44 -42 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M-50 -30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F2B33D" />
+          <Circle cx={-22} cy={13} r={4} fill={colors.blush} />
+          <Circle cx={22} cy={13} r={4} fill={colors.blush} />
+          <Path d="M44 -42 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M-50 -30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill={colors.sun} />
         </>
       );
     case 'ok':
@@ -56,15 +56,15 @@ function Face({ mood }: { mood: Mood }) {
           <Path d="M-17 4 h12 M5 4 h12" stroke={FACE} strokeWidth={3} strokeLinecap="round" />
           <Path d="M-16 9 q5 3 10 0 M6 9 q5 3 10 0" stroke={moodColors.tired.stroke} strokeWidth={2} fill="none" strokeLinecap="round" />
           <Path d="M-9 18 q4.5 -4 9 0 q4.5 4 9 0" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
-          <Path d="M36 -34 q6 9 0 13 q-6 -4 0 -13z" fill="#6FB6E8" />
+          <Path d="M36 -34 q6 9 0 13 q-6 -4 0 -13z" fill={colors.sweat} />
         </>
       );
     case 'rotting':
       return (
         <>
-          <Circle cx={-24} cy={-14} r={5} fill="#8E9A55" />
-          <Circle cx={26} cy={20} r={4} fill="#8E9A55" />
-          <Circle cx={14} cy={-28} r={3} fill="#8E9A55" />
+          <Circle cx={-24} cy={-14} r={5} fill={colors.rotSpot} />
+          <Circle cx={26} cy={20} r={4} fill={colors.rotSpot} />
+          <Circle cx={14} cy={-28} r={3} fill={colors.rotSpot} />
           <Path d="M-11 4 m-6 0 a6 6 0 1 1 6 6 a3.5 3.5 0 1 1 -3 -4" stroke={ROT_FACE} strokeWidth={2.2} fill="none" strokeLinecap="round" />
           <Path d="M11 4 m-6 0 a6 6 0 1 1 6 6 a3.5 3.5 0 1 1 -3 -4" stroke={ROT_FACE} strokeWidth={2.2} fill="none" strokeLinecap="round" />
           <Path d="M-10 22 l5 -4 5 4 5 -4 5 4" stroke={ROT_FACE} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -76,9 +76,9 @@ function Face({ mood }: { mood: Mood }) {
     case 'yogurt':
       return (
         <>
-          <Path d="M-17 2 l9 9 M-8 2 l-9 9 M8 2 l9 9 M17 2 l-9 9" stroke="#2C320C" strokeWidth={3} strokeLinecap="round" />
-          <Path d="M-9 22 q9 -6 18 0" stroke="#2C320C" strokeWidth={3} fill="none" strokeLinecap="round" />
-          <Path d="M2 21 q3 10 8 2" fill="#E86A97" stroke="#2C320C" strokeWidth={1.5} />
+          <Path d="M-17 2 l9 9 M-8 2 l-9 9 M8 2 l9 9 M17 2 l-9 9" stroke={colors.yogurtInk} strokeWidth={3} strokeLinecap="round" />
+          <Path d="M-9 22 q9 -6 18 0" stroke={colors.yogurtInk} strokeWidth={3} fill="none" strokeLinecap="round" />
+          <Path d="M2 21 q3 10 8 2" fill={colors.blush} stroke={colors.yogurtInk} strokeWidth={1.5} />
         </>
       );
   }

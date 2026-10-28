@@ -5,6 +5,7 @@ export const colors = {
   bg: '#FBF6EE', card: '#FFFFFF', ink: '#24161D', ink2: '#6B5A62', border: '#E9DFD3',
   blue: '#1D5C9E', blueDark: '#174A80', blueSoft: '#DCE8F6', pinkDeep: '#B8386E', sun: '#F2B33D',
   wall: '#F3EADB', jasmineStem: '#7E9A5A',
+  blush: '#E86A97', sweat: '#6FB6E8', rotSpot: '#8E9A55', rotInk: '#33380F', yogurtInk: '#2C320C', daySky: '#CFE3F5', daySea: '#7FB2E5', duskSky: '#EAD8C3', duskSea: '#9DB7CF', nightSky: '#1C2440', nightSea: '#2A3558', moon: '#F5EEE6',
 } as const;
 
 export const moodColors: Record<Mood, { fill: string; stroke: string }> = {
@@ -28,7 +29,7 @@ const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle 
 });
 
 export const type = {
-  hp: t(fonts.display, 64, 68),
+  hp: t(fonts.display, 64, 88),
   display: t(fonts.display, 32, 40),
   title: t(fonts.displaySemi, 22, 30),
   body: t(fonts.body, 17, 26),

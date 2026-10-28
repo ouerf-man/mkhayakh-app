@@ -1,0 +1,24 @@
+import { ar } from '@/src/core/copy/ar-TN';
+import { fill } from '@/src/core/copy/copy';
+import { homeText } from '@/src/ui/homeText';
+import { defaultSettings } from '@/src/core/history/repo';
+import type { DayRecord } from '@/src/core/types';
+
+const rec = (totalMinutes: number, limitMinutes: number | null): DayRecord => ({
+  usage: { date: '2026-10-28', totalMinutes, nightMinutes: 0 }, taps: { back: 0, extra: 0 }, limitMinutes, hp: 80,
+});
+const settings = { ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes: 60, limitSetOn: '2026-10-08' };
+
+test('under the limit', () => {
+  expect(homeText({ record: rec(34, 60), settings, trend: { direction: 'up', diff: 12 }, today: '2026-10-28' }))
+    .toEqual({ usageLine: fill(ar.home.usageOf, { used: 34, limit: 60 }), over: false, pct: 57, trendLine: fill(ar.home.trendUp, { diff: 12 }), trendUp: true });
+});
+test('over the limit', () => {
+  const t = homeText({ record: rec(92, 60), settings, trend: { direction: 'down', diff: -21 }, today: '2026-10-28' });
+  expect(t).toMatchObject({ usageLine: fill(ar.home.overBy, { over: 32 }), over: true, pct: 100, trendUp: false });
+  expect(t.trendLine).toBe(fill(ar.home.trendDown, { diff: 21 }));
+});
+test('baseline week', () => {
+  const t = homeText({ record: rec(20, null), settings: { ...settings, limitMinutes: null }, trend: { direction: 'none', diff: 0 }, today: '2026-10-03' });
+  expect(t).toMatchObject({ usageLine: fill(ar.home.baselineDay, { day: 3 }), over: false, pct: 0, trendUp: null });
+});

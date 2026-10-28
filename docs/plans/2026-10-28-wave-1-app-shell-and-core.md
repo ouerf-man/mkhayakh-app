@@ -2401,9 +2401,13 @@ export default function Baseline() {
 - Consumes: `useApp`, `Mascot`, `ar`, `fill`, `pickVariant`, `pickBubbles`, `isInBaseline`, `baselineDay`, theme
 - Produces: `homeText({ record, settings, trend, today }): { usageLine: string; over: boolean; pct: number; trendLine: string; trendUp: boolean | null }` and the home screen
 
-- [ ] **Step 1: Write the failing test `__tests__/ui/homeText.test.ts`**
+- [x] **Step 1: Write the failing test `__tests__/ui/homeText.test.ts`**
+
+Use copy keys in test expectations (no Arabic literals outside `ar-TN.ts`) and await RNTL 14 rendering/events. Keep illustration colors in theme tokens and HP/brand labels in copy, preserving the plan's values and D-016 bubble code. Current navigation uses native `ColorValue` (possibly null); accept it in `TabIcon` and default null to `ink2`.
 
 ```ts
+import { ar } from '@/src/core/copy/ar-TN';
+import { fill } from '@/src/core/copy/copy';
 import { homeText } from '@/src/ui/homeText';
 import { defaultSettings } from '@/src/core/history/repo';
 import type { DayRecord } from '@/src/core/types';
@@ -2415,22 +2419,22 @@ const settings = { ...defaultSettings(), onboardedAt: '2026-10-01', baselineEnds
 
 test('under the limit', () => {
   expect(homeText({ record: rec(34, 60), settings, trend: { direction: 'up', diff: 12 }, today: '2026-10-28' }))
-    .toEqual({ usageLine: '34 من 60 دقيقة', over: false, pct: 57, trendLine: '▲ أحسن من الجمعة اللي فاتت بـ 12 HP', trendUp: true });
+    .toEqual({ usageLine: fill(ar.home.usageOf, { used: 34, limit: 60 }), over: false, pct: 57, trendLine: fill(ar.home.trendUp, { diff: 12 }), trendUp: true });
 });
 test('over the limit', () => {
   const t = homeText({ record: rec(92, 60), settings, trend: { direction: 'down', diff: -21 }, today: '2026-10-28' });
-  expect(t).toMatchObject({ usageLine: 'فتّ الحدّ بـ 32 دقيقة', over: true, pct: 100, trendUp: false });
-  expect(t.trendLine).toBe('▼ أقل من الجمعة اللي فاتت بـ 21 HP');
+  expect(t).toMatchObject({ usageLine: fill(ar.home.overBy, { over: 32 }), over: true, pct: 100, trendUp: false });
+  expect(t.trendLine).toBe(fill(ar.home.trendDown, { diff: 21 }));
 });
 test('baseline week', () => {
   const t = homeText({ record: rec(20, null), settings: { ...settings, limitMinutes: null }, trend: { direction: 'none', diff: 0 }, today: '2026-10-03' });
-  expect(t).toMatchObject({ usageLine: 'النهار 3 من 7 · مازلنا نتعرّفو', over: false, pct: 0, trendUp: null });
+  expect(t).toMatchObject({ usageLine: fill(ar.home.baselineDay, { day: 3 }), over: false, pct: 0, trendUp: null });
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/ui/homeText.test.ts` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/ui/homeText.test.ts` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/ui/homeText.ts`**
+- [x] **Step 3: Implement `src/ui/homeText.ts`**
 
 ```ts
 import { ar } from '../core/copy/ar-TN';
@@ -2461,9 +2465,9 @@ export function homeText(o: { record: DayRecord | null; settings: Settings; tren
 }
 ```
 
-- [ ] **Step 4: Run** `npx jest __tests__/ui/homeText.test.ts` — Expected: PASS.
+- [x] **Step 4: Run** `npx jest __tests__/ui/homeText.test.ts` — Expected: PASS.
 
-- [ ] **Step 5: Components**
+- [x] **Step 5: Components**
 
 `src/ui/components/Scene.tsx` (the Sidi Bou window behind the mascot; spec §8 scene rules):
 
@@ -2475,13 +2479,13 @@ import type { Mood } from '../../core/types';
 import { colors } from '../theme';
 
 const SKY: Record<Mood, { sky: string; sea: string; night: boolean }> = {
-  happy: { sky: '#CFE3F5', sea: '#7FB2E5', night: false },
-  ok: { sky: '#CFE3F5', sea: '#7FB2E5', night: false },
-  tired: { sky: '#EAD8C3', sea: '#9DB7CF', night: false },
-  rotting: { sky: '#1C2440', sea: '#2A3558', night: true },
-  yogurt: { sky: '#1C2440', sea: '#2A3558', night: true },
+  happy: { sky: colors.daySky, sea: colors.daySea, night: false },
+  ok: { sky: colors.daySky, sea: colors.daySea, night: false },
+  tired: { sky: colors.duskSky, sea: colors.duskSea, night: false },
+  rotting: { sky: colors.nightSky, sea: colors.nightSea, night: true },
+  yogurt: { sky: colors.nightSky, sea: colors.nightSea, night: true },
 };
-const NIGHT = { sky: '#1C2440', sea: '#2A3558', night: true };
+const NIGHT = { sky: colors.nightSky, sea: colors.nightSea, night: true };
 
 export function Scene({ mood, hour, bubble, children }: { mood: Mood; hour: number; bubble?: ReactNode; children: ReactNode }) {
   const s = hour >= 23 || hour < 5 ? NIGHT : SKY[mood];
@@ -2489,12 +2493,12 @@ export function Scene({ mood, hour, bubble, children }: { mood: Mood; hour: numb
     <View style={{ height: 330, marginHorizontal: 20, borderRadius: 28, backgroundColor: colors.wall, overflow: 'hidden', alignItems: 'center' }}>
       <View style={{ position: 'absolute', top: 34, width: 240, height: 270, borderWidth: 12, borderBottomWidth: 0, borderColor: colors.blue, borderTopStartRadius: 120, borderTopEndRadius: 120, backgroundColor: s.sky, overflow: 'hidden' }}>
         <View style={{ position: 'absolute', bottom: 0, start: 0, end: 0, height: 56, backgroundColor: s.sea }} />
-        {s.night && <View style={{ position: 'absolute', top: 30, end: 40, width: 30, height: 30, borderRadius: 15, backgroundColor: '#F5EEE6' }} />}
+        {s.night && <View style={{ position: 'absolute', top: 30, end: 40, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.moon }} />}
       </View>
       <View style={{ position: 'absolute', bottom: 26, start: 30, end: 30, height: 14, borderRadius: 7, backgroundColor: colors.blueDark }} />
       <Svg width={70} height={70} viewBox="0 0 70 70" style={{ position: 'absolute', top: 14, end: 10 }}>
         <Path d="M8 62 C20 40 30 30 52 14" stroke={colors.jasmineStem} strokeWidth={3} fill="none" strokeLinecap="round" />
-        <G fill="#FFFFFF" stroke={colors.border} strokeWidth={1}>
+        <G fill={colors.card} stroke={colors.border} strokeWidth={1}>
           <Circle cx={50} cy={14} r={7} /><Circle cx={34} cy={28} r={6} /><Circle cx={20} cy={44} r={6} />
         </G>
         <G fill={colors.sun}><Circle cx={50} cy={14} r={2} /><Circle cx={34} cy={28} r={2} /><Circle cx={20} cy={44} r={2} /></G>
@@ -2514,8 +2518,8 @@ import { colors, type } from '../theme';
 
 export function SpeechBubble({ text }: { text: string }) {
   return (
-    <View style={{ position: 'absolute', top: 18, start: 16, maxWidth: 170, backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 18, borderBottomStartRadius: 4, paddingVertical: 10, paddingHorizontal: 14 }}>
-      <Text style={[type.caption, { fontSize: 15, lineHeight: 22 }]}>{text}</Text>
+    <View style={{ position: 'absolute', top: 18, start: 16, width: 200, backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 18, borderBottomStartRadius: 4, paddingVertical: 10, paddingHorizontal: 14 }}>
+      <Text style={[type.caption, { fontSize: 15, lineHeight: 24, width: '100%', textAlign: 'center' }]}>{text}</Text>
     </View>
   );
 }
@@ -2534,7 +2538,7 @@ export function HpBadge({ hp, mood }: { hp: number; mood: Mood }) {
     <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 16 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
         <Text style={type.hp} testID="hp-value">{hp}</Text>
-        <Text style={[type.bodyStrong, { color: colors.ink2 }]}>HP</Text>
+        <Text style={[type.bodyStrong, { color: colors.ink2 }]}>{ar.hp}</Text>
       </View>
       <View style={{ paddingVertical: 6, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: moodColors[mood].fill }}>
         <Text style={[type.bodyStrong, { fontSize: 15, lineHeight: 22 }]}>{ar.moods[mood]}</Text>
@@ -2576,6 +2580,7 @@ export function UsageBar({ title, line, pct, over, breakdown }: {
 `src/ui/components/TabIcon.tsx` (Tabler outline paths, 24 grid, 2 px stroke):
 
 ```tsx
+import type { ColorValue } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 const PATHS = {
@@ -2590,7 +2595,7 @@ const PATHS = {
   ],
 } as const;
 
-export function TabIcon({ name, color, size = 28 }: { name: keyof typeof PATHS; color: string; size?: number }) {
+export function TabIcon({ name, color, size = 28 }: { name: keyof typeof PATHS; color: ColorValue; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       {PATHS[name].map((d) => <Path key={d} d={d} />)}
@@ -2600,7 +2605,7 @@ export function TabIcon({ name, color, size = 28 }: { name: keyof typeof PATHS; 
 }
 ```
 
-- [ ] **Step 6: `app/(tabs)/_layout.tsx`**
+- [x] **Step 6: `app/(tabs)/_layout.tsx`**
 
 ```tsx
 import { Tabs } from 'expo-router';
@@ -2617,9 +2622,9 @@ export default function TabsLayout() {
       tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border },
       tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 13 },
     }}>
-      <Tabs.Screen name="index" options={{ title: ar.tabs.home, tabBarIcon: ({ color }) => <TabIcon name="home" color={color} /> }} />
-      <Tabs.Screen name="stats" options={{ title: ar.tabs.stats, tabBarIcon: ({ color }) => <TabIcon name="stats" color={color} /> }} />
-      <Tabs.Screen name="settings" options={{ title: ar.tabs.settings, tabBarIcon: ({ color }) => <TabIcon name="settings" color={color} /> }} />
+      <Tabs.Screen name="index" options={{ title: ar.tabs.home, tabBarIcon: ({ color }) => <TabIcon name="home" color={color ?? colors.ink2} /> }} />
+      <Tabs.Screen name="stats" options={{ title: ar.tabs.stats, tabBarIcon: ({ color }) => <TabIcon name="stats" color={color ?? colors.ink2} /> }} />
+      <Tabs.Screen name="settings" options={{ title: ar.tabs.settings, tabBarIcon: ({ color }) => <TabIcon name="settings" color={color ?? colors.ink2} /> }} />
     </Tabs>
   );
 }
@@ -2627,10 +2632,11 @@ export default function TabsLayout() {
 
 Create placeholder `app/(tabs)/stats.tsx` and `app/(tabs)/settings.tsx` that render `<Screen>{null}</Screen>` so routing works; Tasks 14 and 15 replace them.
 
-- [ ] **Step 7: Write the failing screen test `__tests__/screens/home.test.tsx`**
+- [x] **Step 7: Write the failing screen test `__tests__/screens/home.test.tsx`**
 
 ```tsx
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fill } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createMemoryStore } from '@/src/core/history/store';
 import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
@@ -2645,8 +2651,8 @@ test('shows over-limit state with the rotting mascot', async () => {
   new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes: 60, limitSetOn: '2026-10-22' });
   const source = new MockUsageSource();
   source.setUsage({ date: '2026-10-28', totalMinutes: 400, nightMinutes: 0 }); // 100 − 100 = 0 HP
-  render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
-  await waitFor(() => expect(screen.getByText('فتّ الحدّ بـ 340 دقيقة')).toBeTruthy());
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
+  await waitFor(() => expect(screen.getByText(fill(ar.home.overBy, { over: 340 }))).toBeTruthy());
   expect(screen.getByTestId('mascot-yogurt')).toBeTruthy();
   expect(screen.getByText(ar.moods.yogurt)).toBeTruthy();
 });
@@ -2656,25 +2662,25 @@ test('tapping the mascot changes the speech bubble line within the mood', async 
   new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
   const source = new MockUsageSource();
   source.setUsage({ date: '2026-10-28', totalMinutes: 10, nightMinutes: 0 });
-  render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
   await waitFor(() => expect(screen.getByTestId('mascot-happy')).toBeTruthy());
   const before = ar.bubble.happy.filter((l) => screen.queryByText(l));
   expect(before).toHaveLength(1);
-  await act(async () => { fireEvent.press(screen.getByLabelText(ar.home.tapMascot)); });
+  await act(async () => { await fireEvent.press(screen.getByLabelText(ar.home.tapMascot)); });
   const after = ar.bubble.happy.filter((l) => screen.queryByText(l));
   expect(after).toHaveLength(1);
   expect(after[0]).not.toBe(before[0]);
 });
 ```
 
-- [ ] **Step 8: Run** `npx jest __tests__/screens/home.test.tsx` — Expected: FAIL.
+- [x] **Step 8: Run** `npx jest __tests__/screens/home.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 9: Implement `app/(tabs)/index.tsx`**
+- [x] **Step 9: Implement `app/(tabs)/index.tsx`**
 
 ```tsx
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
 import { fromDateKey } from '@/src/core/dates';
@@ -2684,6 +2690,7 @@ import { HpBadge } from '@/src/ui/components/HpBadge';
 import { Scene } from '@/src/ui/components/Scene';
 import { Screen } from '@/src/ui/components/Screen';
 import { SpeechBubble } from '@/src/ui/components/SpeechBubble';
+import { TabIcon } from '@/src/ui/components/TabIcon';
 import { UsageBar } from '@/src/ui/components/UsageBar';
 import { homeText } from '@/src/ui/homeText';
 import { Mascot } from '@/src/ui/mascot/Mascot';
@@ -2704,14 +2711,19 @@ export default function Home() {
   const bubble = bubbles[(start + taps) % bubbles.length]!;
   const byApp = app.todayRecord?.usage.minutesByApp;
   const breakdown = byApp
-    ? [`${fill(ar.home.minutesShort, { n: byApp.tiktok ?? 0 })} · TikTok`, `${fill(ar.home.minutesShort, { n: byApp.instagram ?? 0 })} · Instagram`]
+    ? [fill(ar.home.appUsage, { n: byApp.tiktok ?? 0, app: ar.home.appTiktok }), fill(ar.home.appUsage, { n: byApp.instagram ?? 0, app: ar.home.appInstagram })]
     : undefined;
 
   return (
     <Screen scroll>
-      <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8, gap: 2 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
+        <View style={{ flex: 1, gap: 2 }}>
         <Text style={[type.display, { fontSize: 26, lineHeight: 32 }]}>{hour < 15 ? ar.home.greetingMorning : ar.home.greetingEvening}</Text>
         <Text style={[type.caption, { color: colors.ink2 }]}>{`${ar.weekdaysLong[date.getDay()]} ${date.getDate()} ${ar.months[date.getMonth()]}`}</Text>
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={ar.tabs.settings} onPress={() => router.push('/(tabs)/settings')} style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
+          <TabIcon name="settings" color={colors.ink2} size={22} />
+        </Pressable>
       </View>
       {app.accessLost && (
         <View style={{ marginHorizontal: 20, marginBottom: 8, padding: 14, borderRadius: 16, backgroundColor: colors.blueSoft, gap: 8 }}>
@@ -2732,9 +2744,9 @@ export default function Home() {
 
 The app names "TikTok"/"Instagram" in the breakdown are Latin on purpose (brand names, not copy). If the owner wants «تيك توك» instead, add `ar.home.appTiktok` / `ar.home.appInstagram` keys and use those.
 
-- [ ] **Step 10: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Then check the simulator against the canvas `Main` board: scene, bubble on the start (right) side, HP number, mood chip, trend line, usage bar filling from the right.
+- [x] **Step 10: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Visual corrections from simulator comparison: keep HP at 64 pt but use an 88 pt native line box (68 clipped the Baloo numerals); restore the approved header settings shortcut and give the bubble a measured 200 pt outer width with an explicit full-width centered Text (fixes native RTL clipping; CSS source includes padding outside its 170 pt content width). Then check the simulator against the canvas `Main` board: scene, bubble on the start (right) side, HP number, mood chip, trend line, usage bar filling from the right.
 
-- [ ] **Step 11: Commit** — `git add -A && git commit -m "feat(home): tabs and home screen with scene, HP, trend and usage"`
+- [x] **Step 11: Commit** — `git add -A && git commit -m "feat(home): tabs and home screen with scene, HP, trend and usage"`
 
 ---
 

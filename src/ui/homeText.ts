@@ -1,0 +1,26 @@
+import { ar } from '../core/copy/ar-TN';
+import { fill } from '../core/copy/copy';
+import { baselineDay, isInBaseline } from '../core/limit/limit';
+import type { DateKey, DayRecord, Settings, TrendResult } from '../core/types';
+
+export function homeText(o: { record: DayRecord | null; settings: Settings; trend: TrendResult; today: DateKey }) {
+  const used = o.record?.usage.totalMinutes ?? 0;
+  const limit = o.settings.limitMinutes;
+  let usageLine: string;
+  let over = false;
+  let pct = 0;
+  if (isInBaseline(o.settings, o.today) || limit === null) {
+    usageLine = fill(ar.home.baselineDay, { day: baselineDay(o.settings, o.today) });
+  } else {
+    over = used > limit;
+    pct = Math.min(100, Math.round((used / limit) * 100));
+    usageLine = over ? fill(ar.home.overBy, { over: used - limit }) : fill(ar.home.usageOf, { used, limit });
+  }
+  const d = o.trend.direction;
+  const trendLine =
+    d === 'up' ? fill(ar.home.trendUp, { diff: o.trend.diff })
+    : d === 'down' ? fill(ar.home.trendDown, { diff: Math.abs(o.trend.diff) })
+    : d === 'flat' ? ar.home.trendFlat
+    : ar.home.trendNone;
+  return { usageLine, over, pct, trendLine, trendUp: d === 'up' ? true : d === 'down' ? false : null };
+}
