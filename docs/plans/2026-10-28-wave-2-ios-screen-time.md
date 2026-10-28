@@ -948,7 +948,7 @@ Installed-source API correction: `copyFile` constructs Foundation URLs with `URL
 - Consumes: library API, `buildMonitoringSetup`, `readDailyUsage`, `readShieldTaps`, `installShieldIcons`, `SELECTION_ID`, `toDateKey`
 - Produces: `class IosUsageSource implements UsageSource` (constructor takes optional `{ now?: () => Date; sleep?: (ms: number) => Promise<void> }` for tests); `IosAppPicker(props: AppPickerProps)`
 
-- [ ] **Step 1: Failing test** (the library is mocked; only our wiring is tested)
+- [x] **Step 1: Failing test** (the library is mocked; only our wiring is tested)
 
 ```ts
 import * as RNDA from 'react-native-device-activity';
@@ -1037,7 +1037,7 @@ test('hasPickedApps', async () => {
 
 Run `npx jest __tests__/platform/iosUsageSource.test.ts` — Expected: FAIL.
 
-- [ ] **Step 2: `src/platform/ios/IosUsageSource.ts`**
+- [x] **Step 2: `src/platform/ios/IosUsageSource.ts`**
 
 ```ts
 import * as RNDA from 'react-native-device-activity';
@@ -1111,7 +1111,7 @@ export class IosUsageSource implements UsageSource {
 }
 ```
 
-- [ ] **Step 3: `src/platform/ios/IosAppPicker.tsx`**
+- [x] **Step 3: `src/platform/ios/IosAppPicker.tsx`**
 
 The library README warns the picker can crash; the plain view behind it keeps the screen usable, and the user can retry.
 
@@ -1153,9 +1153,9 @@ export function IosAppPicker({ onDone }: AppPickerProps) {
 }
 ```
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): IosUsageSource and in-app picker"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): IosUsageSource and in-app picker"`
 
 ---
 

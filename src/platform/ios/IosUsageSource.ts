@@ -1,0 +1,69 @@
+import * as RNDA from 'react-native-device-activity';
+import { toDateKey } from '../../core/dates';
+import type { AuthStatus, DailyUsage, DateKey, InterventionPlan, ShieldTaps, UsageSource } from '../../core/types';
+import { readDailyUsage, readShieldTaps } from './readUsage';
+import { buildMonitoringSetup, SELECTION_ID } from './setup';
+import { installShieldIcons } from './shieldIcons';
+
+const RESTART_KEY = 'mk.restartKey';
+
+const num = (k: string): number | undefined => {
+  const v = RNDA.userDefaultsGet<number>(k);
+  return typeof v === 'number' ? v : undefined;
+};
+
+export class IosUsageSource implements UsageSource {
+  private now: () => Date;
+  private sleep: (ms: number) => Promise<void>;
+  private iconsInstalled = false;
+
+  constructor(o: { now?: () => Date; sleep?: (ms: number) => Promise<void> } = {}) {
+    this.now = o.now ?? (() => new Date());
+    this.sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  }
+
+  async requestAuthorization(): Promise<'granted' | 'denied'> {
+    try { await RNDA.requestAuthorization('individual'); } catch { return 'denied'; }
+    return (await this.authorizationStatus()) === 'granted' ? 'granted' : 'denied';
+  }
+
+  /** The status can read notDetermined for a moment after the user answers (library README), so poll briefly. */
+  async authorizationStatus(): Promise<AuthStatus> {
+    for (let i = 0; i < 4; i++) {
+      const s = RNDA.getAuthorizationStatus();
+      if (s === RNDA.AuthorizationStatus.approved) return 'granted';
+      if (s === RNDA.AuthorizationStatus.denied) return 'denied';
+      await this.sleep(250);
+    }
+    return 'notDetermined';
+  }
+
+  async hasPickedApps(): Promise<boolean> {
+    return Boolean(RNDA.getFamilyActivitySelectionId(SELECTION_ID));
+  }
+
+  async getUsage(date: DateKey): Promise<DailyUsage> {
+    return readDailyUsage(num, date);
+  }
+
+  async getShieldTaps(date: DateKey): Promise<ShieldTaps> {
+    return readShieldTaps(num, date);
+  }
+
+  async applyPlan(plan: InterventionPlan): Promise<void> {
+    const selection = RNDA.getFamilyActivitySelectionId(SELECTION_ID);
+    if (!selection) return;
+    if (!this.iconsInstalled) { await installShieldIcons(); this.iconsInstalled = true; }
+
+    const setup = buildMonitoringSetup({ plan, selection, today: toDateKey(this.now()) });
+    for (const s of setup.shields) RNDA.updateShieldWithId(s.config, s.actions, s.id);
+    for (const a of setup.actions) RNDA.configureActions(a);
+
+    // Restarting resets Apple's counting window, so only restart when the limit or the apps changed.
+    if (RNDA.userDefaultsGet<string>(RESTART_KEY) !== setup.restartKey) {
+      RNDA.stopMonitoring(setup.activities.map((a) => a.name));
+      for (const a of setup.activities) await RNDA.startMonitoring(a.name, a.schedule, a.events);
+      RNDA.userDefaultsSet(RESTART_KEY, setup.restartKey);
+    }
+  }
+}
