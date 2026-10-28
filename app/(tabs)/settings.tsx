@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
 import { ar } from '@/src/core/copy/ar-TN';
@@ -31,6 +32,7 @@ function Stepper({ label, glyph, onPress }: { label: string; glyph: string; onPr
 
 export default function SettingsScreen() {
   const app = useApp();
+  const router = useRouter();
   const s = app.settings;
   const baseline = isInBaseline(s, app.today) || s.limitMinutes === null;
   const preview = nextTaperPreview(s.limitMinutes);
@@ -42,7 +44,7 @@ export default function SettingsScreen() {
       <Text style={[type.display, { fontSize: 30, lineHeight: 38, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }]}>{ar.settings.title}</Text>
       <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
         <Row title={ar.settings.apps}>
-          <Pressable accessibilityRole="button" onPress={() => app.source.pickApps()} style={{ minHeight: 44, justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/pick-apps')} style={{ minHeight: 44, justifyContent: 'center' }}>
             <Text style={[type.bodyStrong, { color: colors.blue }]}>{ar.settings.appsChange}</Text>
           </Pressable>
         </Row>

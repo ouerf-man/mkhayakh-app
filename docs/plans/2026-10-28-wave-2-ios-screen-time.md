@@ -338,7 +338,7 @@ The iOS picker is a view Apple draws inside our screen; a promise-returning `pic
 - `createAppPicker(env?): ComponentType<AppPickerProps>`
 - Route `/pick-apps?next=<route>`: after a valid pick, `router.replace(next)`; without `next`, `router.back()`.
 
-- [ ] **Step 1: Update the failing tests first**
+- [x] **Step 1: Update the failing tests first**
 
 In `__tests__/screens/onboarding.test.tsx`, the granted case now goes to the picker:
 
@@ -397,7 +397,7 @@ test('settings: done → back', async () => {
 
 Run `npx jest __tests__/screens __tests__/platform` — Expected: FAIL.
 
-- [ ] **Step 2: Types, mock, copy**
+- [x] **Step 2: Types, mock, copy**
 
 `src/core/types.ts` — in `UsageSource`, replace `pickApps(): Promise<boolean>;` with:
 
@@ -419,7 +419,7 @@ Run `npx jest __tests__/screens __tests__/platform` — Expected: FAIL.
   },
 ```
 
-- [ ] **Step 3: Environment and picker types**
+- [x] **Step 3: Environment and picker types**
 
 `src/platform/env.ts`:
 
@@ -473,27 +473,30 @@ export function createAppPicker(env = platformEnv()): ComponentType<AppPickerPro
 }
 ```
 
-- [ ] **Step 4: `app/pick-apps.tsx`**
+- [x] **Step 4: `app/pick-apps.tsx`**
 
 ```tsx
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createAppPicker } from '@/src/platform';
+import { requestNotificationPermission } from '@/src/platform/notificationPermission';
 import { useApp } from '@/src/state/AppProvider';
 import { Screen } from '@/src/ui/components/Screen';
 import { colors, type } from '@/src/ui/theme';
+
+const Picker = createAppPicker();
 
 export default function PickApps() {
   const router = useRouter();
   const { next } = useLocalSearchParams<{ next?: string }>();
   const { refresh } = useApp();
-  const Picker = useMemo(() => createAppPicker(), []);
   const [error, setError] = useState(false);
 
   const done = async (picked: boolean) => {
     if (!picked) { setError(true); return; }
+    if (next) await requestNotificationPermission();
     await refresh();
     if (next) router.replace(next as Href);
     else router.back();
@@ -512,7 +515,7 @@ export default function PickApps() {
 }
 ```
 
-- [ ] **Step 5: Callers**
+- [x] **Step 5: Callers**
 
 `app/(onboarding)/permissions.tsx` `ask()` becomes:
 
@@ -526,9 +529,28 @@ export default function PickApps() {
 
 `app/(tabs)/settings.tsx` — the apps row's `onPress={() => app.source.pickApps()}` becomes `onPress={() => router.push('/pick-apps')}` (add `const router = useRouter();` from `expo-router`). If `__tests__/screens/settings.test.tsx` doesn't mock `expo-router` yet, add `jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));` there.
 
-- [ ] **Step 6: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+- [x] **Step 5b: Notification authorization (D-019, approved by owner)** — install `expo-notifications` with `npx expo install expo-notifications`, add its config plugin manually, and create `src/platform/notificationPermission.ts`. On a real iOS device request alerts, badges and sounds after a valid onboarding pick; skip the simulator. Catch permission API failures so denial never blocks baseline onboarding. Add helper tests for device/simulator/failure and a picker test asserting permission is requested before navigation. The Family Controls library requests only Screen Time authorization.
 
-- [ ] **Step 7: Commit** — `git add -A && git commit -m "feat: in-app picker screen; UsageSource.pickApps becomes hasPickedApps"`
+```ts
+import * as Notifications from 'expo-notifications';
+import { platformEnv } from './env';
+
+/** Notification authorization is separate from Family Controls (D-019). */
+export async function requestNotificationPermission(env: { isIosDevice: boolean } = platformEnv()): Promise<void> {
+  if (!env.isIosDevice) return;
+  try {
+    await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } });
+  } catch {
+    // Tracking and baseline onboarding remain available without notifications.
+  }
+}
+```
+
+React hooks lint correction: select `Picker` at module scope; creating its component type through a factory during render is rejected by `react-hooks/static-components`.
+
+- [x] **Step 6: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+
+- [x] **Step 7: Commit** — `git add -A && git commit -m "feat: in-app picker screen; UsageSource.pickApps becomes hasPickedApps"`
 
 ---
 

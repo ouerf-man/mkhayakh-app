@@ -129,3 +129,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
   - Device builds: best if the partner's account is an **Organization** account and adds the owner as a team member (Developer role), so the owner builds with their own Apple ID. Individual accounts can't add team members; then the partner registers the owner's iPhone and makes the builds (or shares signing through EAS).
   - Agree in writing that the app and its code belong to the owner, and that the partner will transfer the app (App Store Connect → App Transfer) when the owner has their own account. After a transfer, the Family Controls entitlement must be requested again on the new team.
 - Note: the wave 2 plan's "wave 2 done" entry moves to the next free D-number.
+
+## D-019 — Request notification permission after app picking
+- Date: 2026-10-28 · Status: active (owner approved)
+- Decision: Use expo-notifications to request iOS notification permission after a successful onboarding app pick, before the baseline screen. Family Controls authorization does not grant notification authorization. Denial or a permission API failure does not prevent baseline onboarding. The simulator mock flow skips the OS request.
+- Plan Task 4 updated to include the missing permission step and tests; this follows the ordering already specified in spec §8.

@@ -166,7 +166,7 @@ Match the canvas boards. Notes per screen:
 | Screen | Content | Notes |
 |---|---|---|
 | Onboarding 1 | Mascot (happy), «أهلا، أنا مخيّخ», button «يلّا نبداو», «مجّاني 100%» | |
-| Onboarding 2 | 3 numbered steps, privacy note, button «نعطي الإذن» | Runs `requestAuthorization` → `pickApps` → notification permission, in that order. Denied → explain and offer «نعاود» (retry) or go to iOS Settings. |
+| Onboarding 2 | 3 numbered steps, privacy note, button «نعطي الإذن» | Runs Family Controls `requestAuthorization` → the in-app picker → notification permission via `expo-notifications`, in that order (D-019). Notification denial does not block baseline onboarding. Denied → explain and offer «نعاود» (retry) or go to iOS Settings. |
 | Onboarding 3 | Baseline explainer, 7-day progress | Saves `onboardedAt`, `baselineEndsOn`. |
 | Home | Greeting, scene with mascot + speech bubble, HP + mood chip, trend, today's usage bar | Usage bar fills right-to-left; over the limit it turns `pinkDeep` and says «فتّ الحدّ بـ X دقيقة». During baseline it shows «النهار X من 7» instead of a limit. Per-app split only if `minutesByApp` exists. Tap mascot → random `bubble.{mood}` line + bounce. |
 | Stats | Tabs اليوم / الشهر / الكل, month card, calendar (week starts Monday), best day, overall | Calendar cells: mood color + HP, today outlined, future days dashed. |

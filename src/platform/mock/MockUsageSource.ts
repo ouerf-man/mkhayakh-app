@@ -31,7 +31,7 @@ export class MockUsageSource implements UsageSource {
     return this.auth === 'granted' ? 'granted' : 'denied';
   }
   async authorizationStatus() { return this.auth; }
-  async pickApps() { return true; }
+  async hasPickedApps() { return true; }
 
   async getUsage(date: DateKey): Promise<DailyUsage> {
     const set = this.usage.get(date);

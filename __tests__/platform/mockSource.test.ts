@@ -22,3 +22,7 @@ describe('MockUsageSource', () => {
     expect(s.lastPlan?.limitMinutes).toBe(60);
   });
 });
+
+test('mock reports apps as picked', async () => {
+  expect(await new MockUsageSource().hasPickedApps()).toBe(true);
+});

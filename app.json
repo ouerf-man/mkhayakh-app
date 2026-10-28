@@ -60,7 +60,8 @@
           "copyToTargetFolder": false
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      "expo-notifications"
     ]
   }
 }

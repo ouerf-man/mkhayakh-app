@@ -34,3 +34,5 @@ test('roast toggle saves', async () => {
   await act(async () => { await fireEvent(screen.getByLabelText(ar.settings.roast), 'valueChange', false); });
   expect(repo.getSettings().roastOn).toBe(false);
 });
+
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));

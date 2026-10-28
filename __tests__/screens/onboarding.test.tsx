@@ -20,10 +20,10 @@ test('welcome → permissions', async () => {
   expect(mockPush).toHaveBeenCalledWith('/permissions');
 });
 
-test('permissions granted → baseline', async () => {
+test('permissions granted → app picker, then baseline', async () => {
   await wrap(<Permissions />);
   await fireEvent.press(screen.getByText(ar.onboarding.permCta));
-  await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/baseline'));
+  await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/baseline'));
 });
 
 test('permissions denied → explains and offers retry', async () => {

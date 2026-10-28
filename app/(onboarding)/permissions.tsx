@@ -17,8 +17,7 @@ export default function Permissions() {
   const ask = async () => {
     setError(null);
     if ((await source.requestAuthorization()) !== 'granted') { setError(ar.onboarding.permDenied); return; }
-    if (!(await source.pickApps())) { setError(ar.onboarding.noApps); return; }
-    router.push('/baseline');
+    router.push('/pick-apps?next=/baseline');
   };
 
   return (
