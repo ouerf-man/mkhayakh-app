@@ -2761,10 +2761,13 @@ The app names "TikTok"/"Instagram" in the breakdown are Latin on purpose (brand 
 - Consumes: `useApp`, `buildMonthCells`, `monthAverage`, `bestDay`, `overall`, `moodFor`, `ar`, `fill`, `Mascot`, `Card`, theme
 - Produces: `Calendar({ cells: CalendarCell[] })`; the stats screen with tabs اليوم / الشهر / الكل (month selected by default)
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
+
+Await RNTL 14 render/event helpers and use copy keys in expectations. Calendar HP badges use the identity's 12 pt minimum (the original 11 pt sample was too small).
 
 ```tsx
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fill } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { addDays } from '@/src/core/dates';
 import { createMemoryStore } from '@/src/core/history/store';
@@ -2775,37 +2778,38 @@ import Stats from '@/app/(tabs)/stats';
 
 // Every day 60 min with 30 at night → 78 HP (88 on days under the limit).
 // 10-12 has 0 min → 100 HP, the one unique best day.
-function setup() {
+async function setup() {
   const store = createMemoryStore();
   new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08' });
   const source = new MockUsageSource();
   for (let i = 0; i < 28; i++) source.setUsage({ date: addDays('2026-10-01', i), totalMinutes: 60, nightMinutes: 30 });
   source.setUsage({ date: '2026-10-12', totalMinutes: 0, nightMinutes: 0 });
-  render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Stats /></AppProvider>);
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Stats /></AppProvider>);
 }
 
 test('month tab: average, best day and 31 day cells', async () => {
-  setup();
+  await setup();
   await waitFor(() => expect(screen.getByText(ar.stats.bestDay)).toBeTruthy());
-  expect(screen.getByText('12 أكتوبر · 100 HP')).toBeTruthy();
+  expect(screen.getByText(fill(ar.stats.dayAndHp, { day: 12, month: ar.months[9]!, hp: 100 }))).toBeTruthy();
   expect(screen.getAllByTestId(/^cal-day-/)).toHaveLength(31);
 });
 
 test('all tab shows days since start', async () => {
-  setup();
+  await setup();
   await waitFor(() => expect(screen.getByText(ar.stats.tabs.all)).toBeTruthy());
-  fireEvent.press(screen.getByText(ar.stats.tabs.all));
+  await fireEvent.press(screen.getByText(ar.stats.tabs.all));
   expect(screen.getByText(ar.stats.sinceStart)).toBeTruthy();
-  expect(screen.getByText(/^28 نهار/)).toBeTruthy();
+  expect(screen.getByText(/^28\b/)).toBeTruthy();
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/screens/stats.test.tsx` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/screens/stats.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `src/ui/components/Calendar.tsx`**
+- [x] **Step 3: Implement `src/ui/components/Calendar.tsx`**
 
 ```tsx
 import { Text, View } from 'react-native';
+import type { Mood } from '../../core/types';
 import { ar } from '../../core/copy/ar-TN';
 import type { CalendarCell } from '../../core/trend/calendar';
 import { colors, moodColors, type } from '../theme';
@@ -2835,17 +2839,25 @@ export function Calendar({ cells }: { cells: CalendarCell[] }) {
               }}
             >
               <Text style={[type.micro, { lineHeight: 14 }]}>{c.day}</Text>
-              {c.hp !== null && <Text style={[type.micro, { fontSize: 11, lineHeight: 14 }]}>{c.hp}</Text>}
+              {c.hp !== null && <Text style={[type.micro, { fontSize: 12, lineHeight: 16 }]}>{c.hp}</Text>}
             </View>
           ))}
         </View>
       ))}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingTop: 4 }}>
+        {(Object.keys(ar.moods) as Mood[]).map((mood) => (
+          <View key={mood} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+            <View style={{ width: 8, height: 8, borderRadius: 3, backgroundColor: moodColors[mood].fill }} />
+            <Text style={[type.micro, { color: colors.ink2 }]}>{ar.moods[mood]}</Text>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
 ```
 
-- [ ] **Step 4: Implement `app/(tabs)/stats.tsx`**
+- [x] **Step 4: Implement `app/(tabs)/stats.tsx`**
 
 ```tsx
 import { useState } from 'react';
@@ -2927,6 +2939,10 @@ export default function Stats() {
                 {best ? fill(ar.stats.dayAndHp, { day: fromDateKey(best.date).getDate(), month: monthName, hp: best.hp }) : ar.stats.noData}
               </Text>
             </Card>
+            <Card style={{ flex: 1, gap: 2 }}>
+              <Text style={[type.caption, { color: colors.ink2 }]}>{ar.stats.sinceStart}</Text>
+              <Text style={type.bodyStrong}>{fill(ar.stats.daysAndHp, { days: all.days, hp: all.averageHp ?? 0 })}</Text>
+            </Card>
           </View>
         </>
       )}
@@ -2944,9 +2960,9 @@ export default function Stats() {
 }
 ```
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Compare with the canvas `Stats` board in the simulator.
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Compare with the canvas `Stats` board in the simulator. Visual comparison restores its mood legend and the parallel overall-summary card on the month tab, using the existing aggregates (no fabricated past-day records).
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(stats): day/month/all tabs with mood calendar"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(stats): day/month/all tabs with mood calendar"`
 
 ---
 
