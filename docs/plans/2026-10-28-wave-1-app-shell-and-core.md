@@ -394,7 +394,7 @@ export function monthOf(k: DateKey): string {
 - Consumes: `DailyUsage`, `ShieldTaps`, `Mood` (Task 2)
 - Produces: `computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: number | null): number`, `moodFor(hp: number): Mood`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { computeHp, moodFor } from '@/src/core/score/score';
@@ -449,9 +449,9 @@ describe('moodFor', () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/core/score.test.ts` — Expected: FAIL, module not found.
+- [x] **Step 2: Run** `npx jest __tests__/core/score.test.ts` — Expected: FAIL, module not found.
 
-- [ ] **Step 3: Implement `src/core/score/score.ts`** (spec §4)
+- [x] **Step 3: Implement `src/core/score/score.ts`** (spec §4)
 
 ```ts
 import type { DailyUsage, Mood, ShieldTaps } from '../types';
@@ -477,9 +477,9 @@ export function moodFor(hp: number): Mood {
 }
 ```
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(core): Brain HP score and mood mapping"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(core): Brain HP score and mood mapping"`
 
 ---
 
