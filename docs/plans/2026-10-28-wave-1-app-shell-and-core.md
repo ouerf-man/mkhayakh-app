@@ -862,7 +862,7 @@ export function nextTaperPreview(limit: number | null): number | null {
 - Consumes: `Tone`, `TrendResult`, `Settings`, `InterventionPlan`, `isInBaseline`
 - Produces: `ar` (typed strings object); `fill(template: string, vars: Record<string, string | number>): string`; `pickTone(o: { trend: TrendResult['direction']; pctOfLimit: number; roastOn: boolean }): Tone`; `pickVariant<T>(list: readonly T[], seed: string): T`; `pickBubbles(o: { mood: Mood; trend: TrendDirection; roastOn: boolean }): readonly string[]`; `buildInterventionPlan(o: { settings: Settings; trend: TrendResult; today: DateKey }): InterventionPlan`
 
-- [ ] **Step 1: Write `src/core/copy/ar-TN.ts`**
+- [x] **Step 1: Write `src/core/copy/ar-TN.ts`**
 
 Every user-facing string in the app. The owner reviews this file before release (spec §7).
 
@@ -1009,7 +1009,9 @@ export const ar = {
 };
 ```
 
-- [ ] **Step 2: Write the failing test `__tests__/core/copy.test.ts`**
+- [x] **Step 2: Write the failing test `__tests__/core/copy.test.ts`**
+
+Use a language-neutral fixture for `fill`, so Arabic literals remain exclusively in `ar-TN.ts`, including in tests.
 
 ```ts
 import { ar } from '@/src/core/copy/ar-TN';
@@ -1036,7 +1038,7 @@ describe('pickBubbles (D-007)', () => {
 
 describe('fill', () => {
   test('replaces every placeholder', () => {
-    expect(fill('{used} من {limit} دقيقة', { used: 34, limit: 60 })).toBe('34 من 60 دقيقة');
+    expect(fill('Used {used} of {limit}', { used: 34, limit: 60 })).toBe('Used 34 of 60');
   });
   test('leaves unknown placeholders alone', () => {
     expect(fill('{a} {b}', { a: 1 })).toBe('1 {b}');
@@ -1106,9 +1108,9 @@ describe('buildInterventionPlan', () => {
 });
 ```
 
-- [ ] **Step 3: Run** `npx jest __tests__/core/copy.test.ts` — Expected: FAIL.
+- [x] **Step 3: Run** `npx jest __tests__/core/copy.test.ts` — Expected: FAIL.
 
-- [ ] **Step 4: Implement `src/core/copy/copy.ts`**
+- [x] **Step 4: Implement `src/core/copy/copy.ts`**
 
 ```ts
 import type { Mood, Tone, TrendDirection } from '../types';
@@ -1140,7 +1142,7 @@ export function pickBubbles(o: { mood: Mood; trend: TrendDirection; roastOn: boo
 }
 ```
 
-- [ ] **Step 5: Implement `src/core/copy/plan.ts`**
+- [x] **Step 5: Implement `src/core/copy/plan.ts`**
 
 ```ts
 import { isInBaseline } from '../limit/limit';
@@ -1176,9 +1178,9 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
 }
 ```
 
-- [ ] **Step 6: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+- [x] **Step 6: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
 
-- [ ] **Step 7: Commit** — `git add -A && git commit -m "feat(core): darija copy, tone picker and intervention plan"`
+- [x] **Step 7: Commit** — `git add -A && git commit -m "feat(core): darija copy, tone picker and intervention plan"`
 
 ---
 
