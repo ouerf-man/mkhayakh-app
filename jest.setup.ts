@@ -6,3 +6,6 @@ jest.mock('react-native-reanimated', () => ({
   useReducedMotion: () => false,
 }));
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default);
+
+jest.mock('react-native-device-activity', () => ({ DeviceActivitySelectionView: () => null, AuthorizationStatus: { notDetermined: 0, denied: 1, approved: 2 } }));
+jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadAsync: jest.fn(), localUri: '', uri: '' })) } }));

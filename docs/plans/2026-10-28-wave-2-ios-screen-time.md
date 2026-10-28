@@ -1,6 +1,6 @@
 # Wave 2 — real iOS Screen Time — implementation plan
 
-> **For agentic workers (Codex, Claude):** execute task by task, in order. Each task ends with tests passing and a commit. Tick checkboxes (`- [ ]`) as you go. Read `AGENTS.md`, the spec (§2, §3, §9 were rewritten for this wave) and `docs/decisions.md` D-017 first. Tasks 2, 3 and 10 need a **real iPhone** — the Screen Time APIs do nothing in the simulator. If something in this plan conflicts with the spec or decisions, stop and ask the owner.
+> **For agentic workers (Codex, Claude):** execute task by task, in order. Each task ends with tests passing and a commit. Tick checkboxes (`- [ ]`) as you go. Read `AGENTS.md`, the spec (§2, §3, §9 were rewritten for this wave) and `docs/decisions.md` D-017 first. Task 2, Task 3 step 4 and Task 9 need a **real iPhone** (Task 10 waits for their results) — the Screen Time APIs do nothing in the simulator. If something in this plan conflicts with the spec or decisions, stop and ask the owner.
 
 **Goal:** On a real iPhone, مخيّخ measures real TikTok/Instagram time, fills Brain HP from it, sends darija notifications at 50/80/100% of the limit and at 21:00, and shows the mascot block screen with 3 × «5 دقايق زادة».
 
@@ -1168,7 +1168,7 @@ export function IosAppPicker({ onDone }: AppPickerProps) {
 - `createUsageSource(env = platformEnv()): UsageSource` — iOS device → `IosUsageSource`; else dev → `MockUsageSource`; else throws.
 - `createAppPicker(env = platformEnv())` — iOS device → `IosAppPicker`; else dev → `MockAppPicker`; else throws.
 
-- [ ] **Step 1: Failing test** — replace `__tests__/platform/createUsageSource.test.ts`:
+- [x] **Step 1: Failing test** — replace `__tests__/platform/createUsageSource.test.ts`:
 
 ```ts
 import { createAppPicker, createUsageSource } from '@/src/platform';
@@ -1195,14 +1195,14 @@ test('release without a real device source → refuses fake data', () => {
 });
 ```
 
-- [ ] **Step 1b: Global Jest mocks for native-only modules** — from now on every screen test imports `src/platform/index.ts`, which imports the iOS files. Add to `jest.setup.ts` (a `jest.mock` inside a test file still overrides these):
+- [x] **Step 1b: Global Jest mocks for native-only modules** — from now on every screen test imports `src/platform/index.ts`, which imports the iOS files. Add to `jest.setup.ts` (a `jest.mock` inside a test file still overrides these):
 
 ```ts
 jest.mock('react-native-device-activity', () => ({ DeviceActivitySelectionView: () => null, AuthorizationStatus: { notDetermined: 0, denied: 1, approved: 2 } }));
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadAsync: jest.fn(), localUri: '', uri: '' })) } }));
 ```
 
-- [ ] **Step 2: `src/platform/index.ts`** (full file)
+- [x] **Step 2: `src/platform/index.ts`** (full file)
 
 ```ts
 import type { ComponentType } from 'react';
@@ -1230,7 +1230,7 @@ export function createAppPicker(env: Env = platformEnv()): ComponentType<AppPick
 }
 ```
 
-- [ ] **Step 3: Evening copy without minutes** — the extension can't fill `{minutes}` into a notification (D-017). In `ar-TN.ts` replace `messages.evening` with:
+- [x] **Step 3: Evening copy without minutes** — the extension can't fill `{minutes}` into a notification (D-017). In `ar-TN.ts` replace `messages.evening` with:
 
 ```ts
     evening: {
@@ -1242,11 +1242,13 @@ export function createAppPicker(env: Env = platformEnv()): ComponentType<AppPick
 
 and in `plan.ts` change the evening comment to `// static text: the iOS extension can't insert today's minutes (D-017)`.
 
-- [ ] **Step 4: Quiet hours row** — limit notifications only fire while the user is inside TikTok/Instagram, so quiet hours don't apply (D-017). Remove the quiet-hours `Row` from `app/(tabs)/settings.tsx` and the `quiet` / `quietBody` strings from `ar-TN.ts`. Keep `Settings.quietHours` and `InterventionPlan.quietHours` (stored data stays compatible). Update `__tests__/screens/settings.test.tsx` only if it referenced the row.
+- [x] **Step 4: Quiet hours row** — limit notifications only fire while the user is inside TikTok/Instagram, so quiet hours don't apply (D-017). Remove the quiet-hours `Row` (mark the preceding extra-tap row `last`) from `app/(tabs)/settings.tsx` and the `quiet` / `quietBody` strings from `ar-TN.ts`. Keep `Settings.quietHours` and `InterventionPlan.quietHours` (stored data stays compatible). Update `__tests__/screens/settings.test.tsx` only if it referenced the row.
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Then `npx expo run:ios` (simulator: mock data, unchanged) and `npx expo run:ios --device` (phone: real flow from a fresh install).
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Then `npx expo run:ios` (simulator: mock data); verify the mock picker round trip and settings without quiet hours. Add regression tests for static evening copy and removal of the row without changing persisted quietHours.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(ios): real Screen Time source on device; evening copy; drop quiet hours"`
+- [ ] **Step 5b: Device flow (deferred with Task 9)** — `npx expo run:ios --device`, verify real onboarding from a fresh install once paid-team signing is available. This remains unticked during simulator-only implementation.
+
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(ios): real Screen Time source on device; evening copy; drop quiet hours"`
 
 ---
 

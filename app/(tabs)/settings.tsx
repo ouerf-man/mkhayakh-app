@@ -57,11 +57,8 @@ export default function SettingsScreen() {
             </View>
           )}
         </Row>
-        <Row title={ar.settings.extraTaps} sub={ar.settings.extraCost}>
+        <Row title={ar.settings.extraTaps} sub={ar.settings.extraCost} last>
           <Text style={type.bodyStrong}>{fill(ar.settings.extraTapsValue, { n: s.extraTapsPerDay })}</Text>
-        </Row>
-        <Row title={ar.settings.quiet} sub={ar.settings.quietBody} last>
-          <Text style={[type.bodyStrong, { writingDirection: 'ltr' }]}>{`${s.quietHours.start} – ${s.quietHours.end}`}</Text>
         </Row>
       </Card>
       <Card style={{ marginHorizontal: 20, marginTop: 14, paddingVertical: 0 }}>

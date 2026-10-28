@@ -25,3 +25,7 @@ On device verify mk.min.<today> = 10 after ten minutes of tracked use, and mk.ba
 ## Installed-source API check
 
 The 0.6.1 native getAppGroupFileDirectory returns container.absoluteString; copyFile builds both URLs with URL(string:). The installer preserves file:// on asset and App Group URLs, with a regression test. This corrects the plan's path-stripping snippet; icon rendering on device is still pending.
+
+## Simulator implementation result
+
+Simulator build and launch passed on iPhone 16 Pro / iOS 18.4: 0 errors, 3 upstream warnings. All three extensions compiled and signed for simulator, including MkCounters.swift. Final checks: 25 suites / 147 tests, typecheck and lint pass. Fresh onboarding through the mock picker, picker round trip from settings and quiet-hours removal passed. Evidence and deferred phone actions: wave-2-simulator-checklist.md. The real-device gate remains untested.

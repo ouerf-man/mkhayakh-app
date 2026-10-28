@@ -90,3 +90,9 @@ describe('buildInterventionPlan', () => {
     expect(a.shield.title).toBe(b.shield.title);
   });
 });
+
+test('evening notifications are static: no live-number placeholders', () => {
+  for (const variants of Object.values(ar.messages.evening)) {
+    for (const line of variants) expect(line).not.toMatch(/\{[^}]+\}/);
+  }
+});

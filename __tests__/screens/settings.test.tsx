@@ -36,3 +36,9 @@ test('roast toggle saves', async () => {
 });
 
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
+
+test('quiet hours are absent on iOS while stored settings stay compatible', async () => {
+  const repo = await setup(60);
+  expect(screen.queryByText('23:00 – 07:00')).toBeNull();
+  expect(repo.getSettings().quietHours).toEqual({ start: '23:00', end: '07:00' });
+});

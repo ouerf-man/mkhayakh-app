@@ -1,9 +1,22 @@
-import { createUsageSource } from '@/src/platform';
+import { createAppPicker, createUsageSource } from '@/src/platform';
+import { IosAppPicker } from '@/src/platform/ios/IosAppPicker';
+import { IosUsageSource } from '@/src/platform/ios/IosUsageSource';
+import { MockAppPicker } from '@/src/platform/mock/MockAppPicker';
 import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 
-test('dev builds get the mock source', () => {
-  expect(createUsageSource(true)).toBeInstanceOf(MockUsageSource);
+jest.mock('react-native-device-activity', () => ({ DeviceActivitySelectionView: () => null }));
+jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn() } }));
+
+test('real iPhone → real source and picker (dev and release)', () => {
+  for (const isDev of [true, false]) {
+    expect(createUsageSource({ isDev, isIosDevice: true })).toBeInstanceOf(IosUsageSource);
+    expect(createAppPicker({ isDev, isIosDevice: true })).toBe(IosAppPicker);
+  }
 });
-test('release builds refuse fake data until wave 2', () => {
-  expect(() => createUsageSource(false)).toThrow(/wave 2/);
+test('simulator in dev → mock', () => {
+  expect(createUsageSource({ isDev: true, isIosDevice: false })).toBeInstanceOf(MockUsageSource);
+  expect(createAppPicker({ isDev: true, isIosDevice: false })).toBe(MockAppPicker);
+});
+test('release without a real device source → refuses fake data', () => {
+  expect(() => createUsageSource({ isDev: false, isIosDevice: false })).toThrow(/no usage source/i);
 });

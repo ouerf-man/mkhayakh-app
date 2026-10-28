@@ -9,13 +9,13 @@
 5. **Score engine:** Brain HP formula (D-010), shared TypeScript, unit-tested.
 6. **Suggested limit:** baseline, then −15% per week down to 30 min/day (D-011).
 7. **Interventions:** darija notifications at 50%, 80%, 100% of the limit (roast or praise by trend, D-007); soft block shield at 100% (D-006).
-8. **Evening summary:** one notification around 21:00 with the day's HP and the mascot's reaction.
-9. **Settings:** change tracked apps, override the limit, quiet hours.
+8. **Evening summary:** one static notification around 21:00 inviting the user to open the app; no live minutes or HP (D-017).
+9. **Settings:** change tracked apps, override the limit, notification and roast toggles. Quiet hours are dropped (D-017).
 
 ## Delivery status (D-014)
 
 - [x] **Wave 1 — app shell + core on mock data:** simulator QA complete on 2026-10-28; see [checklist](qa/wave-1-simulator-checklist.md) and D-015. Mock usage is dev-only (D-016).
-- [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** plan `plans/2026-10-28-wave-2-ios-screen-time.md` (D-017); starts with owner prerequisites (Task 0) and a device spike.
+- [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** simulator-safe implementation and 147 tests complete; see [handoff](qa/wave-2-simulator-checklist.md). Paid-team prerequisites, device spike and reliability pass remain pending (D-017, D-018).
 - [ ] **Wave 3 — copy review and App Store release.**
 
 ## Later (backlog — don't forget)
@@ -39,7 +39,7 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Pro mascot art** — replace the code-drawn SVG with an illustrator's version.
 - [ ] **Dark mode ("Tunis night")** — tokens already in `identity/colors.md`; wave 1 ships light only.
 - [ ] **Mascot blink and mood-change shake** — specified in `identity/motion.md`, not in wave 1.
-- [ ] **Editable quiet hours and "5 more minutes" count** — display-only in wave 1; editable once notifications exist (wave 2).
+- [ ] **Editable "5 more minutes" count** — display-only for now. Quiet hours were dropped in D-017.
 - [ ] **Evening summary with minutes/HP** — wave 2 sends static text (D-017); needs a Swift patch to fill numbers from the App Group counters.
 - [ ] **Per-app minutes on iOS** — needs our own `DeviceActivityReport` extension (library has none); display-only view embedded in home.
 - [ ] **Reels-only tracking on Android** — tell Instagram Reels apart from DMs via AccessibilityService (Play policy review risk).

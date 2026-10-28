@@ -15,7 +15,7 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
       at50: [...ar.messages.at50[tone(50)]],
       at80: [...ar.messages.at80[tone(80)]],
       at100: [...ar.messages.at100[tone(100)]],
-      evening: [...ar.messages.evening[eveningTone]], // templates keep {minutes}; the platform fills it
+      evening: [...ar.messages.evening[eveningTone]], // static text: the iOS extension can't insert today's minutes (D-017)
     },
     shield: {
       // one variant per day (seeded), so the shield doesn't change text between taps
