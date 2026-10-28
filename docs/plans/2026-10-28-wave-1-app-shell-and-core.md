@@ -245,7 +245,7 @@ git commit -m "chore: scaffold Expo app with router, jest, eslint copy rule"
 **Interfaces:**
 - Produces: all types from spec §3 (`DateKey`, `DailyUsage`, `ShieldTaps`, `DayRecord`, `Settings`, `UsageSource`, `InterventionPlan`) plus `Mood`, `HistoryMap`, `TrendResult`; `toDateKey(d: Date): DateKey`, `fromDateKey(k): Date`, `addDays(k, n): DateKey`, `daysBetween(a, b): number` (b − a), `monthOf(k): string` ('YYYY-MM').
 
-- [ ] **Step 1: Write `src/core/types.ts`**
+- [x] **Step 1: Write `src/core/types.ts`**
 
 ```ts
 export type DateKey = string; // 'YYYY-MM-DD', device local time
@@ -316,7 +316,7 @@ export interface UsageSource {
 }
 ```
 
-- [ ] **Step 2: Write the failing test `__tests__/core/dates.test.ts`**
+- [x] **Step 2: Write the failing test `__tests__/core/dates.test.ts`**
 
 ```ts
 import { addDays, daysBetween, fromDateKey, monthOf, toDateKey } from '@/src/core/dates';
@@ -344,9 +344,9 @@ describe('dates', () => {
 });
 ```
 
-- [ ] **Step 3: Run it** — `npx jest __tests__/core/dates.test.ts` — Expected: FAIL, module not found.
+- [x] **Step 3: Run it** — `npx jest __tests__/core/dates.test.ts` — Expected: FAIL, module not found.
 
-- [ ] **Step 4: Write `src/core/dates.ts`**
+- [x] **Step 4: Write `src/core/dates.ts`**
 
 ```ts
 import type { DateKey } from './types';
@@ -378,9 +378,9 @@ export function monthOf(k: DateKey): string {
 }
 ```
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 5: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(core): shared types and DateKey helpers"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(core): shared types and DateKey helpers"`
 
 ---
 
