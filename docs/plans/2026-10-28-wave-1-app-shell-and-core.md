@@ -2976,10 +2976,13 @@ export default function Stats() {
 - Consumes: `useApp` (`settings`, `changeLimit`, `updateSettings`, `source.pickApps`), `isInBaseline`, `nextTaperPreview`, `ar`, `fill`, `Card`, `Screen`, theme
 - Produces: the settings screen
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
+
+Await RNTL 14 render/event helpers and use centralized copy keys in assertions.
 
 ```tsx
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fill } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createMemoryStore } from '@/src/core/history/store';
 import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
@@ -2987,38 +2990,38 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
 import Settings from '@/app/(tabs)/settings';
 
-function setup(limitMinutes: number | null) {
+async function setup(limitMinutes: number | null) {
   const store = createMemoryStore();
   const repo = new HistoryRepo(store);
   repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes, limitSetOn: '2026-10-22' });
-  render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28, 10)}><Settings /></AppProvider>);
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28, 10)}><Settings /></AppProvider>);
   return repo;
 }
 
 test('limit stepper changes the limit and marks it as override', async () => {
-  const repo = setup(60);
-  await waitFor(() => expect(screen.getByText('60 د')).toBeTruthy());
-  await act(async () => { fireEvent.press(screen.getByLabelText(ar.settings.minus)); });
+  const repo = await setup(60);
+  await waitFor(() => expect(screen.getByText(fill(ar.settings.limitValue, { n: 60 }))).toBeTruthy());
+  await act(async () => { await fireEvent.press(screen.getByLabelText(ar.settings.minus)); });
   expect(repo.getSettings()).toMatchObject({ limitMinutes: 55, limitIsOverride: true });
-  expect(screen.getByText('55 د')).toBeTruthy();
+  expect(screen.getByText(fill(ar.settings.limitValue, { n: 55 }))).toBeTruthy();
 });
 
 test('shows next week preview', async () => {
-  setup(60);
-  await waitFor(() => expect(screen.getByText(/الجمعة الجاية 50 د/)).toBeTruthy());
+  await setup(60);
+  await waitFor(() => expect(screen.getByText(new RegExp(fill(ar.settings.nextWeek, { n: 50 })))).toBeTruthy());
 });
 
 test('roast toggle saves', async () => {
-  const repo = setup(60);
+  const repo = await setup(60);
   await waitFor(() => expect(screen.getByLabelText(ar.settings.roast)).toBeTruthy());
-  await act(async () => { fireEvent(screen.getByLabelText(ar.settings.roast), 'valueChange', false); });
+  await act(async () => { await fireEvent(screen.getByLabelText(ar.settings.roast), 'valueChange', false); });
   expect(repo.getSettings().roastOn).toBe(false);
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/screens/settings.test.tsx` — Expected: FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/screens/settings.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 3: Implement `app/(tabs)/settings.tsx`**
+- [x] **Step 3: Implement `app/(tabs)/settings.tsx`**
 
 ```tsx
 import type { ReactNode } from 'react';
@@ -3106,9 +3109,9 @@ export default function SettingsScreen() {
 
 Quiet hours and extra taps per day are display-only in wave 1 (fixed at the defaults); editing them is part of wave 2 when they start to matter.
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Compare with the canvas `Settings` board.
+- [x] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS. Compare with the canvas `Settings` board.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(settings): limit stepper, toggles, privacy and disclaimer"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(settings): limit stepper, toggles, privacy and disclaimer"`
 
 ---
 
