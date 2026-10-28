@@ -1,0 +1,107 @@
+import { ar } from '@/src/core/copy/ar-TN';
+import { buildMonitoringSetup } from '@/src/platform/ios/setup';
+import type { InterventionPlan } from '@/src/core/types';
+
+const plan = (over: Partial<InterventionPlan> = {}): InterventionPlan => ({
+  limitMinutes: 65,
+  extraTapsPerDay: 3,
+  messages: { at50: ['a', 'b', 'c'], at80: ['d', 'e', 'f'], at100: ['g', 'h', 'i'], evening: ['j', 'k', 'l'] },
+  shield: { title: 'T', subtitle: 'S', back: ar.shield.back, extra: 'unused', noExtra: ar.shield.noExtra },
+  quietHours: { start: '23:00', end: '07:00' },
+  notificationsOn: true,
+  ...over,
+});
+const build = (p = plan()) => buildMonitoringSetup({ plan: p, selection: 'TOKEN', today: '2026-10-28' });
+const act = (s: ReturnType<typeof build>, name: string) => s.activities.find((a) => a.name === name)!;
+const actionsFor = (s: ReturnType<typeof build>, activityName: string, callbackName: string, eventName?: string) =>
+  s.actions.find((a) => a.activityName === activityName && a.callbackName === callbackName && a.eventName === eventName)?.actions ?? [];
+
+test('4 repeating monitors with the right windows', () => {
+  const s = build();
+  expect(s.activities.map((a) => a.name)).toEqual(['mkday', 'mknighta', 'mknightb', 'mkeve']);
+  expect(act(s, 'mkday').schedule).toEqual({ intervalStart: { hour: 0, minute: 0 }, intervalEnd: { hour: 23, minute: 59 }, repeats: true });
+  expect(act(s, 'mknightb').schedule.intervalEnd).toEqual({ hour: 4, minute: 59 });
+  expect(act(s, 'mkeve').schedule).toEqual({ intervalStart: { hour: 21, minute: 0 }, intervalEnd: { hour: 21, minute: 15 }, repeats: true });
+});
+
+test('day monitor: 120 five-minute events + 3 limit events, past activity included', () => {
+  const day = act(build(), 'mkday');
+  const minuteEvents = day.events.filter((e) => e.eventName.startsWith('m'));
+  expect(minuteEvents).toHaveLength(120);
+  expect(minuteEvents[0]).toEqual({ eventName: 'm5', familyActivitySelection: 'TOKEN', threshold: { hour: 0, minute: 5 }, includesPastActivity: true });
+  expect(minuteEvents[119]!.threshold).toEqual({ hour: 10, minute: 0 });
+  expect(day.events.filter((e) => e.eventName.startsWith('l')).map((e) => [e.eventName, e.threshold])).toEqual([
+    ['l50', { hour: 0, minute: 33 }], ['l80', { hour: 0, minute: 52 }], ['l100', { hour: 1, minute: 5 }],
+  ]);
+});
+
+test('night monitors: 12 and 60 events', () => {
+  const s = build();
+  expect(act(s, 'mknighta').events).toHaveLength(12);
+  expect(act(s, 'mknightb').events).toHaveLength(60);
+  expect(act(s, 'mknightb').events[0]!.eventName).toBe('n5');
+});
+
+test('baseline (no limit): no limit events, no blocking anywhere', () => {
+  const s = build(plan({ limitMinutes: null }));
+  expect(act(s, 'mkday').events.some((e) => e.eventName.startsWith('l'))).toBe(false);
+  expect(s.actions.flatMap((a) => a.actions).some((x) => x.type === 'blockSelection')).toBe(false);
+});
+
+test('limit actions: notify at 50/80, notify + block with shield s3 at 100', () => {
+  const s = build();
+  expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l50')).toEqual([
+    { type: 'sendNotification', payload: { title: ar.appName, body: expect.stringMatching(/^[abc]$/) } },
+  ]);
+  const at100 = actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l100');
+  expect(at100.map((a) => a.type)).toEqual(['sendNotification', 'blockSelection']);
+  expect(at100[1]).toEqual({ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's3' });
+});
+
+test('midnight unblocks; evening notifies', () => {
+  const s = build();
+  expect(actionsFor(s, 'mkday', 'intervalDidStart')).toEqual([{ type: 'unblockSelection', familyActivitySelectionId: 'tracked' }]);
+  expect(actionsFor(s, 'mkeve', 'intervalDidStart')[0]).toMatchObject({ type: 'sendNotification' });
+});
+
+test('notifications off → no sendNotification, blocking stays', () => {
+  const s = build(plan({ notificationsOn: false }));
+  expect(JSON.stringify(s.actions)).not.toContain('sendNotification');
+  expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l100')).toEqual([
+    { type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's3' },
+  ]);
+});
+
+test('4 shields s3→s0; extra button re-blocks 5 min later with the next shield', () => {
+  const s = build();
+  expect(s.shields.map((x) => x.id)).toEqual(['s3', 's2', 's1', 's0']);
+  const s3 = s.shields[0]!;
+  expect(s3.config.secondaryButtonLabel).toBe(ar.shield.extra.replace('{left}', '3'));
+  expect(s3.config.iconAppGroupRelativePath).toBe('shield-tired.png');
+  expect(s3.actions.secondary).toEqual({
+    behavior: 'defer',
+    actions: [
+      { type: 'unblockSelection', familyActivitySelectionId: 'tracked' },
+      { type: 'startMonitoring', activityName: 'mkx2', deviceActivityEvents: [], intervalStartDelayMs: 300_000, intervalEndDelayMs: 1_200_000 },
+    ],
+  });
+  expect(actionsFor(s, 'mkx2', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's2' }]);
+  const s0 = s.shields[3]!;
+  expect(s0.config.secondaryButtonLabel).toBeUndefined();
+  expect(s0.actions.secondary).toBeUndefined();
+  expect(s0.config.subtitle).toBe(ar.shield.noExtra);
+  expect(s0.config.iconAppGroupRelativePath).toBe('shield-yogurt.png');
+});
+
+test('restartKey changes only with limit or selection', () => {
+  const a = build();
+  expect(build(plan({ messages: { at50: ['x'], at80: ['y'], at100: ['z'], evening: ['w'] } })).restartKey).toBe(a.restartKey);
+  expect(build(plan({ limitMinutes: 60 })).restartKey).not.toBe(a.restartKey);
+  expect(buildMonitoringSetup({ plan: plan(), selection: 'OTHER', today: '2026-10-28' }).restartKey).not.toBe(a.restartKey);
+});
+
+test('names never contain underscores (library parses keys on _)', () => {
+  const s = build();
+  const names = [...s.activities.map((a) => a.name), ...s.activities.flatMap((a) => a.events.map((e) => e.eventName)), ...s.shields.map((x) => x.id)];
+  expect(names.some((n) => n.includes('_'))).toBe(false);
+});

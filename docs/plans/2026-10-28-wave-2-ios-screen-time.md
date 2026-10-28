@@ -567,7 +567,7 @@ React hooks lint correction: select `Picker` at module scope; creating its compo
   - `buildMonitoringSetup(o: { plan: InterventionPlan; selection: string; today: DateKey }): MonitoringSetup` where `MonitoringSetup = { activities: ActivitySpec[]; actions: ActionSpec[]; shields: ShieldSpec[]; restartKey: string }`
   - `readDailyUsage(get: Getter, date: DateKey): DailyUsage`, `readShieldTaps(get: Getter, date: DateKey): ShieldTaps` with `type Getter = (key: string) => number | undefined`
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 `__tests__/platform/iosReadUsage.test.ts`:
 
@@ -706,14 +706,14 @@ test('names never contain underscores (library parses keys on _)', () => {
 
 Run `npx jest __tests__/platform/ios` — Expected: FAIL.
 
-- [ ] **Step 2: `src/platform/ios/readUsage.ts`**
+- [x] **Step 2: `src/platform/ios/readUsage.ts`**
 
 ```ts
 import type { DailyUsage, DateKey, ShieldTaps } from '../../core/types';
 
 export type Getter = (key: string) => number | undefined;
 
-/** Reads the per-day counters written by targets/*/MkCounters.swift. */
+/** Reads the per-day counters written by the extension MkCounters.swift files. */
 export function readDailyUsage(get: Getter, date: DateKey): DailyUsage {
   const totalMinutes = get(`mk.min.${date}`) ?? 0;
   const night = (get(`mk.nighta.${date}`) ?? 0) + (get(`mk.nightb.${date}`) ?? 0);
@@ -725,7 +725,7 @@ export function readShieldTaps(get: Getter, date: DateKey): ShieldTaps {
 }
 ```
 
-- [ ] **Step 3: `src/platform/ios/setup.ts`**
+- [x] **Step 3: `src/platform/ios/setup.ts`**
 
 Types mirror the library's (`DeviceActivitySchedule`, `DeviceActivityEvent`, `Action`, `ShieldConfiguration`, `ShieldActions`) so this file stays importable in plain Jest. `IosUsageSource` passes them straight to the library; if `tsc` reports a mismatch there, align these types with `node_modules/react-native-device-activity/src/ReactNativeDeviceActivity.types.ts`.
 
@@ -823,7 +823,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80') },
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l100', actions: [...notify(plan.messages.at100, 'at100'), block(total)] },
     );
-    // Each «5 دقايق زادة» starts a delayed monitor whose start re-blocks with the next shield.
+    // Each extra-time tap starts a delayed monitor whose start re-blocks with the next shield.
     for (let left = total - 1; left >= 0; left--) {
       actions.push({ activityName: extraActivity(left), callbackName: 'intervalDidStart', actions: [block(left)] });
     }
@@ -866,11 +866,13 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
 }
 ```
 
+Implementation correction: the counter-reader comment uses plain words because the original wildcard path contained a closing comment delimiter. Arabic comments in setup are English so all Arabic source remains in ar-TN.ts.
+
 Note: if the spike showed a lower per-monitor event cap than 123, change `STEP`/`DAY_MAX` (e.g. 5-min steps to 240, then 15-min steps) and update the tests and spec §9 in the same commit.
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck && npm run lint` — Expected: PASS.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): pure monitoring setup and App Group counter reader"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): pure monitoring setup and App Group counter reader"`
 
 ---
 

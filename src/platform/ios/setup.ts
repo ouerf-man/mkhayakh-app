@@ -1,0 +1,134 @@
+import { ar } from '../../core/copy/ar-TN';
+import { fill, pickVariant } from '../../core/copy/copy';
+import type { DateKey, InterventionPlan } from '../../core/types';
+
+export const SELECTION_ID = 'tracked';
+export const ACT = { day: 'mkday', nightA: 'mknighta', nightB: 'mknightb', evening: 'mkeve' } as const;
+
+const STEP = 5;
+const DAY_MAX = 600;      // 10 h of tracked use per day
+const NIGHT_A_MAX = 60;   // 23:00–23:59
+const NIGHT_B_MAX = 300;  // 00:00–04:59
+const EXTRA_DELAY_MS = 5 * 60_000;
+const APPLE_MIN_INTERVAL_MS = 15 * 60_000;
+
+type DC = { hour: number; minute: number };
+type RGB = { red: number; green: number; blue: number; alpha?: number };
+
+export interface EventSpec { eventName: string; familyActivitySelection: string; threshold: DC; includesPastActivity?: boolean }
+export interface ActivitySpec { name: string; schedule: { intervalStart: DC; intervalEnd: DC; repeats: boolean }; events: EventSpec[] }
+export type ActionSpecItem =
+  | { type: 'sendNotification'; payload: { title: string; body: string } }
+  | { type: 'blockSelection'; familyActivitySelectionId: string; shieldId: string }
+  | { type: 'unblockSelection'; familyActivitySelectionId: string }
+  | { type: 'startMonitoring'; activityName: string; deviceActivityEvents: EventSpec[]; intervalStartDelayMs: number; intervalEndDelayMs: number };
+export interface ActionSpec { activityName: string; callbackName: 'intervalDidStart' | 'eventDidReachThreshold'; eventName?: string; actions: ActionSpecItem[] }
+export interface ShieldButton { behavior: 'close' | 'defer'; actions?: ActionSpecItem[] }
+export interface ShieldSpec {
+  id: string;
+  config: {
+    title: string; subtitle: string; iconAppGroupRelativePath: string;
+    backgroundColor: RGB; titleColor: RGB; subtitleColor: RGB;
+    primaryButtonLabel: string; primaryButtonLabelColor: RGB; primaryButtonBackgroundColor: RGB;
+    secondaryButtonLabel?: string; secondaryButtonLabelColor?: RGB;
+  };
+  actions: { primary: ShieldButton; secondary?: ShieldButton };
+}
+export interface MonitoringSetup { activities: ActivitySpec[]; actions: ActionSpec[]; shields: ShieldSpec[]; restartKey: string }
+
+// identity/colors.md
+const C = {
+  bg: { red: 251, green: 246, blue: 238 }, ink: { red: 36, green: 22, blue: 29 }, ink2: { red: 107, green: 90, blue: 98 },
+  blue: { red: 29, green: 92, blue: 158 }, white: { red: 255, green: 255, blue: 255 },
+};
+
+const dc = (m: number): DC => ({ hour: Math.floor(m / 60), minute: m % 60 });
+
+function steps(prefix: string, max: number, selection: string): EventSpec[] {
+  const out: EventSpec[] = [];
+  for (let m = STEP; m <= max; m += STEP) {
+    out.push({ eventName: `${prefix}${m}`, familyActivitySelection: selection, threshold: dc(m), includesPastActivity: true });
+  }
+  return out;
+}
+
+function hash(s: string): string {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return String(Math.abs(h));
+}
+
+const shieldId = (left: number) => `s${left}`;
+const extraActivity = (left: number) => `mkx${left}`;
+const iconFor = (left: number, total: number) =>
+  left === 0 ? 'shield-yogurt.png' : left === total ? 'shield-tired.png' : 'shield-rotting.png';
+
+export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: string; today: DateKey }): MonitoringSetup {
+  const { plan, selection, today } = o;
+  const limit = plan.limitMinutes;
+  const total = plan.extraTapsPerDay;
+  const notify = (list: string[], slot: string): ActionSpecItem[] =>
+    plan.notificationsOn && list.length
+      ? [{ type: 'sendNotification', payload: { title: ar.appName, body: pickVariant(list, `${today}:${slot}`) } }]
+      : [];
+  const block = (left: number): ActionSpecItem => ({ type: 'blockSelection', familyActivitySelectionId: SELECTION_ID, shieldId: shieldId(left) });
+
+  const dayEvents = steps('m', DAY_MAX, selection);
+  const actions: ActionSpec[] = [
+    { activityName: ACT.day, callbackName: 'intervalDidStart', actions: [{ type: 'unblockSelection', familyActivitySelectionId: SELECTION_ID }] },
+    { activityName: ACT.evening, callbackName: 'intervalDidStart', actions: notify(plan.messages.evening, 'evening') },
+  ];
+
+  if (limit !== null) {
+    const at = (pct: number) => Math.max(1, Math.ceil(limit * pct));
+    dayEvents.push(
+      { eventName: 'l50', familyActivitySelection: selection, threshold: dc(at(0.5)), includesPastActivity: true },
+      { eventName: 'l80', familyActivitySelection: selection, threshold: dc(at(0.8)), includesPastActivity: true },
+      { eventName: 'l100', familyActivitySelection: selection, threshold: dc(limit), includesPastActivity: true },
+    );
+    actions.push(
+      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l50', actions: notify(plan.messages.at50, 'at50') },
+      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80') },
+      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l100', actions: [...notify(plan.messages.at100, 'at100'), block(total)] },
+    );
+    // Each extra-time tap starts a delayed monitor whose start re-blocks with the next shield.
+    for (let left = total - 1; left >= 0; left--) {
+      actions.push({ activityName: extraActivity(left), callbackName: 'intervalDidStart', actions: [block(left)] });
+    }
+  }
+
+  const shields: ShieldSpec[] = [];
+  for (let left = total; left >= 0; left--) {
+    shields.push({
+      id: shieldId(left),
+      config: {
+        title: plan.shield.title,
+        subtitle: left === 0 ? plan.shield.noExtra : plan.shield.subtitle,
+        iconAppGroupRelativePath: iconFor(left, total),
+        backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
+        primaryButtonLabel: plan.shield.back, primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
+        ...(left > 0 ? { secondaryButtonLabel: fill(ar.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
+      },
+      actions: {
+        primary: { behavior: 'close' },
+        ...(left > 0
+          ? { secondary: { behavior: 'defer' as const, actions: [
+              { type: 'unblockSelection' as const, familyActivitySelectionId: SELECTION_ID },
+              { type: 'startMonitoring' as const, activityName: extraActivity(left - 1), deviceActivityEvents: [],
+                intervalStartDelayMs: EXTRA_DELAY_MS, intervalEndDelayMs: EXTRA_DELAY_MS + APPLE_MIN_INTERVAL_MS },
+            ] } }
+          : {}),
+      },
+    });
+  }
+
+  const daily = { intervalStart: dc(0), intervalEnd: { hour: 23, minute: 59 }, repeats: true };
+  const activities: ActivitySpec[] = [
+    { name: ACT.day, schedule: daily, events: dayEvents },
+    { name: ACT.nightA, schedule: { intervalStart: { hour: 23, minute: 0 }, intervalEnd: { hour: 23, minute: 59 }, repeats: true }, events: steps('n', NIGHT_A_MAX, selection) },
+    { name: ACT.nightB, schedule: { intervalStart: dc(0), intervalEnd: { hour: 4, minute: 59 }, repeats: true }, events: steps('n', NIGHT_B_MAX, selection) },
+    { name: ACT.evening, schedule: { intervalStart: { hour: 21, minute: 0 }, intervalEnd: { hour: 21, minute: 15 }, repeats: true }, events: [] },
+  ];
+
+  return { activities, actions, shields, restartKey: hash(JSON.stringify({ limit, selection })) };
+}
