@@ -124,6 +124,7 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     _ event: DeviceActivityEvent.Name, activity: DeviceActivityName
   ) {
     super.eventDidReachThreshold(event, activity: activity)
+    MkCounters.onThreshold(activity: activity.rawValue, event: event.rawValue)
     logger.log("eventDidReachThreshold: \(event.rawValue, privacy: .public)")
 
     self.executeActionsForEvent(

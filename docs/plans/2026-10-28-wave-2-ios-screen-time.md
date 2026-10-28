@@ -245,12 +245,12 @@ Decision: ☐ go with the plan as written ☐ changes needed (list)
   - `mk.back.<date>` — taps on «نرجع»
   - `mk.extra.<date>` — taps on «5 دقايق زادة»
 
-- [ ] **Step 1: `MkCounters.swift`** (put the same file in both target folders; `userDefaults` is the App Group store defined in the library's `Shared.swift`, which is copied into each target)
+- [x] **Step 1: `MkCounters.swift`** (put the same file in both target folders; `userDefaults` is the App Group store defined in the library's `Shared.swift`, which is copied into each target)
 
 ```swift
 import Foundation
 
-/// مخيّخ per-day counters in the shared App Group. Read by src/platform/ios/readUsage.ts.
+/// Mkhayakh per-day counters in the shared App Group. Read by src/platform/ios/readUsage.ts.
 enum MkCounters {
   private static let formatter: DateFormatter = {
     let f = DateFormatter()
@@ -296,13 +296,13 @@ enum MkCounters {
 }
 ```
 
-- [ ] **Step 2: Hook the monitor** — in `DeviceActivityMonitorExtension.swift`, inside `eventDidReachThreshold`, right after `super.eventDidReachThreshold(event, activity: activity)`:
+- [x] **Step 2: Hook the monitor** — in `DeviceActivityMonitorExtension.swift`, inside `eventDidReachThreshold`, right after `super.eventDidReachThreshold(event, activity: activity)`:
 
 ```swift
     MkCounters.onThreshold(activity: activity.rawValue, event: event.rawValue)
 ```
 
-- [ ] **Step 3: Hook the shield action** — in `ShieldActionExtension.swift`, at the top of each of the three `override func handle(action:for:completionHandler:)` methods (application, webDomain, category), before `handleAction(...)`:
+- [x] **Step 3: Hook the shield action** — in `ShieldActionExtension.swift`, at the top of each of the three `override func handle(action:for:completionHandler:)` methods (application, webDomain, category), before `handleAction(...)`:
 
 ```swift
     switch action {
@@ -312,11 +312,13 @@ enum MkCounters {
     }
 ```
 
+Local Foundation smoke check: `node scripts/test-ios-counters.mjs` (macOS with Xcode Swift). It exercises the actual shared counters for repeated thresholds, night windows and taps without Screen Time. Run it before the normal checks. It does not verify extension callbacks on device.
+
 - [ ] **Step 4: Verify on the phone**
 
 Rebuild (`npx expo run:ios --device`). In the spike screen, temporarily rename the monitor in button 3 to `mkday` with events `m5`, `m10`, … (5-minute steps) and use TikTok for 10 min; then press "dump App Group". Expected: `mk.min.<today>` = 10. Tap «نرجع» and «5 دقايق زادة» once each on a shield → `mk.back.<today>` = 1, `mk.extra.<today>` = 1. Record the results in `docs/qa/wave-2-spike.md` (new section "Counters").
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): per-day usage and shield-tap counters in extensions"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(ios): per-day usage and shield-tap counters in extensions"`
 
 ---
 

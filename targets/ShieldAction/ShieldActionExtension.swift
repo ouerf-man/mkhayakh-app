@@ -232,6 +232,12 @@ class ShieldActionExtension: ShieldActionDelegate {
   ) {
     logger.log("handle application")
 
+    switch action {
+    case .primaryButtonPressed: MkCounters.increment("mk.back")
+    case .secondaryButtonPressed: MkCounters.increment("mk.extra")
+    @unknown default: break
+    }
+
     handleAction(
       action: action,
       completionHandler: completionHandler,
@@ -247,6 +253,12 @@ class ShieldActionExtension: ShieldActionDelegate {
   ) {
     logger.log("handle domain")
 
+    switch action {
+    case .primaryButtonPressed: MkCounters.increment("mk.back")
+    case .secondaryButtonPressed: MkCounters.increment("mk.extra")
+    @unknown default: break
+    }
+
     handleAction(
       action: action,
       completionHandler: completionHandler,
@@ -261,6 +273,12 @@ class ShieldActionExtension: ShieldActionDelegate {
     completionHandler: @escaping (ShieldActionResponse) -> Void
   ) {
     logger.log("handle category")
+
+    switch action {
+    case .primaryButtonPressed: MkCounters.increment("mk.back")
+    case .secondaryButtonPressed: MkCounters.increment("mk.extra")
+    @unknown default: break
+    }
 
     handleAction(
       action: action,
