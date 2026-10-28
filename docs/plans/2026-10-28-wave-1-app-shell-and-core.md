@@ -672,7 +672,7 @@ export function buildMonthCells(month: string, history: HistoryMap, today: DateK
 - Consumes: `Settings`, `HistoryMap`, `addDays`, `daysBetween`
 - Produces: constants `LIMIT_FLOOR = 30`, `DEFAULT_LIMIT = 60`, `MIN_LIMIT = 5`, `MAX_LIMIT = 600`; `roundTo5(x: number): number`, `startLimit(baselineMinutes: number[]): number`, `taperStep(limit: number): number`, `isInBaseline(s: Settings, date: DateKey): boolean`, `baselineDay(s: Settings, date: DateKey): number` (1–7), `resolveLimit(s: Settings, history: HistoryMap, date: DateKey): Settings`, `overrideLimit(s: Settings, delta: number, date: DateKey): Settings`, `nextTaperPreview(limit: number | null): number | null`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import {
@@ -780,9 +780,9 @@ export function defaultSettings(): Settings {
 }
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/core/limit.test.ts` — Expected: FAIL, `limit` module not found.
+- [x] **Step 2: Run** `npx jest __tests__/core/limit.test.ts` — Expected: FAIL, `limit` module not found.
 
-- [ ] **Step 3: Implement `src/core/limit/limit.ts`** (spec §6)
+- [x] **Step 3: Implement `src/core/limit/limit.ts`** (spec §6)
 
 ```ts
 import { addDays, daysBetween } from '../dates';
@@ -846,9 +846,9 @@ export function nextTaperPreview(limit: number | null): number | null {
 }
 ```
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
+- [x] **Step 4: Run** `npm test && npm run typecheck` — Expected: PASS.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(core): baseline, weekly taper and limit override"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(core): baseline, weekly taper and limit override"`
 
 ---
 
