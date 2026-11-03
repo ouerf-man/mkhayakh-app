@@ -24,8 +24,8 @@ a{color:#1D5C9E}a:hover{color:#174A80}
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"></path><circle cx="12" cy="12" r="3"></circle></svg>
 </a>
 </header>
-<section style="position: relative; margin: 8px 20px 0 20px; height: 330px; border-radius: 28px; background: #F3EADB; overflow: hidden">
-<div style="position: absolute; top: 34px; left: 50%; margin-left: -120px; width: 240px; height: 270px; box-sizing: border-box; border: 12px solid #1D5C9E; border-bottom: 0; border-radius: 120px 120px 0 0; background: {{sky}}; overflow: hidden">
+<section style="position: relative; margin: 8px 20px 0 20px; height: 290px; border-radius: 28px; background: #F3EADB; overflow: hidden">
+<div style="position: absolute; top: 22px; left: 50%; margin-left: -120px; width: 240px; height: 250px; box-sizing: border-box; border: 12px solid #1D5C9E; border-bottom: 0; border-radius: 120px 120px 0 0; background: {{sky}}; overflow: hidden">
 <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 56px; background: {{sea}}"></div>
 <sc-if value="{{isNight}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 30px; right: 40px; width: 30px; height: 30px; border-radius: 15px; background: #F5EEE6"></div>
@@ -33,12 +33,12 @@ a{color:#1D5C9E}a:hover{color:#174A80}
 </div>
 <div style="position: absolute; bottom: 26px; left: 30px; right: 30px; height: 14px; border-radius: 7px; background: #174A80"></div>
 <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true" style="position: absolute; top: 14px; left: 10px"><path d="M8 62 C20 40 30 30 52 14" stroke="#7E9A5A" stroke-width="3" fill="none" stroke-linecap="round"></path><g fill="#FFFFFF" stroke="#E9DFD3" stroke-width="1"><circle cx="50" cy="14" r="7"></circle><circle cx="34" cy="28" r="6"></circle><circle cx="20" cy="44" r="6"></circle></g><g fill="#F2B33D"><circle cx="50" cy="14" r="2"></circle><circle cx="34" cy="28" r="2"></circle><circle cx="20" cy="44" r="2"></circle></g></svg>
-<button onClick="{{cycle}}" aria-label="بدّل مزاج مخيّخ" style="position: absolute; bottom: 30px; left: 50%; margin-left: -95px; width: 190px; height: 190px; padding: 0; border: 0; background: none; cursor: pointer">
-<dc-import name="Mascot" mood="{{mood}}" size="190" hint-size="190px,190px"></dc-import>
+<button onClick="{{cycle}}" aria-label="بدّل مزاج مخيّخ" style="position: absolute; bottom: 26px; left: 50%; margin-left: -85px; width: 170px; height: 170px; padding: 0; border: 0; background: none; cursor: pointer">
+<dc-import name="Mascot" mood="{{mood}}" size="170" hint-size="170px,170px"></dc-import>
 </button>
 <div style="position: absolute; top: 18px; right: 16px; max-width: 170px; background: #FFFFFF; border: 1px solid #E9DFD3; border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 15px; line-height: 22px; font-weight: 500">{{bubble}}</div>
 </section>
-<section style="display: flex; align-items: flex-end; justify-content: space-between; padding: 16px 24px 4px 24px">
+<section style="display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 24px 4px 24px">
 <div style="display: flex; align-items: baseline; gap: 6px">
 <span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 64px; line-height: 64px">{{hp}}</span>
 <span style="font-size: 17px; font-weight: 600; color: #6B5A62">HP</span>
@@ -46,7 +46,7 @@ a{color:#1D5C9E}a:hover{color:#174A80}
 <span style="padding: 6px 14px; border-radius: 999px; background: {{chipBg}}; font-weight: 600; font-size: 15px; line-height: 22px">{{label}}</span>
 </section>
 <p style="margin: 0; padding: 0 24px; font-size: 15px; line-height: 22px; font-weight: 500; color: {{trendColor}}">{{trend}}</p>
-<section style="margin: 14px 20px 0 20px; padding: 16px; background: #FFFFFF; border: 1px solid #E9DFD3; border-radius: 20px; display: flex; flex-direction: column; gap: 10px">
+<section style="margin: 10px 20px 0 20px; padding: 16px; background: #FFFFFF; border: 1px solid #E9DFD3; border-radius: 20px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
 <span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">اليوم</span>
 <span style="font-size: 15px; font-weight: 500; color: #6B5A62">{{usageText}}</span>
@@ -58,6 +58,25 @@ a{color:#1D5C9E}a:hover{color:#174A80}
 <span>تيك توك · {{tiktok}} د</span>
 <span>إنستغرام · {{insta}} د</span>
 </div>
+</section>
+<section style="margin: 10px 20px 0 20px; padding: 14px 16px; background: #FFFFFF; border: {{healBorder}}; border-radius: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">داوي مخّك</span>
+<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #6B5A62">{{healText}}</span>
+</div>
+<sc-if value="{{healDone}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 500; color: #1D5C9E">مخّك داوى اليوم، برافو</p>
+</sc-if>
+<sc-if value="{{healOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="GamePicker.dc.html" style="height: 44px; border-radius: 22px; background: #1D5C9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-size: 16px; font-weight: 600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8"></path><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8"></path><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5"></path><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0"></path><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5"></path><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10"></path></svg>
+تمرين مخّ</a>
+<a href="Break.dc.html" style="height: 44px; border-radius: 22px; background: #DCE8F6; color: #1D5C9E; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-size: 16px; font-weight: 600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c.5 -4.5 2.5 -8 7 -10"></path><path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z"></path></svg>
+استراحة</a>
+</div>
+</sc-if>
 </section>
 <nav style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E9DFD3; background: #FFFFFF; padding: 8px 0 24px 0">
 <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; text-decoration: none; color: #1D5C9E; font-size: 13px; font-weight: 600">
@@ -87,12 +106,19 @@ const mood = (this.state && this.state.mood) || this.props.mood || 'happy';
 const d = moods[mood] ?? moods.happy;
 const limit = 60;
 const over = d.used > limit;
+const healed = { happy: 0, ok: 5, tired: 5, rotting: 0, yogurt: 15 }[mood];
+const low = d.hp < 60;
+const done = healed >= 15;
 return {
 mood,
 hp: d.hp,
 label: d.label,
 chipBg: d.chipBg,
-bubble: d.bubble,
+bubble: low && !done ? 'عاوني نرجع لروحي… داويني' : d.bubble,
+healText: '+' + healed + ' / 15 HP اليوم',
+healBorder: low && !done ? '2px solid #1D5C9E' : '1px solid #E9DFD3',
+healDone: done,
+healOpen: !done,
 trend: (d.up ? '▲ ' : '▼ ') + d.trend,
 trendColor: d.up ? '#1D5C9E' : '#B8386E',
 sky: d.sky,

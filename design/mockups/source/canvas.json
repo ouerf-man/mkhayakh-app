@@ -16,14 +16,22 @@
     "Stats.dc.html": {"x": 0, "y": 3708, "w": 390, "h": 844, "title": "Stats — month"},
     "Shield.dc.html": {"x": 470, "y": 3708, "w": 390, "h": 844, "title": "Block screen (iOS shield) — tap the buttons", "is_interactive": true},
     "Notifications.dc.html": {"x": 940, "y": 3708, "w": 390, "h": 844, "title": "Notifications (lock screen)"},
-    "Settings.dc.html": {"x": 1410, "y": 3708, "w": 390, "h": 844, "title": "Settings"}
+    "Settings.dc.html": {"x": 1410, "y": 3708, "w": 390, "h": 844, "title": "Settings"},
+    "GamePicker.dc.html": {"x": 0, "y": 4972, "w": 390, "h": 844, "title": "Healing — game picker"},
+    "GameFocus.dc.html": {"x": 470, "y": 4972, "w": 390, "h": 844, "title": "Game ركّز — playable", "is_interactive": true},
+    "GameMath.dc.html": {"x": 940, "y": 4972, "w": 390, "h": 844, "title": "Game حساب سريع"},
+    "GameMemory.dc.html": {"x": 1410, "y": 4972, "w": 390, "h": 844, "title": "Game تفكّر"},
+    "GameOdd.dc.html": {"x": 1880, "y": 4972, "w": 390, "h": 844, "title": "Game الغريب"},
+    "GameResult.dc.html": {"x": 2350, "y": 4972, "w": 390, "h": 844, "title": "Game result"},
+    "Break.dc.html": {"x": 2820, "y": 4972, "w": 390, "h": 844, "title": "Break — 10 s countdown", "is_interactive": true}
   },
-  "order": ["Brand.dc.html", "Mascot.dc.html", "Onboard1.dc.html", "Onboard2.dc.html", "Onboard3.dc.html", "Main.dc.html", "HomeRot.dc.html", "HomeYogurt.dc.html", "Stats.dc.html", "Shield.dc.html", "Notifications.dc.html", "Settings.dc.html"],
+  "order": ["Brand.dc.html", "Mascot.dc.html", "Onboard1.dc.html", "Onboard2.dc.html", "Onboard3.dc.html", "Main.dc.html", "HomeRot.dc.html", "HomeYogurt.dc.html", "Stats.dc.html", "Shield.dc.html", "Notifications.dc.html", "Settings.dc.html", "GamePicker.dc.html", "GameFocus.dc.html", "GameMath.dc.html", "GameMemory.dc.html", "GameOdd.dc.html", "GameResult.dc.html", "Break.dc.html"],
   "notes": {
     "t_brand": {"x": 0, "y": -300, "text": "Brand identity", "kind": "title1", "maxW": 1560},
     "t_onb": {"x": 0, "y": 880, "text": "Onboarding", "kind": "title1", "maxW": 1330},
     "t_home": {"x": 0, "y": 2144, "text": "Home: three moods", "kind": "title1", "maxW": 1330},
-    "t_more": {"x": 0, "y": 3408, "text": "Stats, block screen, notifications, settings", "kind": "title1", "maxW": 1800}
+    "t_more": {"x": 0, "y": 3408, "text": "Stats, block screen, notifications, settings", "kind": "title1", "maxW": 1800},
+    "t_heal": {"x": 0, "y": 4672, "text": "Healing: brain games and breaks", "kind": "title1", "maxW": 3210}
   },
   "designSystems": []
 }

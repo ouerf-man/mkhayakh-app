@@ -16,6 +16,7 @@
 
 - [x] **Wave 1 — app shell + core on mock data:** simulator QA complete on 2026-10-28; see [checklist](qa/wave-1-simulator-checklist.md) and D-015. Mock usage is dev-only (D-016).
 - [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** simulator-safe implementation and 147 tests complete; see [handoff](qa/wave-2-simulator-checklist.md). Paid-team prerequisites, device spike and reliability pass remain pending (D-017, D-018).
+- [ ] **Healing release — brain games, breaks, facts on the block screen:** plan `plans/2026-11-03-healing.md` (D-020 – D-023); simulator only, can run while wave 2 waits.
 - [ ] **Wave 3 — copy review and App Store release.**
 
 ## Later (backlog — don't forget)
@@ -28,12 +29,13 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing.
 - [ ] **Darija voice clips** — recorded by a Tunisian voice actor; used as notification sounds (≤30 s on iOS) and on the shield.
 - [ ] **Brain gym** — 60-second memory/math challenge that earns HP back.
+- [ ] **Reading lessons + quiz by interest** — parked by the owner (2026-10-29): every lesson and quiz needs fact-checking and darija review, too costly for now. Would need an onboarding "what do you study/work on" step and bundled offline content (no network, D-001).
 - [ ] **Bedtime mode** — stricter rules between 23:00 and 05:00.
 - [ ] **Ramadan mode** — schedule and copy adapted to Ramadan.
 - [ ] **Mascot accessories** — unlocked by streaks.
 - [ ] **Streaks** — days in a row under the limit.
 - [ ] **Duo mode** — a friend is notified when you break your limit (needs some sync; check it doesn't break "no backend").
-- [ ] **Alternatives suggestions** — darija ideas instead of scrolling («عيّط لأمّك», walk, read).
+- [ ] **Alternatives suggestions** — darija ideas instead of scrolling («اخرج تمشّى»، «اقرا صفحتين»، «اشرب كاس ماء»، «كلّم واحد من العايلة تتفقّدو، ولّا صاحبك» — inclusive wording, never a specific person like «أمّك»).
 - [ ] **Permission-revoked detection** — sad مخيّخ notification if the user turns off Screen Time access.
 - [ ] **Multiple block groups / schedules** — different apps blocked at different times (Brainrot users complain they can't).
 - [ ] **Pro mascot art** — replace the code-drawn SVG with an illustrator's version.

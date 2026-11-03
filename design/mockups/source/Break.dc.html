@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مخيّخ — استراحة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5C9E}a:hover{color:#174A80}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; direction: rtl; background: #FBF6EE; color: #24161D; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 28px 24px 40px 24px; gap: 16px">
+<header style="align-self: stretch; display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" aria-label="سكّر" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E9DFD3; display: flex; align-items: center; justify-content: center; color: #6B5A62">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+</a>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 32px">استراحة</span>
+<span style="width: 44px"></span>
+</header>
+
+<sc-if value="{{working}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<dc-import name="Mascot" mood="ok" size="170" hint-size="170px,170px"></dc-import>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #6B5A62; text-align: center">سيب التليفون شويّة و عمل هاذي:</p>
+<div style="align-self: stretch; background: #FFFFFF; border: 1px solid #E9DFD3; border-radius: 24px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: #DCE8F6; color: #1D5C9E; display: flex; align-items: center; justify-content: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c.5 -4.5 2.5 -8 7 -10"></path><path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z"></path></svg>
+</span>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 34px; text-align: center">{{tip}}</span>
+<button onClick="{{swap}}" style="height: 44px; padding: 0 16px; border: 0; background: transparent; color: #1D5C9E; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">بدّل الاقتراح</button>
+</div>
+<div style="flex: 1"></div>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 44px; line-height: 48px; color: {{countColor}}">{{count}}</span>
+<button onClick="{{finish}}" disabled="{{locked}}" style="align-self: stretch; height: 56px; border-radius: 28px; border: 0; background: {{btnBg}}; color: {{btnFg}}; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">عملتها (+3 HP)</button>
+</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<dc-import name="Mascot" mood="happy" size="200" hint-size="200px,200px"></dc-import>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 30px; line-height: 38px">يعطيك الصحّة!</span>
+<span style="padding: 8px 20px; border-radius: 999px; background: #1D5C9E; color: #FFFFFF; font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 24px">+3 HP</span>
+<span style="font-size: 15px; color: #6B5A62">باقيلك استراحة وحدة تداوي اليوم</span>
+<a href="Main.dc.html" style="margin-top: 16px; align-self: stretch; height: 56px; border-radius: 28px; background: #1D5C9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; font-weight: 600">نرجع للدار</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seconds":{"editor":"int","min":3,"max":30,"default":10},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidMount() { this.restart(0); }
+componentWillUnmount() { clearInterval(this.timer); }
+restart(tip) {
+clearInterval(this.timer);
+this.setState({ tip, left: this.props.seconds ?? 10, done: false });
+this.timer = setInterval(() => {
+const left = (this.state.left ?? 0) - 1;
+this.setState({ left: Math.max(0, left) });
+if (left <= 0) clearInterval(this.timer);
+}, 1000);
+}
+renderVals() {
+const TIPS = ['اشرب كاس ماء', 'اخرج تمشّى 5 دقايق', 'اقرا صفحتين', 'كلّم واحد من العايلة تتفقّدو، ولّا صاحبك', 'تمطّط و حرّك رقبتك', 'شوف حاجة بعيدة 20 ثانية'];
+const s = this.state || {};
+const tip = s.tip ?? 0;
+const left = s.left ?? (this.props.seconds ?? 10);
+const locked = left > 0;
+return {
+tip: TIPS[tip % TIPS.length],
+count: locked ? String(left) : 'يلّا!',
+countColor: locked ? '#6B5A62' : '#1D5C9E',
+locked,
+btnBg: locked ? '#E9DFD3' : '#1D5C9E',
+btnFg: locked ? '#6B5A62' : '#FFFFFF',
+working: !s.done,
+done: Boolean(s.done),
+swap: () => this.restart(tip + 1),
+finish: () => { if (!locked) this.setState({ done: true }); },
+};
+}
+}
+</script>
+</body>
+</html>

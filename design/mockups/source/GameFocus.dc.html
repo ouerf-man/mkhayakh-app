@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مخيّخ — ركّز</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5C9E}a:hover{color:#174A80}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; direction: rtl; background: #FBF6EE; color: #24161D; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; display: flex; flex-direction: column; padding: 28px 20px 36px 20px; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between">
+<a href="GamePicker.dc.html" aria-label="اخرج من اللعبة" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E9DFD3; display: flex; align-items: center; justify-content: center; color: #6B5A62">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+</a>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 32px">ركّز</span>
+<span style="min-width: 64px; text-align: center; padding: 6px 12px; border-radius: 999px; background: #DCE8F6; color: #1D5C9E; font-weight: 600; font-size: 16px">{{score}} صحيحة</span>
+</header>
+<div style="height: 10px; border-radius: 5px; background: #E9DFD3; display: flex; overflow: hidden">
+<div style="width: {{timePct}}%; height: 10px; border-radius: 5px; background: {{timeColor}}"></div>
+</div>
+<p style="margin: 0; text-align: center; font-size: 15px; line-height: 22px; color: #6B5A62">دوس على <strong style="color: #24161D; font-weight: 600">لون الكتيبة</strong>، موش على الكلمة · باقي {{secs}} ثانية</p>
+
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="height: 220px; border-radius: 28px; background: #FFFFFF; border: {{cardBorder}}; display: flex; align-items: center; justify-content: center">
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 72px; line-height: 80px; color: {{inkHex}}">{{word}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" style="height: 64px; border-radius: 18px; border: 1px solid #E9DFD3; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; font-size: 18px; font-weight: 600; color: #24161D; cursor: pointer">
+<span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.hex}}"></span>
+{{c.name}}
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ended}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<dc-import name="Mascot" mood="happy" size="180" hint-size="180px,180px"></dc-import>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 30px; line-height: 38px">وفى الوقت!</span>
+<span style="font-size: 17px; color: #6B5A62">{{score}} صحيحة · {{wrong}} غالطة</span>
+<a href="GameResult.dc.html" style="margin-top: 12px; align-self: stretch; height: 56px; border-radius: 28px; background: #1D5C9E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; font-weight: 600">شوف النتيجة</a>
+<button onClick="{{restart}}" style="height: 48px; border: 0; background: transparent; color: #1D5C9E; font-family: inherit; font-size: 17px; font-weight: 500; cursor: pointer">نعاود</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seconds":{"editor":"int","min":10,"max":120,"default":60},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidMount() { this.start(); }
+componentWillUnmount() { clearInterval(this.timer); }
+start() {
+clearInterval(this.timer);
+const total = this.props.seconds ?? 60;
+this.setState({ left: total, total, score: 0, wrong: 0, seed: 7, flash: false });
+this.timer = setInterval(() => {
+const left = (this.state.left ?? 0) - 1;
+this.setState({ left: Math.max(0, left) });
+if (left <= 0) clearInterval(this.timer);
+}, 1000);
+}
+renderVals() {
+const COLORS = [
+{ name: 'أحمر', hex: '#C62828' },
+{ name: 'أزرق', hex: '#1D5C9E' },
+{ name: 'أسود', hex: '#24161D' },
+{ name: 'بنفسجي', hex: '#6A3FA0' },
+];
+const s = this.state || {};
+const total = s.total ?? (this.props.seconds ?? 60);
+const left = s.left ?? total;
+const seed = s.seed ?? 7;
+const wordIdx = seed % 4;
+const inkIdx = Math.floor(seed / 4) % 4 === wordIdx ? (wordIdx + 1 + (seed % 3)) % 4 : Math.floor(seed / 4) % 4;
+const next = (correct) => this.setState({
+seed: (seed * 1103515245 + 12345) % 2147483647,
+score: (s.score ?? 0) + (correct ? 1 : 0),
+wrong: (s.wrong ?? 0) + (correct ? 0 : 1),
+flash: !correct,
+});
+return {
+word: COLORS[wordIdx].name,
+inkHex: COLORS[inkIdx].hex,
+cardBorder: s.flash ? '2px solid #B8386E' : '1px solid #E9DFD3',
+choices: COLORS.map((c, i) => ({ ...c, pick: () => next(i === inkIdx) })),
+score: s.score ?? 0,
+wrong: s.wrong ?? 0,
+secs: left,
+timePct: Math.round((left / total) * 100),
+timeColor: left <= 10 ? '#B8386E' : '#1D5C9E',
+playing: left > 0,
+ended: left <= 0,
+restart: () => this.start(),
+};
+}
+}
+</script>
+</body>
+</html>

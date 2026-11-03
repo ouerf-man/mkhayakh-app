@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مخيّخ — الغريب</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5C9E}a:hover{color:#174A80}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; direction: rtl; background: #FBF6EE; color: #24161D; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; display: flex; flex-direction: column; padding: 28px 20px 36px 20px; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between">
+<a href="GamePicker.dc.html" aria-label="اخرج من اللعبة" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #E9DFD3; display: flex; align-items: center; justify-content: center; color: #6B5A62">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+</a>
+<span style="font-family: 'Baloo Bhaijaan 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 32px">الغريب</span>
+<span style="min-width: 64px; text-align: center; padding: 6px 12px; border-radius: 999px; background: #DCE8F6; color: #1D5C9E; font-weight: 600; font-size: 16px">5 لقيت</span>
+</header>
+<div style="height: 10px; border-radius: 5px; background: #E9DFD3; display: flex; overflow: hidden">
+<div style="width: 42%; height: 10px; border-radius: 5px; background: #1D5C9E"></div>
+</div>
+<p style="margin: 0; text-align: center; font-size: 15px; line-height: 22px; color: #6B5A62">فمّا وجه واحد موش كيف لخرين. لقاه بالزربة · باقي 25 ثانية</p>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<div style="width: 350px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{faces}}" as="f" hint-placeholder-count="16">
+<button aria-label="{{f.label}}" style="height: 80px; border-radius: 18px; border: 1px solid #E9DFD3; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{f.normal}}" hint-placeholder-val="{{ true }}">
+<svg width="62" height="62" viewBox="-64 -60 128 128" aria-hidden="true"><g stroke="#B34A72" stroke-width="5" fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle></g><g fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle><circle cx="0" cy="6" r="24"></circle></g><path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0 M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>
+</sc-if>
+<sc-if value="{{f.odd}}" hint-placeholder-val="{{ false }}">
+<svg width="62" height="62" viewBox="-64 -60 128 128" aria-hidden="true"><g stroke="#B34A72" stroke-width="5" fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle></g><g fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"></circle><circle cx="0" cy="-22" r="24"></circle><circle cx="28" cy="-10" r="22"></circle><circle cx="-20" cy="14" r="22"></circle><circle cx="20" cy="14" r="22"></circle><circle cx="0" cy="6" r="24"></circle></g><circle cx="-10" cy="3" r="5" fill="#24161D"></circle><circle cx="10" cy="3" r="5" fill="#24161D"></circle><path d="M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const faces = Array.from({ length: 16 }, (_, i) => ({
+normal: i !== 9,
+odd: i === 9,
+label: 'وجه ' + (i + 1),
+}));
+return { faces };
+}
+}
+</script>
+</body>
+</html>
