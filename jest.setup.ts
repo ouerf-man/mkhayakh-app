@@ -9,3 +9,5 @@ jest.mock('react-native-safe-area-context', () => jest.requireActual('react-nati
 
 jest.mock('react-native-device-activity', () => ({ DeviceActivitySelectionView: () => null, AuthorizationStatus: { notDetermined: 0, denied: 1, approved: 2 } }));
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadAsync: jest.fn(), localUri: '', uri: '' })) } }));
+
+jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(), notificationAsync: jest.fn(), ImpactFeedbackStyle: { Light: 'light' }, NotificationFeedbackType: { Error: 'error' } }));
