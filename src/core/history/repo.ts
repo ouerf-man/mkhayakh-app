@@ -1,5 +1,10 @@
-import type { DateKey, DayRecord, HistoryMap, Settings } from '../types';
+import { emptyHeal } from '../heal/heal';
+import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Settings } from '../types';
 import type { KeyValueStore } from './store';
+
+const HEAL_PREFIX = 'heal.';
+const BEST_PREFIX = 'best.';
+
 
 const DAY_PREFIX = 'day.';
 const SETTINGS_KEY = 'settings';
@@ -47,5 +52,26 @@ export class HistoryRepo {
 
   saveSettings(s: Settings): void {
     this.kv.set(SETTINGS_KEY, JSON.stringify(s));
+  }
+  getHeal(date: DateKey): HealLog {
+    const raw = this.kv.getString(HEAL_PREFIX + date);
+    return raw ? { ...emptyHeal(), ...(JSON.parse(raw) as Partial<HealLog>) } : emptyHeal();
+  }
+
+  putHeal(date: DateKey, log: HealLog): void {
+    this.kv.set(HEAL_PREFIX + date, JSON.stringify(log));
+  }
+
+  getBest(game: GameId): number | null {
+    const raw = this.kv.getString(BEST_PREFIX + game);
+    return raw === undefined ? null : Number(raw);
+  }
+
+  /** Saves the score if it beats the record; returns true for a new record. */
+  putBest(game: GameId, score: number): boolean {
+    const best = this.getBest(game);
+    if (best !== null && score <= best) return false;
+    this.kv.set(BEST_PREFIX + game, String(score));
+    return true;
   }
 }

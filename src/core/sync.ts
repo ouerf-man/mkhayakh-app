@@ -25,7 +25,8 @@ export async function syncHistory(o: {
     const usage = await source.getUsage(d);
     const taps = await source.getShieldTaps(d);
     const limitMinutes = isInBaseline(settings, d) ? null : settings.limitMinutes;
-    const record = { usage, taps, limitMinutes, hp: computeHp(usage, taps, limitMinutes) };
+    const heal = repo.getHeal(d);
+    const record = { usage, taps, heal, limitMinutes, hp: computeHp(usage, taps, limitMinutes, heal) };
     history[d] = record;
     repo.put(record);
   }

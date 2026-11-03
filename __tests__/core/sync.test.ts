@@ -49,3 +49,11 @@ test('not onboarded → nothing synced', async () => {
   const { history } = await syncHistory({ source: new MockUsageSource(), repo, settings: defaultSettings(), today: '2026-10-04' });
   expect(history).toEqual({});
 });
+
+test('healing logged for a day is merged into its record and HP', async () => {
+  const { source, repo, settings } = setup(60);
+  repo.putHeal('2026-10-03', { games: 2, breaks: 0 });
+  const { history } = await syncHistory({ source, repo, settings, today: '2026-10-03' });
+  expect(history['2026-10-03']).toMatchObject({ heal: { games: 2, breaks: 0 }, hp: 95 });
+  expect(history['2026-10-02']!.heal).toEqual({ games: 0, breaks: 0 });
+});
