@@ -159,3 +159,10 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 ## D-023 — Healing lives in a home card
 - Date: 2026-10-29 · Status: active
 - Decision: A «داوي مخّك» ("heal your brain") card on the home screen, under the usage bar. When HP is low, the mascot asks for help and the card is highlighted. No new tab.
+
+
+## D-024 — Healing release done (simulator)
+- Date: 2026-11-03 · Status: active
+- Decision: Healing release done — four brain games, timed break suggestions, home healing card and daily sourced facts on the first shield, following D-020–D-023. Checklist and unmodified simulator evidence: `docs/qa/healing-simulator-checklist.md`.
+- Validation: 34 suites / 210 tests, typecheck and lint pass; native simulator build succeeds. Verified thresholds, records, quit behavior, game/break/shared caps, next-day reset, RTL layouts and Reduce Motion on iPhone 16 Pro / iOS 18.4. Haptics API calls are tested; physical haptics cannot be felt in the simulator.
+- Scope: simulator only. Wave 2 paid-team provisioning, device spike and reliability checks remain pending. D-022 fact copy still awaits the owner’s darija review.
