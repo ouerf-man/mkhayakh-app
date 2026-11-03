@@ -81,8 +81,8 @@ All use a seedable random generator (`createRng(seed)`), so tests are determinis
 | Home card «داوي مخّك» | in `app/(tabs)/index.tsx`, under the usage bar | Title, «+N / 15 HP اليوم», buttons «تمرين مخّ» → `/heal`, «استراحة» → `/break`. Low HP: 2 px blue outline; the speech bubble shows an `ar.heal.ask` line instead of the mood line. Done: «مخّك داوى اليوم، برافو», no buttons. |
 | Game picker | `/heal` (modal) | 2×2 cards: icon, name, one-line rule, «رقمك القياسي: N» (or «مازلت ما لعبتش»); «اقتراح اليوم» on one game (rotates daily, seeded). Line «باقيلك N ألعاب تداوي اليوم» or, when used up, «اللعب للمتعة: ما عادش تربح HP اليوم». |
 | Game | `/game/[id]` | Shared frame: ✕ (confirm «تخرج؟ ما تاخذش HP») · game name · score pill; timer bar (fills from the start edge, turns `pinkDeep` in the last 10 s); one-line rule; game area. |
-| Result | inside `/game/[id]` | Mascot (happy if healed, ok otherwise), title, «جاوبت N صحيحة» (or rounds/found), pill «+5 HP» / «ما وصلتش للحدّ الأدنى (N)» / «وفيت التداوي اليوم»; best score and «داويت اليوم +N / 15 HP»; «نرجع للدار», «نعاود». |
-| Break | `/break` (modal) | Mascot, «سيب التليفون شويّة و عمل هاذي:», one suggestion card with «بدّل الاقتراح», 10 s countdown, «عملتها (+3 HP)» enabled at 0. After tapping: happy mascot, «+3 HP» (or «وفيت الاستراحات اليوم» when capped). |
+| Result | inside `/game/[id]` | Mascot (happy if healed, ok otherwise), title, «جاوبت N صحيحة» (or rounds/found), pill «+5 HP» / «ما وصلتش للحدّ الأدنى (N)» / «كمّلت التداوي اليوم»; best score and «داويت اليوم +N / 15 HP»; «نرجع للدار», «نعاود». |
+| Break | `/break` (modal) | Mascot, «سيب التليفون شويّة و عمل هاذي:», one suggestion card with «بدّل الاقتراح», 10 s countdown, «عملتها (+3 HP)» enabled at 0. After tapping: happy mascot, «+3 HP» (or «كمّلت الاستراحات اليوم» when capped). |
 
 Break suggestions (≥ 6, `ar.breakTips`): «اشرب كاس ماء»، «اخرج تمشّى 5 دقايق»، «اقرا صفحتين»، «كلّم واحد من العايلة تتفقّدو، ولّا صاحبك»، «تمطّط و حرّك رقبتك»، «شوف حاجة بعيدة 20 ثانية». Never name a specific person.
 

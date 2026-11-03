@@ -166,3 +166,12 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: Healing release done — four brain games, timed break suggestions, home healing card and daily sourced facts on the first shield, following D-020–D-023. Checklist and unmodified simulator evidence: `docs/qa/healing-simulator-checklist.md`.
 - Validation: 34 suites / 210 tests, typecheck and lint pass; native simulator build succeeds. Verified thresholds, records, quit behavior, game/break/shared caps, next-day reset, RTL layouts and Reduce Motion on iPhone 16 Pro / iOS 18.4. Haptics API calls are tested; physical haptics cannot be felt in the simulator.
 - Scope: simulator only. Wave 2 paid-team provisioning, device spike and reliability checks remain pending. D-022 fact copy still awaits the owner’s darija review.
+
+## D-025 — Darija copy review and word rules
+- Date: 2026-11-03 · Status: active
+- Decision: The owner reviewed 109 of the 264 app lines (all facts, block screen, notifications, bubbles, healing card, game picker) on the copy review page (https://claude.ai/artifact/39G49R54BpfGCQRPDKFpFv): 103 accepted, 6 changed. The other 155 lines are accepted as they are; they'll be revisited from real users' suggestions after launch. D-022's facts are now reviewed.
+- Word rules for all future darija copy:
+  - «انزل على» for tapping/pressing, never «دوس».
+  - «كمّلت» (finished), never «وفيت».
+  - «الأغلاط», not «الغلطات»; «تاعب» (tired), not «أتعب»; «تفتخر», not «تفخر»; «السوشيال ميديا», not «السوشيال» alone.
+- Accuracy note: the attention-span fact says «مدّة تركيزنا على شاشة وحدة» rather than «القصوى», because the study measures average time on one screen, not a maximum.

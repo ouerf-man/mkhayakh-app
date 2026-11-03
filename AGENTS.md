@@ -35,6 +35,7 @@ are the shared memory between them — keep them current.
 - When the owner makes a new decision, append it to `docs/decisions.md` in the same session.
 - New feature ideas go to the "Later" section of `docs/roadmap.md`, not straight into code.
 - Never hardcode user-facing strings; all darija copy lives in the i18n files.
+- Darija word choices follow `docs/decisions.md` D-025 (e.g. «انزل على» not «دوس», «كمّلت» not «وفيت»).
 - Platform code stays behind the shared `UsageSource` interface (see decisions D-004) so
   Android can be added without touching the core.
 - No backend, no accounts, no ads, no analytics that send usage data off the device.
