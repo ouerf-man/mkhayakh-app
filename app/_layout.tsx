@@ -22,5 +22,5 @@ export default function RootLayout() {
   const source = useMemo(() => createUsageSource(), []);
   const store = useMemo(() => createMmkvStore(), []);
   if (!loaded) return null;
-  return <AppProvider source={source} store={store}><Stack screenOptions={{ headerShown: false }}><Stack.Screen name="heal" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.7, 1], sheetGrabberVisible: true, sheetCornerRadius: 28 }} /><Stack.Screen name="game/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} /></Stack></AppProvider>;
+  return <AppProvider source={source} store={store}><Stack screenOptions={{ headerShown: false }}><Stack.Screen name="heal" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.7, 1], sheetGrabberVisible: true, sheetCornerRadius: 28 }} /><Stack.Screen name="break" options={{ presentation: 'modal' }} /><Stack.Screen name="game/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} /></Stack></AppProvider>;
 }
