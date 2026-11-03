@@ -96,3 +96,16 @@ test('evening notifications are static: no live-number placeholders', () => {
     for (const line of variants) expect(line).not.toMatch(/\{[^}]+\}/);
   }
 });
+
+describe('block-screen facts (D-022)', () => {
+  test('every fact is short enough for the shield', () => {
+    for (const f of ar.facts) expect(f.length).toBeLessThanOrEqual(100);
+  });
+  test('plan carries one fact per day', () => {
+    const settings = { ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes: 60, limitSetOn: '2026-10-08' };
+    const a = buildInterventionPlan({ settings, trend: { direction: 'flat', diff: 0 }, today: '2026-11-03' });
+    const b = buildInterventionPlan({ settings, trend: { direction: 'down', diff: -5 }, today: '2026-11-03' });
+    expect(ar.facts).toContain(a.shield.fact);
+    expect(b.shield.fact).toBe(a.shield.fact);
+  });
+});

@@ -18,6 +18,7 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
       evening: [...ar.messages.evening[eveningTone]], // static text: the iOS extension can't insert today's minutes (D-017)
     },
     shield: {
+      fact: pickVariant(ar.facts, `${today}:fact`),
       // one variant per day (seeded), so the shield doesn't change text between taps
       title: pickVariant(ar.shield.title[shieldTone], `${today}:shield:title`),
       subtitle: pickVariant(ar.shield.subtitle[shieldTone], `${today}:shield:subtitle`),

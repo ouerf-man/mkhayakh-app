@@ -103,7 +103,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
       id: shieldId(left),
       config: {
         title: plan.shield.title,
-        subtitle: left === 0 ? plan.shield.noExtra : plan.shield.subtitle,
+        subtitle: left === 0 ? plan.shield.noExtra : left === total ? plan.shield.fact : plan.shield.subtitle,
         iconAppGroupRelativePath: iconFor(left, total),
         backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
         primaryButtonLabel: plan.shield.back, primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,

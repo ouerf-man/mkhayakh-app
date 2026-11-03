@@ -27,7 +27,7 @@ const m = RNDA as unknown as Record<string, jest.Mock> & { __store: Record<strin
 const plan = (limitMinutes: number | null = 60): InterventionPlan => ({
   limitMinutes, extraTapsPerDay: 3,
   messages: { at50: ['a'], at80: ['b'], at100: ['c'], evening: ['d'] },
-  shield: { title: 'T', subtitle: 'S', back: ar.shield.back, extra: 'x', noExtra: ar.shield.noExtra },
+  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, extra: 'x', noExtra: ar.shield.noExtra },
   quietHours: { start: '23:00', end: '07:00' }, notificationsOn: true,
 });
 const src = () => new IosUsageSource({ now: () => new Date(2026, 9, 28, 10), sleep: async () => {} });

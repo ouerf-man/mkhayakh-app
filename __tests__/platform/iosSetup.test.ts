@@ -6,7 +6,7 @@ const plan = (over: Partial<InterventionPlan> = {}): InterventionPlan => ({
   limitMinutes: 65,
   extraTapsPerDay: 3,
   messages: { at50: ['a', 'b', 'c'], at80: ['d', 'e', 'f'], at100: ['g', 'h', 'i'], evening: ['j', 'k', 'l'] },
-  shield: { title: 'T', subtitle: 'S', back: ar.shield.back, extra: 'unused', noExtra: ar.shield.noExtra },
+  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, extra: 'unused', noExtra: ar.shield.noExtra },
   quietHours: { start: '23:00', end: '07:00' },
   notificationsOn: true,
   ...over,
@@ -104,4 +104,11 @@ test('names never contain underscores (library parses keys on _)', () => {
   const s = build();
   const names = [...s.activities.map((a) => a.name), ...s.activities.flatMap((a) => a.events.map((e) => e.eventName)), ...s.shields.map((x) => x.id)];
   expect(names.some((n) => n.includes('_'))).toBe(false);
+});
+
+test('first block of the day shows the fact; later shields keep the tone subtitle', () => {
+  const s = build();
+  expect(s.shields[0]!.config.subtitle).toBe('F');
+  expect(s.shields[1]!.config.subtitle).toBe('S');
+  expect(s.shields[3]!.config.subtitle).toBe(ar.shield.noExtra);
 });
