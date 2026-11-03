@@ -56,3 +56,29 @@ test('an onboarded dev session resumes after the mock authorization restarts', a
   expect(api.accessLost).toBe(false);
   expect(api.todayRecord?.hp).toBe(90);
 });
+
+test('heal grants capped points, persists, and raises HP', async () => {
+  const source = new MockUsageSource();
+  source.setUsage({ date: '2026-10-28', totalMinutes: 80, nightMinutes: 0 }); // 80 HP
+  await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  await act(() => api.finishOnboarding());
+  let gained = 0;
+  await act(async () => { gained = await api.heal('game'); });
+  expect(gained).toBe(5);
+  expect(api.healToday).toEqual({ games: 1, breaks: 0 });
+  expect(api.todayRecord?.hp).toBe(85);
+  for (let i = 0; i < 3; i++) await act(async () => { await api.heal('game'); });
+  expect(api.healToday.games).toBe(3);
+});
+
+test('saveBest reports new records and exposes best scores', async () => {
+  await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  let isNew = false;
+  await act(() => { isNew = api.saveBest('math', 9); });
+  expect(isNew).toBe(true);
+  await waitFor(() => expect(api.best.math).toBe(9));
+  await act(() => { isNew = api.saveBest('math', 4); });
+  expect(isNew).toBe(false);
+});
