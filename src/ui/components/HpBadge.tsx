@@ -5,7 +5,7 @@ import { colors, moodColors, radius, type } from '../theme';
 
 export function HpBadge({ hp, mood }: { hp: number; mood: Mood }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 16 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
         <Text style={type.hp} testID="hp-value">{hp}</Text>
         <Text style={[type.bodyStrong, { color: colors.ink2 }]}>{ar.hp}</Text>

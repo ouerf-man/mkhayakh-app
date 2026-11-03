@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
+import { isLowHp } from '@/src/core/heal/heal';
+import { HealCard } from '@/src/ui/heal/HealCard';
 import { fromDateKey } from '@/src/core/dates';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
@@ -27,8 +29,11 @@ export default function Home() {
   const t = homeText({ record: app.todayRecord, settings: app.settings, trend: app.trend, today: app.today });
   // Same tone rule as notifications: never roast someone improving (D-007, spec §7)
   const bubbles = pickBubbles({ mood: app.mood, trend: app.trend.direction, roastOn: app.settings.roastOn });
-  const start = bubbles.indexOf(pickVariant(bubbles, app.today));
-  const bubble = bubbles[(start + taps) % bubbles.length]!;
+  const hp = app.todayRecord?.hp ?? 100;
+  const low = isLowHp(hp, app.healToday);
+  const lines = low ? ar.heal.ask : bubbles;
+  const start = lines.indexOf(pickVariant(lines, app.today));
+  const bubble = lines[(start + taps) % lines.length]!;
   const byApp = app.todayRecord?.usage.minutesByApp;
   const breakdown = byApp
     ? [fill(ar.home.appUsage, { n: byApp.tiktok ?? 0, app: ar.home.appTiktok }), fill(ar.home.appUsage, { n: byApp.instagram ?? 0, app: ar.home.appInstagram })]
@@ -52,11 +57,12 @@ export default function Home() {
         </View>
       )}
       <Scene mood={app.mood} hour={hour} bubble={<SpeechBubble text={bubble} />}>
-        <Mascot mood={app.mood} size={190} accessibilityLabel={ar.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
+        <Mascot mood={app.mood} size={170} accessibilityLabel={ar.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
       </Scene>
-      <HpBadge hp={app.todayRecord?.hp ?? 100} mood={app.mood} />
+      <HpBadge hp={hp} mood={app.mood} />
       <Text style={[type.caption, { fontSize: 15, paddingHorizontal: 24, color: t.trendUp === false ? colors.pinkDeep : colors.blue }]}>{t.trendLine}</Text>
       <UsageBar title={ar.home.today} line={t.usageLine} pct={t.pct} over={t.over} breakdown={breakdown} />
+      <HealCard log={app.healToday} low={low} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />
     </Screen>
   );
 }

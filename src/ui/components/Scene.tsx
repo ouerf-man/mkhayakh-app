@@ -16,8 +16,8 @@ const NIGHT = { sky: colors.nightSky, sea: colors.nightSea, night: true };
 export function Scene({ mood, hour, bubble, children }: { mood: Mood; hour: number; bubble?: ReactNode; children: ReactNode }) {
   const s = hour >= 23 || hour < 5 ? NIGHT : SKY[mood];
   return (
-    <View style={{ height: 330, marginHorizontal: 20, borderRadius: 28, backgroundColor: colors.wall, overflow: 'hidden', alignItems: 'center' }}>
-      <View style={{ position: 'absolute', top: 34, width: 240, height: 270, borderWidth: 12, borderBottomWidth: 0, borderColor: colors.blue, borderTopStartRadius: 120, borderTopEndRadius: 120, backgroundColor: s.sky, overflow: 'hidden' }}>
+    <View style={{ height: 290, marginHorizontal: 20, borderRadius: 28, backgroundColor: colors.wall, overflow: 'hidden', alignItems: 'center' }}>
+      <View style={{ position: 'absolute', top: 22, width: 240, height: 250, borderWidth: 12, borderBottomWidth: 0, borderColor: colors.blue, borderTopStartRadius: 120, borderTopEndRadius: 120, backgroundColor: s.sky, overflow: 'hidden' }}>
         <View style={{ position: 'absolute', bottom: 0, start: 0, end: 0, height: 56, backgroundColor: s.sea }} />
         {s.night && <View style={{ position: 'absolute', top: 30, end: 40, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.moon }} />}
       </View>
@@ -29,7 +29,7 @@ export function Scene({ mood, hour, bubble, children }: { mood: Mood; hour: numb
         </G>
         <G fill={colors.sun}><Circle cx={50} cy={14} r={2} /><Circle cx={34} cy={28} r={2} /><Circle cx={20} cy={44} r={2} /></G>
       </Svg>
-      <View style={{ position: 'absolute', bottom: 30 }}>{children}</View>
+      <View style={{ position: 'absolute', bottom: 26 }}>{children}</View>
       {bubble}
     </View>
   );
