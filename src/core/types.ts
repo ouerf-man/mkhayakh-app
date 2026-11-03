@@ -19,6 +19,7 @@ export interface ShieldTaps {
 export interface DayRecord {
   usage: DailyUsage;
   taps: ShieldTaps;
+  heal?: HealLog;
   limitMinutes: number | null;
   hp: number;
 }
@@ -64,4 +65,12 @@ export interface UsageSource {
   getUsage(date: DateKey): Promise<DailyUsage>;
   getShieldTaps(date: DateKey): Promise<ShieldTaps>;
   applyPlan(plan: InterventionPlan): Promise<void>;
+}
+
+export type GameId = 'focus' | 'math' | 'memory' | 'odd';
+
+/** Healing earned today (D-020, D-021). Stored per day in HistoryRepo under `heal.<date>`. */
+export interface HealLog {
+  games: number;
+  breaks: number;
 }

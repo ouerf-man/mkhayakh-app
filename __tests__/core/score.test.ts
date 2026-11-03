@@ -48,3 +48,9 @@ describe('moodFor', () => {
     expect(moodFor(hp)).toBe(mood);
   });
 });
+
+test('healing adds up to +15 and still clamps', () => {
+  expect(computeHp(usage({ totalMinutes: 60 }), noTaps, null, { games: 1, breaks: 0 })).toBe(90);
+  expect(computeHp(usage({ totalMinutes: 400 }), noTaps, null, { games: 3, breaks: 2 })).toBe(15);
+  expect(computeHp(usage({ totalMinutes: 0 }), noTaps, null, { games: 3, breaks: 0 })).toBe(100);
+});

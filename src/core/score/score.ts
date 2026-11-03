@@ -1,6 +1,7 @@
-import type { DailyUsage, Mood, ShieldTaps } from '../types';
+import { healPoints } from '../heal/heal';
+import type { DailyUsage, HealLog, Mood, ShieldTaps } from '../types';
 
-export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: number | null): number {
+export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: number | null, heal?: HealLog): number {
   let hp = 100;
   hp -= 0.25 * usage.totalMinutes;
   hp -= 0.25 * usage.nightMinutes;
@@ -9,6 +10,7 @@ export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: num
   if (limitMinutes !== null && usage.totalMinutes <= limitMinutes) hp += 10;
   hp += 2 * taps.back;
   hp -= 5 * taps.extra;
+  hp += healPoints(heal);
   return Math.min(100, Math.max(0, Math.round(hp)));
 }
 
