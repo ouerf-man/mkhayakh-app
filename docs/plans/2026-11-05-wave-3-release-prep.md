@@ -493,7 +493,7 @@ Test correction: give the async choice spy a `[string]` argument tuple so TypeSc
 ### Task 5: Settings «مخيّخ و انت» group
 
 **Files:**
-- Create: `src/core/links.ts`
+- Create: `src/core/links.ts`, `src/platform/openExternalLink.ts` (D-031 link recovery); add link error copy keys in all three languages.
 - Modify: `app/(tabs)/settings.tsx`
 - Test: add to `__tests__/screens/settings.test.tsx`
 
@@ -501,7 +501,7 @@ Test correction: give the async choice spy a `[string]` argument tuple so TypeSc
 - Produces: `LINKS = { feedback, instagram, site }` (strings).
 - Consumes: `chooseLanguage` (Task 3), `copy`, `getLanguage`, `LANGS`.
 
-- [ ] **Step 1: Links** — `src/core/links.ts`:
+- [x] **Step 1: Links** — `src/core/links.ts`:
 
 ```ts
 // Owner's Instagram (D-026) and public pages (D-028). No donation or payment links in the app.
@@ -512,20 +512,20 @@ export const LINKS = {
 } as const;
 ```
 
-- [ ] **Step 2: Write the failing tests** — add to `__tests__/screens/settings.test.tsx`. Replace the existing `jest.mock('expo-router', …)` line with one shared `mockPush`, and add:
+- [x] **Step 2: Write the failing tests** — add to `__tests__/screens/settings.test.tsx`. Replace the existing `jest.mock('expo-router', …)` line with one shared `mockPush`, and add:
 
 ```tsx
-import { Alert, Linking } from 'react-native';
+import { ActionSheetIOS, Alert, Linking } from 'react-native';
 import { LINKS } from '@/src/core/links';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
-const mockChoose = jest.fn(async () => {});
+const mockChoose = jest.fn<Promise<void>, [string]>(async () => {});
 jest.mock('@/src/platform/language', () => ({ chooseLanguage: (l: string) => mockChoose(l) }));
 jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.0.0' } } }));
 
 test('feedback and follow open Instagram', async () => {
-  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   await setup(60);
   await fireEvent.press(screen.getByText(ar.settings.feedback));
   expect(open).toHaveBeenCalledWith(LINKS.feedback);
@@ -539,53 +539,87 @@ test('sources row opens the sources screen', async () => {
   expect(mockPush).toHaveBeenCalledWith('/sources');
 });
 
-test('language row offers the other languages and saves the choice', async () => {
+test('language choice needs separate restart confirmation', async () => {
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const sheet = jest.spyOn(ActionSheetIOS, 'showActionSheetWithOptions').mockImplementation(() => {});
   await setup(60);
   await fireEvent.press(screen.getByText(ar.settings.language));
+  expect(sheet.mock.calls[0]![0].options).toEqual([ar.languageNames.ar, ar.languageNames.fr, ar.languageNames.en, ar.settings.languageConfirmNo]);
+  await act(() => { sheet.mock.calls[0]![1](2); });
+  expect(mockChoose).not.toHaveBeenCalled();
   const buttons = alert.mock.calls[0]![2]!;
-  expect(buttons.map((b) => b.text)).toEqual(['Français', 'English', ar.settings.languageConfirmNo]);
-  await act(async () => { buttons[1]!.onPress!(); });
+  expect(buttons.map((b) => b.text)).toEqual([ar.settings.languageConfirmNo, ar.settings.languageConfirmYes]);
+  await act(() => { buttons[1]!.onPress!(); });
   expect(mockChoose).toHaveBeenCalledWith('en');
+});
+
+test('cancelling language selection leaves the current choice alone', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const sheet = jest.spyOn(ActionSheetIOS, 'showActionSheetWithOptions').mockImplementation(() => {});
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.language));
+  await act(() => { sheet.mock.calls[0]![1](3); });
+  expect(alert).not.toHaveBeenCalled();
+  expect(mockChoose).not.toHaveBeenCalled();
 });
 
 test('shows the app version', async () => {
   await setup(60);
   expect(screen.getByText(fill(ar.settings.version, { v: '1.0.0' }))).toBeTruthy();
 });
+
+beforeEach(() => jest.clearAllMocks());
+
+
+test('a blocked external link shows a recoverable message', async () => {
+  jest.spyOn(Linking, 'openURL').mockRejectedValueOnce(new Error('unavailable'));
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.feedback));
+  await waitFor(() => expect(alert).toHaveBeenCalledWith(ar.settings.linkErrorTitle, ar.settings.linkErrorBody));
+});
 ```
 
 Settings now imports `src/platform/language` (MMKV + `expo`): add the same `jest.mock('@/src/platform/language', () => ({ chooseLanguage: jest.fn() }))` to `__tests__/screens/languageRender.test.tsx`, and to any other test that renders settings.
 
-- [ ] **Step 3: Run** `npx jest __tests__/screens/settings.test.tsx` — expected FAIL.
+- [x] **Step 3: Run** `npx jest __tests__/screens/settings.test.tsx` — expected FAIL.
 
-- [ ] **Step 4: Implement** — in `app/(tabs)/settings.tsx` (already on `copy` after Task 2), add imports (`Alert`, `Linking` from `react-native`; `Constants` from `expo-constants`; `LINKS`; `chooseLanguage`; `getLanguage`, `LANGS`), a pressable row, and the group **between** the notifications card and the privacy box:
+- [x] **Step 4: Implement** — in `app/(tabs)/settings.tsx` (already on `copy` after Task 2), add imports (`ActionSheetIOS`, `Alert` from `react-native`; `openExternalLink`; `Constants` from `expo-constants`; `LINKS`; `chooseLanguage`; `getLanguage`, `LANGS`), a pressable row, and the group **between** the notifications card and the privacy box:
 
 ```tsx
 function LinkRow({ title, sub, value, onPress, last }: { title: string; sub?: string; value?: string; onPress: () => void; last?: boolean }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityHint={sub} onPress={onPress}>
       <Row title={title} sub={sub} last={last}>
-        <Text style={[type.bodyStrong, { color: colors.blue }]}>{value ?? '›'}</Text>
+        <Text style={[type.bodyStrong, { color: colors.blue }]}>{value ?? (isRtl(getLanguage()) ? '‹' : '›')}</Text>
       </Row>
     </Pressable>
   );
 }
 
 function pickLanguage() {
-  const others = LANGS.filter((l) => l !== getLanguage());
-  Alert.alert(copy.settings.language, copy.settings.languageConfirm, [
-    ...others.map((l) => ({ text: copy.languageNames[l], onPress: () => void chooseLanguage(l) })),
-    { text: copy.settings.languageConfirmNo, style: 'cancel' as const },
-  ]);
+  ActionSheetIOS.showActionSheetWithOptions({
+    title: copy.settings.language,
+    options: [...LANGS.map((lang) => copy.languageNames[lang]), copy.settings.languageConfirmNo],
+    cancelButtonIndex: LANGS.length,
+    userInterfaceStyle: 'light',
+  }, (index) => {
+    const language = LANGS[index];
+    if (!language || language === getLanguage()) return;
+    Alert.alert(copy.settings.language, copy.settings.languageConfirm, [
+      { text: copy.settings.languageConfirmNo, style: 'cancel' },
+      { text: copy.settings.languageConfirmYes, onPress: () => void chooseLanguage(language) },
+    ]);
+  });
 }
+
 ```
 
 ```tsx
 <Text style={[type.title, { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 6 }]}>{copy.settings.about}</Text>
 <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
-  <LinkRow title={copy.settings.feedback} sub={copy.settings.feedbackSub} onPress={() => void Linking.openURL(LINKS.feedback)} />
-  <LinkRow title={copy.settings.follow} sub={copy.settings.followSub} onPress={() => void Linking.openURL(LINKS.instagram)} />
+  <LinkRow title={copy.settings.feedback} sub={copy.settings.feedbackSub} onPress={() => void openExternalLink(LINKS.feedback)} />
+  <LinkRow title={copy.settings.follow} sub={copy.settings.followSub} onPress={() => void openExternalLink(LINKS.instagram)} />
   <LinkRow title={copy.settings.sources} onPress={() => router.push('/sources')} />
   <LinkRow title={copy.settings.language} value={copy.languageNames[getLanguage()]} onPress={pickLanguage} last />
 </Card>
@@ -601,9 +635,13 @@ and after the disclaimer:
 
 The `›` glyph: in RTL it should point the other way. Use `isRtl(getLanguage()) ? '‹' : '›'` (both are punctuation, not Arabic letters, so the lint rule allows them).
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+Owner-approved correction (D-030): offer all three languages in a native action sheet, then show a separate restart confirmation; cancelling either step never saves. Adapt the plan tests to that flow. Installed RN Linking.openURL returns Promise<void>, so test spies resolve undefined. D-031: rejected link opens show localized recovery copy through openExternalLink instead of an unhandled rejection; HTTPS URLs naturally allow a browser fallback when Instagram is absent.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(settings): feedback, Instagram, sources, language and version"`
+Simulator verified: onboarding picker preselects French; choosing French continues through welcome, permissions, mock picker and baseline. Settings action sheet offers all three languages; cancelling restart preserves French. Confirmed French → English (LTR) → darija (RTL) with saved onboarding intact, no reload loop and no cold-reopen fallback needed. Evidence is staged in `.expo/qa/wave3/` for the final QA checklist.
+
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(settings): feedback, Instagram, sources, language and version"`
 
 ---
 

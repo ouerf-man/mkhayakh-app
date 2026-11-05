@@ -179,6 +179,8 @@ export const ar = {
     disclaimer: 'الـ HP تقدير للضحك و التحفيز، موش قيس طبّي.',
     about: 'مخيّخ و انت',
     feedback: 'قلّنا رأيك',
+    linkErrorTitle: 'الرابط ما تحلّش',
+    linkErrorBody: 'عاود جرّب، و تأكّد اللي المتصفّح يخدم.',
     feedbackSub: 'ابعثلنا ميساج في Instagram',
     follow: 'تابع مخيّخ',
     followSub: 'على Instagram',

@@ -1,7 +1,11 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, Switch, Text, View } from 'react-native';
-import { copy } from '@/src/core/copy';
+import { ActionSheetIOS, Alert, Pressable, Switch, Text, View } from 'react-native';
+import Constants from 'expo-constants';
+import { LINKS } from '@/src/core/links';
+import { openExternalLink } from '@/src/platform/openExternalLink';
+import { chooseLanguage } from '@/src/platform/language';
+import { copy, getLanguage, isRtl, LANGS } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import { isInBaseline, nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
@@ -28,6 +32,32 @@ function Stepper({ label, glyph, onPress }: { label: string; glyph: string; onPr
       <Text style={[type.title, { color: colors.blue }]}>{glyph}</Text>
     </Pressable>
   );
+}
+
+function LinkRow({ title, sub, value, onPress, last }: { title: string; sub?: string; value?: string; onPress: () => void; last?: boolean }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityHint={sub} onPress={onPress}>
+      <Row title={title} sub={sub} last={last}>
+        <Text style={[type.bodyStrong, { color: colors.blue }]}>{value ?? (isRtl(getLanguage()) ? '‹' : '›')}</Text>
+      </Row>
+    </Pressable>
+  );
+}
+
+function pickLanguage() {
+  ActionSheetIOS.showActionSheetWithOptions({
+    title: copy.settings.language,
+    options: [...LANGS.map((lang) => copy.languageNames[lang]), copy.settings.languageConfirmNo],
+    cancelButtonIndex: LANGS.length,
+    userInterfaceStyle: 'light',
+  }, (index) => {
+    const language = LANGS[index];
+    if (!language || language === getLanguage()) return;
+    Alert.alert(copy.settings.language, copy.settings.languageConfirm, [
+      { text: copy.settings.languageConfirmNo, style: 'cancel' },
+      { text: copy.settings.languageConfirmYes, onPress: () => void chooseLanguage(language) },
+    ]);
+  });
 }
 
 export default function SettingsScreen() {
@@ -71,10 +101,20 @@ export default function SettingsScreen() {
             onValueChange={(v) => app.updateSettings({ roastOn: v })} />
         </Row>
       </Card>
+      <Text style={[type.title, { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 6 }]}>{copy.settings.about}</Text>
+      <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
+        <LinkRow title={copy.settings.feedback} sub={copy.settings.feedbackSub} onPress={() => void openExternalLink(LINKS.feedback)} />
+        <LinkRow title={copy.settings.follow} sub={copy.settings.followSub} onPress={() => void openExternalLink(LINKS.instagram)} />
+        <LinkRow title={copy.settings.sources} onPress={() => router.push('/sources')} />
+        <LinkRow title={copy.settings.language} value={copy.languageNames[getLanguage()]} onPress={pickLanguage} last />
+      </Card>
       <View style={{ marginHorizontal: 20, marginTop: 14, padding: 14, borderRadius: 16, backgroundColor: colors.blueSoft }}>
         <Text style={[type.caption, { color: colors.blue }]}>{copy.settings.privacy}</Text>
       </View>
       <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 24, paddingTop: 14 }]}>{copy.settings.disclaimer}</Text>
+      <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 24, paddingTop: 6, paddingBottom: 24 }]}>
+        {fill(copy.settings.version, { v: Constants.expoConfig?.version ?? '' })}
+      </Text>
     </Screen>
   );
 }

@@ -174,6 +174,8 @@ export const en = {
     disclaimer: 'HP is an estimate for fun and motivation, not a medical measure.',
     about: 'Mkhayakh and you',
     feedback: 'Tell us what you think',
+    linkErrorTitle: 'Couldn’t open the link',
+    linkErrorBody: 'Check that a browser is available, then try again.',
     feedbackSub: 'Send us a message on Instagram',
     follow: 'Follow Mkhayakh',
     followSub: 'On Instagram',

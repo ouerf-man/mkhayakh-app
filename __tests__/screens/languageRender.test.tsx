@@ -6,6 +6,8 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
 import Settings from '@/app/(tabs)/settings';
 
+jest.mock('@/src/platform/language', () => ({ chooseLanguage: jest.fn() }));
+
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 afterEach(() => setLanguage('ar'));
 

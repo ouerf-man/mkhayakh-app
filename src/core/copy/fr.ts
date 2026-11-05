@@ -174,6 +174,8 @@ export const fr = {
     disclaimer: 'Les HP sont une estimation pour rire et te motiver, pas une mesure médicale.',
     about: 'Mkhayakh et toi',
     feedback: 'Donne ton avis',
+    linkErrorTitle: 'Impossible d’ouvrir le lien',
+    linkErrorBody: 'Vérifie qu’un navigateur est disponible, puis réessaie.',
     feedbackSub: 'Envoie-nous un message sur Instagram',
     follow: 'Suivre Mkhayakh',
     followSub: 'Sur Instagram',

@@ -1,3 +1,5 @@
+import { ActionSheetIOS, Alert, Linking } from 'react-native';
+import { LINKS } from '@/src/core/links';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { fill } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
@@ -35,10 +37,72 @@ test('roast toggle saves', async () => {
   expect(repo.getSettings().roastOn).toBe(false);
 });
 
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
+
 
 test('quiet hours are absent on iOS while stored settings stay compatible', async () => {
   const repo = await setup(60);
   expect(screen.queryByText('23:00 – 07:00')).toBeNull();
   expect(repo.getSettings().quietHours).toEqual({ start: '23:00', end: '07:00' });
+});
+
+
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
+const mockChoose = jest.fn<Promise<void>, [string]>(async () => {});
+jest.mock('@/src/platform/language', () => ({ chooseLanguage: (l: string) => mockChoose(l) }));
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.0.0' } } }));
+
+test('feedback and follow open Instagram', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.feedback));
+  expect(open).toHaveBeenCalledWith(LINKS.feedback);
+  await fireEvent.press(screen.getByText(ar.settings.follow));
+  expect(open).toHaveBeenCalledWith(LINKS.instagram);
+});
+
+test('sources row opens the sources screen', async () => {
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.sources));
+  expect(mockPush).toHaveBeenCalledWith('/sources');
+});
+
+test('language choice needs separate restart confirmation', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const sheet = jest.spyOn(ActionSheetIOS, 'showActionSheetWithOptions').mockImplementation(() => {});
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.language));
+  expect(sheet.mock.calls[0]![0].options).toEqual([ar.languageNames.ar, ar.languageNames.fr, ar.languageNames.en, ar.settings.languageConfirmNo]);
+  await act(() => { sheet.mock.calls[0]![1](2); });
+  expect(mockChoose).not.toHaveBeenCalled();
+  const buttons = alert.mock.calls[0]![2]!;
+  expect(buttons.map((b) => b.text)).toEqual([ar.settings.languageConfirmNo, ar.settings.languageConfirmYes]);
+  await act(() => { buttons[1]!.onPress!(); });
+  expect(mockChoose).toHaveBeenCalledWith('en');
+});
+
+test('cancelling language selection leaves the current choice alone', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const sheet = jest.spyOn(ActionSheetIOS, 'showActionSheetWithOptions').mockImplementation(() => {});
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.language));
+  await act(() => { sheet.mock.calls[0]![1](3); });
+  expect(alert).not.toHaveBeenCalled();
+  expect(mockChoose).not.toHaveBeenCalled();
+});
+
+test('shows the app version', async () => {
+  await setup(60);
+  expect(screen.getByText(fill(ar.settings.version, { v: '1.0.0' }))).toBeTruthy();
+});
+
+beforeEach(() => jest.clearAllMocks());
+
+
+test('a blocked external link shows a recoverable message', async () => {
+  jest.spyOn(Linking, 'openURL').mockRejectedValueOnce(new Error('unavailable'));
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  await setup(60);
+  await fireEvent.press(screen.getByText(ar.settings.feedback));
+  await waitFor(() => expect(alert).toHaveBeenCalledWith(ar.settings.linkErrorTitle, ar.settings.linkErrorBody));
 });
