@@ -8,13 +8,13 @@ module.exports = defineConfig([
     rules: {
       'no-restricted-syntax': [
         'error',
-        { selector: 'Literal[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
-        { selector: 'TemplateElement[value.raw=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
-        { selector: 'JSXText[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/ar-TN.ts' },
+        { selector: 'Literal[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/' },
+        { selector: 'TemplateElement[value.raw=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/' },
+        { selector: 'JSXText[value=/[\\u0600-\\u06FF]/]', message: 'Put user-facing text in src/core/copy/' },
       ],
     },
   },
-  { files: ['src/core/copy/ar-TN.ts'], rules: { 'no-restricted-syntax': 'off' } },
+  { files: ['src/core/copy/**'], rules: { 'no-restricted-syntax': 'off' } },
   {
     files: ['src/core/**'],
     rules: { 'no-restricted-imports': ['error', { patterns: ['react', 'react-native', 'react-native/*', 'expo', 'expo-*', '**/platform/**'] }] },

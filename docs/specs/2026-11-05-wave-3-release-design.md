@@ -28,7 +28,7 @@ Everything here runs on the simulator. Not in this wave: anything that needs the
 | First launch | New first onboarding screen `app/(onboarding)/language.tsx`, before `welcome`. Three large buttons, each written in its own language: «تونسي» · «Français» · «English». Preselected from the iPhone language via `expo-localization` (`ar*` → darija, `fr*` → French, anything else → English). Button «يلّا» / «Continuer» / «Continue» in the preselected language. |
 | Settings | Row "Language" in the about group (§3), showing the current language. Tap → action sheet with the three options → confirm alert ("the app restarts") → save → reload. |
 
-Stored in MMKV under `settings.language`: `'ar' | 'fr' | 'en'`. Missing value (existing dev installs) = `'ar'`.
+Stored in MMKV (id `mkhayakh`) under its own key `language`: `'ar' | 'fr' | 'en'`, outside the settings JSON so it can be read synchronously before anything renders. Missing value = not chosen yet: onboarding shows the language screen; screens use the device default meanwhile.
 
 ### 2.2 Copy files
 
