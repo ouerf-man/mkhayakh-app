@@ -399,15 +399,15 @@ Verified (2026-11-05): 38 suites / 236 tests, typecheck and lint pass. Final nat
 **Files:**
 - Create: `app/(onboarding)/language.tsx`
 - Modify: `app/index.tsx`
-- Test: add to `__tests__/screens/onboarding.test.tsx`
+- Test: add to `__tests__/screens/onboarding.test.tsx`; `__tests__/screens/index.test.tsx` covers missing/saved language, existing onboarding and hydration.
 
 **Interfaces:**
 - Consumes: `savedLanguage`, `chooseLanguage` (Task 3), `copy`, `getLanguage`, `LANGS`.
 
-- [ ] **Step 1: Write the failing tests** — add to `__tests__/screens/onboarding.test.tsx` (mock the platform module at the top of the file):
+- [x] **Step 1: Write the failing tests** — add to `__tests__/screens/onboarding.test.tsx` (mock the platform module at the top of the file):
 
 ```tsx
-const mockChoose = jest.fn(async () => {});
+const mockChoose = jest.fn<Promise<void>, [string]>(async () => {});
 jest.mock('@/src/platform/language', () => ({ chooseLanguage: (l: string) => mockChoose(l), savedLanguage: () => null }));
 import Language from '@/app/(onboarding)/language';
 
@@ -429,9 +429,9 @@ test('picking another language saves it (the app then reloads)', async () => {
 
 (import `fill` from `@/src/core/copy/copy` if the file doesn't yet.)
 
-- [ ] **Step 2: Run** `npx jest __tests__/screens/onboarding.test.tsx` — expected FAIL.
+- [x] **Step 2: Run** `npx jest __tests__/screens/onboarding.test.tsx` — expected FAIL.
 
-- [ ] **Step 3: Implement** — `app/(onboarding)/language.tsx`:
+- [x] **Step 3: Implement** — `app/(onboarding)/language.tsx`:
 
 ```tsx
 import { useRouter } from 'expo-router';
@@ -474,7 +474,7 @@ export default function LanguageScreen() {
 
 Each language name renders in its own script and direction automatically (the strings are the same in every file). The button text is in the current language; after a reload the app comes back on `/welcome` through `app/index.tsx`.
 
-- [ ] **Step 4: Redirect** — `app/index.tsx`:
+- [x] **Step 4: Redirect** — `app/index.tsx`:
 
 ```tsx
 import { savedLanguage } from '@/src/platform/language';
@@ -482,9 +482,11 @@ import { savedLanguage } from '@/src/platform/language';
 return <Redirect href={onboarded ? '/(tabs)' : savedLanguage() ? '/welcome' : '/language'} />;
 ```
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+Test correction: give the async choice spy a `[string]` argument tuple so TypeScript accepts the mock factory’s forwarded language. Tests also cover preselection in all three languages and initial redirects.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(onboarding): language choice screen"`
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(onboarding): language choice screen"`
 
 ---
 
