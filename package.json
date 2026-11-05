@@ -52,7 +52,8 @@
     "test": "jest --runInBand",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "icons:shield": "node scripts/build-shield-icons.mjs"
+    "icons:shield": "node scripts/build-shield-icons.mjs",
+    "store:logo": "node scripts/export-brand-assets.mjs"
   },
   "private": true
 }

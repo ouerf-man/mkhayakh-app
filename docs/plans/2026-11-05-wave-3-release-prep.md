@@ -834,10 +834,15 @@ Audit fixes in progress: full-screen content scrolls and uses flexGrow so enlarg
 
 **Files:**
 - Create: `scripts/export-brand-assets.mjs`, `store/README.md`, `store/logo/**`, `store/google-play/icon-512.png`
-- Modify: `package.json` (script `store:logo`)
+- Modify: `package.json` (script `store:logo`), `app.json` (replace Expo template icon with the generated store icon)
 - Test: `__tests__/scripts/exportBrandAssets.test.ts`
 
-- [ ] **Step 1: Script** — `scripts/export-brand-assets.mjs` (Node ESM, `@resvg/resvg-js`, no new dependency):
+- [x] **Step 1: Test first** — `__tests__/scripts/exportBrandAssets.test.ts`: run `exportBrandAssets(tmpDir)` twice into two temp folders (`fs.mkdtempSync`), assert every expected file exists, that each icon PNG is square and glyph PNGs preserve the master SVG’s 120:110 aspect ratio (256×235, 512×469, 1024×939), reading width/height from bytes 16–23, that `app-icon-1024-store.png` color type is `2`, and that both runs produce byte-identical files (reproducible). If Jest can't import the `.mjs` directly, call the script with `child_process.execFileSync('node', [script, tmpDir])` instead.
+
+
+Run `npx jest __tests__/scripts/exportBrandAssets.test.ts` and see the missing-script failure before implementation. Correction: test first per owner instruction; glyph filenames specify width, not a forced square.
+
+- [x] **Step 2: Script** — `scripts/export-brand-assets.mjs` (Node ESM, `@resvg/resvg-js`, no new dependency):
   - reads `identity/logo/app-icon.svg` and `identity/logo/glyph-mono.svg`;
   - copies both SVGs to `store/logo/svg/`;
   - writes `store/logo/png/app-icon-{16,32,64,128,180,256,512,1024}.png` and `glyph-mono-{256,512,1024}.png` with `new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng()`;
@@ -845,17 +850,15 @@ Audit fixes in progress: full-screen content scrolls and uses flexGrow so enlarg
   - writes `store/logo/favicon/favicon-32.png`, `apple-touch-icon-180.png`, and `favicon.ico` (ICO header + one embedded 32 px PNG entry; ~20 lines with `Buffer`);
   - writes `store/google-play/icon-512.png`;
   - exports `export async function exportBrandAssets(outDir = 'store')` and runs it when called directly.
-  Add `"store:logo": "node scripts/export-brand-assets.mjs"` to `package.json` scripts.
+  Add `"store:logo": "node scripts/export-brand-assets.mjs"` to `package.json` scripts. Visual review found the installed app still configured Expo’s template icon: add a failing config regression, then point `expo.icon` at `./store/logo/app-icon-1024-store.png`. The next native rebuild regenerates the installed icon; never edit `ios/`.
 
-- [ ] **Step 2: Test** — `__tests__/scripts/exportBrandAssets.test.ts`: run `exportBrandAssets(tmpDir)` twice into two temp folders (`fs.mkdtempSync`), assert every expected file exists, that each PNG's width/height (bytes 16–23) matches its name, that `app-icon-1024-store.png` color type is `2`, and that both runs produce byte-identical files (reproducible). If Jest can't import the `.mjs` directly, call the script with `child_process.execFileSync('node', [script, tmpDir])` instead.
+- [x] **Step 3: Generate** — `npm run store:logo`; open a few PNGs to check they look like `identity/logo/`. Never edit them by hand.
 
-- [ ] **Step 3: Generate** — `npm run store:logo`; open a few PNGs to check they look like `identity/logo/`. Never edit them by hand.
+- [x] **Step 4: README** — `store/README.md`: the folder tree from spec §7 with one line per file (what, size, how made, command to redo it). Mark not-yet-made files "(Task 10/11)".
 
-- [ ] **Step 4: README** — `store/README.md`: the folder tree from spec §7 with one line per file (what, size, how made, command to redo it). Mark not-yet-made files "(Task 10/11)".
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
-
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(store): export logo and icons from the master SVGs"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(store): export logo and icons from the master SVGs"`
 
 ---
 

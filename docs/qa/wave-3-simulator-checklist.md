@@ -50,6 +50,9 @@ JPEGs are unmodified window captures; the matching `.txt` files contain accessib
 | Break | [view](wave-3-screenshots/ar-break-max.jpg) | [view](wave-3-screenshots/fr-break-max.jpg) | [view](wave-3-screenshots/en-break-max.jpg) |
 | Sources | [view](wave-3-screenshots/ar-sources-max.jpg) | [view](wave-3-screenshots/fr-sources-max.jpg) | [view](wave-3-screenshots/en-sources-max.jpg) |
 
+- [x] Task 8: master icon and glyph exports are reproducible; store icon is RGB without alpha. App config now uses the generated icon instead of Expo’s template.
+- [ ] Next native rebuild: verify the newly configured brand icon on the simulator home screen.
+
 ## Remaining release preparation
 
 - [ ] Fresh install preselection in Arabic, French and English.
