@@ -68,7 +68,7 @@ The files are not wired into the app yet. Don't rewrite their wording; if a key 
 **Interfaces:**
 - Produces: `type Lang = 'ar' | 'fr' | 'en'`, `type Copy = typeof ar`, `LANGS: readonly Lang[]`, `let copy: Copy` (live binding), `getCopy(lang): Copy`, `setLanguage(lang): void`, `getLanguage(): Lang`, `isRtl(lang): boolean`, `langFromLocale(code: string | null): Lang`.
 
-- [ ] **Step 1: Write the failing test** — `__tests__/core/language.test.ts`:
+- [x] **Step 1: Write the failing test** — `__tests__/core/language.test.ts`:
 
 ```ts
 import { ar } from '@/src/core/copy/ar-TN';
@@ -107,9 +107,9 @@ test.each([
 });
 ```
 
-- [ ] **Step 2: Run** `npx jest __tests__/core/language.test.ts` — expected FAIL: cannot find module `@/src/core/copy`.
+- [x] **Step 2: Run** `npx jest __tests__/core/language.test.ts` — expected FAIL: cannot find module `@/src/core/copy`.
 
-- [ ] **Step 3: Implement** — `src/core/copy/index.ts`:
+- [x] **Step 3: Implement** — `src/core/copy/index.ts`:
 
 ```ts
 import { ar } from './ar-TN';
@@ -153,9 +153,9 @@ export function langFromLocale(code: string | null): Lang {
 
 If ESLint reports `import/no-mutable-exports`, keep the live binding and disable that rule for this one line with a comment saying why (the app reloads on change). Don't replace it with a React context.
 
-- [ ] **Step 4: Run** `npx jest __tests__/core/language.test.ts __tests__/core/copyParity.test.ts` — PASS; then `npm test && npm run typecheck && npm run lint`.
+- [x] **Step 4: Run** `npx jest __tests__/core/language.test.ts __tests__/core/copyParity.test.ts` — PASS; then `npm test && npm run typecheck && npm run lint`.
 
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(copy): active language module"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "feat(copy): active language module"`
 
 ---
 

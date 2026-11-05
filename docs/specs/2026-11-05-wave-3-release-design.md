@@ -50,7 +50,7 @@ src/core/copy/
 ### 2.3 Direction and reload
 
 - `app/_layout.tsx`: `I18nManager.allowRTL(true)` and `I18nManager.forceRTL(language === 'ar')` before the first render.
-- Changing language: save, `forceRTL(...)`, then reload: `Updates.reloadAsync()` (`expo-updates`) in release builds, `DevSettings.reload()` in development. If `reloadAsync` turns out not to flip direction on iOS without a cold start, fall back to an alert asking the user to close and reopen the app, and record it in the plan.
+- Changing language: save, `forceRTL(...)`, then reload with `reloadAppAsync()` from `expo` in both development and release builds (owner confirmed, D-030). If `reloadAppAsync` turns out not to flip direction on iOS without a cold start, fall back to an alert asking the user to close and reopen the app, and record it in the plan.
 - After reload, `applyPlan` runs as usual, so shields and notifications (built from `copy` in `plan.ts` / `setup.ts`) switch language too.
 - Layouts already use `start`/`end`; bars and charts fill from the start edge. Check each screen in LTR (§7).
 

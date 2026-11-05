@@ -200,3 +200,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: The app UI supports three languages: Tunisian darija (Arabic script, RTL, the main language and the source of truth for tone), French and English (LTR). The App Store listing and the public pages (D-028) are in Arabic, French and English; each listing says the app speaks Tunisian darija.
 - Rules: darija copy is written first; French and English adapt the humor (not word-for-word); D-025 word rules apply to darija only. All three languages live in `src/core/copy/` (one file each), with the same keys checked by a test. Western digits in all three. Science facts keep the same meaning and "linked to" wording in every language.
 - Built in wave 3. Language choice details are in the wave 3 spec.
+
+
+## D-030 — Wave 3 reload API and language confirmation
+- Date: 2026-11-05 · Status: active (owner confirmed in chat)
+- Decision: Use `reloadAppAsync()` from `expo` for language changes in development and release, as the wave 3 plan specifies; align spec §2.3. Keep the guarded close-and-reopen fallback if native direction does not change after reload.
+- Settings language choice follows spec §2.1: choose from the three languages, then confirm that the app will restart before saving or reloading. Correct Task 5 and its tests to include that separate confirmation.
