@@ -15,11 +15,12 @@ are the shared memory between them — keep them current.
 | `docs/decisions.md` | Every product/tech decision made so far, with the reason. Source of truth. |
 | `docs/roadmap.md` | MVP scope, the "later" backlog, and what is explicitly not planned. |
 | `docs/research.md` | Competitor review, iOS/Android platform limits, research behind the score. |
-| `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md` and `2026-11-03-healing-design.md`. |
+| `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md`, `2026-11-03-healing-design.md` and `2026-11-05-wave-3-release-design.md`. |
 | `docs/plans/` | Implementation plans, task by task. Done: `2026-10-28-wave-1-app-shell-and-core.md`. Current: `2026-10-28-wave-2-ios-screen-time.md` (device steps wait for a paid Apple team) and `2026-11-03-healing.md` (simulator only). |
 | `docs/qa/` | Test checklists and spike reports (simulator, device). |
 | `targets/` | Our iOS extension Swift (copied once from react-native-device-activity, then ours). `ios/` is generated: never edit it. |
 | `identity/` | Brand identity: colors, type, logo, imagery, icons, motion. UI must match it. |
+| `store/` | Store, brand and social images + listing texts (wave 3, D-027). Logo files are exported from `identity/logo/`, never redrawn. |
 | `design/mockups/` | Approved screen mockups: `png/` to look at, `source/` for exact values. See its README. |
 
 ## Working on a plan
