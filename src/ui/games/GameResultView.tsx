@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import { HEAL_THRESHOLD, type GameResult } from '../../core/games/rules';
 import { Button } from '../components/Button';
@@ -11,7 +11,7 @@ import { colors, fonts, radius, type } from '../theme';
 export function GameResultView({ result, gained, capped, best, isNewBest, healedToday, onHome, onAgain }: {
   result: GameResult; gained: number; capped: boolean; best: number | null; isNewBest: boolean; healedToday: number; onHome(): void; onAgain(): void;
 }) {
-  const r = ar.games.result;
+  const r = copy.games.result;
   const pill = gained > 0 ? fill(r.plus, { n: gained })
     : capped ? r.capped
     : fill(r.belowMin, { n: HEAL_THRESHOLD[result.game] });
@@ -19,7 +19,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
     <Screen>
       <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 24, paddingTop: 40, paddingBottom: 32, gap: 14 }}>
         <View style={{ width: 240, height: 240, borderRadius: 120, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' }}>
-          <Mascot mood={gained > 0 ? 'happy' : 'ok'} size={190} accessibilityLabel={ar.appName} />
+          <Mascot mood={gained > 0 ? 'happy' : 'ok'} size={190} accessibilityLabel={copy.appName} />
         </View>
         <Text style={[type.display, { textAlign: 'center' }]}>{gained > 0 ? r.healedTitle : r.playedTitle}</Text>
         <Text style={[type.body, { color: colors.ink2 }]}>{fill(r.line[result.game], { n: result.score })}</Text>
@@ -33,7 +33,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
           </Card>
           <Card style={{ flex: 1, gap: 2 }}>
             <Text style={[type.caption, { color: colors.ink2 }]}>{r.healedToday}</Text>
-            <Text style={type.bodyStrong}>{fill(ar.heal.progress, { n: healedToday })}</Text>
+            <Text style={type.bodyStrong}>{fill(copy.heal.progress, { n: healedToday })}</Text>
           </Card>
         </View>
         <View style={{ flex: 1 }} />

@@ -1,4 +1,5 @@
 import type { TextStyle } from 'react-native';
+import { getLanguage, isRtl } from '../../core/copy';
 import type { Mood } from '../../core/types';
 
 export const colors = {
@@ -25,8 +26,9 @@ export const fonts = {
   bodySemi: 'IBMPlexSansArabic_600SemiBold',
 } as const;
 
+const writingDirection = isRtl(getLanguage()) ? 'rtl' : 'ltr';
 const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle => ({
-  fontFamily, fontSize, lineHeight, color: colors.ink, writingDirection: 'rtl',
+  fontFamily, fontSize, lineHeight, color: colors.ink, writingDirection,
 });
 
 export const type = {

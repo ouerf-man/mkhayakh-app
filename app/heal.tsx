@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
-import { ar } from '@/src/core/copy/ar-TN';
+import { copy } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import { GAME_IDS, suggestedGame } from '@/src/core/games/rules';
 import { healState } from '@/src/core/heal/heal';
@@ -18,32 +18,32 @@ export default function HealPicker() {
     <Screen scroll>
       <View style={{ paddingHorizontal: 20, paddingTop: 16, gap: 14 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={[type.display, { fontSize: 28, lineHeight: 36 }]}>{ar.games.pickerTitle}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={ar.games.close} onPress={() => router.back()}
+          <Text style={[type.display, { fontSize: 28, lineHeight: 36 }]}>{copy.games.pickerTitle}</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={copy.games.close} onPress={() => router.back()}
             style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
             <Text style={[type.title, { color: colors.ink2 }]}>×</Text>
           </Pressable>
         </View>
         <Text style={[type.caption, { fontSize: 15, color: colors.ink2 }]}>
-          {st.gamesLeft > 0 ? fill(ar.games.pickerLine, { n: st.gamesLeft }) : ar.games.pickerFun}
+          {st.gamesLeft > 0 ? fill(copy.games.pickerLine, { n: st.gamesLeft }) : copy.games.pickerFun}
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {GAME_IDS.map((g) => {
             const best = app.best[g];
             const isSuggested = g === suggested;
             return (
-              <Pressable key={g} accessibilityRole="button" accessibilityLabel={ar.games.names[g]} onPress={() => router.push(`/game/${g}`)}
+              <Pressable key={g} accessibilityRole="button" accessibilityLabel={copy.games.names[g]} onPress={() => router.push(`/game/${g}`)}
                 style={{ width: '47%', minHeight: 180, padding: 14, gap: 6, borderRadius: radius.lg, backgroundColor: colors.card, borderWidth: isSuggested ? 2 : 1, borderColor: isSuggested ? colors.blue : colors.border }}>
                 {isSuggested && (
                   <View style={{ position: 'absolute', top: -11, end: 12, paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: colors.sun }}>
-                    <Text style={{ fontFamily: fonts.bodySemi, fontSize: 12, color: colors.ink }}>{ar.games.suggested}</Text>
+                    <Text style={{ fontFamily: fonts.bodySemi, fontSize: 12, color: colors.ink }}>{copy.games.suggested}</Text>
                   </View>
                 )}
                 <View style={{ alignSelf: 'flex-start', width: 42, height: 42, borderRadius: 21, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' }}><GameIcon game={g} /></View>
-                <Text style={[type.title, { fontSize: 21 }]}>{ar.games.names[g]}</Text>
-                <Text style={[type.micro, { fontSize: 13, lineHeight: 19, color: colors.ink2 }]}>{ar.games.blurbs[g]}</Text>
+                <Text style={[type.title, { fontSize: 21 }]}>{copy.games.names[g]}</Text>
+                <Text style={[type.micro, { fontSize: 13, lineHeight: 19, color: colors.ink2 }]}>{copy.games.blurbs[g]}</Text>
                 <View style={{ flex: 1 }} />
-                <Text style={[type.micro, { color: colors.ink2 }]}>{best === null ? ar.games.neverPlayed : fill(ar.games.best, { n: best })}</Text>
+                <Text style={[type.micro, { color: colors.ink2 }]}>{best === null ? copy.games.neverPlayed : fill(copy.games.best, { n: best })}</Text>
               </Pressable>
             );
           })}

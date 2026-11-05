@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import { checkInput, MEMORY_TILES, memorySequence, stepsForRound } from '../../core/games/memory';
 import { createRng } from '../../core/games/rng';
@@ -53,13 +53,13 @@ export function MemoryGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: numb
   return (
     <GameFrame game="memory" score={round} left={left} total={seconds} onQuit={() => finish(false)}>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 20 }}>
-        <Text style={[type.caption, { color: colors.ink2 }]}>{showing ? ar.games.watch : `${ar.games.yourTurn}: ${input.length} / ${seq.length}`}</Text>
+        <Text style={[type.caption, { color: colors.ink2 }]}>{showing ? copy.games.watch : `${copy.games.yourTurn}: ${input.length} / ${seq.length}`}</Text>
         <View style={{ flexDirection: 'row', gap: 8 }} accessibilityElementsHidden>
           {seq.map((_, i) => <View key={i} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: (showing ? i <= step : i < input.length) ? colors.blue : colors.border }} />)}
         </View>
         <View style={{ width: 330, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {Array.from({ length: MEMORY_TILES }, (_, i) => (
-            <Pressable key={i} accessibilityRole="button" accessibilityLabel={fill(ar.games.tile, { n: i + 1 })} onPress={() => press(i)}
+            <Pressable key={i} accessibilityRole="button" accessibilityLabel={fill(copy.games.tile, { n: i + 1 })} onPress={() => press(i)}
               style={{ width: 102, height: 100, borderRadius: radius.lg, backgroundColor: lit === i ? colors.blue : colors.blueSoft }} />
           ))}
         </View>

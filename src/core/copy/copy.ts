@@ -1,5 +1,5 @@
 import type { Mood, Tone, TrendDirection } from '../types';
-import { ar } from './ar-TN';
+import { copy } from './index';
 
 export function fill(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (m, key: string) => (key in vars ? String(vars[key]) : m));
@@ -20,8 +20,8 @@ export function pickVariant<T>(list: readonly T[], seed: string): T {
 
 /** Mascot speech-bubble lines, with the same tone rule as notifications (spec §7, D-007). */
 export function pickBubbles(o: { mood: Mood; trend: TrendDirection; roastOn: boolean }): readonly string[] {
-  if (o.mood === 'happy' || o.mood === 'ok') return ar.bubble[o.mood];
-  if (o.trend === 'up') return ar.bubbleImproving;
-  if (!o.roastOn) return ar.bubbleGentle;
-  return ar.bubble[o.mood];
+  if (o.mood === 'happy' || o.mood === 'ok') return copy.bubble[o.mood];
+  if (o.trend === 'up') return copy.bubbleImproving;
+  if (!o.roastOn) return copy.bubbleGentle;
+  return copy.bubble[o.mood];
 }

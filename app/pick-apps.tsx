@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { ar } from '@/src/core/copy/ar-TN';
+import { copy } from '@/src/core/copy';
 import { createAppPicker } from '@/src/platform';
 import { requestNotificationPermission } from '@/src/platform/notificationPermission';
 import { useApp } from '@/src/state/AppProvider';
@@ -27,9 +27,9 @@ export default function PickApps() {
   return (
     <Screen>
       <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 32, gap: 12 }}>
-        <Text style={[type.display, { fontSize: 28, lineHeight: 36 }]}>{ar.picker.title}</Text>
-        <Text style={[type.body, { color: colors.ink2 }]}>{ar.picker.hint}</Text>
-        {error && <Text style={[type.body, { color: colors.pinkDeep }]}>{ar.onboarding.noApps}</Text>}
+        <Text style={[type.display, { fontSize: 28, lineHeight: 36 }]}>{copy.picker.title}</Text>
+        <Text style={[type.body, { color: colors.ink2 }]}>{copy.picker.hint}</Text>
+        {error && <Text style={[type.body, { color: colors.pinkDeep }]}>{copy.onboarding.noApps}</Text>}
         <View style={{ flex: 1 }}><Picker onDone={done} /></View>
       </View>
     </Screen>

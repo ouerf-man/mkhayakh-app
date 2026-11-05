@@ -1,4 +1,4 @@
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import { fill, pickVariant } from '../../core/copy/copy';
 import type { DateKey, InterventionPlan } from '../../core/types';
 
@@ -69,7 +69,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
   const total = plan.extraTapsPerDay;
   const notify = (list: string[], slot: string): ActionSpecItem[] =>
     plan.notificationsOn && list.length
-      ? [{ type: 'sendNotification', payload: { title: ar.appName, body: pickVariant(list, `${today}:${slot}`) } }]
+      ? [{ type: 'sendNotification', payload: { title: copy.appName, body: pickVariant(list, `${today}:${slot}`) } }]
       : [];
   const block = (left: number): ActionSpecItem => ({ type: 'blockSelection', familyActivitySelectionId: SELECTION_ID, shieldId: shieldId(left) });
 
@@ -107,7 +107,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
         iconAppGroupRelativePath: iconFor(left, total),
         backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
         primaryButtonLabel: plan.shield.back, primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
-        ...(left > 0 ? { secondaryButtonLabel: fill(ar.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
+        ...(left > 0 ? { secondaryButtonLabel: fill(copy.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
       },
       actions: {
         primary: { behavior: 'close' },

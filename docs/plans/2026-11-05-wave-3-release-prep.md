@@ -169,7 +169,7 @@ If ESLint reports `import/no-mutable-exports`, keep the live binding and disable
 - Consumes: `copy`, `getLanguage`, `isRtl`, `setLanguage` from Task 1.
 - Produces: `type.*` styles with `writingDirection` = `'rtl'` for darija, `'ltr'` otherwise (computed at module load, after boot).
 
-- [ ] **Step 1: Write the failing test** — `__tests__/screens/languageRender.test.tsx`. `copy` is a live binding, so switching the language before rendering is enough for text; the theme computes direction once at module load, so it's checked in an isolated module registry:
+- [x] **Step 1: Write the failing test** — `__tests__/screens/languageRender.test.tsx`. `copy` is a live binding, so switching the language before rendering is enough for text; the theme computes direction once at module load, so it's checked in an isolated module registry:
 
 ```tsx
 import { render, screen, waitFor } from '@testing-library/react-native';
@@ -191,24 +191,24 @@ test('settings renders in French', async () => {
 
 test('text direction follows the language at load time', () => {
   jest.isolateModules(() => {
-    require('@/src/core/copy').setLanguage('en');
-    expect(require('@/src/ui/theme').type.body.writingDirection).toBe('ltr');
+    jest.requireActual<typeof import('@/src/core/copy')>('@/src/core/copy').setLanguage('en');
+    expect(jest.requireActual<typeof import('@/src/ui/theme')>('@/src/ui/theme').type.body.writingDirection).toBe('ltr');
   });
   jest.isolateModules(() => {
-    expect(require('@/src/ui/theme').type.body.writingDirection).toBe('rtl');
+    expect(jest.requireActual<typeof import('@/src/ui/theme')>('@/src/ui/theme').type.body.writingDirection).toBe('rtl');
   });
 });
 ```
 
-- [ ] **Step 2: Run** it — expected FAIL: the title is still darija.
+- [x] **Step 2: Run** it — expected FAIL: the title is still darija.
 
-- [ ] **Step 3: Switch imports** — in every file from the grep list, replace `import { ar } from '@/src/core/copy/ar-TN';` with `import { copy } from '@/src/core/copy';` and every `ar.` with `copy.`. In `src/core/copy/copy.ts` and `plan.ts` use `import { copy } from './index';`. Do **not** change the test files: they keep importing `ar` (darija stays the default in tests).
+- [x] **Step 3: Switch imports** — in every file from the grep list, replace `import { ar } from '@/src/core/copy/ar-TN';` with `import { copy } from '@/src/core/copy';` and every `ar.` with `copy.`. In `src/core/copy/copy.ts` and `plan.ts` use `import { copy } from './index';`. Do **not** change the test files: they keep importing `ar` (darija stays the default in tests).
 
 Rules while switching:
 - Read `copy` inside functions/components, never in a module-level constant (the app sets the language before screens load, tests may not). Check with `grep -nE "^(const|export const) .*copy\." -r app src` → no matches.
 - `app/(tabs)/index.tsx:47` and `app/(tabs)/stats.tsx:22` already read `months`/`weekdaysLong` per render; just switch to `copy`.
 
-- [ ] **Step 4: Theme direction** — `src/ui/theme/index.ts`:
+- [x] **Step 4: Theme direction** — `src/ui/theme/index.ts`:
 
 ```ts
 import { getLanguage, isRtl } from '../../core/copy';
@@ -221,9 +221,11 @@ const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle 
 
 Then check nothing else hardcodes direction: `grep -rnE "'rtl'|'right'|'left'|row-reverse|marginLeft|marginRight|paddingLeft|paddingRight|scaleX: -1" app src` → only the line above.
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — all PASS (existing tests still see darija).
+Test correction: use typed `jest.requireActual` inside `isolateModules` to exercise module-load direction without forbidden `require()` imports in ESLint.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat(copy): screens read the active language; text direction follows it"`
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — all PASS (existing tests still see darija).
+
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat(copy): screens read the active language; text direction follows it"`
 
 ---
 

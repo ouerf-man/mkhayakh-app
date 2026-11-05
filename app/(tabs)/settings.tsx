@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
-import { ar } from '@/src/core/copy/ar-TN';
+import { copy } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import { isInBaseline, nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
@@ -36,45 +36,45 @@ export default function SettingsScreen() {
   const s = app.settings;
   const baseline = isInBaseline(s, app.today) || s.limitMinutes === null;
   const preview = nextTaperPreview(s.limitMinutes);
-  const limitSub = baseline ? ar.settings.limitBaseline
-    : `${s.limitIsOverride ? ar.settings.limitOverride : ar.settings.limitSuggested} · ${fill(ar.settings.nextWeek, { n: preview ?? 0 })}`;
+  const limitSub = baseline ? copy.settings.limitBaseline
+    : `${s.limitIsOverride ? copy.settings.limitOverride : copy.settings.limitSuggested} · ${fill(copy.settings.nextWeek, { n: preview ?? 0 })}`;
 
   return (
     <Screen scroll>
-      <Text style={[type.display, { fontSize: 30, lineHeight: 38, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }]}>{ar.settings.title}</Text>
+      <Text style={[type.display, { fontSize: 30, lineHeight: 38, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }]}>{copy.settings.title}</Text>
       <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
-        <Row title={ar.settings.apps}>
+        <Row title={copy.settings.apps}>
           <Pressable accessibilityRole="button" onPress={() => router.push('/pick-apps')} style={{ minHeight: 44, justifyContent: 'center' }}>
-            <Text style={[type.bodyStrong, { color: colors.blue }]}>{ar.settings.appsChange}</Text>
+            <Text style={[type.bodyStrong, { color: colors.blue }]}>{copy.settings.appsChange}</Text>
           </Pressable>
         </Row>
-        <Row title={ar.settings.limit} sub={limitSub}>
+        <Row title={copy.settings.limit} sub={limitSub}>
           {!baseline && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Stepper label={ar.settings.minus} glyph="−" onPress={() => app.changeLimit(-5)} />
-              <Text style={[type.title, { minWidth: 52, textAlign: 'center' }]}>{fill(ar.settings.limitValue, { n: s.limitMinutes ?? 0 })}</Text>
-              <Stepper label={ar.settings.plus} glyph="+" onPress={() => app.changeLimit(5)} />
+              <Stepper label={copy.settings.minus} glyph="−" onPress={() => app.changeLimit(-5)} />
+              <Text style={[type.title, { minWidth: 52, textAlign: 'center' }]}>{fill(copy.settings.limitValue, { n: s.limitMinutes ?? 0 })}</Text>
+              <Stepper label={copy.settings.plus} glyph="+" onPress={() => app.changeLimit(5)} />
             </View>
           )}
         </Row>
-        <Row title={ar.settings.extraTaps} sub={ar.settings.extraCost} last>
-          <Text style={type.bodyStrong}>{fill(ar.settings.extraTapsValue, { n: s.extraTapsPerDay })}</Text>
+        <Row title={copy.settings.extraTaps} sub={copy.settings.extraCost} last>
+          <Text style={type.bodyStrong}>{fill(copy.settings.extraTapsValue, { n: s.extraTapsPerDay })}</Text>
         </Row>
       </Card>
       <Card style={{ marginHorizontal: 20, marginTop: 14, paddingVertical: 0 }}>
-        <Row title={ar.settings.notifications}>
-          <Switch accessibilityLabel={ar.settings.notifications} value={s.notificationsOn} trackColor={{ true: colors.blue }}
+        <Row title={copy.settings.notifications}>
+          <Switch accessibilityLabel={copy.settings.notifications} value={s.notificationsOn} trackColor={{ true: colors.blue }}
             onValueChange={(v) => app.updateSettings({ notificationsOn: v })} />
         </Row>
-        <Row title={ar.settings.roast} sub={ar.settings.roastBody} last>
-          <Switch accessibilityLabel={ar.settings.roast} value={s.roastOn} trackColor={{ true: colors.blue }}
+        <Row title={copy.settings.roast} sub={copy.settings.roastBody} last>
+          <Switch accessibilityLabel={copy.settings.roast} value={s.roastOn} trackColor={{ true: colors.blue }}
             onValueChange={(v) => app.updateSettings({ roastOn: v })} />
         </Row>
       </Card>
       <View style={{ marginHorizontal: 20, marginTop: 14, padding: 14, borderRadius: 16, backgroundColor: colors.blueSoft }}>
-        <Text style={[type.caption, { color: colors.blue }]}>{ar.settings.privacy}</Text>
+        <Text style={[type.caption, { color: colors.blue }]}>{copy.settings.privacy}</Text>
       </View>
-      <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 24, paddingTop: 14 }]}>{ar.settings.disclaimer}</Text>
+      <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 24, paddingTop: 14 }]}>{copy.settings.disclaimer}</Text>
     </Screen>
   );
 }

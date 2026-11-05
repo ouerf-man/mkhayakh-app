@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ar } from '@/src/core/copy/ar-TN';
+import { copy } from '@/src/core/copy';
 import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
 import { isLowHp } from '@/src/core/heal/heal';
 import { HealCard } from '@/src/ui/heal/HealCard';
@@ -31,37 +31,37 @@ export default function Home() {
   const bubbles = pickBubbles({ mood: app.mood, trend: app.trend.direction, roastOn: app.settings.roastOn });
   const hp = app.todayRecord?.hp ?? 100;
   const low = isLowHp(hp, app.healToday);
-  const lines = low ? ar.heal.ask : bubbles;
+  const lines = low ? copy.heal.ask : bubbles;
   const start = lines.indexOf(pickVariant(lines, app.today));
   const bubble = lines[(start + taps) % lines.length]!;
   const byApp = app.todayRecord?.usage.minutesByApp;
   const breakdown = byApp
-    ? [fill(ar.home.appUsage, { n: byApp.tiktok ?? 0, app: ar.home.appTiktok }), fill(ar.home.appUsage, { n: byApp.instagram ?? 0, app: ar.home.appInstagram })]
+    ? [fill(copy.home.appUsage, { n: byApp.tiktok ?? 0, app: copy.home.appTiktok }), fill(copy.home.appUsage, { n: byApp.instagram ?? 0, app: copy.home.appInstagram })]
     : undefined;
 
   return (
     <Screen scroll>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
         <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[type.display, { fontSize: 26, lineHeight: 32 }]}>{hour < 15 ? ar.home.greetingMorning : ar.home.greetingEvening}</Text>
-        <Text style={[type.caption, { color: colors.ink2 }]}>{`${ar.weekdaysLong[date.getDay()]} ${date.getDate()} ${ar.months[date.getMonth()]}`}</Text>
+        <Text style={[type.display, { fontSize: 26, lineHeight: 32 }]}>{hour < 15 ? copy.home.greetingMorning : copy.home.greetingEvening}</Text>
+        <Text style={[type.caption, { color: colors.ink2 }]}>{`${copy.weekdaysLong[date.getDay()]} ${date.getDate()} ${copy.months[date.getMonth()]}`}</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel={ar.tabs.settings} onPress={() => router.push('/(tabs)/settings')} style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={copy.tabs.settings} onPress={() => router.push('/(tabs)/settings')} style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
           <TabIcon name="settings" color={colors.ink2} size={22} />
         </Pressable>
       </View>
       {app.accessLost && (
         <View style={{ marginHorizontal: 20, marginBottom: 8, padding: 14, borderRadius: 16, backgroundColor: colors.blueSoft, gap: 8 }}>
-          <Text style={[type.caption, { color: colors.blue }]}>{ar.home.accessLost}</Text>
-          <Button label={ar.home.regrant} onPress={() => router.push('/permissions')} />
+          <Text style={[type.caption, { color: colors.blue }]}>{copy.home.accessLost}</Text>
+          <Button label={copy.home.regrant} onPress={() => router.push('/permissions')} />
         </View>
       )}
       <Scene mood={app.mood} hour={hour} bubble={<SpeechBubble text={bubble} />}>
-        <Mascot mood={app.mood} size={170} accessibilityLabel={ar.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
+        <Mascot mood={app.mood} size={170} accessibilityLabel={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
       </Scene>
       <HpBadge hp={hp} mood={app.mood} />
       <Text style={[type.caption, { fontSize: 15, paddingHorizontal: 24, color: t.trendUp === false ? colors.pinkDeep : colors.blue }]}>{t.trendLine}</Text>
-      <UsageBar title={ar.home.today} line={t.usageLine} pct={t.pct} over={t.over} breakdown={breakdown} />
+      <UsageBar title={copy.home.today} line={t.usageLine} pct={t.pct} over={t.over} breakdown={breakdown} />
       <HealCard log={app.healToday} low={low} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />
     </Screen>
   );

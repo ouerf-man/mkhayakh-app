@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { DeviceActivitySelectionView, setFamilyActivitySelectionId } from 'react-native-device-activity';
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import { Button } from '../../ui/components/Button';
 import { colors, radius, type } from '../../ui/theme';
 import type { AppPickerProps } from '../AppPicker';
@@ -12,7 +12,7 @@ export function IosAppPicker({ onDone }: AppPickerProps) {
   return (
     <View style={{ flex: 1, gap: 16 }}>
       <View style={{ flex: 1, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.card }}>
-        <Text style={[type.caption, { position: 'absolute', top: 16, start: 16, end: 16, color: colors.ink2 }]}>{ar.picker.hint}</Text>
+        <Text style={[type.caption, { position: 'absolute', top: 16, start: 16, end: 16, color: colors.ink2 }]}>{copy.picker.hint}</Text>
         <DeviceActivitySelectionView
           style={{ flex: 1 }}
           familyActivitySelection={sel.token}
@@ -23,7 +23,7 @@ export function IosAppPicker({ onDone }: AppPickerProps) {
         />
       </View>
       <Button
-        label={ar.picker.done}
+        label={copy.picker.done}
         onPress={() => {
           if (!sel.token || sel.count === 0) { onDone(false); return; }
           setFamilyActivitySelectionId({ id: SELECTION_ID, familyActivitySelection: sel.token });

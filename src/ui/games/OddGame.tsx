@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import { ODD_WRONG_PENALTY_S, oddRound } from '../../core/games/odd';
 import { createRng } from '../../core/games/rng';
@@ -41,7 +41,7 @@ export function OddGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: number;
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <View style={{ width: gridWidth, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {Array.from({ length: round.size }, (_, i) => (
-            <Pressable key={i} accessibilityRole="button" accessibilityLabel={fill(ar.games.face, { n: i + 1 })} onPress={() => press(i)}
+            <Pressable key={i} accessibilityRole="button" accessibilityLabel={fill(copy.games.face, { n: i + 1 })} onPress={() => press(i)}
               style={{ width: cell, height: cell, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
               <MiniFace size={cell - 16} odd={i === round.oddIndex ? round.variant : undefined} />
             </Pressable>

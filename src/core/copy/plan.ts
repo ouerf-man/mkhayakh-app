@@ -1,6 +1,6 @@
 import { isInBaseline } from '../limit/limit';
 import type { DateKey, InterventionPlan, Settings, TrendResult } from '../types';
-import { ar } from './ar-TN';
+import { copy } from './index';
 import { fill, pickTone, pickVariant } from './copy';
 
 export function buildInterventionPlan(o: { settings: Settings; trend: TrendResult; today: DateKey }): InterventionPlan {
@@ -12,19 +12,19 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
     limitMinutes: isInBaseline(settings, today) ? null : settings.limitMinutes,
     extraTapsPerDay: settings.extraTapsPerDay,
     messages: {
-      at50: [...ar.messages.at50[tone(50)]],
-      at80: [...ar.messages.at80[tone(80)]],
-      at100: [...ar.messages.at100[tone(100)]],
-      evening: [...ar.messages.evening[eveningTone]], // static text: the iOS extension can't insert today's minutes (D-017)
+      at50: [...copy.messages.at50[tone(50)]],
+      at80: [...copy.messages.at80[tone(80)]],
+      at100: [...copy.messages.at100[tone(100)]],
+      evening: [...copy.messages.evening[eveningTone]], // static text: the iOS extension can't insert today's minutes (D-017)
     },
     shield: {
-      fact: pickVariant(ar.facts, `${today}:fact`),
+      fact: pickVariant(copy.facts, `${today}:fact`),
       // one variant per day (seeded), so the shield doesn't change text between taps
-      title: pickVariant(ar.shield.title[shieldTone], `${today}:shield:title`),
-      subtitle: pickVariant(ar.shield.subtitle[shieldTone], `${today}:shield:subtitle`),
-      back: ar.shield.back,
-      extra: fill(ar.shield.extra, { left: settings.extraTapsPerDay }), // wave 2 refills {left} per tap
-      noExtra: ar.shield.noExtra,
+      title: pickVariant(copy.shield.title[shieldTone], `${today}:shield:title`),
+      subtitle: pickVariant(copy.shield.subtitle[shieldTone], `${today}:shield:subtitle`),
+      back: copy.shield.back,
+      extra: fill(copy.shield.extra, { left: settings.extraTapsPerDay }), // wave 2 refills {left} per tap
+      noExtra: copy.shield.noExtra,
     },
     quietHours: settings.quietHours,
     notificationsOn: settings.notificationsOn,

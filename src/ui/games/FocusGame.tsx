@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import { FOCUS_COLORS, focusRound, type FocusColor } from '../../core/games/focus';
 import { createRng } from '../../core/games/rng';
 import { GAME_SECONDS, type GameResult } from '../../core/games/rules';
@@ -37,14 +37,14 @@ export function FocusGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: numbe
     <GameFrame game="focus" score={score} left={left} total={seconds} onQuit={() => finish(false)}>
       <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
         <View style={{ height: 220, borderRadius: radius.xl, backgroundColor: colors.card, borderWidth: wrong ? 2 : 1, borderColor: wrong ? colors.pinkDeep : colors.border, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 72, lineHeight: 84, color: FOCUS_HEX[round.ink] }}>{ar.games.colors[round.word]}</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 72, lineHeight: 84, color: FOCUS_HEX[round.ink] }}>{copy.games.colors[round.word]}</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {FOCUS_COLORS.map((c) => (
-            <Pressable key={c} accessibilityRole="button" accessibilityLabel={ar.games.colors[c]} onPress={() => pick(c)}
+            <Pressable key={c} accessibilityRole="button" accessibilityLabel={copy.games.colors[c]} onPress={() => pick(c)}
               style={{ width: '47%', height: 64, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
               <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: FOCUS_HEX[c] }} />
-              <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, color: colors.ink }}>{ar.games.colors[c]}</Text>
+              <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, color: colors.ink }}>{copy.games.colors[c]}</Text>
             </Pressable>
           ))}
         </View>

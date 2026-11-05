@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 import type { Mood } from '../../core/types';
-import { ar } from '../../core/copy/ar-TN';
+import { copy } from '../../core/copy';
 import type { CalendarCell } from '../../core/trend/calendar';
 import { colors, moodColors, type } from '../theme';
 
@@ -12,7 +12,7 @@ export function Calendar({ cells }: { cells: CalendarCell[] }) {
   return (
     <View style={{ gap: 5 }}>
       <View style={{ flexDirection: 'row', gap: 5 }}>
-        {ar.stats.weekdays.map((w) => <Text key={w} style={[type.micro, { flex: 1, textAlign: 'center', color: colors.ink2 }]}>{w}</Text>)}
+        {copy.stats.weekdays.map((w) => <Text key={w} style={[type.micro, { flex: 1, textAlign: 'center', color: colors.ink2 }]}>{w}</Text>)}
       </View>
       {rows.map((row, r) => (
         <View key={r} style={{ flexDirection: 'row', gap: 5 }}>
@@ -35,10 +35,10 @@ export function Calendar({ cells }: { cells: CalendarCell[] }) {
         </View>
       ))}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingTop: 4 }}>
-        {(Object.keys(ar.moods) as Mood[]).map((mood) => (
+        {(Object.keys(copy.moods) as Mood[]).map((mood) => (
           <View key={mood} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
             <View style={{ width: 8, height: 8, borderRadius: 3, backgroundColor: moodColors[mood].fill }} />
-            <Text style={[type.micro, { color: colors.ink2 }]}>{ar.moods[mood]}</Text>
+            <Text style={[type.micro, { color: colors.ink2 }]}>{copy.moods[mood]}</Text>
           </View>
         ))}
       </View>
