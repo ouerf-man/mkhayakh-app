@@ -240,9 +240,13 @@ Test correction: use typed `jest.requireActual` inside `isolateModules` to exerc
 - Consumes: Task 1.
 - Produces: `savedLanguage(): Lang | null`, `deviceLanguage(): Lang`, `bootLanguage(): Lang`, `chooseLanguage(lang: Lang): Promise<void>`.
 
-- [ ] **Step 1: Write the failing test** — `__tests__/platform/language.test.ts`:
+- [x] **Step 1: Write the failing test** — `__tests__/platform/language.test.ts`:
 
 ```ts
+import { I18nManager } from 'react-native';
+import { getLanguage, setLanguage } from '@/src/core/copy';
+import { bootLanguage, chooseLanguage, deviceLanguage, savedLanguage } from '@/src/platform/language';
+
 const mockStore = new Map<string, string>();
 jest.mock('react-native-mmkv', () => ({
   createMMKV: () => ({
@@ -251,14 +255,11 @@ jest.mock('react-native-mmkv', () => ({
     remove: (k: string) => mockStore.delete(k),
   }),
 }));
-const mockReload = jest.fn(async () => {});
+const mockReload = jest.fn<Promise<void>, unknown[]>(async () => {});
 jest.mock('expo', () => ({ reloadAppAsync: (...a: unknown[]) => mockReload(...a) }));
 let mockLocale = 'fr-FR';
 jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: mockLocale.slice(0, 2), languageTag: mockLocale }] }));
 
-import { I18nManager } from 'react-native';
-import { getLanguage, setLanguage } from '@/src/core/copy';
-import { bootLanguage, chooseLanguage, deviceLanguage, savedLanguage } from '@/src/platform/language';
 
 let rtl = true;
 beforeEach(() => {
@@ -311,9 +312,9 @@ test('choosing the current language in the current direction saves without reloa
 });
 ```
 
-- [ ] **Step 2: Run** it — expected FAIL: module `@/src/platform/language` not found.
+- [x] **Step 2: Run** it — expected FAIL: module `@/src/platform/language` not found.
 
-- [ ] **Step 3: Implement** — `src/platform/language.ts`:
+- [x] **Step 3: Implement** — `src/platform/language.ts`:
 
 ```ts
 import { reloadAppAsync } from 'expo';
@@ -375,17 +376,21 @@ import { bootLanguage } from './language';
 bootLanguage();
 ```
 
-- [ ] **Step 4: Wire it** — `app/_layout.tsx`: make `import '@/src/platform/bootLanguage';` the **first** import line, and delete the two lines `I18nManager.allowRTL(true);` / `I18nManager.forceRTL(true);` and the now-unused `I18nManager` import.
+- [x] **Step 4: Wire it** — `app/_layout.tsx`: make `import '@/src/platform/bootLanguage';` the **first** import line, and delete the two lines `I18nManager.allowRTL(true);` / `I18nManager.forceRTL(true);` and the now-unused `I18nManager` import.
 
-- [ ] **Step 5: App name and localizations** — in `app.json` → `expo.ios.infoPlist.CFBundleLocalizations` set `["ar", "fr", "en"]` (keep `CFBundleDevelopmentRegion: "ar"`), and add `expo.locales`: `{ "ar": "./locales/ar.json", "fr": "./locales/fr.json", "en": "./locales/en.json" }`. Files:
+- [x] **Step 5: App name and localizations** — in `app.json` → `expo.ios.infoPlist.CFBundleLocalizations` set `["ar", "fr", "en"]` (keep `CFBundleDevelopmentRegion: "ar"`), set the localization plugin to `forcesRTL: false`, list supported locales `ar/fr/en`, and remove the old native forced-RTL key on config regeneration (do not add an explicit false InfoPlist value: the installed localization module would reapply it on every boot); then add `expo.locales`: `{ "ar": "./locales/ar.json", "fr": "./locales/fr.json", "en": "./locales/en.json" }`. Files:
   - `locales/ar.json`: `{ "CFBundleDisplayName": "مخيّخ" }`
   - `locales/fr.json` and `locales/en.json`: `{ "CFBundleDisplayName": "Mkhayakh" }`
 
   The home-screen name follows the iPhone language (iOS rule), not the in-app choice; that's expected.
 
-- [ ] **Step 6: Run** `npm test && npm run typecheck && npm run lint`; then a native simulator build (`npx expo prebuild --clean` is **not** needed; `npx expo run:ios` regenerates `ios/` from config). On an iPhone 16 Pro Max simulator set to French with a fresh install, the app opens left-to-right in French **without** a reload loop. If `reloadAppAsync` doesn't flip direction on iOS, the guard stops after one reload: then record it in this plan step and the QA checklist, and show `copy.settings.languageConfirm` asking the user to close and reopen (spec §2.3 fallback).
+Corrections: type the reload spy’s argument list and keep imports first for TypeScript/ESLint. Disable the old localization plugin’s unconditional forced RTL so French and English can follow the saved choice. Native config requires prebuild regeneration when ios/ already exists. SDK 58 prebuild recreates native folders by default (`--no-clean` is the incremental option); generated ios/ stays uncommitted. The iOS 18.4 simulator Settings app hung during locale setup, so simulator language QA uses iPhone 16 Pro Max / iOS 26.3 instead.
 
-- [ ] **Step 7: Commit** — `git add -A && git commit -m "feat(lang): boot, save and reload the chosen language"`
+- [x] **Step 6: Run** `npm test && npm run typecheck && npm run lint`; then a native simulator build (`npx expo prebuild --platform ios --no-install` regenerates the generated native config before `npx expo run:ios`; never edit `ios/` by hand). On an iPhone 16 Pro Max simulator set to French with a fresh install, the app opens left-to-right in French **without** a reload loop. If `reloadAppAsync` doesn't flip direction on iOS, the guard stops after one reload: then record it in this plan step and the QA checklist, and show `copy.settings.languageConfirm` asking the user to close and reopen (spec §2.3 fallback).
+
+Verified (2026-11-05): 38 suites / 236 tests, typecheck and lint pass. Final native build: 0 errors, 3 warnings. After promoting French to the primary locale and a clean uninstall/reinstall on the dedicated iPhone 16 Pro Max / iOS 26.3 simulator, welcome renders in French with LTR page dots and no reload loop. Evidence: `.expo/qa/wave3/task3-fr-fresh.png` (copied into final QA evidence in Task 7/12). Simulator must be closed before Expo opens a different device; the CLI otherwise keeps the previously visible window. RTL↔LTR in-app switching is checked in Tasks 5/12.
+
+- [x] **Step 7: Commit** — `git add -A && git commit -m "feat(lang): boot, save and reload the chosen language"`
 
 ---
 
@@ -892,6 +897,7 @@ Content rules: darija listing in darija (D-025 word rules); French and English s
 
 **Files:**
 - Create/complete: `docs/qa/wave-3-simulator-checklist.md`, `docs/qa/launch-checklist.md`
+- Modify/test existing state, storage, permission, selection and link recovery paths as the D-031 robustness audit requires (failing regression first, then fix).
 - Modify: `docs/decisions.md`, `docs/roadmap.md`, `AGENTS.md`, `store/README.md`
 
 - [ ] **Step 1: Simulator checklist** — `docs/qa/wave-3-simulator-checklist.md`, each line ticked with evidence (screenshot in `docs/qa/wave-3-screenshots/`):
@@ -900,6 +906,7 @@ Content rules: darija listing in darija (D-025 word rules); French and English s
   - block-screen texts and notifications: run the mock plan in each language and check `buildInterventionPlan` output strings are in that language (unit test or dev log);
   - feedback and follow open Instagram (app or Safari) on the right account; sources links open the right pages;
   - accessibility audit lines from Task 7;
+  - D-031 robustness: denied/revoked Screen Time and notifications, cancelled/empty app picking, app/tracked-app reinstall, absent/corrupt local data, async/platform failures and failed links. Write failing regressions for recoverable failures, fix them, and document simulator evidence versus real-device-only checks. Include all remaining device reinstall/token checks in the launch checklist;
   - `npm run site:check`, `npm run store:check`, `npm run store:logo` reproducible.
   If `reloadAppAsync` needed the close-and-reopen fallback, write it here.
 

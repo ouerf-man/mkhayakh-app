@@ -12,7 +12,9 @@
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
         "CFBundleLocalizations": [
-          "ar"
+          "ar",
+          "fr",
+          "en"
         ]
       },
       "appleTeamId": "V97T4V7LTZ"
@@ -39,9 +41,11 @@
         "expo-localization",
         {
           "supportsRTL": true,
-          "forcesRTL": true,
+          "forcesRTL": false,
           "supportedLocales": [
-            "ar"
+            "ar",
+            "fr",
+            "en"
           ]
         }
       ],
@@ -62,6 +66,11 @@
       ],
       "expo-asset",
       "expo-notifications"
-    ]
+    ],
+    "locales": {
+      "ar": "./locales/ar.json",
+      "fr": "./locales/fr.json",
+      "en": "./locales/en.json"
+    }
   }
 }

@@ -206,3 +206,10 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-11-05 · Status: active (owner confirmed in chat)
 - Decision: Use `reloadAppAsync()` from `expo` for language changes in development and release, as the wave 3 plan specifies; align spec §2.3. Keep the guarded close-and-reopen fallback if native direction does not change after reload.
 - Settings language choice follows spec §2.1: choose from the three languages, then confirm that the app will restart before saving or reloading. Correct Task 5 and its tests to include that separate confirmation.
+
+
+## D-031 — Release robustness and recovery checks
+- Date: 2026-11-05 · Status: active (owner requested in chat)
+- Decision: Include a robustness pass in wave 3 release prep: denied/revoked permissions, cancelled or empty app selection, deleted/reinstalled tracked apps and Mkhayakh, missing or damaged local data, and failed external links. Add regression tests and fix recoverable failures in the existing flows.
+- Validation: automate the shared/state/platform contracts and verify simulator recovery paths. Apple’s actual token behavior after deleting/reinstalling tracked apps, App Group state after reinstall, and Screen Time reliability remain explicit real-iPhone launch gates; do not claim simulator tests prove them.
+- Scope: keep the existing UsageSource boundary and local-only architecture. Complete the robustness pass before the final wave 3 handoff.
