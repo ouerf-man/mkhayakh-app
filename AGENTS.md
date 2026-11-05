@@ -2,7 +2,8 @@
 
 Free iOS-first (Android later) React Native app that helps users cut TikTok / Instagram use.
 It tracks usage, turns it into a daily "Brain HP" score, and shows it through a brain mascot
-named مخيّخ. All UI text is Tunisian darija written in Arabic script (RTL).
+named مخيّخ. The main UI language is Tunisian darija written in Arabic script (RTL); French and
+English are added in wave 3 (D-029).
 
 Several AI agents (Claude Code, Codex) and the owner work on this repo. The files in `docs/`
 are the shared memory between them — keep them current.

@@ -30,7 +30,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Layout: `src/core` (score, storage, i18n), `src/platform/ios`, later `src/platform/android`.
 
 ## D-005 — Language: Tunisian darija in Arabic script
-- Date: 2026-10-28 · Status: active
+- Date: 2026-10-28 · Status: partly superseded by D-029 (darija stays the main language; French and English are added)
 - Decision: All copy in Tunisian darija (tounsi), written in Arabic letters. No Latin 3arbizi.
 - Consequence: Full RTL layout (`I18nManager.forceRTL`, `start`/`end` styles, charts and bars fill right-to-left). Bundled Arabic font (candidates: IBM Plex Sans Arabic, Tajawal, Cairo). Western digits (45, not ٤٥). The native iOS shield screen needs the same text and font set up in Swift.
 
@@ -191,6 +191,12 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 
 ## D-028 — Public pages on GitHub Pages
 - Date: 2026-11-05 · Status: active
-- Decision: The privacy policy, support page and a small مخيّخ home page live on **GitHub Pages** in a separate **public** repo (proposed `ouerf-man/mkhayakh`, URL `https://ouerf-man.github.io/mkhayakh/`). The app repo stays private and is not published. Not on ouerfelli-raed.com (owner's choice), so the pages carry no Meta Pixel / PostHog.
+- Decision: The privacy policy, support page and a small مخيّخ home page live on **GitHub Pages** in a separate **public** repo `ouerf-man/mkhayakh` on the owner's **personal** GitHub account (URL `https://ouerf-man.github.io/mkhayakh/`). Never on the `ouerfman` account: that one is for work (Zefi). The app repo stays private and is not published. Not on ouerfelli-raed.com (owner's choice), so the pages carry no Meta Pixel / PostHog.
 - Pages: `/` (home: mascot, what the app does, App Store button when live, Ba9chich link), `/privacy`, `/support` (FAQ + Instagram DM link from D-026).
 - Rules: no tracking scripts or cookies on any page; Ba9chich only on the home page, never on privacy or support (those URLs go in the store listing, App Store rule 3.1.1). Creating the repo and turning on Pages needs the owner's OK.
+
+## D-029 — App and store in darija, French and English
+- Date: 2026-11-05 · Status: active · Supersedes part of D-005
+- Decision: The app UI supports three languages: Tunisian darija (Arabic script, RTL, the main language and the source of truth for tone), French and English (LTR). The App Store listing and the public pages (D-028) are in Arabic, French and English; each listing says the app speaks Tunisian darija.
+- Rules: darija copy is written first; French and English adapt the humor (not word-for-word); D-025 word rules apply to darija only. All three languages live in `src/core/copy/` (one file each), with the same keys checked by a test. Western digits in all three. Science facts keep the same meaning and "linked to" wording in every language.
+- Built in wave 3. Language choice details are in the wave 3 spec.
