@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { mathRound } from '../../core/games/math';
 import { createRng } from '../../core/games/rng';
 import { GAME_SECONDS, type GameResult } from '../../core/games/rules';
@@ -9,6 +9,7 @@ import { GameFrame } from './GameFrame';
 import { useCountdown } from './useCountdown';
 
 export function MathGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: number; seconds?: number; onEnd(r: GameResult): void }) {
+  const large = useWindowDimensions().fontScale > 1.3;
   const rng = useMemo(() => createRng(seed), [seed]);
   const scoreRef = useRef(0);
   const [score, setScore] = useState(0);
@@ -32,14 +33,14 @@ export function MathGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: number
 
   return (
     <GameFrame game="math" score={score} left={left} total={seconds} onQuit={() => finish(false)}>
-      <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
-        <View style={{ height: 220, borderRadius: radius.xl, backgroundColor: colors.card, borderWidth: wrong ? 2 : 1, borderColor: wrong ? colors.pinkDeep : colors.border, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ writingDirection: 'ltr', fontFamily: fonts.display, fontSize: 64, lineHeight: 76, color: colors.ink }}>{`${round.a} ${round.op === '+' ? '+' : '−'} ${round.b} = ?`}</Text>
+      <View style={{ flexGrow: 1, justifyContent: 'center', gap: 28 }}>
+        <View style={{ minHeight: 220, padding: 12, borderRadius: radius.xl, backgroundColor: colors.card, borderWidth: wrong ? 2 : 1, borderColor: wrong ? colors.pinkDeep : colors.border, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ writingDirection: 'ltr', fontFamily: fonts.display, fontSize: 64, lineHeight: 76, textAlign: 'center', flexShrink: 1, color: colors.ink }}>{`${round.a} ${round.op === '+' ? '+' : '−'} ${round.b} = ?`}</Text>
         </View>
-        <View style={{ flexDirection: 'row', gap: 12 }}>
+        <View style={{ flexDirection: large ? 'column' : 'row', gap: 12 }}>
           {round.options.map((n) => (
             <Pressable key={n} accessibilityRole="button" accessibilityLabel={String(n)} onPress={() => pick(n)}
-              style={{ flex: 1, height: 72, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
+              style={{ flex: 1, minHeight: 72, paddingVertical: 10, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontFamily: fonts.display, fontSize: 30, color: colors.ink }}>{n}</Text>
             </Pressable>
           ))}

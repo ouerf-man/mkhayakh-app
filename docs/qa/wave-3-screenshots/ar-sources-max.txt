@@ -1,0 +1,54 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: من وين جبنا المعلومات, Secondary Actions: Cancel
+		7 button Description: سكّر, Secondary Actions: Cancel
+		8 text Description: كل معلومة على شاشة المنع جاية من دراسة. انزل على المرجع باش تقراها., Secondary Actions: Cancel
+		9 text Description: الـ HP تقدير للضحك و التحفيز، موش قيس طبّي., Secondary Actions: Cancel
+		10 text Description: دراسة على قرابة 100 ألف شخص: اللي يتفرّجو برشا في الفيديوات القصار تركيزهم أضعف., Secondary Actions: Cancel
+		11 text Description: 71 دراسة على 98 ألف شخص: الفيديوات القصار مرتبطة بتركيز أضعف. علاقة، موش سبب أكيد., Secondary Actions: Cancel
+		12 link Description: Nguyen et al., Psychological Bulletin, 2025, Help: اقرا الدراسة, Secondary Actions: Cancel
+		13 text Description: الريلز مرتبطة بضعف التحكّم في النفس: كل ما تزيد، كل ما يصعب عليك تسكّر., Secondary Actions: Cancel
+		14 text Description: نفس الدراسة: التحكّم في النفس أضعف، و الاستعمال القهري يأثّر أكثر من عدد الدقايق., Secondary Actions: Cancel
+		15 link Description: Nguyen et al., Psychological Bulletin, 2025, Help: اقرا الدراسة, Secondary Actions: Cancel
+		16 text Description: إشعار واحد برك، حتى من غير ما تحلّو، يقصّلك التركيز و يزيّد الأغلاط., Secondary Actions: Cancel
+		17 text Description: 166 طالب: إشعار وحدو، من غير ما يجاوبو عليه، نقّص من نتيجتهم في تمرين تركيز., Secondary Actions: Cancel
+		18 link Description: Stothart, Mitchum & Yehnert, J. Exp. Psychology: HPP, 2015, Help: اقرا الدراسة, Secondary Actions: Cancel
+		19 text Description: التليفون في الفرش قبل النوم مرتبط بنوم أقل و نعاس أكثر في النهار., Secondary Actions: Cancel
+		20 text Description: 20 دراسة على قرابة 125 ألف طفل و مراهق: التليفون قبل النوم مرتبط بنوم ناقص و نعاس في النهار., Secondary Actions: Cancel
+		21 link Description: Carter et al., JAMA Pediatrics, 2016, Help: اقرا الدراسة, Secondary Actions: Cancel
+		22 text Description: ضو الشاشة في الليل يأخّر هرمون النوم و يخلّيك تفيق تاعب أكثر., Secondary Actions: Cancel
+		23 text Description: تجربة صغيرة (12 شخص): القراية على شاشة قبل النوم أخّرت هرمون النوم مقارنة بكتاب ورق., Secondary Actions: Cancel
+		24 link Description: Chang et al., PNAS, 2015, Help: اقرا الدراسة, Secondary Actions: Cancel
+		25 text Description: مدّة تركيزنا على شاشة وحدة كانت قرابة دقيقتين و نص في 2004، و توّا 47 ثانية برك., Secondary Actions: Cancel
+		26 text Description: دراسات في بلايص الخدمة: المعدّل متاع الوقت على شاشة وحدة قبل ما نبدّلو. موش حدّ طبيعي للمخّ., Secondary Actions: Cancel
+		27 link Description: Gloria Mark, Attention Span, 2023, Help: اقرا الدراسة, Secondary Actions: Cancel
+		28 text Description: اللي نقّصو السوشيال ميديا لـ 30 دقيقة في النهار حسّو بوحدة و حزن أقل بعد 3 جمعات., Secondary Actions: Cancel
+		29 text Description: تجربة على 143 طالب: اللي نقّصو السوشيال ميديا لـ 30 دقيقة في النهار حسّو بوحدة و حزن أقل., Secondary Actions: Cancel
+		30 link Description: Hunt et al., J. Social & Clinical Psychology, 2018, Help: اقرا الدراسة, Secondary Actions: Cancel
+		31 text Description: «Brain rot» هي كلمة العام 2024 عند Oxford: تدهور المخّ من كثرة المحتوى التافه., Secondary Actions: Cancel
+		32 text Description: Oxford University Press اختارت «brain rot» كلمة العام 2024., Secondary Actions: Cancel
+		33 link Description: Oxford University Press, Word of the Year 2024, Help: اقرا الدراسة, Secondary Actions: Cancel
+	34 toolbar
+		35 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		36 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		37 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	38 close button
+	39 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	40 minimize button
+	41 text Mkhayakh Release 26 iOS 26.3
+42 menu bar
+	43 Simulator
+	44 File
+	45 Edit
+	46 Device
+	47 I/O
+	48 Features
+	49 Window
+	50 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

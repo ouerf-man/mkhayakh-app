@@ -27,9 +27,11 @@ test('tapping the mascot changes the speech bubble line within the mood', async 
   source.setUsage({ date: '2026-10-28', totalMinutes: 10, nightMinutes: 0 });
   await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
   await waitFor(() => expect(screen.getByTestId('mascot-happy')).toBeTruthy());
+  expect(screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: 98 }))).toHaveProp('accessibilityHint', ar.home.tapMascot);
+  expect(screen.getByTestId('hp-value')).toHaveProp('maxFontSizeMultiplier', 1.25);
   const before = ar.bubble.happy.filter((l) => screen.queryByText(l));
   expect(before).toHaveLength(1);
-  await act(async () => { await fireEvent.press(screen.getByLabelText(ar.home.tapMascot)); });
+  await act(async () => { await fireEvent.press(screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: 98 }))); });
   const after = ar.bubble.happy.filter((l) => screen.queryByText(l));
   expect(after).toHaveLength(1);
   expect(after[0]).not.toBe(before[0]);

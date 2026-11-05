@@ -92,7 +92,7 @@ URLs live in one constants file (`src/core/links.ts`), not in screens. The exist
 - Dynamic Type: layouts hold up to accessibility XL; the HP number caps at 80 pt (`maxFontSizeMultiplier`), per `identity/typography.md`.
 - Contrast ≥ 4.5:1 for text against its background (check the brand tokens; fix tokens in `identity/colors.md` and the theme together if one fails). Tap targets ≥ 44 pt.
 - Reduce Motion behavior from the healing release is kept.
-- Checked with Xcode's Accessibility Inspector on the simulator, in all three languages; results in the QA checklist.
+- Check simulator visuals and accessibility trees in all three languages; results in the QA checklist. D-032: the owner approved continuing after Accessibility Inspector produced blank reports on both installed runtimes. A working Inspector audit remains a pending launch check; a blank report is not a pass.
 
 ## 6. Public pages (D-028)
 

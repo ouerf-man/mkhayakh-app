@@ -15,12 +15,12 @@ export default function Baseline() {
   const done = async () => { await finishOnboarding(); router.replace('/(tabs)'); };
   return (
     <Screen>
-      <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 18 }}>
+      <View style={{ flexGrow: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 18 }}>
         <Mascot mood="ok" size={200} accessibilityLabel={copy.appName} />
         <Text style={[type.display, { textAlign: 'center' }]}>{copy.onboarding.baselineTitle}</Text>
         <Text style={[type.body, { textAlign: 'center', color: colors.ink2 }]}>{copy.onboarding.baselineBody}</Text>
         <Card style={{ alignSelf: 'stretch', gap: 12 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between' }}>
             <Text style={type.caption}>{copy.onboarding.baselineProgress}</Text>
             <Text style={[type.caption, { color: colors.ink2 }]}>{copy.onboarding.baselineNoLimit}</Text>
           </View>

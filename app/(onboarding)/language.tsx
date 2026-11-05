@@ -14,7 +14,7 @@ export default function LanguageScreen() {
   const [picked, setPicked] = useState<Lang>(getLanguage());
   return (
     <Screen>
-      <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 16 }}>
+      <View style={{ flexGrow: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 16 }}>
         <Mascot mood="happy" size={160} accessibilityLabel={copy.appName} />
         <Text style={[type.display, { textAlign: 'center' }]}>{copy.onboarding.languageTitle}</Text>
         {LANGS.map((l) => {

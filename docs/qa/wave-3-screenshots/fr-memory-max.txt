@@ -1,0 +1,40 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: Mémoire, Secondary Actions: Cancel
+		7 button Description: Quitter la partie, Secondary Actions: Cancel
+		8 text Description: Manche 1, Secondary Actions: Cancel
+		9 text Description: Regarde les cases qui s’allument, puis refais le même ordre · Encore 60 secondes, Secondary Actions: Cancel
+		10 text Description: Regarde…, Secondary Actions: Cancel
+		11 button Description: Case 1, Secondary Actions: Cancel
+		12 button Description: Case 2, Secondary Actions: Cancel
+		13 button Description: Case 3, Secondary Actions: Cancel
+		14 button Description: Case 4, Secondary Actions: Cancel
+		15 button Description: Case 5, Secondary Actions: Cancel
+		16 button Description: Case 6, Secondary Actions: Cancel
+		17 button Description: Case 7, Secondary Actions: Cancel
+		18 button Description: Case 8, Secondary Actions: Cancel
+		19 button Description: Case 9, Secondary Actions: Cancel
+	20 toolbar
+		21 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		22 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		23 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	24 close button
+	25 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	26 minimize button
+	27 text Mkhayakh Release 26 iOS 26.3
+28 menu bar
+	29 Simulator
+	30 File
+	31 Edit
+	32 Device
+	33 I/O
+	34 Features
+	35 Window
+	36 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

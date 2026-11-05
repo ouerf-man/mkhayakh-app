@@ -19,7 +19,7 @@ function SourcesContent() {
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 16 }}>
         <Text style={[type.display, { fontSize: 26, lineHeight: 34, flex: 1 }]}>{copy.sources.title}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={copy.games.close} onPress={() => router.back()} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={[type.title, { color: colors.ink2 }]}>✕</Text>
+          <Text allowFontScaling={false} style={[type.title, { color: colors.ink2 }]}>✕</Text>
         </Pressable>
       </View>
       <Text style={[type.body, { color: colors.ink2, paddingHorizontal: 20, paddingVertical: 8 }]}>{copy.sources.intro}</Text>

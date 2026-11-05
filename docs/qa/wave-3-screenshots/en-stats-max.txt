@@ -1,0 +1,82 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: Stats, Secondary Actions: Cancel
+		7 button Description: Today, Secondary Actions: Cancel
+		8 button (selected) Description: Month, Secondary Actions: Cancel
+		9 button Description: All, Secondary Actions: Cancel
+		10 button Description: Mkhayakh, Secondary Actions: Cancel
+		11 text Description: November average, Secondary Actions: Cancel
+		12 text Description: 67 HP · Doing OK, Secondary Actions: Cancel
+		13 text Description: M, Secondary Actions: Cancel
+		14 text Description: T, Secondary Actions: Cancel
+		15 text Description: W, Secondary Actions: Cancel
+		16 text Description: T, Secondary Actions: Cancel
+		17 text Description: F, Secondary Actions: Cancel
+		18 text Description: S, Secondary Actions: Cancel
+		19 text Description: S, Secondary Actions: Cancel
+		20 element Description: 1 November, No data yet, ID: cal-day-1, Secondary Actions: Cancel
+		21 button Description: 2 November, No data yet, ID: cal-day-2, Secondary Actions: Cancel
+		22 element Description: 3 November, No data yet, ID: cal-day-3, Secondary Actions: Cancel
+		23 button Description: 4 November, No data yet, ID: cal-day-4, Secondary Actions: Cancel
+		24 button Description: November 5 · 67 HP, ID: cal-day-5, Secondary Actions: Cancel
+		25 button Description: 6 November, No data yet, ID: cal-day-6, Secondary Actions: Cancel
+		26 button Description: 7 November, No data yet, ID: cal-day-7, Secondary Actions: Cancel
+		27 button Description: 8 November, No data yet, ID: cal-day-8, Secondary Actions: Cancel
+		28 button Description: 9 November, No data yet, ID: cal-day-9, Secondary Actions: Cancel
+		29 button Description: 10 November, No data yet, ID: cal-day-10, Secondary Actions: Cancel
+		30 button Description: 11 November, No data yet, ID: cal-day-11, Secondary Actions: Cancel
+		31 button Description: 12 November, No data yet, ID: cal-day-12, Secondary Actions: Cancel
+		32 button Description: 13 November, No data yet, ID: cal-day-13, Secondary Actions: Cancel
+		33 button Description: 14 November, No data yet, ID: cal-day-14, Secondary Actions: Cancel
+		34 button Description: 15 November, No data yet, ID: cal-day-15, Secondary Actions: Cancel
+		35 button Description: 16 November, No data yet, ID: cal-day-16, Secondary Actions: Cancel
+		36 button Description: 17 November, No data yet, ID: cal-day-17, Secondary Actions: Cancel
+		37 button Description: 18 November, No data yet, ID: cal-day-18, Secondary Actions: Cancel
+		38 element Description: 19 November, No data yet, ID: cal-day-19, Secondary Actions: Cancel
+		39 element Description: 20 November, No data yet, ID: cal-day-20, Secondary Actions: Cancel
+		40 element Description: 21 November, No data yet, ID: cal-day-21, Secondary Actions: Cancel
+		41 element Description: 22 November, No data yet, ID: cal-day-22, Secondary Actions: Cancel
+		42 element Description: 23 November, No data yet, ID: cal-day-23, Secondary Actions: Cancel
+		43 element Description: 24 November, No data yet, ID: cal-day-24, Secondary Actions: Cancel
+		44 element Description: 25 November, No data yet, ID: cal-day-25, Secondary Actions: Cancel
+		45 element Description: 26 November, No data yet, ID: cal-day-26, Secondary Actions: Cancel
+		46 element Description: 27 November, No data yet, ID: cal-day-27, Secondary Actions: Cancel
+		47 element Description: 28 November, No data yet, ID: cal-day-28, Secondary Actions: Cancel
+		48 element Description: 29 November, No data yet, ID: cal-day-29, Secondary Actions: Cancel
+		49 element Description: 30 November, No data yet, ID: cal-day-30, Secondary Actions: Cancel
+		50 text Description: Happy brain, Secondary Actions: Cancel
+		51 text Description: Doing OK, Secondary Actions: Cancel
+		52 text Description: Tired, Secondary Actions: Cancel
+		53 text Description: Rotting, Secondary Actions: Cancel
+		54 text Description: Turned to yogurt, Secondary Actions: Cancel
+		55 text Description: Best day, Secondary Actions: Cancel
+		56 text Description: November 5 · 67 HP, Secondary Actions: Cancel
+		57 text Description: Since you started, Secondary Actions: Cancel
+		58 text Description: 1 days · 67 HP, Secondary Actions: Cancel
+		59 button Description: Home, tab, 1 of 3, Secondary Actions: Cancel
+		60 button (selected) Description: Stats, tab, 2 of 3, Secondary Actions: Cancel
+		61 button Description: Settings, tab, 3 of 3, Secondary Actions: Cancel
+	62 toolbar
+		63 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		64 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		65 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	66 close button
+	67 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	68 minimize button
+	69 text Mkhayakh Release 26 iOS 26.3
+70 menu bar
+	71 Simulator
+	72 File
+	73 Edit
+	74 Device
+	75 I/O
+	76 Features
+	77 Window
+	78 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

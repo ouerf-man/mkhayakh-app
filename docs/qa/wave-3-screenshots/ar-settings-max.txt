@@ -1,0 +1,50 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: الإعدادات, Secondary Actions: Cancel
+		7 text Description: التطبيقات اللي نراقبوها, Secondary Actions: Cancel
+		8 button Description: بدّل, Secondary Actions: Cancel
+		9 text Description: الحدّ اليومي, Secondary Actions: Cancel
+		10 text Description: نحطّوه بعد جمعة التعارف, Secondary Actions: Cancel
+		11 text Description: «5 دقايق زادة» في النهار, Secondary Actions: Cancel
+		12 text Description: كل مرّة −5 HP, Secondary Actions: Cancel
+		13 text Description: 3 مرّات, Secondary Actions: Cancel
+		14 text Description: الإشعارات, Secondary Actions: Cancel
+		15 switch Description: الإشعارات, Value: 1, Secondary Actions: Cancel
+		16 text Description: تقفيص مخيّخ, Secondary Actions: Cancel
+		17 text Description: يتمسخر عليك كي تطوّل, Secondary Actions: Cancel
+		18 switch Description: تقفيص مخيّخ, Value: 1, Secondary Actions: Cancel
+		19 text Description: مخيّخ و انت, Secondary Actions: Cancel
+		20 button Description: قلّنا رأيك, Help: ابعثلنا ميساج في Instagram, Secondary Actions: Cancel
+		21 button Description: تابع مخيّخ, Help: على Instagram, Secondary Actions: Cancel
+		22 button Description: من وين جبنا المعلومات, Secondary Actions: Cancel
+		23 button Description: اللغة, Secondary Actions: Cancel
+		24 text Description: كل شي يتسجّل في تليفونك برك. بلاش حساب، بلاش سيرفر., Secondary Actions: Cancel
+		25 text Description: الـ HP تقدير للضحك و التحفيز، موش قيس طبّي., Secondary Actions: Cancel
+		26 text Description: النسخة 1.0.0, Secondary Actions: Cancel
+		27 button Description: الرئيسية, tab, 1 of 3, Secondary Actions: Cancel
+		28 button Description: الإحصائيات, tab, 2 of 3, Secondary Actions: Cancel
+		29 button (selected) Description: الإعدادات, tab, 3 of 3, Secondary Actions: Cancel
+	30 toolbar
+		31 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		32 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		33 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	34 close button
+	35 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	36 minimize button
+	37 text Mkhayakh Release 26 iOS 26.3
+38 menu bar
+	39 Simulator
+	40 File
+	41 Edit
+	42 Device
+	43 I/O
+	44 Features
+	45 Window
+	46 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

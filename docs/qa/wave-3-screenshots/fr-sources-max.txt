@@ -1,0 +1,54 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: D’où viennent les infos, Secondary Actions: Cancel
+		7 button Description: Fermer, Secondary Actions: Cancel
+		8 text Description: Chaque info de l’écran de blocage vient d’une étude. Touche la référence pour la lire., Secondary Actions: Cancel
+		9 text Description: Les HP sont une estimation pour rire et te motiver, pas une mesure médicale., Secondary Actions: Cancel
+		10 text Description: Étude sur près de 100 000 personnes : beaucoup de vidéos courtes, c’est une attention plus faible., Secondary Actions: Cancel
+		11 text Secondary Actions: Cancel, Description: 71 études, 98 000 personnes : les vidéos courtes sont liées à une attention plus faible. Un lien, pas une cause prouvée.
+		12 link Description: Nguyen et al., Psychological Bulletin, 2025, Help: Lire l’étude, Secondary Actions: Cancel
+		13 text Description: Les reels sont liés à un moins bon contrôle de soi : plus tu regardes, plus c’est dur d’arrêter., Secondary Actions: Cancel
+		14 text Description: Même étude : moins de contrôle de soi, et l’usage compulsif compte plus que le nombre de minutes., Secondary Actions: Cancel
+		15 link Description: Nguyen et al., Psychological Bulletin, 2025, Help: Lire l’étude, Secondary Actions: Cancel
+		16 text Description: Une seule notification, même sans l’ouvrir, réduit la concentration et augmente les erreurs., Secondary Actions: Cancel
+		17 text Description: 166 étudiants : une notification seule, sans y répondre, a baissé leur score à un test d’attention., Secondary Actions: Cancel
+		18 link Description: Stothart, Mitchum & Yehnert, J. Exp. Psychology: HPP, 2015, Help: Lire l’étude, Secondary Actions: Cancel
+		19 text Description: Le téléphone au lit avant de dormir est lié à moins de sommeil et plus de fatigue le jour., Secondary Actions: Cancel
+		20 text Secondary Actions: Cancel, Description: 20 études, environ 125 000 enfants et ados : le téléphone avant de dormir est lié à un sommeil insuffisant et à la somnolence le jour.
+		21 link Description: Carter et al., JAMA Pediatrics, 2016, Help: Lire l’étude, Secondary Actions: Cancel
+		22 text Description: La lumière de l’écran le soir retarde l’hormone du sommeil : tu te réveilles plus fatigué., Secondary Actions: Cancel
+		23 text Secondary Actions: Cancel, Description: Petite expérience (12 personnes) : lire sur écran avant de dormir a retardé l’hormone du sommeil par rapport à un livre papier.
+		24 link Description: Chang et al., PNAS, 2015, Help: Lire l’étude, Secondary Actions: Cancel
+		25 text Description: Notre temps moyen sur un seul écran : environ 2 min 30 en 2004, 47 secondes aujourd’hui., Secondary Actions: Cancel
+		26 text Secondary Actions: Cancel, Description: Études sur le lieu de travail : temps moyen sur un écran avant de changer. Pas une limite naturelle du cerveau.
+		27 link Description: Gloria Mark, Attention Span, 2023, Help: Lire l’étude, Secondary Actions: Cancel
+		28 text Secondary Actions: Cancel, Description: Ceux qui ont limité les réseaux sociaux à 30 min par jour se sentaient moins seuls et tristes après 3 semaines.
+		29 text Secondary Actions: Cancel, Description: Expérience sur 143 étudiants : limiter les réseaux sociaux à 30 min par jour a réduit solitude et déprime.
+		30 link Description: Hunt et al., J. Social & Clinical Psychology, 2018, Help: Lire l’étude, Secondary Actions: Cancel
+		31 text Secondary Actions: Cancel, Description: « Brain rot » est le mot de l’année 2024 pour Oxford : le cerveau qui s’abîme à force de contenu vide.
+		32 text Description: Oxford University Press a choisi « brain rot » comme mot de l’année 2024., Secondary Actions: Cancel
+		33 link Description: Oxford University Press, Word of the Year 2024, Help: Lire l’étude, Secondary Actions: Cancel
+	34 toolbar
+		35 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		36 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		37 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	38 close button
+	39 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	40 minimize button
+	41 text Mkhayakh Release 26 iOS 26.3
+42 menu bar
+	43 Simulator
+	44 File
+	45 Edit
+	46 Device
+	47 I/O
+	48 Features
+	49 Window
+	50 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

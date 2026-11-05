@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import { fromDateKey, monthOf } from '@/src/core/dates';
@@ -17,6 +17,7 @@ type Tab = 'day' | 'month' | 'all';
 
 export default function Stats() {
   const app = useApp();
+  const large = useWindowDimensions().fontScale > 1.3;
   const [tab, setTab] = useState<Tab>('month');
   const month = monthOf(app.today);
   const monthName = copy.months[fromDateKey(app.today).getMonth()]!;
@@ -25,7 +26,7 @@ export default function Stats() {
   const all = overall(app.history);
 
   const big = (hp: number | null, label: string) => (
-    <Card style={{ marginHorizontal: 20, marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Card style={{ marginHorizontal: 20, marginTop: 14, flexDirection: large ? 'column' : 'row', alignItems: 'center', gap: 12 }}>
       <Mascot mood={moodFor(hp ?? 100)} size={72} accessibilityLabel={copy.appName} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[type.caption, { color: colors.ink2 }]}>{label}</Text>
@@ -45,9 +46,10 @@ export default function Stats() {
             <Pressable
               key={k}
               accessibilityRole="button"
+              accessibilityLabel={copy.stats.tabs[k]}
               accessibilityState={{ selected: tab === k }}
               onPress={() => setTab(k)}
-              style={{ flex: 1, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tab === k ? colors.card : 'transparent' }}
+              style={{ flex: 1, minHeight: 44, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tab === k ? colors.card : 'transparent' }}
             >
               <Text style={[type.caption, { fontSize: 15, color: tab === k ? colors.ink : colors.ink2 }]}>{copy.stats.tabs[k]}</Text>
             </Pressable>
@@ -70,7 +72,7 @@ export default function Stats() {
           <Card style={{ marginHorizontal: 20, marginTop: 12 }}>
             <Calendar cells={buildMonthCells(month, app.history, app.today)} />
           </Card>
-          <View style={{ flexDirection: 'row', gap: 10, marginHorizontal: 20, marginTop: 12 }}>
+          <View style={{ flexDirection: large ? 'column' : 'row', gap: 10, marginHorizontal: 20, marginTop: 12 }}>
             <Card style={{ flex: 1, gap: 2 }}>
               <Text style={[type.caption, { color: colors.ink2 }]}>{copy.stats.bestDay}</Text>
               <Text style={type.bodyStrong}>

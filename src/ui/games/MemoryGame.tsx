@@ -52,9 +52,9 @@ export function MemoryGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: numb
 
   return (
     <GameFrame game="memory" score={round} left={left} total={seconds} onQuit={() => finish(false)}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 20 }}>
+      <View style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 20 }}>
         <Text style={[type.caption, { color: colors.ink2 }]}>{showing ? copy.games.watch : `${copy.games.yourTurn}: ${input.length} / ${seq.length}`}</Text>
-        <View style={{ flexDirection: 'row', gap: 8 }} accessibilityElementsHidden>
+        <View style={{ flexDirection: 'row', gap: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {seq.map((_, i) => <View key={i} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: (showing ? i <= step : i < input.length) ? colors.blue : colors.border }} />)}
         </View>
         <View style={{ width: 330, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>

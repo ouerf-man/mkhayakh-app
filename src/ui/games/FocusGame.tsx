@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import { FOCUS_COLORS, focusRound, type FocusColor } from '../../core/games/focus';
 import { createRng } from '../../core/games/rng';
@@ -12,6 +12,7 @@ import { useCountdown } from './useCountdown';
 export const FOCUS_HEX: Record<FocusColor, string> = { red: colors.focusRed, blue: colors.blue, black: colors.ink, purple: colors.focusPurple };
 
 export function FocusGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: number; seconds?: number; onEnd(r: GameResult): void }) {
+  const large = useWindowDimensions().fontScale > 1.3;
   const rng = useMemo(() => createRng(seed), [seed]);
   const [round, setRound] = useState(() => focusRound(rng));
   const [score, setScore] = useState(0);
@@ -35,16 +36,16 @@ export function FocusGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: numbe
 
   return (
     <GameFrame game="focus" score={score} left={left} total={seconds} onQuit={() => finish(false)}>
-      <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
-        <View style={{ height: 220, borderRadius: radius.xl, backgroundColor: colors.card, borderWidth: wrong ? 2 : 1, borderColor: wrong ? colors.pinkDeep : colors.border, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 72, lineHeight: 84, color: FOCUS_HEX[round.ink] }}>{copy.games.colors[round.word]}</Text>
+      <View style={{ flexGrow: 1, justifyContent: 'center', gap: 28 }}>
+        <View style={{ minHeight: 220, padding: 12, borderRadius: radius.xl, backgroundColor: colors.card, borderWidth: wrong ? 2 : 1, borderColor: wrong ? colors.pinkDeep : colors.border, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: fonts.display, fontSize: 72, lineHeight: 84, textAlign: 'center', flexShrink: 1, color: FOCUS_HEX[round.ink] }}>{copy.games.colors[round.word]}</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {FOCUS_COLORS.map((c) => (
             <Pressable key={c} accessibilityRole="button" accessibilityLabel={copy.games.colors[c]} onPress={() => pick(c)}
-              style={{ width: '47%', height: 64, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+              style={{ width: large ? '100%' : '47%', minHeight: 64, paddingVertical: 12, paddingHorizontal: 8, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
               <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: FOCUS_HEX[c] }} />
-              <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, color: colors.ink }}>{copy.games.colors[c]}</Text>
+              <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, flexShrink: 1, color: colors.ink }}>{copy.games.colors[c]}</Text>
             </Pressable>
           ))}
         </View>

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { ActionSheetIOS, Alert, Pressable, Switch, Text, View } from 'react-native';
+import { useWindowDimensions, ActionSheetIOS, Alert, Pressable, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { LINKS } from '@/src/core/links';
 import { openExternalLink } from '@/src/platform/openExternalLink';
@@ -14,8 +14,9 @@ import { Screen } from '@/src/ui/components/Screen';
 import { colors, type } from '@/src/ui/theme';
 
 function Row({ title, sub, children, last }: { title: string; sub?: string; children?: ReactNode; last?: boolean }) {
+  const large = useWindowDimensions().fontScale > 1.3;
   return (
-    <View style={{ minHeight: 60, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: last ? 0 : 1, borderBottomColor: colors.border, gap: 12 }}>
+    <View style={{ minHeight: 60, paddingVertical: 10, flexDirection: large ? 'column' : 'row', alignItems: large ? 'stretch' : 'center', justifyContent: 'space-between', borderBottomWidth: last ? 0 : 1, borderBottomColor: colors.border, gap: 12 }}>
       <View style={{ flex: 1 }}>
         <Text style={type.body}>{title}</Text>
         {sub && <Text style={[type.caption, { color: colors.ink2 }]}>{sub}</Text>}
@@ -28,8 +29,8 @@ function Row({ title, sub, children, last }: { title: string; sub?: string; chil
 function Stepper({ label, glyph, onPress }: { label: string; glyph: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
-      style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={[type.title, { color: colors.blue }]}>{glyph}</Text>
+      style={{ minWidth: 44, minHeight: 44, padding: 4, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
+      <Text allowFontScaling={false} style={[type.title, { color: colors.blue }]}>{glyph}</Text>
     </Pressable>
   );
 }
@@ -74,13 +75,13 @@ export default function SettingsScreen() {
       <Text style={[type.display, { fontSize: 30, lineHeight: 38, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }]}>{copy.settings.title}</Text>
       <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
         <Row title={copy.settings.apps}>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/pick-apps')} style={{ minHeight: 44, justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={copy.settings.appsChange} onPress={() => router.push('/pick-apps')} style={{ minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
             <Text style={[type.bodyStrong, { color: colors.blue }]}>{copy.settings.appsChange}</Text>
           </Pressable>
         </Row>
         <Row title={copy.settings.limit} sub={limitSub}>
           {!baseline && (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
               <Stepper label={copy.settings.minus} glyph="−" onPress={() => app.changeLimit(-5)} />
               <Text style={[type.title, { minWidth: 52, textAlign: 'center' }]}>{fill(copy.settings.limitValue, { n: s.limitMinutes ?? 0 })}</Text>
               <Stepper label={copy.settings.plus} glyph="+" onPress={() => app.changeLimit(5)} />
@@ -93,11 +94,11 @@ export default function SettingsScreen() {
       </Card>
       <Card style={{ marginHorizontal: 20, marginTop: 14, paddingVertical: 0 }}>
         <Row title={copy.settings.notifications}>
-          <Switch accessibilityLabel={copy.settings.notifications} value={s.notificationsOn} trackColor={{ true: colors.blue }}
+          <Switch hitSlop={8} accessibilityLabel={copy.settings.notifications} value={s.notificationsOn} trackColor={{ true: colors.blue }}
             onValueChange={(v) => app.updateSettings({ notificationsOn: v })} />
         </Row>
         <Row title={copy.settings.roast} sub={copy.settings.roastBody} last>
-          <Switch accessibilityLabel={copy.settings.roast} value={s.roastOn} trackColor={{ true: colors.blue }}
+          <Switch hitSlop={8} accessibilityLabel={copy.settings.roast} value={s.roastOn} trackColor={{ true: colors.blue }}
             onValueChange={(v) => app.updateSettings({ roastOn: v })} />
         </Row>
       </Card>

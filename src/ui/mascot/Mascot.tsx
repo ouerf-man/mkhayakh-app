@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, {
   Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withSpring, withTiming,
 } from 'react-native-reanimated';
@@ -98,8 +98,8 @@ function Yogurt() {
   );
 }
 
-export function Mascot({ mood, size, onPress, accessibilityLabel }: {
-  mood: Mood; size: number; onPress?: () => void; accessibilityLabel: string;
+export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityHint }: {
+  mood: Mood; size: number; onPress?: () => void; accessibilityLabel: string; accessibilityHint?: string;
 }) {
   const reduced = useReducedMotion();
   const breath = useSharedValue(1);
@@ -117,14 +117,18 @@ export function Mascot({ mood, size, onPress, accessibilityLabel }: {
     onPress?.();
   };
 
+  const art = (
+    <Animated.View style={[{ width: size, height: size }, style]} testID={`mascot-${mood}`}>
+      <Svg width={size} height={size} viewBox="-64 -60 128 128">
+        {mood === 'yogurt' ? <Yogurt /> : <Brain mood={mood} />}
+        <Face mood={mood} />
+      </Svg>
+    </Animated.View>
+  );
+  if (!onPress) return <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>{art}</View>;
   return (
-    <Pressable accessibilityRole={onPress ? 'button' : 'image'} accessibilityLabel={accessibilityLabel} onPress={handlePress} disabled={!onPress}>
-      <Animated.View style={[{ width: size, height: size }, style]} testID={`mascot-${mood}`}>
-        <Svg width={size} height={size} viewBox="-64 -60 128 128">
-          {mood === 'yogurt' ? <Yogurt /> : <Brain mood={mood} />}
-          <Face mood={mood} />
-        </Svg>
-      </Animated.View>
+    <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} accessibilityHint={accessibilityHint} onPress={handlePress}>
+      {art}
     </Pressable>
   );
 }

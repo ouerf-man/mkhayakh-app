@@ -14,3 +14,9 @@ describe('Mascot', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+test('a static mascot is an image without a disabled-control trait', async () => {
+  await render(<Mascot mood="happy" size={170} accessibilityLabel="mascot" />);
+  expect(screen.getByRole('image', { name: 'mascot' })).not.toHaveProp('accessibilityState', { disabled: true });
+  expect(screen.queryByRole('button')).toBeNull();
+});

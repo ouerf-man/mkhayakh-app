@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Text, View } from 'react-native';
+import { Linking, Text, View, useWindowDimensions } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
@@ -11,6 +11,7 @@ import { colors, type } from '@/src/ui/theme';
 
 export default function Permissions() {
   const router = useRouter();
+  const stepSize = 32 * Math.max(1, useWindowDimensions().fontScale);
   const { source } = useApp();
   const [error, setError] = useState<string | null>(null);
 
@@ -29,8 +30,8 @@ export default function Permissions() {
         </View>
         <Text style={[type.body, { color: colors.ink2 }]}>{copy.onboarding.permBody}</Text>
         {copy.onboarding.steps.map((s, i) => (
-          <Card key={s.title} style={{ flexDirection: 'row', gap: 14 }}>
-            <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' }}>
+          <Card key={s.title} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
+            <View style={{ minWidth: stepSize, minHeight: stepSize, paddingHorizontal: 4, borderRadius: stepSize / 2, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' }}>
               <Text style={[type.bodyStrong, { color: colors.card }]}>{i + 1}</Text>
             </View>
             <View style={{ flex: 1, gap: 2 }}>

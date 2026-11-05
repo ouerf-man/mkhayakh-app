@@ -1,0 +1,82 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: الإحصائيات, Secondary Actions: Cancel
+		7 button Description: اليوم, Secondary Actions: Cancel
+		8 button (selected) Description: الشهر, Secondary Actions: Cancel
+		9 button Description: الكل, Secondary Actions: Cancel
+		10 button Description: مخيّخ, Secondary Actions: Cancel
+		11 text Description: معدّل نوفمبر, Secondary Actions: Cancel
+		12 text Description: 67 HP · لاباس, Secondary Actions: Cancel
+		13 text Description: ن, Secondary Actions: Cancel
+		14 text Description: ث, Secondary Actions: Cancel
+		15 text Description: ر, Secondary Actions: Cancel
+		16 text Description: خ, Secondary Actions: Cancel
+		17 text Description: ج, Secondary Actions: Cancel
+		18 text Description: س, Secondary Actions: Cancel
+		19 text Description: ح, Secondary Actions: Cancel
+		20 element Description: 1 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-1, Secondary Actions: Cancel
+		21 button Description: 2 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-2, Secondary Actions: Cancel
+		22 element Description: 3 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-3, Secondary Actions: Cancel
+		23 button Description: 4 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-4, Secondary Actions: Cancel
+		24 button Description: 5 نوفمبر · 67 HP, ID: cal-day-5, Secondary Actions: Cancel
+		25 button Description: 6 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-6, Secondary Actions: Cancel
+		26 button Description: 7 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-7, Secondary Actions: Cancel
+		27 button Description: 8 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-8, Secondary Actions: Cancel
+		28 button Description: 9 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-9, Secondary Actions: Cancel
+		29 button Description: 10 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-10, Secondary Actions: Cancel
+		30 button Description: 11 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-11, Secondary Actions: Cancel
+		31 button Description: 12 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-12, Secondary Actions: Cancel
+		32 button Description: 13 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-13, Secondary Actions: Cancel
+		33 button Description: 14 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-14, Secondary Actions: Cancel
+		34 button Description: 15 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-15, Secondary Actions: Cancel
+		35 button Description: 16 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-16, Secondary Actions: Cancel
+		36 button Description: 17 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-17, Secondary Actions: Cancel
+		37 button Description: 18 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-18, Secondary Actions: Cancel
+		38 element Description: 19 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-19, Secondary Actions: Cancel
+		39 element Description: 20 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-20, Secondary Actions: Cancel
+		40 element Description: 21 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-21, Secondary Actions: Cancel
+		41 element Description: 22 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-22, Secondary Actions: Cancel
+		42 element Description: 23 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-23, Secondary Actions: Cancel
+		43 element Description: 24 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-24, Secondary Actions: Cancel
+		44 element Description: 25 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-25, Secondary Actions: Cancel
+		45 element Description: 26 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-26, Secondary Actions: Cancel
+		46 element Description: 27 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-27, Secondary Actions: Cancel
+		47 element Description: 28 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-28, Secondary Actions: Cancel
+		48 element Description: 29 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-29, Secondary Actions: Cancel
+		49 element Description: 30 نوفمبر, مازال ما فمّاش معطيات, ID: cal-day-30, Secondary Actions: Cancel
+		50 text Description: مخّ فرحان, Secondary Actions: Cancel
+		51 text Description: لاباس, Secondary Actions: Cancel
+		52 text Description: تعبان, Secondary Actions: Cancel
+		53 text Description: يتعفّن, Secondary Actions: Cancel
+		54 text Description: ولّى ياغورت, Secondary Actions: Cancel
+		55 text Description: أحسن نهار, Secondary Actions: Cancel
+		56 text Description: 5 نوفمبر · 67 HP, Secondary Actions: Cancel
+		57 text Description: من نهار بديت, Secondary Actions: Cancel
+		58 text Description: 1 نهار · 67 HP, Secondary Actions: Cancel
+		59 button Description: الرئيسية, tab, 1 of 3, Secondary Actions: Cancel
+		60 button (selected) Description: الإحصائيات, tab, 2 of 3, Secondary Actions: Cancel
+		61 button Description: الإعدادات, tab, 3 of 3, Secondary Actions: Cancel
+	62 toolbar
+		63 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		64 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		65 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	66 close button
+	67 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	68 minimize button
+	69 text Mkhayakh Release 26 iOS 26.3
+70 menu bar
+	71 Simulator
+	72 File
+	73 Edit
+	74 Device
+	75 I/O
+	76 Features
+	77 Window
+	78 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

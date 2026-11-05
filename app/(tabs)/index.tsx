@@ -57,7 +57,7 @@ export default function Home() {
         </View>
       )}
       <Scene mood={app.mood} hour={hour} bubble={<SpeechBubble text={bubble} />}>
-        <Mascot mood={app.mood} size={170} accessibilityLabel={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
+        <Mascot mood={app.mood} size={170} accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp })} accessibilityHint={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
       </Scene>
       <HpBadge hp={hp} mood={app.mood} />
       <Text style={[type.caption, { fontSize: 15, paddingHorizontal: 24, color: t.trendUp === false ? colors.pinkDeep : colors.blue }]}>{t.trendLine}</Text>

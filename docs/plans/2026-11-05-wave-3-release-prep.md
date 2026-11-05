@@ -773,7 +773,7 @@ Correction: installed RN Linking.openURL resolves void (test updated). Reference
 - Modify: `src/ui/mascot/Mascot.tsx`, `app/(tabs)/index.tsx`, `src/ui/components/HpBadge.tsx`, any screen the audit flags
 - Test: `__tests__/ui/contrast.test.ts`, additions to `__tests__/screens/home.test.tsx`
 
-- [ ] **Step 1: Contrast test (failing first if any pair is too weak)** — `__tests__/ui/contrast.test.ts`:
+- [x] **Step 1: Contrast test (failing first if any pair is too weak)** — `__tests__/ui/contrast.test.ts`:
 
 ```ts
 import { colors } from '@/src/ui/theme';
@@ -801,20 +801,20 @@ test.each([
 
 Run it. If a pair fails, darken that token minimally until it passes, and update the same value in `identity/colors.md` in the same commit (say so in the commit message).
 
-- [ ] **Step 2: Mascot label = mood + HP** — `Mascot` gets an optional `accessibilityHint?: string` prop passed to its `Pressable`. On home (`app/(tabs)/index.tsx:60`):
+- [x] **Step 2: Mascot label = mood + HP** — `Mascot` gets an optional `accessibilityHint?: string` prop passed to its `Pressable`. On home (`app/(tabs)/index.tsx:60`):
 
 ```tsx
 <Mascot mood={app.mood} size={170}
-  accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp: app.hp })}
+  accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp })}
   accessibilityHint={copy.home.tapMascot}
   onPress={() => setTaps((n) => n + 1)} />
 ```
 
 (use the HP value home already shows). Add a home test: `screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: … }))` with the HP from the existing home test setup.
 
-- [ ] **Step 3: HP number cap** — `HpBadge`: `<Text style={type.hp} maxFontSizeMultiplier={1.25} …>` (64 pt × 1.25 = 80 pt, `identity/typography.md`).
+- [x] **Step 3: HP number cap** — `HpBadge`: `<Text style={type.hp} maxFontSizeMultiplier={1.25} …>` (64 pt × 1.25 = 80 pt, `identity/typography.md`).
 
-- [ ] **Step 4: Audit every screen** (home, stats, settings, language, welcome, permissions, baseline, pick-apps, heal, game ×4 + result, break, sources), in **each** language, on the simulator with Xcode → Open Developer Tool → Accessibility Inspector:
+- [x] **Step 4: Audit every screen** (home, stats, settings, language, welcome, permissions, baseline, pick-apps, heal, game ×4 + result, break, sources), in **each** language, using simulator visuals and its accessibility tree. D-032 owner-approved correction: Accessibility Inspector remains a pending launch check after repeated blank reports on both runtimes:
   - every button/control has a label in the active language (no "button" or raw emoji read out);
   - decorative views (backgrounds, the jasmine/scene art) use `accessibilityElementsHidden` + `importantForAccessibility="no-hide-descendants"`;
   - reading order follows the layout top to bottom;
@@ -822,9 +822,11 @@ Run it. If a pair fails, darken that token minimally until it passes, and update
   - every tap target ≥ 44 × 44 pt.
   Fix what fails; write each fix as one line in `docs/qa/wave-3-simulator-checklist.md` (create it now; Task 12 completes it).
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+Audit fixes in progress: full-screen content scrolls and uses flexGrow so enlarged content can exceed the viewport; action labels grow rather than clip; large text rows/cards stack; calendar entries announce their date and HP. `app.hp` in the original snippet does not exist, so use home's existing computed `hp`. Additional failing regressions cover scroll availability, button growth and calendar labels; installed RNTL 14 does not expose `screen.UNSAFE_getByType`, so query the scroll container by test ID. D-032 permits visual/accessibility-tree checks and keeps Inspector as a launch gate after manual owner click, restart and both installed runtimes returned a blank report. Fixed repeated translated weekday initials as React keys, full weekday labels, static image traits and large text overflow. See the QA checklist; do not treat a blank pane as a pass.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "fix(a11y): labels, contrast, text size caps and audit fixes"`
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+
+- [x] **Step 6: Commit** — `git add -A && git commit -m "fix(a11y): labels, contrast, text size caps and audit fixes"`
 
 ---
 
@@ -953,7 +955,7 @@ Content rules: darija listing in darija (D-025 word rules); French and English s
   - change language in settings: darija → English → French → darija; after each reload every screen (home, stats, settings, heal, each game + result, break, sources, onboarding) shows the right language and direction; bars and the calendar fill from the start edge; no reload loop;
   - block-screen texts and notifications: run the mock plan in each language and check `buildInterventionPlan` output strings are in that language (unit test or dev log);
   - feedback and follow open Instagram (app or Safari) on the right account; sources links open the right pages;
-  - accessibility audit lines from Task 7;
+  - accessibility audit lines from Task 7; D-032: retain the failed Inspector audit as an explicit pending launch check;
   - D-031 robustness: denied/revoked Screen Time and notifications, cancelled/empty app picking, app/tracked-app reinstall, absent/corrupt local data, async/platform failures and failed links. Write failing regressions for recoverable failures, fix them, and document simulator evidence versus real-device-only checks. Include all remaining device reinstall/token checks in the launch checklist;
   - `npm run site:check`, `npm run store:check`, `npm run store:logo` reproducible.
   If `reloadAppAsync` needed the close-and-reopen fallback, write it here.

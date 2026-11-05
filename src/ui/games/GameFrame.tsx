@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import type { GameId } from '../../core/types';
@@ -9,17 +9,18 @@ import { colors, fonts, radius, type } from '../theme';
 export function GameFrame({ game, score, left, total, onQuit, children }: {
   game: GameId; score: number; left: number; total: number; onQuit(): void; children: ReactNode;
 }) {
+  const large = useWindowDimensions().fontScale > 1.3;
   const [confirm, setConfirm] = useState(false);
   const pct = Math.round((left / total) * 100);
   return (
     <Screen>
-      <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <View style={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
           <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quit} onPress={() => setConfirm(true)}
             style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={[type.title, { color: colors.ink2 }]}>×</Text>
+            <Text allowFontScaling={false} style={[type.title, { color: colors.ink2 }]}>×</Text>
           </Pressable>
-          <Text style={[type.display, { fontSize: 26, lineHeight: 32 }]}>{copy.games.names[game]}</Text>
+          <Text style={[type.display, { fontSize: 26, lineHeight: 32, flex: 1, flexBasis: large ? '60%' : 'auto' }]}>{copy.games.names[game]}</Text>
           <View style={{ minWidth: 64, paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.blueSoft, alignItems: 'center' }}>
             <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, color: colors.blue }}>{fill(copy.games.score[game], { n: score })}</Text>
           </View>
@@ -33,17 +34,17 @@ export function GameFrame({ game, score, left, total, onQuit, children }: {
         {confirm && (
           <View style={{ padding: 14, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, gap: 10 }}>
             <Text style={[type.bodyStrong, { textAlign: 'center' }]}>{copy.games.quitConfirm}</Text>
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quitYes} onPress={onQuit} style={{ flex: 1, height: 44, borderRadius: radius.pill, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ flexDirection: large ? 'column' : 'row', gap: 10 }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quitYes} onPress={onQuit} style={{ flex: 1, minHeight: 44, paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontFamily: fonts.bodySemi, color: colors.blue }}>{copy.games.quitYes}</Text>
               </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quitNo} onPress={() => setConfirm(false)} style={{ flex: 1, height: 44, borderRadius: radius.pill, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quitNo} onPress={() => setConfirm(false)} style={{ flex: 1, minHeight: 44, paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontFamily: fonts.bodySemi, color: colors.card }}>{copy.games.quitNo}</Text>
               </Pressable>
             </View>
           </View>
         )}
-        <View style={{ flex: 1 }}>{children}</View>
+        <View style={{ flexGrow: 1 }}>{children}</View>
       </View>
     </Screen>
   );

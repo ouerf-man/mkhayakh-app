@@ -11,7 +11,7 @@ export default function Welcome() {
   const router = useRouter();
   return (
     <Screen>
-      <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 20 }}>
+      <View style={{ flexGrow: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 20 }}>
         <View style={{ width: 300, height: 300, borderRadius: 150, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' }}>
           <Mascot mood="happy" size={240} accessibilityLabel={copy.appName} />
         </View>

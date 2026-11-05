@@ -1,0 +1,46 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: الغريب, Secondary Actions: Cancel
+		7 button Description: اخرج من اللعبة, Secondary Actions: Cancel
+		8 text Description: 0 لقيت, Secondary Actions: Cancel
+		9 text Description: فمّا وجه واحد موش كيف لخرين. لقاه بالزربة · باقي 58 ثانية, Secondary Actions: Cancel
+		10 button Description: وجه 1, Secondary Actions: Cancel
+		11 button Description: وجه 2, Secondary Actions: Cancel
+		12 button Description: وجه 3, Secondary Actions: Cancel
+		13 button Description: وجه 4, Secondary Actions: Cancel
+		14 button Description: وجه 5, Secondary Actions: Cancel
+		15 button Description: وجه 6, Secondary Actions: Cancel
+		16 button Description: وجه 7, Secondary Actions: Cancel
+		17 button Description: وجه 8, Secondary Actions: Cancel
+		18 button Description: وجه 9, Secondary Actions: Cancel
+		19 button Description: وجه 10, Secondary Actions: Cancel
+		20 button Description: وجه 11, Secondary Actions: Cancel
+		21 button Description: وجه 12, Secondary Actions: Cancel
+		22 button Description: وجه 13, Secondary Actions: Cancel
+		23 button Description: وجه 14, Secondary Actions: Cancel
+		24 button Description: وجه 15, Secondary Actions: Cancel
+		25 button Description: وجه 16, Secondary Actions: Cancel
+	26 toolbar
+		27 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		28 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		29 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	30 close button
+	31 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	32 minimize button
+	33 text Mkhayakh Release 26 iOS 26.3
+34 menu bar
+	35 Simulator
+	36 File
+	37 Edit
+	38 Device
+	39 I/O
+	40 Features
+	41 Window
+	42 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

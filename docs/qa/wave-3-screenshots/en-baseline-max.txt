@@ -1,0 +1,34 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 button Description: Mkhayakh, Secondary Actions: Cancel
+		7 text Description: A week to get to know you, Secondary Actions: Cancel
+		8 text Secondary Actions: Cancel, Description: Seven days of measuring only, no blocking.
+Then I suggest a daily limit that suits you, and we lower it bit by bit.
+		9 text Description: Day 1 of 7, Secondary Actions: Cancel
+		10 text Description: Limit: not yet, Secondary Actions: Cancel
+		11 text Description: After that: every week we lower it by 15% until 30 minutes a day., Secondary Actions: Cancel
+		12 button Description: Got it, let’s go, Secondary Actions: Cancel
+	13 toolbar
+		14 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		15 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		16 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	17 close button
+	18 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	19 minimize button
+	20 text Mkhayakh Release 26 iOS 26.3
+21 menu bar
+	22 Simulator
+	23 File
+	24 Edit
+	25 Device
+	26 I/O
+	27 Features
+	28 Window
+	29 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

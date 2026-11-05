@@ -1,0 +1,54 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text Description: Where the facts come from, Secondary Actions: Cancel
+		7 button Description: Close, Secondary Actions: Cancel
+		8 text Description: Every fact on the block screen comes from a study. Tap the reference to read it., Secondary Actions: Cancel
+		9 text Description: HP is an estimate for fun and motivation, not a medical measure., Secondary Actions: Cancel
+		10 text Description: Study of almost 100,000 people: heavy short-video watchers have weaker attention., Secondary Actions: Cancel
+		11 text Description: 71 studies, 98,000 people: short videos are linked to weaker attention. A link, not a proven cause., Secondary Actions: Cancel
+		12 link Description: Nguyen et al., Psychological Bulletin, 2025, Help: Read the study, Secondary Actions: Cancel
+		13 text Description: Reels are linked to weaker self-control: the more you watch, the harder it is to stop., Secondary Actions: Cancel
+		14 text Description: Same study: weaker self-control, and compulsive use mattered more than the number of minutes., Secondary Actions: Cancel
+		15 link Description: Nguyen et al., Psychological Bulletin, 2025, Help: Read the study, Secondary Actions: Cancel
+		16 text Description: One notification, even unopened, cuts your focus and adds mistakes., Secondary Actions: Cancel
+		17 text Description: 166 students: a notification alone, without answering it, lowered their score on an attention task., Secondary Actions: Cancel
+		18 link Description: Stothart, Mitchum & Yehnert, J. Exp. Psychology: HPP, 2015, Help: Read the study, Secondary Actions: Cancel
+		19 text Description: Phone in bed before sleep is linked to less sleep and more daytime sleepiness., Secondary Actions: Cancel
+		20 text Secondary Actions: Cancel, Description: 20 studies, about 125,000 children and teens: phones before sleep are linked to too little sleep and daytime sleepiness.
+		21 link Description: Carter et al., JAMA Pediatrics, 2016, Help: Read the study, Secondary Actions: Cancel
+		22 text Description: Screen light at night delays your sleep hormone, so you wake up more tired., Secondary Actions: Cancel
+		23 text Secondary Actions: Cancel, Description: Small experiment (12 people): reading on a screen before bed delayed the sleep hormone compared with a paper book.
+		24 link Description: Chang et al., PNAS, 2015, Help: Read the study, Secondary Actions: Cancel
+		25 text Description: Our average time on one screen was about 2.5 minutes in 2004. Now it’s 47 seconds., Secondary Actions: Cancel
+		26 text Description: Workplace studies: average time on one screen before switching. Not a natural limit of the brain., Secondary Actions: Cancel
+		27 link Description: Gloria Mark, Attention Span, 2023, Help: Read the study, Secondary Actions: Cancel
+		28 text Description: People who cut social media to 30 min a day felt less lonely and sad after 3 weeks., Secondary Actions: Cancel
+		29 text Secondary Actions: Cancel, Description: Experiment with 143 students: limiting social media to about 30 min a day reduced loneliness and depression.
+		30 link Description: Hunt et al., J. Social & Clinical Psychology, 2018, Help: Read the study, Secondary Actions: Cancel
+		31 text Description: “Brain rot” is Oxford’s word of the year 2024: the brain decaying from too much junk content., Secondary Actions: Cancel
+		32 text Description: Oxford University Press chose “brain rot” as its 2024 word of the year., Secondary Actions: Cancel
+		33 link Description: Oxford University Press, Word of the Year 2024, Help: Read the study, Secondary Actions: Cancel
+	34 toolbar
+		35 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		36 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		37 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	38 close button
+	39 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	40 minimize button
+	41 text Mkhayakh Release 26 iOS 26.3
+42 menu bar
+	43 Simulator
+	44 File
+	45 Edit
+	46 Device
+	47 I/O
+	48 Features
+	49 Window
+	50 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

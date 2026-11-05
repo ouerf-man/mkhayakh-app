@@ -38,7 +38,7 @@ export function OddGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: number;
 
   return (
     <GameFrame game="odd" score={score} left={left} total={seconds} onQuit={() => finish(false)}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
         <View style={{ width: gridWidth, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {Array.from({ length: round.size }, (_, i) => (
             <Pressable key={i} accessibilityRole="button" accessibilityLabel={fill(copy.games.face, { n: i + 1 })} onPress={() => press(i)}
