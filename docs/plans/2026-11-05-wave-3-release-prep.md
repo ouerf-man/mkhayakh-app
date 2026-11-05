@@ -655,7 +655,7 @@ Simulator verified: onboarding picker preselects French; choosing French continu
 **Interfaces:**
 - Produces: `FACT_SOURCES: readonly { ref: string; url: string }[]` (same order as `copy.facts`).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `__tests__/core/facts.test.ts`:
 
@@ -681,7 +681,7 @@ import Sources from '@/app/sources';
 jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn() }) }));
 
 test('lists every fact with its finding and opens the study', async () => {
-  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   await render(<Sources />);
   for (const f of ar.facts) expect(screen.getByText(f)).toBeTruthy();
   for (const f of ar.factFindings) expect(screen.getByText(f)).toBeTruthy();
@@ -690,9 +690,9 @@ test('lists every fact with its finding and opens the study', async () => {
 });
 ```
 
-- [ ] **Step 2: Run** both — expected FAIL.
+- [x] **Step 2: Run** both — expected FAIL.
 
-- [ ] **Step 3: Data** — `src/core/facts.ts` (values from `docs/research.md` → "Block-screen facts"; language-neutral):
+- [x] **Step 3: Data** — `src/core/facts.ts` (values from `docs/research.md` → "Block-screen facts"; language-neutral):
 
 ```ts
 // Reference for each block-screen fact, same order as copy.facts (D-022: a new fact needs its source here first).
@@ -704,24 +704,30 @@ export const FACT_SOURCES: readonly { ref: string; url: string }[] = [
   { ref: 'Chang et al., PNAS, 2015', url: 'https://doi.org/10.1073/pnas.1418490112' },
   { ref: 'Gloria Mark, Attention Span, 2023', url: 'https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024' },
   { ref: 'Hunt et al., J. Social & Clinical Psychology, 2018', url: 'https://doi.org/10.1521/jscp.2018.37.10.751' },
-  { ref: 'Oxford University Press, Word of the Year 2024', url: 'https://corp.oup.com/word-of-the-year/' },
+  { ref: 'Oxford University Press, Word of the Year 2024', url: 'https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/' },
 ];
 ```
 
 Open each URL once in a browser and confirm it lands on the right study/page; fix any that don't (and the matching row in `docs/research.md`).
 
-- [ ] **Step 4: Screen** — `app/sources.tsx`:
+- [x] **Step 4: Screen** — `app/sources.tsx`:
 
 ```tsx
 import { useRouter } from 'expo-router';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { copy } from '@/src/core/copy';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { openExternalLink } from '@/src/platform/openExternalLink';
 import { FACT_SOURCES } from '@/src/core/facts';
 import { Card } from '@/src/ui/components/Card';
 import { Screen } from '@/src/ui/components/Screen';
 import { colors, type } from '@/src/ui/theme';
 
 export default function Sources() {
+  return <SafeAreaProvider><SourcesContent /></SafeAreaProvider>;
+}
+
+function SourcesContent() {
   const router = useRouter();
   return (
     <Screen scroll>
@@ -739,7 +745,7 @@ export default function Sources() {
           <Card key={i} style={{ marginHorizontal: 20, marginTop: 12, gap: 8 }}>
             <Text style={type.bodyStrong}>{fact}</Text>
             <Text style={[type.caption, { color: colors.ink2 }]}>{copy.factFindings[i]}</Text>
-            <Pressable accessibilityRole="link" accessibilityHint={copy.sources.open} onPress={() => void Linking.openURL(src.url)} style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Pressable accessibilityRole="link" accessibilityLabel={src.ref} accessibilityHint={copy.sources.open} onPress={() => void openExternalLink(src.url)} style={{ minHeight: 44, justifyContent: 'center' }}>
               <Text style={[type.caption, { color: colors.blue, textDecorationLine: 'underline' }]}>{src.ref}</Text>
             </Pressable>
           </Card>
@@ -753,9 +759,11 @@ export default function Sources() {
 
 `app/_layout.tsx`: add `<Stack.Screen name="sources" options={{ presentation: 'modal' }} />` next to `break`.
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+Correction: installed RN Linking.openURL resolves void (test updated). Reference links reuse the localized failed-link recovery from Task 5. The Oxford URL now points to the permanent 2024 announcement; the generic year page has moved on. All seven unique links were opened; DOI publisher bot/access restrictions were cross-checked against APA supplements, PubMed records and Guilford publisher metadata.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "feat: sources screen for the block-screen facts"`
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint` — PASS.
+
+- [x] **Step 6: Commit** — `git add -A && git commit -m "feat: sources screen for the block-screen facts"`
 
 ---
 

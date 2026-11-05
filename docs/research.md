@@ -83,7 +83,7 @@ Shown one per day as the block screen's subtitle (D-022). Each line ≤ ~100 cha
 | 5 | ضو الشاشة في الليل يأخّر هرمون النوم و يخلّيك تفيق تاعب أكثر. | Lab study: reading on a light-emitting screen before bed suppressed melatonin, delayed the body clock and reduced next-morning alertness vs a printed book. Small (12 adults). | Chang et al., *PNAS* 112(4), 2015 |
 | 6 | مدّة تركيزنا على شاشة وحدة كانت قرابة دقيقتين و نص في 2004، و توّا 47 ثانية برك. | Average time on one screen before switching, measured in workplace field studies; not a biological limit. | Gloria Mark (UC Irvine), *Attention Span*, 2023; UC Newsroom 2024 |
 | 7 | اللي نقّصو السوشيال ميديا لـ 30 دقيقة في النهار حسّو بوحدة و حزن أقل بعد 3 جمعات. | Randomized experiment, 143 students: limiting social media to ~30 min/day reduced loneliness and depression. | Hunt et al., *J. Social & Clinical Psychology* 37(10), 2018 |
-| 8 | «Brain rot» هي كلمة العام 2024 عند Oxford: تدهور المخّ من كثرة المحتوى التافه. | Oxford University Press Word of the Year 2024. | Oxford University Press, Dec 2024 |
+| 8 | «Brain rot» هي كلمة العام 2024 عند Oxford: تدهور المخّ من كثرة المحتوى التافه. | Oxford University Press Word of the Year 2024. | [Oxford University Press, Dec 2024](https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/) |
 
 Not used on purpose: "text neck = 27 kg" (a model estimate, often misquoted), "dopamine addiction" claims (pop science), the "brain drain from a phone's presence" effect (replications mixed).
 
