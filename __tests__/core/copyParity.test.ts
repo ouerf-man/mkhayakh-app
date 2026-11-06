@@ -33,3 +33,10 @@ describe.each([['fr', fr], ['en', en]] as const)('%s copy matches darija (D-029)
 test('one finding per fact', () => {
   expect(ar.factFindings).toHaveLength(ar.facts.length);
 });
+
+test('five marketing titles per language fit the store composition', () => {
+  for (const dictionary of [ar, fr, en]) {
+    expect(dictionary.marketing.screenshots).toHaveLength(5);
+    for (const title of dictionary.marketing.screenshots) expect([...title].length).toBeLessThanOrEqual(30);
+  }
+});

@@ -51,7 +51,7 @@ JPEGs are unmodified window captures; the matching `.txt` files contain accessib
 | Sources | [view](wave-3-screenshots/ar-sources-max.jpg) | [view](wave-3-screenshots/fr-sources-max.jpg) | [view](wave-3-screenshots/en-sources-max.jpg) |
 
 - [x] Task 8: master icon and glyph exports are reproducible; store icon is RGB without alpha. App config now uses the generated icon instead of Expo’s template.
-- [ ] Next native rebuild: verify the newly configured brand icon on the simulator home screen.
+- [x] Task 11 native rebuild: installed master brain icon visually verified in iOS Spotlight; [native evidence](wave-3-screenshots/installed-brand-icon.png). Build succeeded with 0 errors and 3 warnings.
 
 ## Remaining release preparation
 
@@ -80,3 +80,13 @@ Task 9 validation: 45 suites / 281 tests passed; typecheck, lint and site check 
 - [x] D-034: truthful age questionnaire (wellness topics present; Apple assigns final rating) and approved public email on all support pages. Privacy pages explain voluntary support correspondence.
 - [x] Test-first metadata checker covers missing/empty/duplicate fields, all field limits, Unicode code points and the UTF-8 keyword byte limit; mailto contact regression failed before the site-checker correction.
 - [x] 46 suites / 295 tests, typecheck, lint, site and store checks all pass. No App Store Connect entries or submissions made.
+
+## Store images (Task 11)
+
+- [x] Three text-free backgrounds generated with the built-in image tool. Originals, dimensions, prompts, date and model-availability note recorded in `store/source/prompts.md`.
+- [x] 15 unmodified 1320 × 2868 simulator captures: five states per language, actual HP calculations from raw mock usage. The capture fixture is isolated in memory and refused in release/on real iPhones (regressions failed before implementation). See `store/source/captures/README.md` for reproduction.
+- [x] 15 RGB App Store screenshots, 6 social exports, 3 Open Graph images plus site copies and 1 future Android feature graphic composed with local fonts and master artwork. All titles are in the copy files and ≤30 code points.
+- [x] Every export visually reviewed: joined Arabic, correct direction, readable text and no clipping. Review caught five development-refresh banners; retook those outside Metro’s watched folder and verified all replacements before recomposing. No screenshot UI was repainted or generated.
+- [x] Exact dimensions, PNG signature and screenshot RGB/no-alpha validation covered by failing-then-passing tests. Background generation has no size parameter; the plan now distinguishes raw outputs from exact composed sizes.
+
+Task 11 validation: 48 suites / 304 tests pass; typecheck, lint, site and store checks pass. Full final image review complete after clean retakes.

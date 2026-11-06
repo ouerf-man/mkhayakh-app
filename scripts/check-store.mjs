@@ -28,8 +28,30 @@ export async function checkStore(directory = 'store') {
   }
   return issues;
 }
+export async function checkStoreImages(directory = 'store') {
+  const expected = [];
+  for (const lang of ['ar', 'fr', 'en']) {
+    for (let n = 1; n <= 5; n++) expected.push([`app-store/${lang}/screenshots/0${n}.png`, 1320, 2868, true]);
+    expected.push([`social/post-1080x1350-${lang}.png`, 1080, 1350], [`social/story-1080x1920-${lang}.png`, 1080, 1920], [`web/og-image-1200x630-${lang}.png`, 1200, 630]);
+  }
+  expected.push(['google-play/feature-graphic-1024x500.png', 1024, 500]);
+  const issues = [];
+  for (const [file, w, h, rgb] of expected) {
+    let bytes;
+    try { bytes = await readFile(resolve(directory, file)); }
+    catch { issues.push(`${file}: missing image`); continue; }
+    if (bytes.length < 33 || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || bytes.toString('ascii', 12, 16) !== 'IHDR') {
+      issues.push(`${file}: invalid PNG header`); continue;
+    }
+    if (bytes.readUInt32BE(16) !== w || bytes.readUInt32BE(20) !== h) issues.push(`${file}: expected ${w} × ${h}`);
+    if (rgb && bytes[25] !== 2) issues.push(`${file}: screenshots must be RGB color type 2, without alpha`);
+  }
+  return issues;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const issues = await checkStore(process.argv[2] ?? 'store');
+  const directory = process.argv[2] ?? 'store';
+  const issues = [...await checkStore(directory), ...(process.argv.includes('--metadata-only') ? [] : await checkStoreImages(directory))];
   if (issues.length) { console.error(issues.join('\n')); process.exitCode = 1; }
-  else console.log('3 localized store listings OK');
+  else console.log('Store listings and requested assets OK');
 }

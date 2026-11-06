@@ -3,6 +3,12 @@ import type { ar } from './ar-TN';
 // French copy (D-029): adapts the darija humor, not word-for-word. Same keys, same array lengths, same {placeholders}.
 export const fr = {
   hp: 'HP',
+  marketing: {
+    screenshots: ['Retrouve ton petit cerveau', 'Vois tes progrès', 'Une pause pour ton cerveau', 'Joue et récupère des HP', 'Moins de scroll, petit à petit'],
+    tagline: 'Repose ton cerveau.',
+    store: 'App Store',
+  },
+
   heal: {
     title: 'Soigne ton cerveau',
     progress: '+{n} / 15 HP aujourd’hui',

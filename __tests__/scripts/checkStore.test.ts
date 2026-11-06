@@ -7,7 +7,7 @@ let root: string;
 const sections = ['Name', 'Subtitle', 'Promotional text', 'Description', 'Keywords'];
 const listing = (overrides: Record<string, string> = {}) => sections.map(h => `## ${h}\n${overrides[h] ?? 'Example'}\n`).join('\n');
 const write = (lang: string, body: string) => writeFileSync(join(root, 'app-store', lang, 'listing.md'), body);
-const run = () => spawnSync(process.execPath, [resolve('scripts/check-store.mjs'), root], { encoding: 'utf8' });
+const run = () => spawnSync(process.execPath, [resolve('scripts/check-store.mjs'), root, '--metadata-only'], { encoding: 'utf8' });
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'mkhayakh-store-'));
   for (const lang of ['ar', 'fr', 'en']) {

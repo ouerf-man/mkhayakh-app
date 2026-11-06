@@ -6,6 +6,8 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useMemo } from 'react';
 import { createUsageSource } from '@/src/platform';
+import { platformEnv } from '@/src/platform/env';
+import { createStoreCapture } from '@/src/platform/mock/storeCapture';
 import { createMmkvStore } from '@/src/platform/mmkvStore';
 import { AppProvider } from '@/src/state/AppProvider';
 
@@ -17,8 +19,7 @@ export default function RootLayout() {
     IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold,
   });
   useEffect(() => { if (loaded) SplashScreen.hideAsync(); }, [loaded]);
-  const source = useMemo(() => createUsageSource(), []);
-  const store = useMemo(() => createMmkvStore(), []);
+  const { source, store } = useMemo(() => createStoreCapture(platformEnv()) ?? { source: createUsageSource(), store: createMmkvStore() }, []);
   if (!loaded) return null;
   return <AppProvider source={source} store={store}><Stack screenOptions={{ headerShown: false }}><Stack.Screen name="heal" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.7, 1], sheetGrabberVisible: true, sheetCornerRadius: 28 }} /><Stack.Screen name="break" options={{ presentation: 'modal' }} /><Stack.Screen name="sources" options={{ presentation: 'modal' }} /><Stack.Screen name="game/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} /></Stack></AppProvider>;
 }

@@ -5,6 +5,12 @@ type ToneVariants = Record<Tone, Variants>;
 
 export const ar = {
   hp: 'HP',
+  marketing: {
+    screenshots: ['تفقّد مخّك كل نهار', 'شوف تقدّمك', 'داوي مخّك', 'العب و رجّع شوية HP', 'نقص السكرول خطوة بخطوة'],
+    tagline: 'ريّح مخّك. رجّع وقتك.',
+    store: 'App Store',
+  },
+
   heal: {
     title: 'داوي مخّك',
     progress: '+{n} / 15 HP اليوم',
