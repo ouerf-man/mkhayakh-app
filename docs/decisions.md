@@ -177,8 +177,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Accuracy note: the attention-span fact says «مدّة تركيزنا على شاشة وحدة» rather than «القصوى», because the study measures average time on one screen, not a maximum.
 
 ## D-026 — Feedback and «تابع مخيّخ» go to the owner's Instagram
-- Date: 2026-11-05 · Status: active
-- Decision: Wave 3 adds two settings rows. «قلّنا رأيك» opens an Instagram DM with **@ouerfelli_raed** (`https://ig.me/m/ouerfelli_raed`); «تابع مخيّخ» opens the profile (`https://instagram.com/ouerfelli_raed`). No email channel for now.
+- Date: 2026-11-05 · Status: active; public support email superseded by D-034
+- Decision: Wave 3 adds two settings rows. «قلّنا رأيك» opens an Instagram DM with **@ouerfelli_raed** (`https://ig.me/m/ouerfelli_raed`); «تابع مخيّخ» opens the profile (`https://instagram.com/ouerfelli_raed`). No email channel for now (superseded for public support by D-034; in-app rows still use Instagram).
 - Reason: the owner's followers are already on Instagram; no inbox to manage; copy suggestions after launch (D-025) arrive there. No donation wording or payment link inside the app (roadmap → Money ideas, App Store rule 3.1.1).
 
 ## D-027 — Store and brand images
@@ -225,3 +225,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-11-05 · Status: active (owner confirmed in chat)
 - Decision: The owner has no Ba9chich URL yet. Keep it for later and omit the whole donation section from all three public home pages. No placeholder URL or donation wording in the app, privacy or support pages.
 - Consequence: keep the existing donation item in the Later backlog. Add the home-page section only after the owner supplies the exact URL. The remaining wave 3 public pages continue locally; publishing still requires owner approval (D-028).
+
+## D-034 — Truthful Apple age questionnaire and public support email
+- Date: 2026-11-06 · Status: active (owner confirmed in chat)
+- Decision: Replace the wave 3 spec/plan’s promised 4+ rating with accurate App Store Connect questionnaire answers and Apple’s resulting rating. Self-care/lifestyle recommendations mean Health or Wellness Topics is present; current global guidance suggests 9+ on OS 26+, with regional/older-OS results determined by Apple. Do not hide content to force 4+.
+- Public support contact: `contact@ouerfelli-raed.com`, approved by the owner for the localized support pages and store metadata/review notes. Instagram remains available as well; no email is sent by this change.
+- Sources: [Apple age descriptors](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions), [Support URL requirements](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information).

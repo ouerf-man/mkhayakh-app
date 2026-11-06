@@ -92,3 +92,7 @@ Sources: [PsyPost on Nguyen 2025](https://www.psypost.org/large-meta-analysis-li
 ### Wave 3 public-page hosting disclosure (2026-11-06)
 
 GitHub Pages is static hosting, but GitHub records visitors’ IP addresses for security. The localized privacy pages distinguish the app’s local-only usage storage from web hosting logs; no analytics, remote fonts or embedded Instagram resources are loaded. Primary source: [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Instagram opens only after a user follows a link.
+
+### Wave 3 Apple metadata checks (2026-11-06)
+
+The owner approved D-034 after checking [Apple’s current age-rating definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions): self-care/lifestyle advice is Health or Wellness Topics; use accurate answers and the resulting rating, rather than promising 4+. Current guidance suggests 9+ on OS 26+ (inference for this app), with regional/older-OS outcomes assigned by Apple. [Apple’s platform reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information) specifies a 100-byte keyword field and actual Support URL contact information. The checker enforces UTF-8 bytes as well as the planned code-point limits, and public support includes the owner-approved email.

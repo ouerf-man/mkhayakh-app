@@ -104,7 +104,7 @@ URLs live in one constants file (`src/core/links.ts`), not in screens. The exist
 |---|---|
 | `index.html` | Mascot, what the app does in 3 points, App Store button (hidden until the app is live); Ba9chich deferred until the owner supplies the link (D-033) |
 | `privacy/` | No data leaves the phone; no account, server, ads, analytics or tracking; Screen Time data stays in Apple's system and the app only receives thresholds; local storage can be erased by deleting the app; contact via Instagram |
-| `support/` | FAQ (why Screen Time permission, why pick the apps myself, what HP means, how to change the limit, how healing works, how to change language) + Instagram DM link |
+| `support/` | FAQ (why Screen Time permission, why pick the apps myself, what HP means, how to change the limit, how healing works, how to change language) + Instagram DM link + public email contact@ouerfelli-raed.com (D-034) |
 
 - Ba9chich only on the home page, never on privacy or support (those URLs go into the store listing).
 - The source of the pages is written in `site/` in the app repo first, so Claude and Codex can review it here; publishing copies it to the public repo. Creating the repo, signing in to `ouerf-man` and turning on Pages are owner steps (owner OK required).
@@ -121,11 +121,11 @@ store/
     favicon/             favicon.ico, favicon-32.png, apple-touch-icon-180.png
   app-store/
     ar/ fr/ en/
-      listing.md         name (≤30), subtitle (≤30), promotional text (≤170), description (≤4000), keywords (≤100, comma-separated)
+      listing.md         name (≤30), subtitle (≤30), promotional text (≤170), description (≤4000), keywords (≤100 characters and ≤100 UTF-8 bytes, comma-separated)
       screenshots/       01–05.png, 1320×2868 (6.9")
     review-notes.md      notes for App Review (§7.3)
     privacy-answers.md   App Store Connect App Privacy answers: "Data Not Collected"
-    metadata.md          category Health & Fitness, price free, age rating 4+, support and privacy URLs, copyright
+    metadata.md          category Health & Fitness, price free, age rating from truthful Apple questionnaire answers (D-034; Health or Wellness Topics present, likely 9+ on OS 26+), support and privacy URLs, copyright
   google-play/
     icon-512.png         from the SVG
     feature-graphic-1024x500.png
@@ -155,7 +155,7 @@ scripts/export-brand-assets.mjs   regenerates store/logo/ and google-play/icon-5
 
 ### 7.3 Review notes
 
-Why the app asks for Screen Time (Family Controls, individual authorization), that the user picks the apps, what the shield does and that it can be dismissed («نرجع» / «5 دقايق زادة»), no account or login, no data leaves the device, how to reach the main screens without real usage (the baseline week starts empty). In English.
+Why the app asks for Screen Time (Family Controls, individual authorization), that the user picks the apps, what the shield does and that it can be dismissed («نرجع» / «5 دقايق زادة»), no account or login, no data leaves the device, how to reach the main screens without real usage (the baseline week starts empty). In English. Public review/support contact: contact@ouerfelli-raed.com (D-034); retain Instagram too.
 
 ## 8. Launch checklist (waits for the paid Apple plan)
 

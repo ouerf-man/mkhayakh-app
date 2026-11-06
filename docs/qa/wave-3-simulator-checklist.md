@@ -73,3 +73,10 @@ JPEGs are unmodified window captures; the matching `.txt` files contain accessib
 - [ ] Publishing: separate public repo and Pages require owner approval (D-028); no repo created, push or publishing performed.
 
 Task 9 validation: 45 suites / 281 tests passed; typecheck, lint and site check passed. Publishing remains unticked.
+
+## Store metadata (Task 10)
+
+- [x] Three localized listings, English review walkthrough, category/URL metadata and privacy-answer rationale prepared locally.
+- [x] D-034: truthful age questionnaire (wellness topics present; Apple assigns final rating) and approved public email on all support pages. Privacy pages explain voluntary support correspondence.
+- [x] Test-first metadata checker covers missing/empty/duplicate fields, all field limits, Unicode code points and the UTF-8 keyword byte limit; mailto contact regression failed before the site-checker correction.
+- [x] 46 suites / 295 tests, typecheck, lint, site and store checks all pass. No App Store Connect entries or submissions made.

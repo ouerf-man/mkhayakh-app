@@ -18,7 +18,7 @@
 - Instagram: DM `https://ig.me/m/ouerfelli_raed`, profile `https://instagram.com/ouerfelli_raed` (D-026). No donation wording or payment link inside the app.
 - Public pages: repo `ouerf-man/mkhayakh` (owner's personal account, never `ouerfman`), URL `https://ouerf-man.github.io/mkhayakh/`; no tracking, cookies or third-party scripts; Ba9chich only on the home page (D-028).
 - Images: logo/icon only exported from `identity/logo/*.svg`; generated art for backgrounds/promo only, with no generator text; screenshots are real app captures (D-027).
-- Store limits: name ≤ 30, subtitle ≤ 30, promotional text ≤ 170, description ≤ 4000, keywords ≤ 100 characters; screenshots 1320 × 2868.
+- Store limits: name ≤ 30, subtitle ≤ 30, promotional text ≤ 170, description ≤ 4000, keywords ≤ 100 characters and ≤ 100 UTF-8 bytes; screenshots 1320 × 2868.
 - Never create GitHub repos, push, or publish anything without the owner's OK in chat.
 - `npm test`, `npm run typecheck`, `npm run lint` pass before every commit.
 
@@ -899,10 +899,13 @@ Run `npx jest __tests__/scripts/exportBrandAssets.test.ts` and see the missing-s
 ### Task 10: Listing texts, review notes, privacy answers
 
 **Files:**
-- Create: `store/app-store/{ar,fr,en}/listing.md`, `store/app-store/review-notes.md`, `store/app-store/privacy-answers.md`, `store/app-store/metadata.md`, `scripts/check-store.mjs`
+- Create: `store/app-store/{ar,fr,en}/listing.md`, `store/app-store/review-notes.md`, `store/app-store/privacy-answers.md`, `store/app-store/metadata.md`, `scripts/check-store.mjs`, `__tests__/scripts/checkStore.test.ts`
 - Modify: `package.json` (script `store:check`)
 
-- [ ] **Step 1: `listing.md` format** (same headings in each language, parsed by the check script):
+- [x] **Step 1: Check script and failing tests first** — Write fixture and repository checks first, observe missing-script failures, then implement `scripts/check-store.mjs`. It reads each `listing.md`, splits on `## ` headings and fails when a section is missing or over its limit (name 30, subtitle 30, promotional text 170, description 4000, keywords 100 characters, counted with `[...text].length`; additionally keywords ≤100 UTF-8 bytes per Apple’s platform reference). Add `"store:check": "node scripts/check-store.mjs"`; Task 11 extends it for images. Fixture tests pass before real listings exist; all checks pass after Steps 2–4. Run `npm test`, `npm run typecheck`, `npm run lint`, `npm run site:check`, `npm run store:check` before commit. Corrected the test-first order, byte limit and D-034 metadata/contact decisions in this task.
+
+
+- [x] **Step 2: `listing.md` format** (same headings in each language, parsed by the check script):
 
 ```markdown
 ## Name
@@ -914,13 +917,11 @@ Run `npx jest __tests__/scripts/exportBrandAssets.test.ts` and see the missing-s
 
 Content rules: darija listing in darija (D-025 word rules); French and English say the app speaks Tunisian darija and also offers French/English; free, no account, no ads, nothing leaves the phone; no competitor names, no medical claims ("linked to", HP is a fun estimate); keywords comma-separated without spaces after commas. Starting points the owner can change: name ar «مخيّخ: داوي مخّك», fr «Mkhayakh : stop brain rot», en «Mkhayakh: Beat Brain Rot».
 
-- [ ] **Step 2: `review-notes.md`** (English, spec §7.3): why Family Controls (individual authorization, the user picks apps in Apple's picker), what the shield does and both buttons, no login, no data off the device, how to reach the main screens (fresh install shows the baseline week; the reviewer can open stats, settings, games and breaks without usage data), contact = owner's Instagram.
+- [x] **Step 3: `review-notes.md`** (English, spec §7.3): why Family Controls (individual authorization, the user picks apps in Apple's picker), what the shield does and both buttons, no login, no data off the device, how to reach the main screens (fresh install shows the baseline week; the reviewer can open stats, settings, games and breaks without usage data), contact = contact@ouerfelli-raed.com plus Instagram (D-034); add the public email to all three support pages, explain voluntary correspondence on privacy pages, and allow explicit mailto links in the site checker.
 
-- [ ] **Step 3: `privacy-answers.md`**: App Store Connect → App Privacy → "Data Not Collected", with one line why for each category Apple asks about (usage data stays on device, no identifiers, no diagnostics, no third-party SDKs that collect data). `metadata.md`: category Health & Fitness, price Free, age rating 4+ with the questionnaire answers (no objectionable content), support URL `https://ouerf-man.github.io/mkhayakh/support/` (fr: `/fr/support/`, en: `/en/support/`), privacy URL the same with `/privacy/`, copyright `2026 Raed Ouerfelli`.
+- [x] **Step 4: `privacy-answers.md`**: App Store Connect → App Privacy → "Data Not Collected", with one line why for each category Apple asks about (usage data stays on device, no identifiers, no diagnostics, no third-party SDKs that collect data). `metadata.md`: category Health & Fitness, price Free, truthful age questionnaire answers and Apple’s calculated rating (D-034; Health or Wellness Topics present, likely 9+ on OS 26+), support URL `https://ouerf-man.github.io/mkhayakh/support/` (fr: `/fr/support/`, en: `/en/support/`), privacy URL the same with `/privacy/`, copyright `2026 Raed Ouerfelli`.
 
-- [ ] **Step 4: Check script** — `scripts/check-store.mjs` reads each `listing.md`, splits on `## ` headings and fails when a section is missing or over its limit (name 30, subtitle 30, promotional text 170, description 4000, keywords 100 characters, counted with `[...text].length`). Add `"store:check": "node scripts/check-store.mjs"`; Task 11 extends it for images. Run → OK.
-
-- [ ] **Step 5: Commit** — `git add -A && git commit -m "docs(store): listing texts, review notes and privacy answers"`
+- [x] **Step 5: Commit** — `git add -A && git commit -m "docs(store): listing texts, review notes and privacy answers"`
 
 ---
 

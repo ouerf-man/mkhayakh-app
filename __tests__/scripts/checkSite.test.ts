@@ -38,6 +38,11 @@ test.each([
   expect(result.stderr).toMatch(reason);
 });
 
+test('allows an explicit mailto contact without fetching it as an asset', () => {
+  write('en/support/index.html', '<html lang="en" dir="ltr"><a href="mailto:contact@ouerfelli-raed.com">Email</a>');
+  expect(run().status).toBe(0);
+});
+
 test('reports a missing page', () => {
   rmSync(join(root, 'en/support/index.html'));
   expect(run().stderr).toMatch(/en\/support\/index.html.*missing/);

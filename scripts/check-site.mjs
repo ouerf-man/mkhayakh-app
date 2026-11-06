@@ -32,7 +32,7 @@ export async function checkSite(directory = 'site') {
       for (const attr of element[2].matchAll(/\b(href|src)\s*=\s*["']([^"']+)["']/gi)) {
         const url = attr[2];
         if (/^javascript:/i.test(url)) { fail(file, 'script URL'); continue; }
-        if (element[1].toLowerCase() === 'a' && /^(?:https?:)?\/\//i.test(url)) continue;
+        if (element[1].toLowerCase() === 'a' && (/^(?:https?:)?\/\//i.test(url) || /^mailto:/i.test(url))) continue;
         await checkResource(file, url);
       }
     }

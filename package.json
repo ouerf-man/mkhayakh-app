@@ -54,7 +54,8 @@
     "lint": "eslint .",
     "icons:shield": "node scripts/build-shield-icons.mjs",
     "store:logo": "node scripts/export-brand-assets.mjs",
-    "site:check": "node scripts/check-site.mjs"
+    "site:check": "node scripts/check-site.mjs",
+    "store:check": "node scripts/check-store.mjs"
   },
   "private": true
 }
