@@ -1,12 +1,22 @@
-import * as Notifications from 'expo-notifications';
+import { getPermissionsAsync, IosAuthorizationStatus, requestPermissionsAsync, type NotificationPermissionsStatus } from 'expo-notifications';
 import { platformEnv } from './env';
 
-/** Notification authorization is separate from Family Controls (D-019). */
-export async function requestNotificationPermission(env: { isIosDevice: boolean } = platformEnv()): Promise<void> {
+function allowed(result: NotificationPermissionsStatus): boolean {
+  const status = result.ios?.status;
+  return result.granted || (status !== undefined && (status === IosAuthorizationStatus?.PROVISIONAL
+    || status === IosAuthorizationStatus?.EPHEMERAL));
+}
+
+/** Separate from Family Controls (D-019). Undefined means skipped/unavailable, not an OS denial. */
+export async function requestNotificationPermission(env: { isIosDevice: boolean } = platformEnv()): Promise<boolean | undefined> {
   if (!env.isIosDevice) return;
   try {
-    await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } });
-  } catch {
-    // Tracking and baseline onboarding remain available without notifications.
-  }
+    return allowed(await requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } }));
+  } catch { return; } // Tracking and baseline onboarding remain available.
+}
+
+/** Read-only check on Settings entry/foreground; never prompts in the background. */
+export async function notificationPermissionStatus(env: { isIosDevice: boolean } = platformEnv()): Promise<boolean | undefined> {
+  if (!env.isIosDevice) return;
+  try { return allowed(await getPermissionsAsync()); } catch { return; }
 }

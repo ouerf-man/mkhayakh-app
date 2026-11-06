@@ -1,4 +1,5 @@
-import { emptyHeal } from '../heal/heal';
+import { addDays, daysBetween } from '../dates';
+import { countIn, dateKey, object, parse, safeHeal, validDay } from './validation';
 import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Settings } from '../types';
 import type { KeyValueStore } from './store';
 
@@ -30,15 +31,17 @@ export class HistoryRepo {
     const out: HistoryMap = {};
     for (const key of this.kv.getAllKeys()) {
       if (!key.startsWith(DAY_PREFIX)) continue;
-      const raw = this.kv.getString(key);
-      if (raw) out[key.slice(DAY_PREFIX.length)] = JSON.parse(raw) as DayRecord;
+      const date = key.slice(DAY_PREFIX.length);
+      const record = this.get(date);
+      if (record) out[date] = record;
     }
     return out;
   }
 
   get(date: DateKey): DayRecord | undefined {
     const raw = this.kv.getString(DAY_PREFIX + date);
-    return raw ? (JSON.parse(raw) as DayRecord) : undefined;
+    const record = parse(raw);
+    return validDay(record, date) ? { ...record, ...(record.heal === undefined ? {} : { heal: safeHeal(record.heal) }) } : undefined;
   }
 
   put(r: DayRecord): void {
@@ -47,7 +50,22 @@ export class HistoryRepo {
 
   getSettings(): Settings {
     const raw = this.kv.getString(SETTINGS_KEY);
-    return { ...defaultSettings(), ...(raw ? (JSON.parse(raw) as Partial<Settings>) : {}) };
+    const value = object(parse(raw)); const defaults = defaultSettings();
+    if (!value) return defaults;
+    const onboardedAt = dateKey(value.onboardedAt) ? value.onboardedAt : null;
+    const baselineEndsOn = onboardedAt
+      ? dateKey(value.baselineEndsOn) && daysBetween(onboardedAt, value.baselineEndsOn) === 7 ? value.baselineEndsOn : addDays(onboardedAt, 7) : null;
+    const limitMinutes = onboardedAt && countIn(value.limitMinutes, 5, 600) ? value.limitMinutes : null;
+    const quiet = object(value.quietHours);
+    const time = (v: unknown): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+    return { onboardedAt, baselineEndsOn, limitMinutes,
+      limitSetOn: limitMinutes === null ? null : dateKey(value.limitSetOn) ? value.limitSetOn : baselineEndsOn,
+      limitIsOverride: typeof value.limitIsOverride === 'boolean' ? value.limitIsOverride : defaults.limitIsOverride,
+      extraTapsPerDay: countIn(value.extraTapsPerDay, 0, 3) ? value.extraTapsPerDay : defaults.extraTapsPerDay,
+      notificationsOn: typeof value.notificationsOn === 'boolean' ? value.notificationsOn : defaults.notificationsOn,
+      roastOn: typeof value.roastOn === 'boolean' ? value.roastOn : defaults.roastOn,
+      quietHours: quiet && time(quiet.start) && time(quiet.end) ? { start: quiet.start, end: quiet.end } : defaults.quietHours,
+    };
   }
 
   saveSettings(s: Settings): void {
@@ -55,7 +73,7 @@ export class HistoryRepo {
   }
   getHeal(date: DateKey): HealLog {
     const raw = this.kv.getString(HEAL_PREFIX + date);
-    return raw ? { ...emptyHeal(), ...(JSON.parse(raw) as Partial<HealLog>) } : emptyHeal();
+    return safeHeal(parse(raw));
   }
 
   putHeal(date: DateKey, log: HealLog): void {
@@ -64,11 +82,13 @@ export class HistoryRepo {
 
   getBest(game: GameId): number | null {
     const raw = this.kv.getString(BEST_PREFIX + game);
-    return raw === undefined ? null : Number(raw);
+    const score = raw === undefined || raw.trim() === '' ? NaN : Number(raw);
+    return countIn(score, 0, Number.MAX_SAFE_INTEGER) ? score : null;
   }
 
   /** Saves the score if it beats the record; returns true for a new record. */
   putBest(game: GameId, score: number): boolean {
+    if (!countIn(score, 0, Number.MAX_SAFE_INTEGER)) return false;
     const best = this.getBest(game);
     if (best !== null && score <= best) return false;
     this.kv.set(BEST_PREFIX + game, String(score));

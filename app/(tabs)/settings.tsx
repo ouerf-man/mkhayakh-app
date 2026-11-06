@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
-import { useWindowDimensions, ActionSheetIOS, Alert, Pressable, Switch, Text, View } from 'react-native';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useWindowDimensions, AppState, ActionSheetIOS, Alert, Pressable, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { LINKS } from '@/src/core/links';
-import { openExternalLink } from '@/src/platform/openExternalLink';
+import { notificationPermissionStatus, requestNotificationPermission } from '@/src/platform/notificationPermission';
+import { openExternalLink, openSystemSettings } from '@/src/platform/openExternalLink';
 import { chooseLanguage } from '@/src/platform/language';
 import { copy, getLanguage, isRtl, LANGS } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
@@ -65,6 +66,30 @@ export default function SettingsScreen() {
   const app = useApp();
   const router = useRouter();
   const s = app.settings;
+  const notificationBusy = useRef(false);
+  const updateSettings = app.updateSettings;
+  useEffect(() => {
+    let alive = true;
+    const check = async () => {
+      if (await notificationPermissionStatus() === false && alive) await updateSettings({ notificationsOn: false });
+    };
+    void check();
+    const listener = AppState.addEventListener('change', status => { if (status === 'active') void check(); });
+    return () => { alive = false; listener.remove(); };
+  }, [updateSettings]);
+  const changeNotifications = async (enabled: boolean) => {
+    if (notificationBusy.current) return;
+    notificationBusy.current = true;
+    try {
+      if (enabled && await requestNotificationPermission() === false) {
+        await updateSettings({ notificationsOn: false });
+        Alert.alert(copy.settings.notifications, copy.recovery.notification, [
+          { text: copy.recovery.dismiss, style: 'cancel' },
+          { text: copy.onboarding.openSettings, onPress: () => void openSystemSettings() },
+        ]);
+      } else await updateSettings({ notificationsOn: enabled });
+    } finally { notificationBusy.current = false; }
+  };
   const baseline = isInBaseline(s, app.today) || s.limitMinutes === null;
   const preview = nextTaperPreview(s.limitMinutes);
   const limitSub = baseline ? copy.settings.limitBaseline
@@ -95,7 +120,7 @@ export default function SettingsScreen() {
       <Card style={{ marginHorizontal: 20, marginTop: 14, paddingVertical: 0 }}>
         <Row title={copy.settings.notifications}>
           <Switch hitSlop={8} accessibilityLabel={copy.settings.notifications} value={s.notificationsOn} trackColor={{ true: colors.blue }}
-            onValueChange={(v) => app.updateSettings({ notificationsOn: v })} />
+            onValueChange={(v) => void changeNotifications(v)} />
         </Row>
         <Row title={copy.settings.roast} sub={copy.settings.roastBody} last>
           <Switch hitSlop={8} accessibilityLabel={copy.settings.roast} value={s.roastOn} trackColor={{ true: colors.blue }}

@@ -3,6 +3,19 @@ import type { ar } from './ar-TN';
 // French copy (D-029): adapts the darija humor, not word-for-word. Same keys, same array lengths, same {placeholders}.
 export const fr = {
   hp: 'HP',
+  recovery: {
+    sync: 'Impossible de mettre les données à jour. Réessaie et vérifie Temps d’écran si besoin.',
+    retry: 'Réessayer',
+    apps: 'La sélection d’apps manque. Choisis-les à nouveau pour reprendre le suivi.',
+    pick: 'Choisir à nouveau les apps',
+    title: 'Ça n’a pas marché',
+    reopen: 'La langue est enregistrée. Ferme puis rouvre Mkhayakh pour appliquer la langue et le sens de lecture.',
+    languageSave: 'Impossible d’enregistrer la langue. Réessaie.',
+    settings: 'Impossible d’ouvrir les réglages. Ouvre les réglages iOS puis reviens dans Mkhayakh.',
+    notification: 'Les notifications sont désactivées dans iOS. Tu peux les autoriser dans les réglages. Le suivi fonctionne sans notifications.',
+    dismiss: 'D’accord',
+  },
+
   marketing: {
     screenshots: ['Retrouve ton petit cerveau', 'Vois tes progrès', 'Une pause pour ton cerveau', 'Joue et récupère des HP', 'Moins de scroll, petit à petit'],
     tagline: 'Repose ton cerveau.',

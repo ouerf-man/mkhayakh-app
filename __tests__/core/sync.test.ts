@@ -57,3 +57,19 @@ test('healing logged for a day is merged into its record and HP', async () => {
   expect(history['2026-10-03']).toMatchObject({ heal: { games: 2, breaks: 0 }, hp: 95 });
   expect(history['2026-10-02']!.heal).toEqual({ games: 0, breaks: 0 });
 });
+
+test('invalid native usage cannot poison stored HP/history', async () => {
+  const { source, repo, settings } = setup(60);
+  source.setUsage({ date: '2026-10-01', totalMinutes: NaN, nightMinutes: -5 });
+  await expect(syncHistory({ source, repo, settings, today: '2026-10-01' })).rejects.toThrow(/usage/i);
+  expect(repo.get('2026-10-01')).toBeUndefined();
+});
+
+test('a future-dated record cannot stop today from being synchronized after a clock change', async () => {
+  const { source, repo, settings } = setup(60);
+  repo.put({ usage: { date: '2026-11-01', totalMinutes: 60, nightMinutes: 0 }, taps: { back: 0, extra: 0 }, limitMinutes: 60, hp: 95 });
+  const result = await syncHistory({ source, repo, settings, today: '2026-10-05' });
+  expect(result.history['2026-10-05']).toBeDefined();
+  expect(result.history['2026-11-01']).toBeUndefined();
+  expect(repo.get('2026-11-01')).toBeDefined();
+});

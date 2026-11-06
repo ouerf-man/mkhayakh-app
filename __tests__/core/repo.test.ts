@@ -53,3 +53,42 @@ describe('heal and best scores', () => {
     expect(repo.getBest('focus')).toBe(14);
   });
 });
+
+describe('damaged local data recovery (D-031)', () => {
+  test.each(['{broken', 'null', '[]', '"text"'])('invalid settings %s safely default', raw => {
+    const store = createMemoryStore(); store.set('settings', raw);
+    expect(new HistoryRepo(store).getSettings()).toEqual(defaultSettings());
+  });
+  test('invalid fields cannot break dates, limits, toggles or quiet hours', () => {
+    const store = createMemoryStore();
+    store.set('settings', JSON.stringify({ onboardedAt: '2026-02-30', baselineEndsOn: 'bad', limitMinutes: -5, extraTapsPerDay: 999, roastOn: 'yes', quietHours: null }));
+    expect(new HistoryRepo(store).getSettings()).toEqual(defaultSettings());
+  });
+  test('valid partial settings survive damaged sibling fields', () => {
+    const store = createMemoryStore();
+    store.set('settings', JSON.stringify({ onboardedAt: '2026-10-01', roastOn: false, limitMinutes: 'bad' }));
+    expect(new HistoryRepo(store).getSettings()).toMatchObject({ onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', roastOn: false, limitMinutes: null });
+  });
+  test('skips corrupt day records without deleting healthy history', () => {
+    const store = createMemoryStore(); const repo = new HistoryRepo(store);
+    repo.put(rec('2026-10-28', 80));
+    store.set('day.2026-10-27', '{broken');
+    store.set('day.2026-10-26', JSON.stringify({ hp: 150, usage: null }));
+    store.set('day.not-a-date', JSON.stringify(rec('not-a-date', 10)));
+    store.set('day.2026-10-25', JSON.stringify(rec('2026-10-24', 70)));
+    expect(Object.keys(repo.getAll())).toEqual(['2026-10-28']);
+    expect(repo.get('2026-10-27')).toBeUndefined();
+  });
+  test('corrupt heal counts and personal bests cannot inflate rewards or poison records', () => {
+    const store = createMemoryStore(); const repo = new HistoryRepo(store);
+    store.set('heal.2026-10-28', JSON.stringify({ games: -8, breaks: 'oops' }));
+    expect(repo.getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
+    store.set('heal.2026-10-28', '{broken');
+    expect(repo.getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
+    store.set('best.math', 'NaN');
+    expect(repo.getBest('math')).toBeNull();
+    expect(repo.putBest('math', 7)).toBe(true);
+    expect(repo.putBest('math', Infinity)).toBe(false);
+    expect(repo.putBest('math', -1)).toBe(false);
+  });
+});

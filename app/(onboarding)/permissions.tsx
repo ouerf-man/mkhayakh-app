@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Linking, Text, View, useWindowDimensions } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { openSystemSettings } from '@/src/platform/openExternalLink';
 import { copy } from '@/src/core/copy';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
@@ -12,18 +13,25 @@ import { colors, type } from '@/src/ui/theme';
 export default function Permissions() {
   const router = useRouter();
   const stepSize = 32 * Math.max(1, useWindowDimensions().fontScale);
-  const { source } = useApp();
+  const { source, onboarded } = useApp();
+  const asking = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const ask = async () => {
-    setError(null);
-    if ((await source.requestAuthorization()) !== 'granted') { setError(copy.onboarding.permDenied); return; }
-    router.push('/pick-apps?next=/baseline');
+    if (asking.current) return;
+    asking.current = true; setBusy(true); setError(null);
+    try {
+      if ((await source.requestAuthorization()) !== 'granted') { setError(copy.onboarding.permDenied); return; }
+      router.push(onboarded ? '/pick-apps?next=/(tabs)' : '/pick-apps?next=/baseline');
+    } catch { setError(copy.recovery.sync); }
+    finally { asking.current = false; setBusy(false); }
   };
 
   return (
     <Screen scroll>
       <View style={{ paddingHorizontal: 24, paddingTop: 40, gap: 18 }}>
+        {onboarded && <Pressable accessibilityRole="button" accessibilityLabel={copy.games.close} onPress={() => router.back()} style={{ minWidth: 44, minHeight: 44, alignSelf: 'flex-end', justifyContent: 'center', alignItems: 'center' }}><Text allowFontScaling={false} style={type.title}>×</Text></Pressable>}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Mascot mood="ok" size={84} accessibilityLabel={copy.appName} />
           <Text style={[type.display, { flex: 1, fontSize: 30, lineHeight: 38 }]}>{copy.onboarding.permTitle}</Text>
@@ -46,10 +54,10 @@ export default function Permissions() {
         {error && (
           <View style={{ gap: 8 }}>
             <Text style={[type.body, { color: colors.pinkDeep }]}>{error}</Text>
-            <Button variant="ghost" label={copy.onboarding.openSettings} onPress={() => Linking.openSettings()} />
+            <Button variant="ghost" label={copy.onboarding.openSettings} onPress={() => void openSystemSettings()} />
           </View>
         )}
-        <Button label={error ? copy.onboarding.retry : copy.onboarding.permCta} onPress={ask} />
+        <Button label={error ? copy.onboarding.retry : copy.onboarding.permCta} onPress={ask} disabled={busy} />
       </View>
     </Screen>
   );

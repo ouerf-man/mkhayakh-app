@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { DeviceActivitySelectionView, setFamilyActivitySelectionId } from 'react-native-device-activity';
+import { activitySelectionMetadata, DeviceActivitySelectionView, getFamilyActivitySelectionId, setFamilyActivitySelectionId } from 'react-native-device-activity';
 import { copy } from '../../core/copy';
 import { Button } from '../../ui/components/Button';
 import { colors, radius, type } from '../../ui/theme';
@@ -8,7 +8,14 @@ import type { AppPickerProps } from '../AppPicker';
 import { SELECTION_ID } from './setup';
 
 export function IosAppPicker({ onDone }: AppPickerProps) {
-  const [sel, setSel] = useState<{ token: string | null; count: number }>({ token: null, count: 0 });
+  const [error, setError] = useState(false);
+  const [sel, setSel] = useState<{ token: string | null; count: number }>(() => {
+    try {
+      const token = getFamilyActivitySelectionId(SELECTION_ID) ?? null;
+      const metadata = token ? activitySelectionMetadata({ activitySelectionToken: token }) : undefined;
+      return { token, count: (metadata?.applicationCount ?? 0) + (metadata?.categoryCount ?? 0) };
+    } catch { return { token: null, count: 0 }; }
+  });
   return (
     <View style={{ flex: 1, gap: 16 }}>
       <View style={{ flex: 1, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.card }}>
@@ -22,12 +29,15 @@ export function IosAppPicker({ onDone }: AppPickerProps) {
           })}
         />
       </View>
+      {error && <Text style={[type.body, { color: colors.pinkDeep }]}>{copy.recovery.sync}</Text>}
       <Button
         label={copy.picker.done}
         onPress={() => {
-          if (!sel.token || sel.count === 0) { onDone(false); return; }
-          setFamilyActivitySelectionId({ id: SELECTION_ID, familyActivitySelection: sel.token });
-          onDone(true);
+          if (!sel.token || !Number.isFinite(sel.count) || sel.count <= 0) { onDone(false); return; }
+          try {
+            setFamilyActivitySelectionId({ id: SELECTION_ID, familyActivitySelection: sel.token });
+            onDone(true);
+          } catch { setError(true); }
         }}
       />
     </View>

@@ -956,7 +956,7 @@ Content rules: darija listing in darija (D-025 word rules); French and English s
 - Modify/test existing state, storage, permission, selection and link recovery paths as the D-031 robustness audit requires (failing regression first, then fix).
 - Modify: `docs/decisions.md`, `docs/roadmap.md`, `AGENTS.md`, `store/README.md`
 
-- [ ] **Step 1: Simulator checklist** — `docs/qa/wave-3-simulator-checklist.md`, each line ticked with evidence (screenshot in `docs/qa/wave-3-screenshots/`):
+- [x] **Step 1: Simulator checklist** — `docs/qa/wave-3-simulator-checklist.md`, each line ticked with evidence (screenshot in `docs/qa/wave-3-screenshots/`):
   - fresh install with the simulator in Arabic, French, English: language screen preselects darija / Français / English; continue → welcome in that language and direction;
   - change language in settings: darija → English → French → darija; after each reload every screen (home, stats, settings, heal, each game + result, break, sources, onboarding) shows the right language and direction; bars and the calendar fill from the start edge; no reload loop;
   - block-screen texts and notifications: run the mock plan in each language and check `buildInterventionPlan` output strings are in that language (unit test or dev log);
@@ -964,14 +964,14 @@ Content rules: darija listing in darija (D-025 word rules); French and English s
   - accessibility audit lines from Task 7; D-032: retain the failed Inspector audit as an explicit pending launch check;
   - D-031 robustness: denied/revoked Screen Time and notifications, cancelled/empty app picking, app/tracked-app reinstall, absent/corrupt local data, async/platform failures and failed links. Write failing regressions for recoverable failures, fix them, and document simulator evidence versus real-device-only checks. Include all remaining device reinstall/token checks in the launch checklist;
   - `npm run site:check`, `npm run store:check`, `npm run store:logo` reproducible.
-  If `reloadAppAsync` needed the close-and-reopen fallback, write it here.
+  Normal native reloads did not need close/reopen; rejected reloads now have a tested fallback. D-031 corrections: validate stored fields/records and source values; cancel superseded refresh writes; reset date/healing at midnight (including failed refreshes); preserve baseline when re-granting; provide picker/permission cancellation and missing-selection/error retry UI. Use the installed library’s `activitySelectionMetadata({ activitySelectionToken })` to check actual app/category counts, not token presence alone. Notification permission helper now returns granted/denied/undefined (skipped/unavailable), preserving optional onboarding while reflecting explicit denial in the switch. The localized-plan test must check language-specific variants without assuming neutral tone at 100%. Native recovery UI uses explicit development/simulator-only in-memory fixtures, not actual Apple permission APIs.
 
-- [ ] **Step 2: Launch checklist** — `docs/qa/launch-checklist.md`, unticked, the 7 steps of spec §8, each with the exact place to do it (developer.apple.com page, App Store Connect section) and which `store/` file it uses.
+- [x] **Step 2: Launch checklist** — `docs/qa/launch-checklist.md`, unticked, the 7 steps of spec §8, each with the exact place to do it (developer.apple.com page, App Store Connect section) and which `store/` file it uses.
 
-- [ ] **Step 3: Owner review** — ask the owner (in chat) to review the French and English lines they care about; Claude can publish a copy review page like D-025's. Apply answers in all three files, keep the parity test green.
+- [x] **Step 3: Owner review** — ask the owner (in chat) to review the French and English lines they care about; Claude can publish a copy review page like D-025's. Apply answers in all three files, keep the parity test green.
 
-- [ ] **Step 4: Records** — append to `docs/decisions.md` (next free D-number): "Wave 3 release prep done (simulator)": what shipped, test counts, whether the reload fallback was needed, that store submission waits for the paid plan (launch checklist). In `docs/roadmap.md` update the wave 3 line (prep done; submission pending paid plan). In `AGENTS.md` add `docs/plans/2026-11-05-wave-3-release-prep.md` as done and the launch checklist as current. Make sure `store/README.md` has no "(Task 10/11)" marks left.
+- [x] **Step 4: Records** — append to `docs/decisions.md` (next free D-number): "Wave 3 release prep done (simulator)": what shipped, test counts, whether the reload fallback was needed, that store submission waits for the paid plan (launch checklist). In `docs/roadmap.md` update the wave 3 line (prep done; submission pending paid plan). In `AGENTS.md` add `docs/plans/2026-11-05-wave-3-release-prep.md` as done and the launch checklist as current. Make sure `store/README.md` has no "(Task 10/11)" marks left.
 
-- [ ] **Step 5: Run** `npm test && npm run typecheck && npm run lint && npm run site:check && npm run store:check` — all PASS.
+- [x] **Step 5: Run** `npm test && npm run typecheck && npm run lint && npm run site:check && npm run store:check` — all PASS.
 
-- [ ] **Step 6: Commit** — `git add -A && git commit -m "docs: wave 3 release prep checklist and handoff"`
+- [x] **Step 6: Commit** — `git add -A && git commit -m "docs: wave 3 release prep checklist and handoff"`

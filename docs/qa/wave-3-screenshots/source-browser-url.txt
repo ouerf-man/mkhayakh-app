@@ -1,0 +1,38 @@
+Window: "Mkhayakh Release 26", App: Simulator.
+0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise
+	1 button Action
+	2 button Volume Up
+	3 button Volume Down
+	4 button Sleep/Wake
+	5 container
+		6 text field (settable) Description: العنوان, Value: https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/, Placeholder: قم بالبحث أو إدخال اسم موقع الويب, ID: URL, Secondary Actions: Cancel
+		7 button Description: مسح النص, ID: ClearTextButton, Secondary Actions: Cancel
+		8 container ID: StartPageCollectionView, Secondary Actions: Cancel
+			9 text Description: المفضلة, Secondary Actions: Cancel
+			10 button Description: Apple, ID: favoritesItemIdentifierContent, Secondary Actions: Cancel
+			11 button Description: Bing, ID: favoritesItemIdentifierContent, Secondary Actions: Cancel
+			12 button Description: Google, ID: favoritesItemIdentifierContent, Secondary Actions: Cancel
+			13 button Description: Yahoo, ID: favoritesItemIdentifierContent, Secondary Actions: Cancel
+			14 text Description: تقرير الخصوصية, Secondary Actions: Cancel
+			15 text Description: 0 أداة تتبع محظورة, Secondary Actions: Cancel
+			16 text Description: خلال الأيام السبعة الماضية، منع سفاري ‏0 أداة تتبع من جمع معلومات تعريف عنك., ID: TrackersPreventedCount?TrackingPreventionDataExists=false, Secondary Actions: Cancel
+		17 button Description: إغلاق, ID: CancelBarItemButton, Secondary Actions: Cancel
+	18 toolbar
+		19 button Description: Home, Secondary Actions: Move previous, Move next, Remove from toolbar
+		20 button Description: Save Screen, Secondary Actions: Move previous, Move next, Remove from toolbar
+		21 button Description: Rotate, Secondary Actions: Move previous, Move next, Remove from toolbar
+	22 close button
+	23 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	24 minimize button
+	25 text Mkhayakh Release 26 iOS 26.3
+26 menu bar
+	27 Simulator
+	28 File
+	29 Edit
+	30 Device
+	31 I/O
+	32 Features
+	33 Window
+	34 Help
+
+The focused UI element is 0 standard window Mkhayakh Release 26 – iOS 26.3, Secondary Actions: Raise

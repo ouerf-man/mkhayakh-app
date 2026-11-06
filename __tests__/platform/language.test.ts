@@ -65,3 +65,24 @@ test('choosing the current language in the current direction saves without reloa
   expect(mockStore.get('language')).toBe('ar');
   expect(mockReload).not.toHaveBeenCalled();
 });
+
+test('failed reload is handled with close-and-reopen guidance, without a rejection or loop', async () => {
+  mockReload.mockRejectedValueOnce(new Error('reload unavailable'));
+  await expect(chooseLanguage('en')).resolves.toBe(false);
+  expect(mockStore.get('language')).toBe('en');
+  expect(getLanguage()).toBe('ar');
+  expect(mockStore.has('language.reloading')).toBe(false);
+});
+
+test('a failed language write leaves the active language unchanged', async () => {
+  const write = jest.spyOn(mockStore, 'set').mockImplementationOnce(() => { throw new Error('disk full'); });
+  await expect(chooseLanguage('en')).resolves.toBe(false);
+  expect(getLanguage()).toBe('ar'); expect(mockReload).not.toHaveBeenCalled();
+  write.mockRestore();
+});
+
+test('an unsupported stored language falls back to the device choice', () => {
+  mockStore.set('language', 'broken');
+  expect(savedLanguage()).toBeNull();
+  expect(bootLanguage()).toBe('fr');
+});

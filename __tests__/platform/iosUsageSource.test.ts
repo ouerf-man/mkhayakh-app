@@ -10,6 +10,7 @@ jest.mock('react-native-device-activity', () => {
     requestAuthorization: jest.fn(async () => {}),
     getAuthorizationStatus: jest.fn(() => 2),
     getFamilyActivitySelectionId: jest.fn(() => 'TOKEN'),
+    activitySelectionMetadata: jest.fn(() => ({ applicationCount: 2, categoryCount: 0 })),
     userDefaultsGet: jest.fn((k: string) => store[k]),
     userDefaultsSet: jest.fn((k: string, v: unknown) => { store[k] = v; }),
     updateShieldWithId: jest.fn(),
@@ -78,5 +79,10 @@ test('applyPlan without a picked selection does nothing', async () => {
 test('hasPickedApps', async () => {
   expect(await src().hasPickedApps()).toBe(true);
   m.getFamilyActivitySelectionId!.mockReturnValueOnce(undefined);
+  expect(await src().hasPickedApps()).toBe(false);
+});
+
+test('an empty or invalid saved selection is not considered tracked apps', async () => {
+  m.activitySelectionMetadata!.mockReturnValueOnce({ applicationCount: 0, categoryCount: 0 });
   expect(await src().hasPickedApps()).toBe(false);
 });

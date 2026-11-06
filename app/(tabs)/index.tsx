@@ -56,12 +56,16 @@ export default function Home() {
           <Button label={copy.home.regrant} onPress={() => router.push('/permissions')} />
         </View>
       )}
+      {app.needsApps && <View style={{ margin: 20, gap: 8 }}><Text style={type.body}>{copy.recovery.apps}</Text><Button label={copy.recovery.pick} onPress={() => router.push('/pick-apps')} /></View>}
+      {app.syncError && <View style={{ margin: 20, gap: 8 }}><Text style={type.body}>{copy.recovery.sync}</Text><Button label={copy.recovery.retry} onPress={() => void app.refresh()} /></View>}
+      {(!(app.accessLost || app.needsApps || app.syncError) || app.todayRecord) && <>
       <Scene mood={app.mood} hour={hour} bubble={<SpeechBubble text={bubble} />}>
         <Mascot mood={app.mood} size={170} accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp })} accessibilityHint={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
       </Scene>
       <HpBadge hp={hp} mood={app.mood} />
       <Text style={[type.caption, { fontSize: 15, paddingHorizontal: 24, color: t.trendUp === false ? colors.pinkDeep : colors.blue }]}>{t.trendLine}</Text>
       <UsageBar title={copy.home.today} line={t.usageLine} pct={t.pct} over={t.over} breakdown={breakdown} />
+      </>}
       <HealCard log={app.healToday} low={low} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />
     </Screen>
   );

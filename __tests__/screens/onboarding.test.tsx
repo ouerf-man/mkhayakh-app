@@ -3,6 +3,7 @@ import { fill } from '@/src/core/copy/copy';
 import Language from '@/app/(onboarding)/language';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { ar } from '@/src/core/copy/ar-TN';
+import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
 import { createMemoryStore } from '@/src/core/history/store';
 import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
@@ -10,7 +11,8 @@ import Permissions from '@/app/(onboarding)/permissions';
 import Welcome from '@/app/(onboarding)/welcome';
 
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush, replace: mockPush }) }));
+const mockBack = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush, replace: mockPush, back: mockBack }) }));
 
 const wrap = (ui: React.ReactElement, source = new MockUsageSource({ auth: 'notDetermined' })) =>
   render(<AppProvider source={source} store={createMemoryStore()}>{ui}</AppProvider>);
@@ -64,4 +66,26 @@ test.each(['ar', 'fr', 'en'] as const)('preselects %s from the boot language', a
   expect(screen.getByLabelText(fill(c.a11y.language, { name: c.languageNames[language] }))).toBeTruthy();
   await fireEvent.press(screen.getByText(c.onboarding.languageCta));
   expect(mockChoose).toHaveBeenCalledWith(language);
+});
+
+test('unexpected permission failure stays recoverable and retry succeeds', async () => {
+  const source = new MockUsageSource();
+  jest.spyOn(source, 'requestAuthorization').mockRejectedValueOnce(new Error('native unavailable'));
+  await wrap(<Permissions />, source);
+  await fireEvent.press(screen.getByText(ar.onboarding.permCta));
+  await waitFor(() => expect(screen.getByText(ar.onboarding.retry)).toBeTruthy());
+  expect(mockPush).not.toHaveBeenCalled();
+  await fireEvent.press(screen.getByText(ar.onboarding.retry));
+  expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/baseline');
+});
+
+test('existing users re-grant permission without starting a new baseline, and can close the screen', async () => {
+  const store = createMemoryStore(); const repo = new HistoryRepo(store);
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes: 60, limitSetOn: '2026-10-22' });
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28)}><Permissions /></AppProvider>);
+  await fireEvent.press(screen.getByText(ar.onboarding.permCta));
+  expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/(tabs)');
+  expect(repo.getSettings().onboardedAt).toBe('2026-10-01');
+  await fireEvent.press(screen.getByLabelText(ar.games.close));
+  expect(mockBack).toHaveBeenCalled();
 });

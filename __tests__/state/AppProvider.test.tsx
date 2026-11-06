@@ -82,3 +82,103 @@ test('saveBest reports new records and exposes best scores', async () => {
   await act(() => { isNew = api.saveBest('math', 4); });
   expect(isNew).toBe(false);
 });
+
+test.each(['authorizationStatus', 'getUsage', 'applyPlan'] as const)('recovers from a rejected %s without hanging or an unhandled rejection', async method => {
+  const source = new MockUsageSource();
+  await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  const failure = jest.spyOn(source, method).mockRejectedValueOnce(new Error('unavailable'));
+  await act(async () => { await expect(api.finishOnboarding()).resolves.toBeUndefined(); });
+  expect(api.status).toBe('ready');
+  expect(api.syncError).toBe(true);
+  failure.mockRestore();
+  await act(() => api.refresh());
+  expect(api.syncError).toBe(false);
+  expect(api.todayRecord).not.toBeNull();
+});
+
+test('revocation over midnight clears yesterday from today’s record', async () => {
+  let clock = new Date(2026, 9, 28, 23);
+  const source = new MockUsageSource();
+  await render(<AppProvider source={source} store={createMemoryStore()} now={() => clock}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  expect(api.todayRecord?.usage.date).toBe('2026-10-28');
+  clock = new Date(2026, 9, 29, 1); source.setAuth('denied');
+  await act(() => api.refresh());
+  expect(api.today).toBe('2026-10-29');
+  expect(api.todayRecord).toBeNull();
+  expect(api.accessLost).toBe(true);
+});
+
+test('missing app selection requires repicking and does not manufacture zero use', async () => {
+  const source = new MockUsageSource();
+  await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  jest.spyOn(source, 'hasPickedApps').mockResolvedValue(false);
+  const usage = jest.spyOn(source, 'getUsage'); usage.mockClear();
+  await act(() => api.refresh());
+  expect(api.needsApps).toBe(true);
+  expect(usage).not.toHaveBeenCalled();
+});
+
+test('an older refresh cannot overwrite a later revocation or apply its plan', async () => {
+  const source = new MockUsageSource(); const store = createMemoryStore();
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  const old = await source.getUsage('2026-10-28');
+  let release!: (value: typeof old) => void;
+  jest.spyOn(source, 'getUsage').mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
+  const apply = jest.spyOn(source, 'applyPlan'); apply.mockClear();
+  let pending!: Promise<void>;
+  await act(async () => { pending = api.refresh(); });
+  source.setAuth('denied'); await act(() => api.refresh());
+  await act(async () => { release(old); await pending; });
+  expect(api.accessLost).toBe(true);
+  expect(apply).not.toHaveBeenCalled();
+});
+
+test('storage read failures leave a ready error state and retry restores the saved session', async () => {
+  const store = createMemoryStore();
+  const first = await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding()); await first.unmount();
+  const read = jest.spyOn(store, 'getString').mockImplementation(() => { throw new Error('disk unavailable'); });
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.syncError).toBe(true);
+  read.mockRestore(); await act(() => api.refresh());
+  expect(api.onboarded).toBe(true); expect(api.syncError).toBe(false);
+});
+
+test('failed local writes do not grant healing or claim a new record', async () => {
+  const store = createMemoryStore();
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  jest.spyOn(store, 'set').mockImplementation(() => { throw new Error('disk full'); });
+  let points = -1; let best = true;
+  await act(async () => { points = await api.heal('game'); best = api.saveBest('math', 5); });
+  expect(points).toBe(0); expect(best).toBe(false); expect(api.syncError).toBe(true);
+});
+
+test('a midnight refresh failure still resets the visible daily healing allowance', async () => {
+  let clock = new Date(2026, 9, 28, 23);
+  const source = new MockUsageSource();
+  await render(<AppProvider source={source} store={createMemoryStore()} now={() => clock}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding()); await act(() => api.heal('game'));
+  expect(api.healToday.games).toBe(1);
+  clock = new Date(2026, 9, 29, 1);
+  jest.spyOn(source, 'getUsage').mockRejectedValueOnce(new Error('offline'));
+  await act(() => api.refresh());
+  expect(api.syncError).toBe(true);
+  expect(api.healToday).toEqual({ games: 0, breaks: 0 });
+});
+
+test('the local day rolls over while the app stays open', async () => {
+  jest.useFakeTimers();
+  let clock = new Date(2026, 9, 28, 23, 59, 59);
+  const app = await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={() => clock}><Probe /></AppProvider>);
+  await act(() => api.finishOnboarding());
+  clock = new Date(2026, 9, 29);
+  await act(async () => { jest.advanceTimersByTime(1000); });
+  expect(api.today).toBe('2026-10-29');
+  await app.unmount(); jest.useRealTimers();
+});

@@ -9,9 +9,9 @@ export function createStoreCapture(
   mode: string | undefined = process.env.EXPO_PUBLIC_STORE_CAPTURE,
   now = new Date(),
 ) {
-  if (!env.isDev || env.isIosDevice || !['happy', 'low', 'welcome'].includes(mode ?? '')) return null;
+  if (!env.isDev || env.isIosDevice || !['happy', 'low', 'welcome', 'denied', 'missing', 'failure'].includes(mode ?? '')) return null;
   const store = createMemoryStore();
-  const source = new MockUsageSource({ scenario: 'random', auth: 'granted' });
+  const source = new MockUsageSource({ scenario: 'random', auth: mode === 'denied' ? 'denied' : 'granted' });
   const today = toDateKey(now);
   if (mode !== 'welcome') {
     new HistoryRepo(store).saveSettings({
@@ -22,5 +22,7 @@ export function createStoreCapture(
     source.setUsage({ date: today, totalMinutes: total, nightMinutes: mode === 'happy' ? 5 : 20,
       minutesByApp: { tiktok: total * 0.6, instagram: total * 0.4 } });
   }
+  if (mode === 'missing') source.hasPickedApps = async () => false;
+  if (mode === 'failure') source.getUsage = async () => { throw new Error('Simulated usage API failure'); };
   return { source, store };
 }

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { copy, getLanguage, LANGS, type Lang } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
@@ -11,6 +11,8 @@ import { colors, type } from '@/src/ui/theme';
 
 export default function LanguageScreen() {
   const router = useRouter();
+  const choosing = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [picked, setPicked] = useState<Lang>(getLanguage());
   return (
     <Screen>
@@ -29,7 +31,12 @@ export default function LanguageScreen() {
           );
         })}
         <View style={{ flex: 1 }} />
-        <Button label={copy.onboarding.languageCta} onPress={async () => { await chooseLanguage(picked); router.push('/welcome'); }} />
+        <Button label={copy.onboarding.languageCta} disabled={busy} onPress={async () => {
+          if (choosing.current) return;
+          choosing.current = true; setBusy(true);
+          try { if (await chooseLanguage(picked) !== false) router.push('/welcome'); }
+          finally { choosing.current = false; setBusy(false); }
+        }} />
       </View>
     </Screen>
   );

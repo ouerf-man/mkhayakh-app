@@ -9,3 +9,9 @@ export async function openExternalLink(url: string): Promise<void> {
     Alert.alert(copy.settings.linkErrorTitle, copy.settings.linkErrorBody);
   }
 }
+
+/** A failed Settings handoff remains recoverable like any other external link. */
+export async function openSystemSettings(): Promise<void> {
+  try { await Linking.openSettings(); }
+  catch { Alert.alert(copy.recovery.title, copy.recovery.settings); }
+}

@@ -39,7 +39,10 @@ export class IosUsageSource implements UsageSource {
   }
 
   async hasPickedApps(): Promise<boolean> {
-    return Boolean(RNDA.getFamilyActivitySelectionId(SELECTION_ID));
+    const token = RNDA.getFamilyActivitySelectionId(SELECTION_ID);
+    if (!token) return false;
+    const metadata = RNDA.activitySelectionMetadata({ activitySelectionToken: token });
+    return !!metadata && metadata.applicationCount + metadata.categoryCount > 0;
   }
 
   async getUsage(date: DateKey): Promise<DailyUsage> {

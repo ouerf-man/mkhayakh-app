@@ -3,6 +3,19 @@ import type { ar } from './ar-TN';
 // English copy (D-029): adapts the darija humor, not word-for-word. Same keys, same array lengths, same {placeholders}.
 export const en = {
   hp: 'HP',
+  recovery: {
+    sync: 'Couldn’t update your data. Try again and check Screen Time access if needed.',
+    retry: 'Try again',
+    apps: 'Your app selection is missing. Pick your apps again to resume tracking.',
+    pick: 'Pick apps again',
+    title: 'Something didn’t work',
+    reopen: 'Your language was saved. Close and reopen Mkhayakh to apply the language and reading direction.',
+    languageSave: 'Couldn’t save your language. Try again.',
+    settings: 'Couldn’t open Settings. Open iOS Settings yourself, then return to Mkhayakh.',
+    notification: 'Notifications are disabled in iOS. You can allow them in Settings. Tracking works without notifications.',
+    dismiss: 'OK',
+  },
+
   marketing: {
     screenshots: ['Meet your little brain', 'See your progress', 'Give your brain a break', 'Play and recover some HP', 'Less scrolling, step by step'],
     tagline: 'Rest your brain. Take time back.',

@@ -16,7 +16,7 @@ are the shared memory between them — keep them current.
 | `docs/roadmap.md` | MVP scope, the "later" backlog, and what is explicitly not planned. |
 | `docs/research.md` | Competitor review, iOS/Android platform limits, research behind the score. |
 | `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md`, `2026-11-03-healing-design.md` and `2026-11-05-wave-3-release-design.md`. |
-| `docs/plans/` | Implementation plans, task by task. Done: `2026-10-28-wave-1-app-shell-and-core.md`. Current: `2026-10-28-wave-2-ios-screen-time.md` (device steps wait for a paid Apple team) and `2026-11-03-healing.md` (done). Next: `2026-11-05-wave-3-release-prep.md` (simulator only; Task 0 done by Claude). |
+| `docs/plans/` | Done: wave 1, healing, and `2026-11-05-wave-3-release-prep.md` (simulator prep; owner-only public publishing step remains open). Current: `2026-10-28-wave-2-ios-screen-time.md` real-device gates and `docs/qa/launch-checklist.md` (paid team, iPhone, Inspector, publishing/submission). |
 | `docs/qa/` | Test checklists and spike reports (simulator, device). |
 | `targets/` | Our iOS extension Swift (copied once from react-native-device-activity, then ours). `ios/` is generated: never edit it. |
 | `identity/` | Brand identity: colors, type, logo, imagery, icons, motion. UI must match it. |

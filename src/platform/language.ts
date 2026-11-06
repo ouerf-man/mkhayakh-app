@@ -1,8 +1,8 @@
 import { reloadAppAsync } from 'expo';
 import { getLocales } from 'expo-localization';
-import { I18nManager } from 'react-native';
+import { Alert, I18nManager } from 'react-native';
 import { createMMKV } from 'react-native-mmkv';
-import { getLanguage, isRtl, LANGS, langFromLocale, setLanguage, type Lang } from '../core/copy';
+import { copy, getLanguage, isRtl, LANGS, langFromLocale, setLanguage, type Lang } from '../core/copy';
 
 const KEY = 'language';
 // Set just before a direction reload, cleared on the next boot, so a reload that
@@ -11,17 +11,27 @@ const RELOAD_KEY = 'language.reloading';
 const mmkv = () => createMMKV({ id: 'mkhayakh' });
 
 export function savedLanguage(): Lang | null {
-  const v = mmkv().getString(KEY);
-  return (LANGS as readonly string[]).includes(v ?? '') ? (v as Lang) : null;
+  try {
+    const v = mmkv().getString(KEY);
+    return (LANGS as readonly string[]).includes(v ?? '') ? (v as Lang) : null;
+  } catch { return null; }
 }
 
 export function deviceLanguage(): Lang {
-  return langFromLocale(getLocales()[0]?.languageCode ?? null);
+  try { return langFromLocale(getLocales()[0]?.languageCode ?? null); } catch { return 'en'; }
 }
 
-function reload(reason: string): void {
-  mmkv().set(RELOAD_KEY, '1');
-  void reloadAppAsync(reason);
+async function reload(reason: string, previous = getLanguage()): Promise<boolean> {
+  try {
+    mmkv().set(RELOAD_KEY, '1');
+    await reloadAppAsync(reason);
+    return true;
+  } catch {
+    try { mmkv().remove(RELOAD_KEY); } catch { /* unavailable storage must not cause another rejection */ }
+    setLanguage(previous); I18nManager.forceRTL(isRtl(previous));
+    Alert.alert(copy.recovery.title, copy.recovery.reopen);
+    return false;
+  }
 }
 
 /** Runs before anything renders: picks the language and makes sure the layout direction matches it. */
@@ -29,20 +39,24 @@ export function bootLanguage(): Lang {
   const lang = savedLanguage() ?? deviceLanguage();
   setLanguage(lang);
   I18nManager.allowRTL(true);
-  const justReloaded = mmkv().getString(RELOAD_KEY) === '1';
-  mmkv().remove(RELOAD_KEY);
+  let justReloaded = true;
+  try { justReloaded = mmkv().getString(RELOAD_KEY) === '1'; mmkv().remove(RELOAD_KEY); } catch { /* avoid a reload loop if the guard cannot persist */ }
   if (I18nManager.isRTL !== isRtl(lang)) {
     I18nManager.forceRTL(isRtl(lang));
-    if (!justReloaded) reload('language direction');
+    if (!justReloaded) void reload('language direction');
+    else Alert.alert(copy.recovery.title, copy.recovery.reopen);
   }
   return lang;
 }
 
 /** Saves the user's choice; reloads when the text or the direction must change. */
-export async function chooseLanguage(lang: Lang): Promise<void> {
-  mmkv().set(KEY, lang);
+export async function chooseLanguage(lang: Lang): Promise<boolean> {
+  try { mmkv().set(KEY, lang); } catch {
+    Alert.alert(copy.recovery.title, copy.recovery.languageSave); return false;
+  }
+  const previous = getLanguage();
   const needsReload = lang !== getLanguage() || I18nManager.isRTL !== isRtl(lang);
   setLanguage(lang);
   I18nManager.forceRTL(isRtl(lang));
-  if (needsReload) reload('language changed');
+  return needsReload ? await reload('language changed', previous) : true;
 }

@@ -1,6 +1,6 @@
 # Wave 3 simulator checklist
 
-Status: in progress. Tasks 1–6 are committed; Task 7 simulator checks are complete under D-032. This is not a release or real-device sign-off.
+Status: simulator release preparation complete, 2026-11-06 (D-035). Tasks 1–12 are prepared locally; publishing remains the owner-only Task 9.5. Accessibility Inspector remains an explicit launch gate under D-032. This is not a release or real-device sign-off.
 
 ## Language boot and settings
 
@@ -53,15 +53,15 @@ JPEGs are unmodified window captures; the matching `.txt` files contain accessib
 - [x] Task 8: master icon and glyph exports are reproducible; store icon is RGB without alpha. App config now uses the generated icon instead of Expo’s template.
 - [x] Task 11 native rebuild: installed master brain icon visually verified in iOS Spotlight; [native evidence](wave-3-screenshots/installed-brand-icon.png). Build succeeded with 0 errors and 3 warnings.
 
-## Remaining release preparation
+## Final release-preparation verification
 
-- [ ] Fresh install preselection in Arabic, French and English.
-- [ ] Full language/reload and RTL/LTR screen matrix.
-- [ ] Shield and notification plan output in all three languages (unit verification; actual Screen Time awaits a paid team/iPhone).
-- [ ] D-031 permission, selection, storage, reinstall and asynchronous-failure regressions and simulator recovery.
-- [ ] Site and store checks, reproducible brand export and final visual checks.
-- [ ] Owner French/English copy review.
-- [ ] Launch checklist, with all paid-team/device/publishing steps left open.
+- [x] Fresh install preselection in Arabic, French and English.
+- [x] Full language/reload and RTL/LTR screen matrix.
+- [x] Shield and notification plan output in all three languages (unit verification; actual Screen Time awaits a paid team/iPhone).
+- [x] D-031 permission, selection, storage, reinstall and asynchronous-failure regressions and simulator recovery.
+- [x] Site and store checks, reproducible brand export and final visual checks.
+- [x] Owner French/English copy review.
+- [x] Launch checklist, with all paid-team/device/publishing steps left open.
 
 ## Public pages (Task 9)
 
@@ -90,3 +90,29 @@ Task 9 validation: 45 suites / 281 tests passed; typecheck, lint and site check 
 - [x] Exact dimensions, PNG signature and screenshot RGB/no-alpha validation covered by failing-then-passing tests. Background generation has no size parameter; the plan now distinguishes raw outputs from exact composed sizes.
 
 Task 11 validation: 48 suites / 304 tests pass; typecheck, lint, site and store checks pass. Full final image review complete after clean retakes.
+
+## Final simulator and recovery evidence (Task 12)
+
+- [x] Clean reinstall in each **actual simulator OS language**: French, English and Arabic. Preselected Français/English/تونسي, then continued to the matching welcome/direction. Evidence pairs: [French choice](wave-3-screenshots/fresh-fr-language.png), [welcome](wave-3-screenshots/fresh-fr-welcome.png); [English choice](wave-3-screenshots/fresh-en-language.png), [welcome](wave-3-screenshots/fresh-en-welcome.png); [Arabic choice](wave-3-screenshots/fresh-ar-language.png), [welcome](wave-3-screenshots/fresh-ar-welcome.png). Matching `.txt` files contain the accessibility trees. Settings’ language ordering was changed through the simulator UI; no preference files were edited.
+- [x] Completed fresh darija onboarding through permission/mock picking/baseline/Home. Settings language/restart checks from Tasks 5, 7 and 11 retain onboarding and flip direction without a loop; the full three-language route matrix above covers every game/result/break/source/onboarding route. Native store captures additionally show normal-size Home, Stats, healing, a played game and welcome in each language.
+- [x] Unit `localizedPlan.test.ts` checks shield titles/facts/buttons and every scheduled notification payload against the chosen dictionary in ar/fr/en. The test correctly accepts the appropriate tone variant, including the existing roast-at-100% rule; no tone rule changed. Real notification/shield delivery remains a phone gate.
+- [x] No Instagram app installed: follow opens `instagram.com/ouerfelli_raed`; feedback opens the correct DM path and redirects to Instagram login. No login or message sent. Sources opens Oxford’s exact permanent 2024 URL. Evidence: [profile URL](wave-3-screenshots/follow-browser-url.png), [DM redirect](wave-3-screenshots/feedback-browser-url.png), [source URL](wave-3-screenshots/source-browser-url.png), matching trees. Unit tests cover all fact URLs and rejected-link alerts.
+- [x] Current French/English app, marketing and listing wording accepted by the owner in chat: “Keep the current wording” (2026-11-06). Copy key/placeholder parity remains checked.
+
+| Case | Verified behavior | Evidence / limits |
+|---|---|---|
+| Screen Time denied/revoked | Banner + re-grant action; unknown usage does not display an invented 100 HP. Existing users can close the permission screen. | [native denied fixture](wave-3-screenshots/recovery-denied.png), [retry](wave-3-screenshots/recovery-denied-retry.png), state/screen regressions. Actual Apple prompt/re-grant remains a phone gate. |
+| Re-grant for an existing user | Picker returns Home; never calls baseline completion or resets onboarding date/limit. | Failing-then-passing onboarding/picker regressions; native denial/cancel round trip. |
+| Missing or empty app selection | Repick action; no fabricated zero-use record. Native picker restores the saved token; empty/cancelled changes do not overwrite it; persistence failures show an error. | [native missing fixture](wave-3-screenshots/recovery-missing-apps.png), repick/cancel tree, `iosAppPicker.test.tsx`, `iosUsageSource.test.ts`. Opaque token validity after tracked-app reinstall is unproven on simulator. |
+| Notification denied/revoked | Denial continues onboarding with app notifications off. Settings reads OS status on entry/foreground without prompting, and offers Settings when enabling is denied; provisional permission stays usable. | Permission/settings/picker unit tests. Mock simulator flow intentionally skips OS prompts; actual delivery/block independence is a phone gate. |
+| API rejection / overlapping refreshes | Ready error + Retry; no unhandled rejection or stuck loading. Superseded reads cannot overwrite revocation, save stale records or initiate a stale plan; operations already handed to Apple remain part of the device gates. | [native API-failure fixture](wave-3-screenshots/recovery-api-failure.png), retry tree, state regressions; restoring the mock API passes recovery tests. |
+| Missing/damaged local data | Selectively skip bad day records; default damaged setting fields; preserve healthy history/preferences; reject invalid dates, counts, usage and personal bests. Storage write failures do not grant healing or records. | History/sync/state regressions. Clean simulator reinstall resets local onboarding as expected. App Group survival/restore behavior on the phone remains open. |
+| Midnight / changed clock | Clear yesterday from today on access loss; refresh when the local day rolls over even with Home open; reset visible daily healing on a failed new-day refresh; future-dated records cannot prevent today’s sync. | Failing-then-passing state/sync regressions with controlled local clock. Physical midnight/background counting remains a wave 2 gate. |
+| Language reload/storage failure | Guard prevents a loop; a rejected reload preserves the saved choice, restores current-session copy/direction and asks for close/reopen. A failed save leaves active language unchanged. | Language regressions. Normal native ar/fr/en reloads **did not need** the fallback; the error fallback was exercised by unit simulation only. |
+
+Recovery screenshots use explicit `denied`, `missing` and `failure` fixtures in a dev-only simulator session; they do not claim real Apple permission/token behavior. Fixtures use isolated memory, their usage/history never writes the normal MMKV store or uses a release fixture. Language choice still uses the normal language key as designed. The normal development source is restored after QA. All native QA used only the disposable iPhone 16 Pro Max; the user’s default simulator was not reset.
+
+- [x] Site/store validation and brand regeneration pass; brand-export test verifies byte-for-byte reproducibility. Source screenshots and image reviews are retained with the project.
+- [x] [Launch checklist](launch-checklist.md) contains all seven launch steps plus Inspector, real-device reinstall/token and public-publishing gates, **all unticked**. Wave 2 device work remains open. No repo creation, push, publishing, upload or submission performed.
+
+Final run (2026-11-06): **50 suites / 347 tests PASS**, `npm run typecheck` PASS, `npm run lint` PASS, `npm run site:check` PASS, `npm run store:check` PASS. `npm run store:logo` regenerated the canonical assets with no differences. Normal development source restored, capture flags absent and status-bar override cleared; [final Home accessibility tree](wave-3-screenshots/restored-normal-home.txt).

@@ -17,7 +17,7 @@
 - [x] **Wave 1 — app shell + core on mock data:** simulator QA complete on 2026-10-28; see [checklist](qa/wave-1-simulator-checklist.md) and D-015. Mock usage is dev-only (D-016).
 - [ ] **Wave 2 — real iOS Screen Time, shield and notifications:** simulator-safe implementation and 147 tests complete; see [handoff](qa/wave-2-simulator-checklist.md). Paid-team prerequisites, device spike and reliability pass remain pending (D-017, D-018).
 - [x] **Healing release — brain games, breaks, facts on the block screen:** simulator QA complete on 2026-11-03; see [checklist](qa/healing-simulator-checklist.md), D-020–D-024 and `plans/2026-11-03-healing.md`. Wave 2 device gates remain pending.
-- [ ] **Wave 3 — release prep:** darija copy review done (D-025, https://claude.ai/artifact/39G49R54BpfGCQRPDKFpFv). Next: French + English, settings about group, sources screen, accessibility, public pages, `store/` images and listing; see `specs/2026-11-05-wave-3-release-design.md`. Store submission waits for the paid plan (launch checklist).
+- [x] **Wave 3 — release prep (simulator):** complete 2026-11-06 (D-035): three languages, settings/about, sources, accessibility fixes, nine local public pages, store images/listings and D-031 recovery checks. Owner accepted French/English wording. See [simulator checklist](qa/wave-3-simulator-checklist.md). **Publishing/submission remain pending** owner approval, paid team/device gates and the Inspector audit: [launch checklist](qa/launch-checklist.md).
 
 ## Later (backlog — don't forget)
 

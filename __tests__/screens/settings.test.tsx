@@ -106,3 +106,24 @@ test('a blocked external link shows a recoverable message', async () => {
   await fireEvent.press(screen.getByText(ar.settings.feedback));
   await waitFor(() => expect(alert).toHaveBeenCalledWith(ar.settings.linkErrorTitle, ar.settings.linkErrorBody));
 });
+
+const mockNotificationStatus = jest.fn<Promise<boolean | undefined>, []>(async () => undefined);
+const mockRequestNotifications = jest.fn<Promise<boolean | undefined>, []>(async () => true);
+jest.mock('@/src/platform/notificationPermission', () => ({
+  notificationPermissionStatus: () => mockNotificationStatus(),
+  requestNotificationPermission: () => mockRequestNotifications(),
+}));
+beforeEach(() => { mockNotificationStatus.mockReset().mockResolvedValue(undefined); mockRequestNotifications.mockReset().mockResolvedValue(true); });
+test('revoked OS notifications turn the app preference off when Settings opens', async () => {
+  mockNotificationStatus.mockResolvedValueOnce(false);
+  const repo = await setup(60);
+  await waitFor(() => expect(repo.getSettings().notificationsOn).toBe(false));
+});
+test('denied notification permission never turns the switch on', async () => {
+  const repo = await setup(60);
+  await fireEvent(screen.getByLabelText(ar.settings.notifications), 'valueChange', false);
+  mockRequestNotifications.mockResolvedValueOnce(false);
+  await fireEvent(screen.getByLabelText(ar.settings.notifications), 'valueChange', true);
+  expect(repo.getSettings().notificationsOn).toBe(false);
+  expect(Alert.alert).toHaveBeenCalledWith(ar.settings.notifications, ar.recovery.notification, expect.any(Array));
+});

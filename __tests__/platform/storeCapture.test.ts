@@ -25,3 +25,13 @@ test('welcome starts without onboarding and each session is isolated in memory',
   expect(new HistoryRepo(second.store).getSettings().onboardedAt).toBeNull();
   expect(second.store.getString('unrelated')).toBeUndefined();
 });
+
+test('recovery fixtures expose permission, missing-selection and API-failure states only in development', async () => {
+  const denied = createStoreCapture(simulator, 'denied', now)!;
+  expect(await denied.source.authorizationStatus()).toBe('denied');
+  const missing = createStoreCapture(simulator, 'missing', now)!;
+  expect(await missing.source.hasPickedApps()).toBe(false);
+  const failure = createStoreCapture(simulator, 'failure', now)!;
+  await expect(failure.source.getUsage('2026-11-06')).rejects.toThrow();
+  for (const mode of ['denied', 'missing', 'failure']) expect(createStoreCapture({ ...simulator, isDev: false }, mode, now)).toBeNull();
+});
