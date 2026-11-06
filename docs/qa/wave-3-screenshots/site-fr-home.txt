@@ -1,0 +1,99 @@
+Window: "Mkhayakh", App: Safari.
+0 standard window Mkhayakh, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			4 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			5 text field (settable) Description: Width, Value: 375
+			6 text ×
+			7 text field (settable) Description: Height, Value: 812
+			8 text Description: Zoom Level, Value: ( 100% )
+			9 pop up button Description: Pixel Ratio, Value: 2x
+			10 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			11 scroll area
+				12 HTML content Description: Mkhayakh, URL: 127.0.0.1:8765/fr/
+					13 link Aller au contenu, Value: 127.0.0.1:8765/fr/#main
+					14 container
+						15 link Mkhayakh, Value: 127.0.0.1:8765/fr/
+						16 link Accueil, Value: 127.0.0.1:8765/fr/
+						17 link Confidentialité, Value: 127.0.0.1:8765/fr/privacy/
+						18 link Aide, Value: 127.0.0.1:8765/fr/support/
+						19 link تونسي, Value: 127.0.0.1:8765/
+						20 link Français, Value: 127.0.0.1:8765/fr/
+						21 link English, Value: 127.0.0.1:8765/en/
+					22 container
+						23 text Bientôt sur iPhone
+						24 heading Repose ton cerveau. Retrouve ton temps., Value: 1
+							25 text Repose ton cerveau. Retrouve ton temps.
+						26 text Mkhayakh t’aide à passer moins de temps sur TikTok et Instagram, un petit pas après l’autre. Gratuit. Sans compte. Sans pub.
+						27 link Comment ça marche ?, Value: 127.0.0.1:8765/fr/#how-it-works
+						28 image Mkhayakh prend une pause
+						29 text Ton cerveau mérite une pause
+						30 heading Comment ça marche ?, Value: 2
+							31 text Comment ça marche ?
+						32 container Regarde ton temps Choisis tes apps et laisse Temps d’écran mesurer ton utilisation.
+							33 heading Regarde ton temps, Value: 3
+								34 text Regarde ton temps
+							35 text Choisis tes apps et laisse Temps d’écran mesurer ton utilisation.
+						36 container Retrouve Mkhayakh Chaque jour, les Brain HP et ton petit cerveau montrent ton parcours.
+							37 heading Retrouve Mkhayakh, Value: 3
+								38 text Retrouve Mkhayakh
+							39 text Chaque jour, les Brain HP et ton petit cerveau montrent ton parcours.
+						40 container Prends une vraie pause Des jeux courts hors ligne et des pauses te rendent quelques HP.
+							41 heading Prends une vraie pause, Value: 3
+								42 text Prends une vraie pause
+							43 text Des jeux courts hors ligne et des pauses te rendent quelques HP.
+						44 text Les HP sont une estimation pour rire et te motiver, pas une mesure médicale.
+						45 heading Une question ?, Value: 2
+							46 text Une question ?
+						47 text Écris à @ouerfelli_raed. Pas besoin d’envoyer de captures contenant des informations privées.
+						48 link Donne ton avis sur Instagram, Value: ig.me/m/ouerfelli_raed
+					49 container
+						50 text © 2026 Raed Ouerfelli
+						51 link Suivre Mkhayakh, Value: instagram.com/ouerfelli_raed
+						52 link Accueil, Value: 127.0.0.1:8765/fr/
+						53 link Confidentialité, Value: 127.0.0.1:8765/fr/privacy/
+						54 link Aide, Value: 127.0.0.1:8765/fr/support/
+						55 link تونسي, Value: 127.0.0.1:8765/
+						56 link Français, Value: 127.0.0.1:8765/fr/
+						57 link English, Value: 127.0.0.1:8765/en/
+				58 scroll bar (settable, float) 0
+	59 image WindowControlShadowView._shadowImageView
+	60 toolbar
+		61 container Secondary Actions: Move next, Remove from toolbar
+			62 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			63 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		64 container BackForwardSegmentedControl
+			65 button Description: Go back, Help: Show the previous page, ID: BackButton
+			66 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		67 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			68 button Page Menu, ID: AssistantButton
+			69 button Add page to Reading List, ID: OneStepBookmarkingButton
+			70 text field (settable) Description: smart search field, Value: 127.0.0.1:8765/fr/, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			71 button Translation Available, ID: TranslationButton
+			72 button Reload this page, ID: ReloadButton
+		73 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		74 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			75 button Description: new tab, Help: New Tab, ID: NewTabButton
+				76 button Description: add, Help: New Tab
+		77 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	78 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		79 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			80 image Description: favorite, ID: FaviconImageView
+			81 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		82 tab Mkhayakh, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			83 image FaviconImageView
+			84 text Value: Mkhayakh, ID: UnifedTabBarButton._titleTextField
+	85 close button
+	86 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	87 minimize button
+88 menu bar
+	89 Safari
+	90 File
+	91 Edit
+	92 View, ID: SafariViewMenu
+	93 History
+	94 Bookmarks, ID: SafariBookmarksMenu
+	95 Develop
+	96 Window, ID: SafariWindowMenu
+	97 Help, ID: SafariHelpMenu

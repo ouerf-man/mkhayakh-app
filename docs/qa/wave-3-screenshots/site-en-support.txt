@@ -1,0 +1,101 @@
+Window: "Help · Mkhayakh", App: Safari.
+0 standard window Help · Mkhayakh, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			4 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			5 text field (settable) Description: Width, Value: 375
+			6 text ×
+			7 text field (settable) Description: Height, Value: 812
+			8 text Description: Zoom Level, Value: ( 100% )
+			9 pop up button Description: Pixel Ratio, Value: 2x
+			10 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			11 scroll area
+				12 HTML content Description: Help · Mkhayakh, URL: 127.0.0.1:8765/en/support/
+					13 link Skip to content, Value: 127.0.0.1:8765/en/support/#main
+					14 container
+						15 link Mkhayakh, Value: 127.0.0.1:8765/en/
+						16 link Home, Value: 127.0.0.1:8765/en/
+						17 link Privacy, Value: 127.0.0.1:8765/en/privacy/
+						18 link Help, Value: 127.0.0.1:8765/en/support/
+						19 link تونسي, Value: 127.0.0.1:8765/support/
+						20 link Français, Value: 127.0.0.1:8765/fr/support/
+						21 link English, Value: 127.0.0.1:8765/en/support/
+					22 container Help
+						23 text Mkhayakh
+						24 heading Help, Value: 1
+							25 text Help
+						26 text Something unclear or not working? Let’s figure it out together.
+						27 container (expanded) Secondary Actions: Collapse
+							28 summary Why ask for Screen Time access?, Value: on
+								29 text Why ask for Screen Time access?
+							30 text To measure use and apply your limit to the apps you choose. Without permission, Mkhayakh cannot track them. If you decline, retry from the permission screen or iOS settings.
+						31 summary Why do I pick the apps myself?, Value: off
+							32 text Why do I pick the apps myself?
+						33 summary What is Brain HP?, Value: off
+							34 text What is Brain HP?
+						35 summary How do I change the limit?, Value: off
+							36 text How do I change the limit?
+						37 summary How does healing work?, Value: off
+							38 text How does healing work?
+						39 summary How do I change language?, Value: off
+							40 text How do I change language?
+						41 summary Why am I not getting notifications?, Value: off
+							42 text Why am I not getting notifications?
+						43 summary A tracked app was reinstalled, or tracking stopped?, Value: off
+							44 text A tracked app was reinstalled, or tracking stopped?
+						45 summary What if I reinstall Mkhayakh?, Value: off
+							46 text What if I reinstall Mkhayakh?
+						47 heading Got a question?, Value: 2
+							48 text Got a question?
+						49 text Message @ouerfelli_raed. You don’t need to send screenshots containing private information.
+						50 link Tell us what you think on Instagram, Value: ig.me/m/ouerfelli_raed
+					51 container
+						52 text © 2026 Raed Ouerfelli
+						53 link Follow Mkhayakh, Value: instagram.com/ouerfelli_raed
+						54 link Home, Value: 127.0.0.1:8765/en/
+						55 link Privacy, Value: 127.0.0.1:8765/en/privacy/
+						56 link Help, Value: 127.0.0.1:8765/en/support/
+						57 link تونسي, Value: 127.0.0.1:8765/support/
+						58 link Français, Value: 127.0.0.1:8765/fr/support/
+						59 link English, Value: 127.0.0.1:8765/en/support/
+				60 scroll bar (settable, float) 0
+	61 image WindowControlShadowView._shadowImageView
+	62 toolbar
+		63 container Secondary Actions: Move next, Remove from toolbar
+			64 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			65 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		66 container BackForwardSegmentedControl
+			67 button Description: Go back, Help: Show the previous page, ID: BackButton
+			68 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		69 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			70 button Show Reader, ID: AssistantButton
+			71 button Add page to Reading List, ID: OneStepBookmarkingButton
+			72 text field (settable) Description: smart search field, Value: 127.0.0.1:8765/en/support/, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			73 button Translation Available, ID: TranslationButton
+			74 button Reload this page, ID: ReloadButton
+		75 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		76 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			77 button Description: new tab, Help: New Tab, ID: NewTabButton
+				78 button Description: add, Help: New Tab
+		79 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	80 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		81 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			82 image Description: favorite, ID: FaviconImageView
+			83 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		84 tab Help · Mkhayakh, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			85 image FaviconImageView
+			86 text Value: Help · Mkhayakh, ID: UnifedTabBarButton._titleTextField
+	87 close button
+	88 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	89 minimize button
+90 menu bar
+	91 Safari
+	92 File
+	93 Edit
+	94 View, ID: SafariViewMenu
+	95 History
+	96 Bookmarks, ID: SafariBookmarksMenu
+	97 Develop
+	98 Window, ID: SafariWindowMenu
+	99 Help, ID: SafariHelpMenu

@@ -1,0 +1,99 @@
+Window: "مخيّخ", App: Safari.
+0 standard window مخيّخ, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			4 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			5 text field (settable) Description: Width, Value: 375
+			6 text ×
+			7 text field (settable) Description: Height, Value: 812
+			8 text Description: Zoom Level, Value: ( 100% )
+			9 pop up button Description: Pixel Ratio, Value: 2x
+			10 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			11 scroll area
+				12 HTML content Description: مخيّخ, URL: 127.0.0.1:8765/
+					13 link امشي للمحتوى, Value: 127.0.0.1:8765/#main
+					14 container
+						15 link مخيّخ, Value: 127.0.0.1:8765/
+						16 link الرئيسية, Value: 127.0.0.1:8765/
+						17 link الخصوصيّة, Value: 127.0.0.1:8765/privacy/
+						18 link نعاونك, Value: 127.0.0.1:8765/support/
+						19 link تونسي, Value: 127.0.0.1:8765/
+						20 link Français, Value: 127.0.0.1:8765/fr/
+						21 link English, Value: 127.0.0.1:8765/en/
+					22 container
+						23 text قريب على iPhone
+						24 heading ريّح مخّك. رجّع وقتك., Value: 1
+							25 text ريّح مخّك. رجّع وقتك.
+						26 text مخيّخ يعاونك تنقّص من الوقت اللي تقضّيه على TikTok و Instagram، خطوة بخطوة. مجّاني. بلاش حساب. بلاش إشهار.
+						27 link كيفاش يخدم؟, Value: 127.0.0.1:8765/#how-it-works
+						28 image مخيّخ تاعب و يستحقّ استراحة
+						29 text مخّك يستحقّ استراحة
+						30 heading كيفاش يخدم؟, Value: 2
+							31 text كيفاش يخدم؟
+						32 container شوف وقتك اختار التطبيقات و خلّي وقت الشاشة يحسبلك الاستعمال.
+							33 heading شوف وقتك, Value: 3
+								34 text شوف وقتك
+							35 text اختار التطبيقات و خلّي وقت الشاشة يحسبلك الاستعمال.
+						36 container تفقّد مخيّخ كل نهار، Brain HP يورّيك كيفاش ماشي في تنقيص السكرول.
+							37 heading تفقّد مخيّخ, Value: 3
+								38 text تفقّد مخيّخ
+							39 text كل نهار، Brain HP يورّيك كيفاش ماشي في تنقيص السكرول.
+						40 container داوي مخّك ألعاب قصيرة بلاش إنترنت و استراحات يعاونوك ترجع شوية HP.
+							41 heading داوي مخّك, Value: 3
+								42 text داوي مخّك
+							43 text ألعاب قصيرة بلاش إنترنت و استراحات يعاونوك ترجع شوية HP.
+						44 text الـ HP تقدير للضحك و التحفيز، موش قيس طبّي.
+						45 heading تحب تسألنا؟, Value: 2
+							46 text تحب تسألنا؟
+						47 text ابعثلنا ميساج لـ @ouerfelli_raed. ما يلزمكش تبعث صور فيها معطيات خاصّة.
+						48 link قلّنا رأيك في Instagram, Value: ig.me/m/ouerfelli_raed
+					49 container
+						50 text © 2026 Raed Ouerfelli
+						51 link تابع مخيّخ, Value: instagram.com/ouerfelli_raed
+						52 link الرئيسية, Value: 127.0.0.1:8765/
+						53 link الخصوصيّة, Value: 127.0.0.1:8765/privacy/
+						54 link نعاونك, Value: 127.0.0.1:8765/support/
+						55 link تونسي, Value: 127.0.0.1:8765/
+						56 link Français, Value: 127.0.0.1:8765/fr/
+						57 link English, Value: 127.0.0.1:8765/en/
+				58 scroll bar (settable, float) 0
+	59 image WindowControlShadowView._shadowImageView
+	60 toolbar
+		61 container Secondary Actions: Move next, Remove from toolbar
+			62 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			63 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		64 container BackForwardSegmentedControl
+			65 button Description: Go back, Help: Show the previous page, ID: BackButton
+			66 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		67 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			68 button Page Menu, ID: AssistantButton
+			69 button Add page to Reading List, ID: OneStepBookmarkingButton
+			70 text field (settable) Description: smart search field, Value: 127.0.0.1:8765, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			71 button Translation Available, ID: TranslationButton
+			72 button Reload this page, ID: ReloadButton
+		73 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		74 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			75 button Description: new tab, Help: New Tab, ID: NewTabButton
+				76 button Description: add, Help: New Tab
+		77 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	78 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		79 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			80 image Description: favorite, ID: FaviconImageView
+			81 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		82 tab مخيّخ, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			83 image FaviconImageView
+			84 text Value: مخيّخ, ID: UnifedTabBarButton._titleTextField
+	85 close button
+	86 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	87 minimize button
+88 menu bar
+	89 Safari
+	90 File
+	91 Edit
+	92 View, ID: SafariViewMenu
+	93 History
+	94 Bookmarks, ID: SafariBookmarksMenu
+	95 Develop
+	96 Window, ID: SafariWindowMenu
+	97 Help, ID: SafariHelpMenu

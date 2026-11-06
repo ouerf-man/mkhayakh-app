@@ -1,0 +1,98 @@
+Window: "Privacy · Mkhayakh", App: Safari.
+0 standard window Privacy · Mkhayakh, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			4 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			5 text field (settable) Description: Width, Value: 375
+			6 text ×
+			7 text field (settable) Description: Height, Value: 812
+			8 text Description: Zoom Level, Value: ( 100% )
+			9 pop up button Description: Pixel Ratio, Value: 2x
+			10 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			11 scroll area
+				12 HTML content Description: Privacy · Mkhayakh, URL: 127.0.0.1:8765/en/privacy/
+					13 link Skip to content, Value: 127.0.0.1:8765/en/privacy/#main
+					14 container
+						15 link Mkhayakh, Value: 127.0.0.1:8765/en/
+						16 link Home, Value: 127.0.0.1:8765/en/
+						17 link Privacy, Value: 127.0.0.1:8765/en/privacy/
+						18 link Help, Value: 127.0.0.1:8765/en/support/
+						19 link تونسي, Value: 127.0.0.1:8765/privacy/
+						20 link Français, Value: 127.0.0.1:8765/fr/privacy/
+						21 link English, Value: 127.0.0.1:8765/en/privacy/
+					22 container Privacy
+						23 text Mkhayakh
+						24 heading Privacy, Value: 1
+							25 text Privacy
+						26 text Your usage history stays on your phone. Here’s what is stored and what happens when you follow a link.
+						27 text Last updated: 2026-11-05
+						28 heading What is stored, Value: 2
+							29 text What is stored
+						30 text Time spent on your selected apps, Brain HP, settings, language and game records are stored locally. No account, app backend, ads or usage analytics.
+						31 heading Apple’s Screen Time, Value: 2
+							32 text Apple’s Screen Time
+						33 text Apple manages authorization and app selection. Mkhayakh receives threshold events in 5-minute steps, not the content of your videos or messages.
+						34 heading Deleting your data, Value: 2
+							35 text Deleting your data
+						36 text You can remove local app data by deleting the app. We have no account or server copy to restore it from. Screen Time records held by Apple are managed separately in iOS.
+						37 heading Instagram links, Value: 2
+							38 text Instagram links
+						39 text If you choose to send a message or open the profile, you go to Instagram and its privacy policy applies. The links do not transmit your usage history or scores.
+						40 heading These web pages, Value: 2
+							41 text These web pages
+						42 text No audience analytics, tracking cookies or third-party scripts. Images and fonts load from this site. Once published on GitHub Pages, GitHub logs visitor IP addresses for security under its policy.
+						43 link GitHub hosting information, Value: docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+						44 heading Got a question?, Value: 2
+							45 text Got a question?
+						46 text Message @ouerfelli_raed. You don’t need to send screenshots containing private information.
+						47 link Tell us what you think on Instagram, Value: ig.me/m/ouerfelli_raed
+					48 container
+						49 text © 2026 Raed Ouerfelli
+						50 link Follow Mkhayakh, Value: instagram.com/ouerfelli_raed
+						51 link Home, Value: 127.0.0.1:8765/en/
+						52 link Privacy, Value: 127.0.0.1:8765/en/privacy/
+						53 link Help, Value: 127.0.0.1:8765/en/support/
+						54 link تونسي, Value: 127.0.0.1:8765/privacy/
+						55 link Français, Value: 127.0.0.1:8765/fr/privacy/
+						56 link English, Value: 127.0.0.1:8765/en/privacy/
+				57 scroll bar (settable, float) 0
+	58 image WindowControlShadowView._shadowImageView
+	59 toolbar
+		60 container Secondary Actions: Move next, Remove from toolbar
+			61 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			62 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		63 container BackForwardSegmentedControl
+			64 button Description: Go back, Help: Show the previous page, ID: BackButton
+			65 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		66 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			67 button Show Reader, ID: AssistantButton
+			68 button Add page to Reading List, ID: OneStepBookmarkingButton
+			69 text field (settable) Description: smart search field, Value: 127.0.0.1:8765/en/privacy/, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			70 button Translation Available, ID: TranslationButton
+			71 button Reload this page, ID: ReloadButton
+		72 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		73 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			74 button Description: new tab, Help: New Tab, ID: NewTabButton
+				75 button Description: add, Help: New Tab
+		76 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	77 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		78 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			79 image Description: favorite, ID: FaviconImageView
+			80 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		81 tab Privacy · Mkhayakh, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			82 image FaviconImageView
+			83 text Value: Privacy · Mkhayakh, ID: UnifedTabBarButton._titleTextField
+	84 close button
+	85 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	86 minimize button
+87 menu bar
+	88 Safari
+	89 File
+	90 Edit
+	91 View, ID: SafariViewMenu
+	92 History
+	93 Bookmarks, ID: SafariBookmarksMenu
+	94 Develop
+	95 Window, ID: SafariWindowMenu
+	96 Help, ID: SafariHelpMenu

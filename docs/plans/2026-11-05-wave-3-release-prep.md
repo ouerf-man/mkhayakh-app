@@ -865,27 +865,28 @@ Run `npx jest __tests__/scripts/exportBrandAssets.test.ts` and see the missing-s
 ### Task 9: Public pages (`site/`)
 
 **Files:**
-- Create: `site/index.html`, `site/privacy/index.html`, `site/support/index.html`, the same under `site/fr/` and `site/en/`, `site/style.css`, `site/assets/` (logo, favicon, mascot PNGs copied from `store/logo/` and `assets/shield/`), `scripts/check-site.mjs`
+- Create: `site/index.html`, `site/privacy/index.html`, `site/support/index.html`, the same under `site/fr/` and `site/en/`, `site/style.css`, `site/assets/` (logo, favicon, mascot PNGs copied from `store/logo/` and `assets/shield/`), `scripts/check-site.mjs`, `__tests__/scripts/checkSite.test.ts`
 - Modify: `package.json` (script `site:check`)
 
-- [ ] **Step 1: Pages** — plain HTML5, one shared `style.css`, no Google Fonts link (that's a third-party request): self-host the brand fonts, `BalooBhaijaan2` and `IBMPlexSansArabic` TTFs copied from `node_modules/@expo-google-fonts/*/` into `site/assets/fonts/` with `@font-face`. Colors from `identity/colors.md`. Each page:
-  - `<html lang="ar" dir="rtl">` for darija (`site/…`), `lang="fr" dir="ltr"` under `site/fr/`, `lang="en" dir="ltr"` under `site/en/`;
-  - a language switcher (three plain links), the logo, `<meta name="viewport">`, a `<title>` and `<meta name="description">`, `og:image` → `assets/og-image-<lang>.png` (made in Task 11; reference it now);
-  - works at 375 px width with no horizontal scroll.
-  Content per spec §6: home (mascot, 3 points: track TikTok/Instagram time · Brain HP and the mascot · games and breaks to heal; "free, no account, no ads"; App Store button **commented out** until launch; Ba9chich section), privacy (spec §6 list, "last updated" date, contact = Instagram DM link), support (FAQ from spec §6 + Instagram DM link). Write darija with D-025 word rules; French and English adapt.
-  - Ba9chich: ask the owner for the exact Ba9chich link before this step. If there's no answer yet, leave the whole donation section out (no placeholder link) and note it in the QA checklist.
-
-- [ ] **Step 2: Check script** — `scripts/check-site.mjs` fails (exit 1, with the file and reason) when:
+- [x] **Step 1: Check script and failing tests first** — create `__tests__/scripts/checkSite.test.ts`, observe missing-script failures, then implement the checker; fixtures pass while the real-site test fails until Step 2. `scripts/check-site.mjs` fails (exit 1, with the file and reason) when:
   - one of the 9 pages is missing, or `lang`/`dir` don't match its folder;
-  - any page contains `<script src=` pointing to `http`, or any of `facebook`, `fbq(`, `posthog`, `googletagmanager`, `gtag(`, `google-analytics`, `fonts.googleapis`;
+  - any page contains a script, an automatically fetched external asset (including CSS fonts), or any of `facebook`, `fbq(`, `posthog`, `googletagmanager`, `gtag(`, `google-analytics`, `fonts.googleapis`;
   - a privacy or support page contains `ba9chich` (case-insensitive);
   - an internal `href`/`src` points to a file that doesn't exist;
   - any page contains the em dash character `—` (owner's web copy rule).
   Add `"site:check": "node scripts/check-site.mjs"`.
 
-- [ ] **Step 3: Check** — `npm run site:check` → OK. Open each page locally in Safari (`npx serve site` or `python3 -m http.server -d site`) at phone width; Web Inspector → Network shows only same-origin requests.
 
-- [ ] **Step 4: Commit** — `git add -A && git commit -m "feat(site): public home, privacy and support pages in 3 languages"`
+- [x] **Step 2: Pages** — plain HTML5, one shared `style.css`, no Google Fonts link (that's a third-party request): self-host the brand fonts, `BalooBhaijaan2` and `IBMPlexSansArabic` TTFs copied from `node_modules/@expo-google-fonts/*/` into `site/assets/fonts/` with `@font-face`. Colors from `identity/colors.md`. Each page:
+  - `<html lang="ar" dir="rtl">` for darija (`site/…`), `lang="fr" dir="ltr"` under `site/fr/`, `lang="en" dir="ltr"` under `site/en/`;
+  - a language switcher (three plain links), the logo, `<meta name="viewport">`, a `<title>` and `<meta name="description">`, `og:image` → `assets/og-image-<lang>.png` (made in Task 11; reference it now);
+  - works at 375 px width with no horizontal scroll.
+  Content per spec §6: home (mascot, 3 points: track TikTok/Instagram time · Brain HP and the mascot · games and breaks to heal; "free, no account, no ads"; App Store button **commented out** until launch; Ba9chich section), privacy (spec §6 list, "last updated" date, contact = Instagram DM link), support (FAQ from spec §6 + Instagram DM link). Write darija with D-025 word rules; French and English adapt.
+  - Ba9chich: ask the owner for the exact Ba9chich link before this step. D-033: the owner has no URL yet; leave the whole donation section out (no placeholder link) and note it in the QA checklist.
+
+- [x] **Step 3: Check** — `npm run site:check` → OK. Open each page locally in Safari (`npx serve site` or `python3 -m http.server -d site`) at phone width; Web Inspector → Network shows only same-origin requests. Visually review all nine phone-width screenshots; run `npm test`, `npm run typecheck`, `npm run lint`. Evidence is in the wave 3 QA checklist.
+
+- [x] **Step 4: Commit** — `git add -A && git commit -m "feat(site): public home, privacy and support pages in 3 languages"`
 
 - [ ] **Step 5: Publish — owner step, do not run without the owner's OK in chat.** When the owner says yes: the owner signs in to the **personal** account (`gh auth login`, choose `ouerf-man`; never `ouerfman`), then:
   ```bash

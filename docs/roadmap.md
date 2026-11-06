@@ -48,7 +48,7 @@ Ordered by rough priority. Move an item into a spec before building it.
 
 ### Money ideas (not decided — the core stays free, D-001)
 
-- [ ] **Ba9chich donations (owner's choice, Tunisian payments)** — the link lives **outside the app**: owner's Instagram/TikTok bios and a simple website. Inside the app, only a «تابع مخيّخ» link to the owner's Instagram profile (no donation wording, no payment link). Reason: App Store rule 3.1.1 rejects in-app donation buttons/links that bypass In-App Purchase (outside the US storefront), and Google Play has similar billing rules. Apple IAP isn't an option for the owner today (no payouts to a Tunisian personal account).
+- [ ] **Ba9chich donations (owner's choice, Tunisian payments)** — D-033: public home-page section deferred until the owner supplies the URL. The link lives **outside the app**: owner's Instagram/TikTok bios and a simple website. Inside the app, only a «تابع مخيّخ» link to the owner's Instagram profile (no donation wording, no payment link). Reason: App Store rule 3.1.1 rejects in-app donation buttons/links that bypass In-App Purchase (outside the US storefront), and Google Play has similar billing rules. Apple IAP isn't an option for the owner today (no payouts to a Tunisian personal account).
 - [ ] **Cosmetic mascot accessories** — optional paid outfits for مخيّخ (pairs with "Mascot accessories"); nothing that affects tracking or the score.
 - [ ] **Creator-side support** — Ko-fi / Buy Me a Coffee link in the owner's social bios (outside the app, no Apple rules).
 - [ ] **Local sponsor** — one tasteful "supported by" line from a fitting Tunisian brand (books, sport, cafés). Would supersede part of D-001 ("no ads"); owner decision needed.

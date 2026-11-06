@@ -1,0 +1,98 @@
+Window: "الخصوصيّة · مخيّخ", App: Safari.
+0 standard window الخصوصيّة · مخيّخ, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			4 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			5 text field (settable) Description: Width, Value: 375
+			6 text ×
+			7 text field (settable) Description: Height, Value: 812
+			8 text Description: Zoom Level, Value: ( 100% )
+			9 pop up button Description: Pixel Ratio, Value: 2x
+			10 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			11 scroll area
+				12 HTML content Description: الخصوصيّة · مخيّخ, URL: 127.0.0.1:8765/privacy/
+					13 link امشي للمحتوى, Value: 127.0.0.1:8765/privacy/#main
+					14 container
+						15 link مخيّخ, Value: 127.0.0.1:8765/
+						16 link الرئيسية, Value: 127.0.0.1:8765/
+						17 link الخصوصيّة, Value: 127.0.0.1:8765/privacy/
+						18 link نعاونك, Value: 127.0.0.1:8765/support/
+						19 link تونسي, Value: 127.0.0.1:8765/privacy/
+						20 link Français, Value: 127.0.0.1:8765/fr/privacy/
+						21 link English, Value: 127.0.0.1:8765/en/privacy/
+					22 container الخصوصيّة
+						23 text مخيّخ
+						24 heading الخصوصيّة, Value: 1
+							25 text الخصوصيّة
+						26 text المعطيات متاع استعمالك تقعد في تليفونك. هاني نفسّرلك شنوّة يتسجّل و شنوّة يصير كي تستعمل الروابط.
+						27 text آخر تحيين: 2026-11-05
+						28 heading شنوّة يتسجّل؟, Value: 2
+							29 text شنوّة يتسجّل؟
+						30 text وقت استعمال التطبيقات المختارة، Brain HP، الإعدادات، اللغة و أرقامك في الألعاب يتسجّلو محلّيًّا. بلاش حساب، سيرفر للتطبيق، إشهار و لا أدوات تحليل للاستعمال.
+						31 heading وقت الشاشة متاع آبل, Value: 2
+							32 text وقت الشاشة متاع آبل
+						33 text آبل تتكفّل بإذن وقت الشاشة و قائمة التطبيقات. مخيّخ يستعمل إشارات على الوقت في مراحل متاع 5 دقايق، موش محتوى الفيديوات و لا الميساجات متاعك.
+						34 heading فسخ المعطيات, Value: 2
+							35 text فسخ المعطيات
+						36 text تنجم تفسخ المعطيات المحلّيّة متاع التطبيق كي تفسخو من التليفون. ما عناش حساب ولا نسخة على سيرفر باش نرجّعوهالك. معطيات وقت الشاشة اللي عند آبل تتصرّف فيها من إعدادات iOS.
+						37 heading روابط Instagram, Value: 2
+							38 text روابط Instagram
+						39 text كان تختار تبعث ميساج ولا تحلّ البروفيل، تتوجّه لـ Instagram و تطبّق عليك سياسة الخصوصيّة متاعها. الروابط ما تبعثش معاها تاريخ استعمالك ولا نقاطك.
+						40 heading الصفحات هاذم, Value: 2
+							41 text الصفحات هاذم
+						42 text بلاش أدوات تحليل، كوكيز تتبّع و لا شيفرة طرف ثالث. الخطوط و الصور يتحمّلو من نفس الموقع. كي يتنشر الموقع على GitHub Pages، GitHub تسجّل عنوان IP لأسباب أمنيّة حسب سياستها.
+						43 link تفاصيل الاستضافة عند GitHub, Value: docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+						44 heading تحب تسألنا؟, Value: 2
+							45 text تحب تسألنا؟
+						46 text ابعثلنا ميساج لـ @ouerfelli_raed. ما يلزمكش تبعث صور فيها معطيات خاصّة.
+						47 link قلّنا رأيك في Instagram, Value: ig.me/m/ouerfelli_raed
+					48 container
+						49 text © 2026 Raed Ouerfelli
+						50 link تابع مخيّخ, Value: instagram.com/ouerfelli_raed
+						51 link الرئيسية, Value: 127.0.0.1:8765/
+						52 link الخصوصيّة, Value: 127.0.0.1:8765/privacy/
+						53 link نعاونك, Value: 127.0.0.1:8765/support/
+						54 link تونسي, Value: 127.0.0.1:8765/privacy/
+						55 link Français, Value: 127.0.0.1:8765/fr/privacy/
+						56 link English, Value: 127.0.0.1:8765/en/privacy/
+				57 scroll bar (settable, float) 0
+	58 image WindowControlShadowView._shadowImageView
+	59 toolbar
+		60 container Secondary Actions: Move next, Remove from toolbar
+			61 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			62 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		63 container BackForwardSegmentedControl
+			64 button Description: Go back, Help: Show the previous page, ID: BackButton
+			65 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		66 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			67 button Show Reader, ID: AssistantButton
+			68 button Add page to Reading List, ID: OneStepBookmarkingButton
+			69 text field (settable) Description: smart search field, Value: 127.0.0.1:8765/privacy/, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			70 button Translation Available, ID: TranslationButton
+			71 button Reload this page, ID: ReloadButton
+		72 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		73 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			74 button Description: new tab, Help: New Tab, ID: NewTabButton
+				75 button Description: add, Help: New Tab
+		76 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	77 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		78 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			79 image Description: favorite, ID: FaviconImageView
+			80 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		81 tab الخصوصيّة · مخيّخ, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			82 image FaviconImageView
+			83 text Value: الخصوصيّة · مخيّخ, ID: UnifedTabBarButton._titleTextField
+	84 close button
+	85 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	86 minimize button
+87 menu bar
+	88 Safari
+	89 File
+	90 Edit
+	91 View, ID: SafariViewMenu
+	92 History
+	93 Bookmarks, ID: SafariBookmarksMenu
+	94 Develop
+	95 Window, ID: SafariWindowMenu
+	96 Help, ID: SafariHelpMenu

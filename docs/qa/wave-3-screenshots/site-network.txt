@@ -1,0 +1,185 @@
+Window: "مخيّخ", App: Safari.
+0 standard window مخيّخ, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 scroll area
+				4 HTML content inspector-resource:///Main.html
+					5 button Close
+					6 button Dock to left of window
+					7 button Dock to right of window
+					8 button Detach into separate window
+					9 button Start element selection (⇧⌘C)
+					10 button Device Settings
+					11 tab group (selectable)
+						12 tab (selectable) Elements
+						13 tab (selectable) Console
+						14 tab (selectable) Sources
+						15 tab (selected) Network
+						16 tab (selectable) Timelines
+						17 tab (selectable) Storage
+						18 tab (selectable) Graphics
+						19 tab (selectable) Layers
+						20 tab (selectable) Audit
+						21 tab (selectable) Search (⇧⌘F)
+						22 tab (selectable) Settings (⌘,)
+					23 container Network
+						24 search text field (settable) Filter Full URL
+							25 text Filter Full URL
+						26 container
+							27 text All
+							28 pop up button All
+							29 image
+						30 button Other filter options…
+						31 checkbox (settable, integer) Disable Caches, Value: 0
+						32 button Import, Help: HAR Import
+						33 button (disabled) Export, Help: HAR Export (⌘S)
+						34 button Clear Network Items (⌘K)
+						35 container
+							36 text Name
+							37 text Domain
+							38 text Type
+							39 text Initiator
+							40 text Transfer Size
+							41 text Time
+							42 text Waterfall
+							43 container 127.0.0.1 127.0.0.1 document — — — ​
+								44 image
+									45 image
+									46 image
+								47 text 127.0.0.1 127.0.0.1 document — — —
+							48 container logo.svg 127.0.0.1 svg — — — ​
+								49 image
+									50 image
+									51 image
+								52 text logo.svg 127.0.0.1 svg — — —
+							53 container style.css 127.0.0.1 css — — — ​
+								54 image
+								55 text style.css 127.0.0.1 css — — —
+							56 container mascot.png 127.0.0.1 png — — — ​
+								57 image
+								58 text mascot.png 127.0.0.1 png — — —
+							59 text 0ms
+							60 text 20.00ms
+							61 text 40.00ms
+							62 text 60.00ms
+							63 text 80.00ms
+							64 text 100.00ms
+							65 text 120.0ms
+							66 text 140.0ms
+							67 text 160.0ms
+							68 text 180.0ms
+							69 text 200.0ms
+							70 text 220.0ms
+							71 text 240.0ms
+						72 link ?, Help: https://webkit.org/web-inspector/network-tab/, Value: webkit.org/web-inspector/network-tab/
+						73 container 1 domain
+							74 text 1
+						75 container 7 resources
+							76 text 7
+						77 container 658.9 KB total
+							78 text 658.9 KB
+						79 container 660.2 KB transferred
+							80 text 660.2 KB
+						81 container 0 redirects
+							82 text 0
+						83 container Loaded in 31.3ms
+							84 text 31.3ms
+					85 text entry area (settable) Console prompt, Value: [text entry area: Console prompt]
+					86 container
+					87 container Execution context for $0
+						88 text Auto — Page
+			89 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			90 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			91 text field (settable) Description: Width, Value: 375
+			92 text ×
+			93 text field (settable) Description: Height, Value: 812
+			94 text Description: Zoom Level, Value: ( 42% )
+			95 pop up button Description: Pixel Ratio, Value: 2x
+			96 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			97 scroll area
+				98 HTML content Description: مخيّخ, URL: 127.0.0.1:8765/
+					99 link امشي للمحتوى, Value: 127.0.0.1:8765/#main
+					100 container
+						101 link مخيّخ, Value: 127.0.0.1:8765/
+						102 link الرئيسية, Value: 127.0.0.1:8765/
+						103 link الخصوصيّة, Value: 127.0.0.1:8765/privacy/
+						104 link نعاونك, Value: 127.0.0.1:8765/support/
+						105 link تونسي, Value: 127.0.0.1:8765/
+						106 link Français, Value: 127.0.0.1:8765/fr/
+						107 link English, Value: 127.0.0.1:8765/en/
+					108 container
+						109 text قريب على iPhone
+						110 heading ريّح مخّك. رجّع وقتك., Value: 1
+							111 text ريّح مخّك. رجّع وقتك.
+						112 text مخيّخ يعاونك تنقّص من الوقت اللي تقضّيه على TikTok و Instagram، خطوة بخطوة. مجّاني. بلاش حساب. بلاش إشهار.
+						113 link كيفاش يخدم؟, Value: 127.0.0.1:8765/#how-it-works
+						114 image مخيّخ تاعب و يستحقّ استراحة
+						115 text مخّك يستحقّ استراحة
+						116 heading كيفاش يخدم؟, Value: 2
+							117 text كيفاش يخدم؟
+						118 container شوف وقتك اختار التطبيقات و خلّي وقت الشاشة يحسبلك الاستعمال.
+							119 heading شوف وقتك, Value: 3
+								120 text شوف وقتك
+							121 text اختار التطبيقات و خلّي وقت الشاشة يحسبلك الاستعمال.
+						122 container تفقّد مخيّخ كل نهار، Brain HP يورّيك كيفاش ماشي في تنقيص السكرول.
+							123 heading تفقّد مخيّخ, Value: 3
+								124 text تفقّد مخيّخ
+							125 text كل نهار، Brain HP يورّيك كيفاش ماشي في تنقيص السكرول.
+						126 container داوي مخّك ألعاب قصيرة بلاش إنترنت و استراحات يعاونوك ترجع شوية HP.
+							127 heading داوي مخّك, Value: 3
+								128 text داوي مخّك
+							129 text ألعاب قصيرة بلاش إنترنت و استراحات يعاونوك ترجع شوية HP.
+						130 text الـ HP تقدير للضحك و التحفيز، موش قيس طبّي.
+						131 heading تحب تسألنا؟, Value: 2
+							132 text تحب تسألنا؟
+						133 text ابعثلنا ميساج لـ @ouerfelli_raed. ما يلزمكش تبعث صور فيها معطيات خاصّة.
+						134 link قلّنا رأيك في Instagram, Value: ig.me/m/ouerfelli_raed
+					135 container
+						136 text © 2026 Raed Ouerfelli
+						137 link تابع مخيّخ, Value: instagram.com/ouerfelli_raed
+						138 link الرئيسية, Value: 127.0.0.1:8765/
+						139 link الخصوصيّة, Value: 127.0.0.1:8765/privacy/
+						140 link نعاونك, Value: 127.0.0.1:8765/support/
+						141 link تونسي, Value: 127.0.0.1:8765/
+						142 link Français, Value: 127.0.0.1:8765/fr/
+						143 link English, Value: 127.0.0.1:8765/en/
+				144 scroll bar (settable, float) 0
+	145 image WindowControlShadowView._shadowImageView
+	146 toolbar
+		147 container Secondary Actions: Move next, Remove from toolbar
+			148 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			149 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		150 container BackForwardSegmentedControl
+			151 button Description: Go back, Help: Show the previous page, ID: BackButton
+			152 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		153 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			154 button Page Menu, ID: AssistantButton
+			155 button Add page to Reading List, ID: OneStepBookmarkingButton
+			156 text field (settable) Description: smart search field, Value: 127.0.0.1:8765, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			157 button Translation Available, ID: TranslationButton
+			158 button Reload this page, ID: ReloadButton
+		159 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		160 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			161 button Description: new tab, Help: New Tab, ID: NewTabButton
+				162 button Description: add, Help: New Tab
+		163 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	164 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		165 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			166 image Description: favorite, ID: FaviconImageView
+			167 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		168 tab مخيّخ, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			169 image FaviconImageView
+			170 text Value: مخيّخ, ID: UnifedTabBarButton._titleTextField
+	171 close button
+	172 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	173 minimize button
+174 menu bar
+	175 Safari
+	176 File
+	177 Edit
+	178 View, ID: SafariViewMenu
+	179 History
+	180 Bookmarks, ID: SafariBookmarksMenu
+	181 Develop
+	182 Window, ID: SafariWindowMenu
+	183 Help, ID: SafariHelpMenu

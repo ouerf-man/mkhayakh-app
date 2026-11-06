@@ -88,3 +88,7 @@ Shown one per day as the block screen's subtitle (D-022). Each line ≤ ~100 cha
 Not used on purpose: "text neck = 27 kg" (a model estimate, often misquoted), "dopamine addiction" claims (pop science), the "brain drain from a phone's presence" effect (replications mixed).
 
 Sources: [PsyPost on Nguyen 2025](https://www.psypost.org/large-meta-analysis-links-tiktok-and-instagram-reels-to-poorer-cognitive-and-mental-health/), [APS on Stothart 2015](https://www.psychologicalscience.org/news/motr/youre-distracted-even-when-you-ignore-that-text.html), [Carter 2016 (Cardiff)](https://orca.cardiff.ac.uk/91557/), [Chang 2015 (PubMed)](https://pubmed.ncbi.nlm.nih.gov/25535358/), [UC Newsroom on Gloria Mark](https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024)
+
+### Wave 3 public-page hosting disclosure (2026-11-06)
+
+GitHub Pages is static hosting, but GitHub records visitors’ IP addresses for security. The localized privacy pages distinguish the app’s local-only usage storage from web hosting logs; no analytics, remote fonts or embedded Instagram resources are loaded. Primary source: [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Instagram opens only after a user follows a link.

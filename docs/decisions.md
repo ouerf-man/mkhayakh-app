@@ -219,3 +219,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-11-05 · Status: active (owner confirmed in chat)
 - Decision: Finish wave 3 Task 7 with visual and accessibility-tree simulator checks. Accessibility Inspector produces no report after an owner click, restart, process reselection and testing iOS 26.3 and 18.4; its blank pane is not evidence of a clean audit.
 - Consequence: keep a real Accessibility Inspector audit as an explicit pending launch check. Continue the release-prep plan rather than treating this tooling failure as completion or blocking all remaining tasks.
+
+
+## D-033 — Defer Ba9chich until the owner has a link
+- Date: 2026-11-05 · Status: active (owner confirmed in chat)
+- Decision: The owner has no Ba9chich URL yet. Keep it for later and omit the whole donation section from all three public home pages. No placeholder URL or donation wording in the app, privacy or support pages.
+- Consequence: keep the existing donation item in the Later backlog. Add the home-page section only after the owner supplies the exact URL. The remaining wave 3 public pages continue locally; publishing still requires owner approval (D-028).

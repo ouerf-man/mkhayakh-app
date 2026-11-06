@@ -102,7 +102,7 @@ URLs live in one constants file (`src/core/links.ts`), not in screens. The exist
 
 | Page | Content |
 |---|---|
-| `index.html` | Mascot, what the app does in 3 points, App Store button (hidden until the app is live), Ba9chich link |
+| `index.html` | Mascot, what the app does in 3 points, App Store button (hidden until the app is live); Ba9chich deferred until the owner supplies the link (D-033) |
 | `privacy/` | No data leaves the phone; no account, server, ads, analytics or tracking; Screen Time data stays in Apple's system and the app only receives thresholds; local storage can be erased by deleting the app; contact via Instagram |
 | `support/` | FAQ (why Screen Time permission, why pick the apps myself, what HP means, how to change the limit, how healing works, how to change language) + Instagram DM link |
 

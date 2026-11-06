@@ -1,0 +1,98 @@
+Window: "Confidentialité · Mkhayakh", App: Safari.
+0 standard window Confidentialité · Mkhayakh, ID: SafariWindow?IsSecure=false&UUID=4B5A180A-42D3-4AFA-B149-23D8FB97434E, Secondary Actions: Raise
+	1 split group
+		2 tab group
+			3 pop up button Description: Viewport Size, Value: Custom size, ID: ViewportPresetButton
+			4 toggle button Description: Rotate Left, Help: Rotate viewport, Value: off
+			5 text field (settable) Description: Width, Value: 375
+			6 text ×
+			7 text field (settable) Description: Height, Value: 812
+			8 text Description: Zoom Level, Value: ( 100% )
+			9 pop up button Description: Pixel Ratio, Value: 2x
+			10 menu button Open with Simulator, ID: OpenWithSimulatorButton
+			11 scroll area
+				12 HTML content Description: Confidentialité · Mkhayakh, URL: 127.0.0.1:8765/fr/privacy/
+					13 link Aller au contenu, Value: 127.0.0.1:8765/fr/privacy/#main
+					14 container
+						15 link Mkhayakh, Value: 127.0.0.1:8765/fr/
+						16 link Accueil, Value: 127.0.0.1:8765/fr/
+						17 link Confidentialité, Value: 127.0.0.1:8765/fr/privacy/
+						18 link Aide, Value: 127.0.0.1:8765/fr/support/
+						19 link تونسي, Value: 127.0.0.1:8765/privacy/
+						20 link Français, Value: 127.0.0.1:8765/fr/privacy/
+						21 link English, Value: 127.0.0.1:8765/en/privacy/
+					22 container Confidentialité
+						23 text Mkhayakh
+						24 heading Confidentialité, Value: 1
+							25 text Confidentialité
+						26 text Ton historique d’utilisation reste sur ton téléphone. Voici ce qui est enregistré et ce qui se passe quand tu ouvres un lien.
+						27 text Dernière mise à jour : 2026-11-05
+						28 heading Ce qui est enregistré, Value: 2
+							29 text Ce qui est enregistré
+						30 text Le temps passé sur les apps choisies, les Brain HP, les réglages, la langue et tes records sont stockés localement. Pas de compte, de serveur pour l’app, de pub ou d’analyse de ton utilisation.
+						31 heading Temps d’écran d’Apple, Value: 2
+							32 text Temps d’écran d’Apple
+						33 text Apple gère l’autorisation et la sélection des apps. Mkhayakh reçoit des événements de seuil par étapes de 5 minutes, pas le contenu de tes vidéos ou messages.
+						34 heading Supprimer tes données, Value: 2
+							35 text Supprimer tes données
+						36 text Tu peux supprimer les données locales en supprimant l’app. Nous n’avons ni compte ni copie sur un serveur pour les restaurer. Les données Temps d’écran détenues par Apple se gèrent séparément dans iOS.
+						37 heading Les liens Instagram, Value: 2
+							38 text Les liens Instagram
+						39 text Si tu choisis d’envoyer un message ou d’ouvrir le profil, tu vas sur Instagram et sa politique de confidentialité s’applique. Ces liens ne transmettent pas ton historique ni tes scores.
+						40 heading Ces pages web, Value: 2
+							41 text Ces pages web
+						42 text Pas d’analyse d’audience, de cookies de suivi ou de scripts tiers. Images et polices viennent du même site. Lors de la publication sur GitHub Pages, GitHub journalise les adresses IP pour la sécurité, selon sa politique.
+						43 link Informations d’hébergement de GitHub, Value: docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+						44 heading Une question ?, Value: 2
+							45 text Une question ?
+						46 text Écris à @ouerfelli_raed. Pas besoin d’envoyer de captures contenant des informations privées.
+						47 link Donne ton avis sur Instagram, Value: ig.me/m/ouerfelli_raed
+					48 container
+						49 text © 2026 Raed Ouerfelli
+						50 link Suivre Mkhayakh, Value: instagram.com/ouerfelli_raed
+						51 link Accueil, Value: 127.0.0.1:8765/fr/
+						52 link Confidentialité, Value: 127.0.0.1:8765/fr/privacy/
+						53 link Aide, Value: 127.0.0.1:8765/fr/support/
+						54 link تونسي, Value: 127.0.0.1:8765/privacy/
+						55 link Français, Value: 127.0.0.1:8765/fr/privacy/
+						56 link English, Value: 127.0.0.1:8765/en/privacy/
+				57 scroll bar (settable, float) 0
+	58 image WindowControlShadowView._shadowImageView
+	59 toolbar
+		60 container Secondary Actions: Move next, Remove from toolbar
+			61 button Description: show sidebar, Help: Show sidebar, ID: SidebarButton
+			62 menu button Description: Tab Group picker, ID: TabGroupPickerButton?TabGroup=
+		63 container BackForwardSegmentedControl
+			64 button Description: Go back, Help: Show the previous page, ID: BackButton
+			65 button (disabled) Description: Go forward, Help: Show the next page, ID: ForwardButton
+		66 container Secondary Actions: Move previous, Move next, Remove from toolbar
+			67 button Show Reader, ID: AssistantButton
+			68 button Add page to Reading List, ID: OneStepBookmarkingButton
+			69 text field (settable) Description: smart search field, Value: 127.0.0.1:8765/fr/privacy/, ID: WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD
+			70 button Translation Available, ID: TranslationButton
+			71 button Reload this page, ID: ReloadButton
+		72 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+		73 button Description: New Tab, ID: NewTabButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+			74 button Description: new tab, Help: New Tab, ID: NewTabButton
+				75 button Description: add, Help: New Tab
+		76 button Description: Tab Overview, ID: TabOverviewButton, Secondary Actions: Move previous, Remove from toolbar
+	77 tab group Description: Tab bar, 2 tabs, ID: TabBar?isSeparate=false
+		78 tab Start Page, Value: off, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=false, Secondary Actions: close tab
+			79 image Description: favorite, ID: FaviconImageView
+			80 text Value: Start Page, ID: UnifedTabBarButton._titleTextField
+		81 tab Confidentialité · Mkhayakh, Help: To interact with the items in this button, press Control-Option-Shift-Down Arrow., Value: on, ID: TabBarTab?isPinned=false&isNarrow=false&isActive=true, Secondary Actions: close tab
+			82 image FaviconImageView
+			83 text Value: Confidentialité · Mkhayakh, ID: UnifedTabBarButton._titleTextField
+	84 close button
+	85 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	86 minimize button
+87 menu bar
+	88 Safari
+	89 File
+	90 Edit
+	91 View, ID: SafariViewMenu
+	92 History
+	93 Bookmarks, ID: SafariBookmarksMenu
+	94 Develop
+	95 Window, ID: SafariWindowMenu
+	96 Help, ID: SafariHelpMenu

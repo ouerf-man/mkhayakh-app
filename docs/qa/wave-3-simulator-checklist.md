@@ -62,3 +62,14 @@ JPEGs are unmodified window captures; the matching `.txt` files contain accessib
 - [ ] Site and store checks, reproducible brand export and final visual checks.
 - [ ] Owner French/English copy review.
 - [ ] Launch checklist, with all paid-team/device/publishing steps left open.
+
+## Public pages (Task 9)
+
+- [x] Nine static pages: darija RTL, French/English LTR; header/footer language links preserve the route, including under a GitHub Pages project prefix. All fonts and automatic resources are local; no JavaScript.
+- [x] Safari Responsive Design Mode at 375 × 812: all nine pages load and wrap without horizontal overflow. Reviewed every screenshot. Evidence: `wave-3-screenshots/site-{ar,fr,en}-{home,privacy,support}.{jpg,txt}`.
+- [x] Safari Web Inspector Network: one domain (`127.0.0.1`), zero redirects, including the font loads after reload; navigated all language/page combinations. Evidence: [network](wave-3-screenshots/site-network.jpg), [tree](wave-3-screenshots/site-network.txt), [subsequent navigation](wave-3-screenshots/site-network-all-pages.txt).
+- [x] Checker tests failed before implementation, fixture checks passed before pages existed, then all 11 checks passed. Rejects wrong language/direction, scripts/trackers, remote automatic resources, missing HTML/CSS assets, donations on privacy/support and em dashes.
+- [x] D-033: owner has no Ba9chich URL; the entire donation section is omitted in all three languages. App Store button remains commented out until launch.
+- [ ] Publishing: separate public repo and Pages require owner approval (D-028); no repo created, push or publishing performed.
+
+Task 9 validation: 45 suites / 281 tests passed; typecheck, lint and site check passed. Publishing remains unticked.
