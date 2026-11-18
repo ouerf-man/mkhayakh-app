@@ -21,9 +21,9 @@ Commit: `fix(copy): isolate signed HP and localize terrace copy`
 
 ### Task 2 — Artwork and shared scene
 
-- [ ] Create `scripts/export-ui-art.mjs`, `assets/ui/` and `src/ui/art.ts`, and add `npm run ui:art` in `package.json`.
-- [ ] Rebuild `src/ui/components/{Scene,SpeechBubble,Screen}.tsx`. Align the mascot with the terrace ledge and crossfade the scene in 500 ms or 250 ms with Reduce Motion.
-- [ ] Add night and terrace tokens and type sizes in `src/ui/theme/index.ts`.
+- [x] Create `scripts/export-ui-art.mjs`, `assets/ui/` and `src/ui/art.tsx`, and add `npm run ui:art` in `package.json` (uses `cwebp` and `ffmpeg`).
+- [x] Rebuild `src/ui/components/{Scene,SpeechBubble,Screen}.tsx`. Align the mascot with the terrace ledge and migrate the home scene call. Crossfade the scene in 500 ms or 250 ms with Reduce Motion.
+- [x] Add night and terrace tokens and type sizes in `src/ui/theme/index.ts`.
 
 Commit: `feat(ui): add illustrated terrace and sticker assets`
 

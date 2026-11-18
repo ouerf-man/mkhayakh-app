@@ -10,6 +10,20 @@ export const colors = {
   blush: '#E86A97', sweat: '#6FB6E8', rotSpot: '#8E9A55', rotInk: '#33380F', yogurtInk: '#2C320C', daySky: '#CFE3F5', daySea: '#7FB2E5', duskSky: '#EAD8C3', duskSea: '#9DB7CF', nightSky: '#1C2440', nightSea: '#2A3558', moon: '#F5EEE6',
 } as const;
 
+export const night = {
+  bg: '#121829', card: '#1C2440', ink: '#F5EEE6', ink2: '#B4A9B0',
+  blue: '#8DB8EE', pinkDeep: '#F4A6C1', border: '#2A3558',
+};
+
+export function isNightMood(mood: Mood) {
+  return mood === 'rotting' || mood === 'yogurt';
+}
+
+export const terrace = {
+  dayFade: '#E2EEFA', duskFade: '#C4C8E6', nightFade: night.bg, dim: 'rgba(36,22,29,0.42)',
+  shadow: 'rgba(36,22,29,0.18)', petal: '#FFFDF7', bud: '#F3EEE4', jasmineOutline: '#B9AE9D',
+};
+
 export const moodColors: Record<Mood, { fill: string; stroke: string }> = {
   happy: { fill: '#F4A6C1', stroke: '#B34A72' },
   ok: { fill: '#F2BDCB', stroke: '#B85E7C' },
@@ -32,7 +46,11 @@ const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle 
 });
 
 export const type = {
-  hp: t(fonts.display, 64, 88),
+  hp: t(fonts.display, 64, 68),
+  hpUnit: t(fonts.display, 22, 26),
+  heading: t(fonts.display, 30, 38),
+  cardTitle: t(fonts.displaySemi, 18, 24),
+  label: t(fonts.bodyMedium, 13, 19),
   display: t(fonts.display, 32, 40),
   title: t(fonts.displaySemi, 22, 30),
   body: t(fonts.body, 17, 26),
@@ -42,4 +60,4 @@ export const type = {
 } satisfies Record<string, TextStyle>;
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 28 } as const;
-export const radius = { sm: 10, md: 16, lg: 20, xl: 28, pill: 999 } as const;
+export const radius = { sm: 10, md: 16, lg: 20, xl: 28, sheet: 30, pill: 999 } as const;

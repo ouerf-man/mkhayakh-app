@@ -11,7 +11,6 @@ import { Button } from '@/src/ui/components/Button';
 import { HpBadge } from '@/src/ui/components/HpBadge';
 import { Scene } from '@/src/ui/components/Scene';
 import { Screen } from '@/src/ui/components/Screen';
-import { SpeechBubble } from '@/src/ui/components/SpeechBubble';
 import { TabIcon } from '@/src/ui/components/TabIcon';
 import { UsageBar } from '@/src/ui/components/UsageBar';
 import { homeText } from '@/src/ui/homeText';
@@ -59,8 +58,8 @@ export default function Home() {
       {app.needsApps && <View style={{ margin: 20, gap: 8 }}><Text style={type.body}>{copy.recovery.apps}</Text><Button label={copy.recovery.pick} onPress={() => router.push('/pick-apps')} /></View>}
       {app.syncError && <View style={{ margin: 20, gap: 8 }}><Text style={type.body}>{copy.recovery.sync}</Text><Button label={copy.recovery.retry} onPress={() => void app.refresh()} /></View>}
       {(!(app.accessLost || app.needsApps || app.syncError) || app.todayRecord) && <>
-      <Scene mood={app.mood} hour={hour} bubble={<SpeechBubble text={bubble} />}>
-        <Mascot mood={app.mood} size={170} accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp })} accessibilityHint={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
+      <Scene mood={app.mood} bubble={bubble}>
+        <Mascot mood={app.mood} size={196} accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp })} accessibilityHint={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
       </Scene>
       <HpBadge hp={hp} mood={app.mood} />
       <Text style={[type.caption, { fontSize: 15, paddingHorizontal: 24, color: t.trendUp === false ? colors.pinkDeep : colors.blue }]}>{t.trendLine}</Text>
