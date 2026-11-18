@@ -50,7 +50,7 @@ Commit: `feat(ui): refresh the brain gym picker and stats`
 
 ### Task 6 — Settings
 
-- [ ] Update `app/(tabs)/settings.tsx` with inset groups, native Switch controls, a limit stepper and privacy and disclaimer footers. Retain the existing rows and actions.
+- [x] Update `app/(tabs)/settings.tsx` with inset groups, native Switch controls, a limit stepper and privacy and disclaimer footers. Retain the existing rows and actions, including the wave 3 language and Instagram rows. Show the change action because iOS app selection is opaque (D-017). Keep the stepper halves at 44 pt.
 
 Commit: `feat(settings): adopt iOS inset groups and switches`
 

@@ -182,6 +182,8 @@ export const en = {
     weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
   },
   settings: {
+    trackingGroup: 'Tracking',
+    voiceGroup: 'Mkhayakh’s voice',
     title: 'Settings',
     apps: 'Tracked apps',
     appsChange: 'Change',

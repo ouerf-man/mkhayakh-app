@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { useWindowDimensions, AppState, ActionSheetIOS, Alert, Pressable, Switch, Text, View } from 'react-native';
+import { useWindowDimensions, AppState, ActionSheetIOS, Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
+import Svg, { Path } from 'react-native-svg';
 import { LINKS } from '@/src/core/links';
 import { notificationPermissionStatus, requestNotificationPermission } from '@/src/platform/notificationPermission';
 import { openExternalLink, openSystemSettings } from '@/src/platform/openExternalLink';
@@ -10,37 +11,70 @@ import { copy, getLanguage, isRtl, LANGS } from '@/src/core/copy';
 import { fill, formatHp } from '@/src/core/copy/copy';
 import { isInBaseline, nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
-import { Card } from '@/src/ui/components/Card';
 import { Screen } from '@/src/ui/components/Screen';
-import { colors, type } from '@/src/ui/theme';
+import { colors, radius, type } from '@/src/ui/theme';
 
-function Row({ title, sub, children, last }: { title: string; sub?: string; children?: ReactNode; last?: boolean }) {
-  const large = useWindowDimensions().fontScale > 1.3;
+function Group({ title, footer, children }: { title: string; footer?: string; children: ReactNode }) {
   return (
-    <View style={{ minHeight: 60, paddingVertical: 10, flexDirection: large ? 'column' : 'row', alignItems: large ? 'stretch' : 'center', justifyContent: 'space-between', borderBottomWidth: last ? 0 : 1, borderBottomColor: colors.border, gap: 12 }}>
-      <View style={{ flex: 1 }}>
-        <Text style={type.body}>{title}</Text>
-        {sub && <Text style={[type.caption, { color: colors.ink2 }]}>{sub}</Text>}
-      </View>
-      {children}
+    <View style={{ gap: 6 }}>
+      <Text style={[type.label, { color: colors.ink2, paddingHorizontal: 14 }]}>{title}</Text>
+      <View style={{ borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.card }}>{children}</View>
+      {footer && <Text style={[type.label, { color: colors.ink2, paddingHorizontal: 14 }]}>{footer}</Text>}
     </View>
   );
 }
 
-function Stepper({ label, glyph, onPress }: { label: string; glyph: string; onPress: () => void }) {
+function Row({ title, sub, value, children, last }: { title: string; sub?: string; value?: string; children?: ReactNode; last?: boolean }) {
+  const { fontScale, width } = useWindowDimensions();
+  const large = fontScale > 1.3 || width < 360;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
-      style={{ minWidth: 44, minHeight: 44, padding: 4, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
-      <Text allowFontScaling={false} style={[type.title, { color: colors.blue }]}>{glyph}</Text>
-    </Pressable>
+    <>
+      <View style={{ minHeight: 48, paddingVertical: 7, paddingHorizontal: 14, gap: 8,
+        flexDirection: large ? 'column' : 'row', alignItems: large ? 'stretch' : 'center' }}>
+        <View style={{ flex: 1, gap: 1 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 }}>
+            <Text style={[type.body, { flexShrink: 1 }]}>{title}</Text>
+            {value && <Text style={[type.caption, { color: colors.ink2, flexShrink: 1 }]}>{value}</Text>}
+          </View>
+          {sub && <Text style={[type.label, { color: colors.ink2 }]}>{sub}</Text>}
+        </View>
+        {children}
+      </View>
+      {!last && <View style={{ height: StyleSheet.hairlineWidth, marginStart: 14, backgroundColor: colors.border }} />}
+    </>
   );
 }
 
-function LinkRow({ title, sub, value, onPress, last }: { title: string; sub?: string; value?: string; onPress: () => void; last?: boolean }) {
+function LimitStepper({ onChange }: { onChange: (minutes: number) => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityHint={sub} onPress={onPress}>
-      <Row title={title} sub={sub} last={last}>
-        <Text style={[type.bodyStrong, { color: colors.blue }]}>{value ?? (isRtl(getLanguage()) ? '‹' : '›')}</Text>
+    <View style={{ flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', borderRadius: radius.sm, backgroundColor: colors.bg }}>
+      {([-5, 5] as const).map((delta) => (
+        <Pressable key={delta} accessibilityRole="button" accessibilityLabel={delta < 0 ? copy.settings.minus : copy.settings.plus}
+          onPress={() => onChange(delta)}
+          style={({ pressed }) => ({ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center',
+            borderRadius: radius.sm, backgroundColor: pressed ? colors.border : colors.bg })}>
+          <Svg width={16} height={16} viewBox="0 0 16 16" accessible={false}>
+            <Path d={delta < 0 ? 'M3 8h10' : 'M3 8h10M8 3v10'} stroke={colors.ink} strokeWidth={1.5} strokeLinecap="round" />
+          </Svg>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+function LinkRow({ title, sub, value, label = title, onPress, last }: {
+  title: string; sub?: string; value?: string; label?: string; onPress: () => void; last?: boolean;
+}) {
+  const rtl = isRtl(getLanguage());
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={sub} accessibilityValue={value ? { text: value } : undefined}
+      onPress={onPress} style={({ pressed }) => ({ backgroundColor: pressed ? colors.bg : colors.card })}>
+      <Row title={title} sub={sub} value={value} last={last}>
+        <View style={{ alignSelf: 'flex-end', minHeight: 22, justifyContent: 'center' }}>
+          <Svg width={14} height={14} viewBox="0 0 14 14" accessible={false}>
+            <Path d={rtl ? 'M9 3 5 7l4 4' : 'M5 3l4 4-4 4'} stroke={colors.ink2} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </Svg>
+        </View>
       </Row>
     </Pressable>
   );
@@ -96,51 +130,36 @@ export default function SettingsScreen() {
     : `${s.limitIsOverride ? copy.settings.limitOverride : copy.settings.limitSuggested} · ${fill(copy.settings.nextWeek, { n: preview ?? 0 })}`;
 
   return (
-    <Screen scroll>
-      <Text style={[type.display, { fontSize: 30, lineHeight: 38, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }]}>{copy.settings.title}</Text>
-      <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
-        <Row title={copy.settings.apps}>
-          <Pressable accessibilityRole="button" accessibilityLabel={copy.settings.appsChange} onPress={() => router.push('/pick-apps')} style={{ minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
-            <Text style={[type.bodyStrong, { color: colors.blue }]}>{copy.settings.appsChange}</Text>
-          </Pressable>
-        </Row>
-        <Row title={copy.settings.limit} sub={limitSub}>
-          {!baseline && (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-              <Stepper label={copy.settings.minus} glyph="−" onPress={() => app.changeLimit(-5)} />
-              <Text style={[type.title, { minWidth: 52, textAlign: 'center' }]}>{fill(copy.settings.limitValue, { n: s.limitMinutes ?? 0 })}</Text>
-              <Stepper label={copy.settings.plus} glyph="+" onPress={() => app.changeLimit(5)} />
-            </View>
-          )}
-        </Row>
-        <Row title={copy.settings.extraTaps} sub={formatHp(copy.settings.extraCost)} last>
-          <Text style={type.bodyStrong}>{fill(copy.settings.extraTapsValue, { n: s.extraTapsPerDay })}</Text>
-        </Row>
-      </Card>
-      <Card style={{ marginHorizontal: 20, marginTop: 14, paddingVertical: 0 }}>
-        <Row title={copy.settings.notifications}>
-          <Switch hitSlop={8} accessibilityLabel={copy.settings.notifications} value={s.notificationsOn} trackColor={{ true: colors.blue }}
-            onValueChange={(v) => void changeNotifications(v)} />
-        </Row>
-        <Row title={copy.settings.roast} sub={copy.settings.roastBody} last>
-          <Switch hitSlop={8} accessibilityLabel={copy.settings.roast} value={s.roastOn} trackColor={{ true: colors.blue }}
-            onValueChange={(v) => app.updateSettings({ roastOn: v })} />
-        </Row>
-      </Card>
-      <Text style={[type.title, { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 6 }]}>{copy.settings.about}</Text>
-      <Card style={{ marginHorizontal: 20, paddingVertical: 0 }}>
-        <LinkRow title={copy.settings.feedback} sub={copy.settings.feedbackSub} onPress={() => void openExternalLink(LINKS.feedback)} />
-        <LinkRow title={copy.settings.follow} sub={copy.settings.followSub} onPress={() => void openExternalLink(LINKS.instagram)} />
-        <LinkRow title={copy.settings.sources} onPress={() => router.push('/sources')} />
-        <LinkRow title={copy.settings.language} value={copy.languageNames[getLanguage()]} onPress={pickLanguage} last />
-      </Card>
-      <View style={{ marginHorizontal: 20, marginTop: 14, padding: 14, borderRadius: 16, backgroundColor: colors.blueSoft }}>
-        <Text style={[type.caption, { color: colors.blue }]}>{copy.settings.privacy}</Text>
+    <Screen>
+      <View style={{ paddingHorizontal: 16, paddingTop: 6, gap: 14 }}>
+        <Text style={[type.display, { paddingHorizontal: 4 }]}>{copy.settings.title}</Text>
+        <Group title={copy.settings.trackingGroup} footer={copy.settings.privacy}>
+          <LinkRow title={copy.settings.apps} label={copy.settings.appsChange} value={copy.settings.appsChange}
+            onPress={() => router.push('/pick-apps')} />
+          <Row title={copy.settings.limit} sub={limitSub}
+            value={baseline ? undefined : fill(copy.settings.limitValue, { n: s.limitMinutes ?? 0 })}>
+            {!baseline && <LimitStepper onChange={(delta) => void app.changeLimit(delta)} />}
+          </Row>
+          <Row title={copy.settings.extraTaps} sub={formatHp(copy.settings.extraCost)}
+            value={fill(copy.settings.extraTapsValue, { n: s.extraTapsPerDay })} last />
+        </Group>
+        <Group title={copy.settings.voiceGroup} footer={copy.settings.disclaimer}>
+          <Row title={copy.settings.notifications}>
+            <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.notifications} value={s.notificationsOn}
+              trackColor={{ true: colors.blue }} onValueChange={(value) => void changeNotifications(value)} />
+          </Row>
+          <Row title={copy.settings.roast} sub={copy.settings.roastBody} last>
+            <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.roast} value={s.roastOn}
+              trackColor={{ true: colors.blue }} onValueChange={(value) => void app.updateSettings({ roastOn: value })} />
+          </Row>
+        </Group>
+        <Group title={copy.settings.about} footer={fill(copy.settings.version, { v: Constants.expoConfig?.version ?? '' })}>
+          <LinkRow title={copy.settings.feedback} sub={copy.settings.feedbackSub} onPress={() => void openExternalLink(LINKS.feedback)} />
+          <LinkRow title={copy.settings.follow} sub={copy.settings.followSub} onPress={() => void openExternalLink(LINKS.instagram)} />
+          <LinkRow title={copy.settings.sources} onPress={() => router.push('/sources')} />
+          <LinkRow title={copy.settings.language} value={copy.languageNames[getLanguage()]} onPress={pickLanguage} last />
+        </Group>
       </View>
-      <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 24, paddingTop: 14 }]}>{copy.settings.disclaimer}</Text>
-      <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 24, paddingTop: 6, paddingBottom: 24 }]}>
-        {fill(copy.settings.version, { v: Constants.expoConfig?.version ?? '' })}
-      </Text>
     </Screen>
   );
 }

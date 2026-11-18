@@ -187,6 +187,8 @@ export const ar = {
     weekdays: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
   },
   settings: {
+    trackingGroup: 'مخيّخ يراقب',
+    voiceGroup: 'مخيّخ يحكي',
     title: 'الإعدادات',
     apps: 'التطبيقات اللي نراقبوها',
     appsChange: 'بدّل',
