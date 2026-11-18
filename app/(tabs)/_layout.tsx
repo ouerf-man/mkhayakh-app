@@ -8,10 +8,11 @@ import { colors, fonts, isNightMood, night } from '@/src/ui/theme';
 export default function TabsLayout() {
   const app = useApp();
   const pathname = usePathname();
+  const showsTerrace = pathname === '/' || pathname === '/heal' || pathname === '/break';
   const homeIsNight = isNightMood(app.mood) && !!app.todayRecord;
   return (
     <>
-      <StatusBar style={pathname === '/' && homeIsNight ? 'light' : 'dark'} />
+      <StatusBar style={showsTerrace && homeIsNight ? 'light' : 'dark'} />
       <Tabs screenOptions={({ route }) => {
         const palette = route.name === 'index' && homeIsNight ? night : colors;
         return {

@@ -33,8 +33,9 @@ export function HpSticker({ hp, signed = false, compact = false, testID }: {
   const label = (points: number) => signed ? formatHp(copy.games.result.plus, { n: points }) : `${points} ${copy.hp}`;
   const [number, end] = label(displayed).split(copy.hp);
   const text = (color: string) => <>{number}<Text style={[type.hpUnit, { color, writingDirection: 'ltr' }]}>{copy.hp}{end}</Text></>;
+  // Baloo needs a taller native line box. Reclaim the extra space below its baseline.
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={label(hp)} style={{ alignSelf: 'center' }}>
+    <View accessible accessibilityRole="text" accessibilityLabel={label(hp)} style={{ alignSelf: 'center', marginBottom: compact ? -10 : -20 }}>
       {outline.map(([x, y]) => (
         <Text key={`${x}:${y}`} maxFontSizeMultiplier={1.25} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
           style={[style, StyleSheet.absoluteFill,
@@ -53,7 +54,7 @@ export function HpSticker({ hp, signed = false, compact = false, testID }: {
 
 export function MoodChip({ mood }: { mood: Mood }) {
   return (
-    <View style={{ alignSelf: 'center', backgroundColor: colors.card, borderRadius: radius.sm, paddingHorizontal: 9, paddingVertical: 2 }}>
+    <View style={{ alignSelf: 'center', maxWidth: '100%', backgroundColor: colors.card, borderRadius: radius.sm, paddingHorizontal: 9, paddingVertical: 2 }}>
       <Text style={type.micro}>{copy.moods[mood]}</Text>
     </View>
   );

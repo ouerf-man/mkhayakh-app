@@ -40,7 +40,7 @@ export default function Home() {
   const dark = showScore && isNightMood(app.mood);
   const palette = dark ? night : colors;
   const header = (
-    <View style={{ paddingStart: 20, paddingEnd: 48, paddingBottom: 8 }}>
+    <View style={{ paddingStart: 20, paddingEnd: 76, paddingBottom: 8 }}>
       <Text style={[type.heading, { color: palette.ink }]}>{hour < 15 ? copy.home.greetingMorning : copy.home.greetingEvening}</Text>
       <Text style={[type.caption, { color: dark ? palette.ink : palette.ink2 }]}>{`${copy.weekdaysLong[date.getDay()]} ${date.getDate()} ${copy.months[date.getMonth()]}`}</Text>
     </View>

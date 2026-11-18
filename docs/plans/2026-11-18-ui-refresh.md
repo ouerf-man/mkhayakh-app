@@ -56,8 +56,11 @@ Commit: `feat(settings): adopt iOS inset groups and switches`
 
 ### Task 7 — Simulator QA
 
-- [ ] Capture all changed screens, light home and all home moods on an iPhone 15/16-size simulator under `docs/qa/ui-refresh-screenshots/`.
-- [ ] Compare against the approved boards. Verify Reduce Motion, largest Dynamic Type and French and English text fit.
-- [ ] Write `docs/qa/ui-refresh-checklist.md` with results, intentional layout accommodations and unresolved gates.
+- [x] Capture all changed screens, light home and all home moods on an iPhone 15/16-size simulator under `docs/qa/ui-refresh-screenshots/`.
+- [x] Compare against the approved boards. Verify Reduce Motion, largest Dynamic Type and French and English text fit.
+- [x] Write `docs/qa/ui-refresh-checklist.md` with results, intentional layout accommodations and unresolved gates.
 
-Commit: `docs(qa): verify the terrace refresh on iOS`
+- [x] Resolve native layout differences in `app/(tabs)/{_layout,index,stats}.tsx`, `app/heal.tsx` and `src/ui/components/{Calendar,HpBadge,Scene,Screen}.tsx`. Measure the calendar viewport and stack picker cards at accessibility sizes. Increase the Baloo line box while retaining the 80 pt HP cap, tint the greeting area, protect the status bar while scrolling, and shift the welcome mascot onto the ledge. Crop the break scene for the native page sheet and keep its dismissal gesture.
+- [x] Wrap healing chips at accessibility sizes, use the short total in the game result chip, and retire the old picker icon component.
+
+Commit: `fix(ui): polish native layout and verify the terrace refresh`

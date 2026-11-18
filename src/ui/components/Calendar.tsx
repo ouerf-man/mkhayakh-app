@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useWindowDimensions, Text, View, ScrollView } from 'react-native';
 import { fill } from '../../core/copy/copy';
 import { fromDateKey } from '../../core/dates';
@@ -7,16 +8,17 @@ import type { CalendarCell } from '../../core/trend/calendar';
 import { colors, moodColors, type } from '../theme';
 
 export function Calendar({ cells }: { cells: CalendarCell[] }) {
-  const { fontScale } = useWindowDimensions();
-  const minWidth = 7 * Math.ceil(36 * fontScale) + 6 * 4;
+  const { fontScale, width } = useWindowDimensions();
+  const [viewportWidth, setViewportWidth] = useState(width);
+  const gridWidth = Math.max(viewportWidth, 7 * Math.ceil(36 * fontScale) + 6 * 4);
   const rows: CalendarCell[][] = [];
   for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
   const last = rows.at(-1);
   while (last && last.length < 7) last.push({ kind: 'blank' });
   return (
-    <View style={{ gap: 4 }}>
-      <ScrollView horizontal contentContainerStyle={{ minWidth: '100%' }}>
-        <View style={{ minWidth, flexGrow: 1, gap: 4 }}>
+    <View style={{ gap: 4 }} onLayout={({ nativeEvent }) => setViewportWidth(nativeEvent.layout.width)}>
+      <ScrollView horizontal contentContainerStyle={{ width: gridWidth }}>
+        <View style={{ width: gridWidth, gap: 4 }}>
           <View style={{ flexDirection: 'row', gap: 4 }}>
             {copy.stats.weekdays.map((day, i) => (
               <Text key={i} accessibilityLabel={copy.weekdaysLong[(i + 1) % 7]} style={[type.micro, { flex: 1, textAlign: 'center', color: colors.ink2 }]}>{day}</Text>

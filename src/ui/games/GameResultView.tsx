@@ -34,7 +34,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
       <View style={[sheetStyle, { paddingHorizontal: 16, paddingTop: 26, gap: 12 }]}>
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 10 }}>
           <StickerChip icon="medal" label={isNewBest ? r.newBest : r.best} value={String(best ?? result.score)} />
-          <StickerChip icon="mechmoum" label={r.healedToday} value={formatHp(copy.heal.progress, { n: healedToday })} />
+          <StickerChip icon="mechmoum" label={r.healedToday} value={formatHp(copy.heal.total, { n: healedToday })} />
         </View>
         <Button label={r.home} onPress={onHome} />
         <Button variant="ghost" label={r.again} onPress={onAgain} />

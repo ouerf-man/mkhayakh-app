@@ -29,7 +29,7 @@ export default function HealPicker() {
     return (
       <Pressable key={game} accessibilityRole="button" accessibilityLabel={copy.games.names[game]}
         accessibilityHint={`${copy.games.blurbs[game]}. ${record}`} onPress={() => router.push(`/game/${game}`)}
-        style={({ pressed }) => ({ flexBasis: wide || large ? '100%' : '46%', flexGrow: 1, flexDirection: side ? 'row' : 'column',
+        style={({ pressed }) => ({ flexBasis: large ? 'auto' : wide ? '100%' : '46%', flexGrow: large ? 0 : 1, flexDirection: side ? 'row' : 'column',
           gap: 8, padding: 10, alignItems: side ? 'center' : 'stretch', borderRadius: radius.lg,
           backgroundColor: pressed ? colors.blueSoft : colors.card, borderWidth: picked ? 2 : 1, borderColor: picked ? colors.blue : colors.border })}>
         <GamePreview game={game} side={side} />
@@ -61,7 +61,7 @@ export default function HealPicker() {
         <Text style={[type.caption, { color: colors.ink2 }]}>
           {st.gamesLeft > 0 ? formatHp(copy.games.pickerLine, { n: st.gamesLeft }) : copy.games.pickerFun}
         </Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <View style={{ flexDirection: large ? 'column' : 'row', flexWrap: large ? 'nowrap' : 'wrap', gap: 8 }}>
           {gameCard(suggested, true)}
           {others.map((game) => gameCard(game, false))}
           {suggested !== 'odd' && gameCard('odd', true)}

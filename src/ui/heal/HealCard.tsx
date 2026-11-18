@@ -52,7 +52,7 @@ export function HealCard({ log, low, onPlay, onRest, dark = false }: {
       )}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 6, paddingHorizontal: 4 }}>
         <Text style={[type.label, { color: palette.ink2 }]}>{copy.heal.title}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
           <View style={{ flexDirection: 'row', gap: 4 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             {Array.from({ length: HEAL.maxGames }, (_, i) => {
               const portion = Math.max(0, Math.min(1, pointsToday / HEAL.gamePoints - i));

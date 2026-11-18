@@ -8,7 +8,7 @@ test('healed result shows real grant and new record', async () => {
   await render(<GameResultView {...props} gained={4} healedToday={15} />);
   expect(screen.getByText(formatHp(ar.games.result.plus, { n: 4 }))).toBeTruthy();
   expect(screen.getByText(ar.games.result.newBest)).toBeTruthy();
-  expect(screen.getByText(formatHp(ar.heal.progress, { n: 15 }))).toBeTruthy();
+  expect(screen.getByText(formatHp(ar.heal.total, { n: 15 }))).toBeTruthy();
 });
 test('below minimum reports threshold', async () => {
   await render(<GameResultView {...props} gained={0} isNewBest={false} />);

@@ -46,9 +46,9 @@ const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle 
 });
 
 export const type = {
-  hp: t(fonts.display, 64, 68),
+  hp: t(fonts.display, 64, 92),
   calendarHp: t(fonts.display, 20, 23),
-  hpCompact: t(fonts.display, 46, 54),
+  hpCompact: t(fonts.display, 46, 68),
   hpUnit: t(fonts.display, 22, 26),
   tip: t(fonts.display, 26, 34),
   heading: t(fonts.display, 30, 38),

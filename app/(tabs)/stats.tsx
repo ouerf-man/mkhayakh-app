@@ -42,7 +42,7 @@ export default function Stats() {
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 4, backgroundColor: colors.border, borderRadius: radius.sm, padding: 3 }}>
           {(['day', 'month', 'all'] as const).map((key) => (
             <Pressable key={key} accessibilityRole="tab" accessibilityLabel={copy.stats.tabs[key]} accessibilityState={{ selected: tab === key }}
-              onPress={() => setTab(key)} style={{ flexGrow: 1, flexBasis: 0, minHeight: 44, padding: 4, borderRadius: 8,
+              onPress={() => setTab(key)} style={{ flexGrow: 1, flexBasis: large ? 'auto' : 0, minHeight: 44, padding: 4, borderRadius: 8,
                 alignItems: 'center', justifyContent: 'center', backgroundColor: tab === key ? colors.card : colors.border }}>
               <Text style={[type.caption, { textAlign: 'center' }]}>{copy.stats.tabs[key]}</Text>
             </Pressable>

@@ -10,12 +10,14 @@ import { SpeechBubble } from './SpeechBubble';
 
 type SceneName = keyof typeof sceneArt;
 type SceneVariant = 'home' | 'welcome' | 'strip' | 'break' | 'result';
+// The break is presented in an iOS page sheet below the system status area.
+const breakInset = 64;
 const frames = {
-  home: { artHeight: 520, height: 506, crop: 0.66, mascotTop: 252, bubbleBottom: 236, ledge: 404 },
-  welcome: { artHeight: 560, height: 536, crop: 0.12, mascotTop: 276, bubbleBottom: 258, ledge: 436 },
+  home: { artHeight: 520, height: 506, crop: 0.66, mascotTop: 252, bubbleBottom: 236, ledge: 410 },
+  welcome: { artHeight: 560, height: 536, crop: 0.12, mascotTop: 293, bubbleBottom: 258, ledge: 453 },
   strip: { artHeight: 214, height: 186, crop: 0.73, mascotTop: 80, bubbleBottom: 0, ledge: 176 },
-  break: { artHeight: 500, height: 476, crop: 0.66, mascotTop: 266, bubbleBottom: 250, ledge: 400 },
-  result: { artHeight: 520, height: 506, crop: 0.66, mascotTop: 252, bubbleBottom: 236, ledge: 404 },
+  break: { artHeight: 500, height: 476 - breakInset, crop: 0.66, mascotTop: 266 - breakInset, bubbleBottom: 250 - breakInset, ledge: 400 - breakInset },
+  result: { artHeight: 520, height: 506, crop: 0.66, mascotTop: 252, bubbleBottom: 236, ledge: 410 },
 } as const;
 const homeTop: Record<Mood, number> = { happy: 252, ok: 252, tired: 248, rotting: 246, yogurt: 212 };
 const fade: Record<SceneName, string> = { day: terrace.dayFade, tired: terrace.duskFade, night: terrace.nightFade, yogurt: terrace.nightFade };
@@ -32,7 +34,7 @@ function Artwork({ name, height, crop, onLoad }: { name: SceneName; height: numb
         <Defs>
           <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
             <Stop offset={0} stopColor={fade[name]} stopOpacity={0.94} />
-            <Stop offset={0.38} stopColor={fade[name]} stopOpacity={0.8} />
+            <Stop offset={0.58} stopColor={fade[name]} stopOpacity={0.8} />
             <Stop offset={1} stopColor={fade[name]} stopOpacity={0} />
           </LinearGradient>
         </Defs>
@@ -42,7 +44,7 @@ function Artwork({ name, height, crop, onLoad }: { name: SceneName; height: numb
   );
 }
 
-function Backdrop({ name, height, crop }: { name: SceneName; height: number; crop: number }) {
+function Backdrop({ name, height, crop, top }: { name: SceneName; height: number; crop: number; top: number }) {
   const reduced = useReducedMotion();
   const [base, setBase] = useState(name);
   const [loaded, setLoaded] = useState<SceneName | null>(null);
@@ -61,7 +63,7 @@ function Backdrop({ name, height, crop }: { name: SceneName; height: number; cro
 
   return (
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-      style={[styles.artwork, { height, backgroundColor: fade[base] }]}>
+      style={[styles.artwork, { height, top, backgroundColor: fade[base] }]}>
       {(name === base ? [base] : [base, name]).map((layer) => (
         <Animated.View key={layer} style={[StyleSheet.absoluteFill, {
           opacity: layer === base ? 1 : transitioning ? alpha : 0, backgroundColor: fade[layer],
@@ -88,7 +90,7 @@ export function Scene({ mood, variant = 'home', bubble, header, footer, children
     <>
       {large && header && <View style={{ backgroundColor: fade[asset] }}>{headerView}</View>}
       <View style={{ minHeight: frame.height, backgroundColor: dark ? night.bg : colors.bg }}>
-        <Backdrop name={asset} height={frame.artHeight} crop={frame.crop} />
+        <Backdrop name={asset} height={frame.artHeight} crop={frame.crop} top={variant === 'break' ? -breakInset : 0} />
         <View style={{ height: footer || (large && bubble) ? frame.ledge : frame.height }} pointerEvents="box-none">
           {!large && headerView}
           {variant !== 'strip' && children &&
@@ -112,7 +114,7 @@ export function Scene({ mood, variant = 'home', bubble, header, footer, children
 export const sheetStyle = { borderTopStartRadius: radius.sheet, borderTopEndRadius: radius.sheet, backgroundColor: colors.bg } as const;
 
 const styles = StyleSheet.create({
-  artwork: { position: 'absolute', top: 0, start: 0, end: 0, overflow: 'hidden' },
+  artwork: { position: 'absolute', start: 0, end: 0, overflow: 'hidden' },
   fade: { position: 'absolute', top: 0, start: 0 },
   mascot: { position: 'absolute', alignSelf: 'center' },
   mascotShadow: { position: 'absolute', alignSelf: 'center', width: 138, height: 15, borderRadius: radius.pill, backgroundColor: terrace.shadow },
