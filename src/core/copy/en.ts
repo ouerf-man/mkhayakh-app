@@ -159,7 +159,7 @@ export const en = {
     noApps: 'Pick at least one app.',
     baselineTitle: 'A week to get to know you',
     baselineBody: 'Seven days of measuring only, no blocking.\nThen I suggest a daily limit that suits you, and we lower it bit by bit.',
-    baselineProgress: 'Day 1 of 7',
+    baselineProgress: 'Day {day} of 7',
     baselineNoLimit: 'Limit: not yet',
     baselineNote: 'After that: every week we lower it by 15% until 30 minutes a day.',
     baselineCta: 'Got it, let’s go',

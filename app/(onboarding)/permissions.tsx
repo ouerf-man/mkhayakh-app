@@ -1,18 +1,21 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Text, View } from 'react-native';
 import { openSystemSettings } from '@/src/platform/openExternalLink';
 import { copy } from '@/src/core/copy';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
-import { Card } from '@/src/ui/components/Card';
+import { Sticker } from '@/src/ui/art';
+import { CloseButton } from '@/src/ui/components/CloseButton';
+import { Scene, sheetStyle } from '@/src/ui/components/Scene';
 import { Screen } from '@/src/ui/components/Screen';
 import { Mascot } from '@/src/ui/mascot/Mascot';
-import { colors, type } from '@/src/ui/theme';
+import { colors, radius, type } from '@/src/ui/theme';
+
+const stepIcons = ['hourglass', 'apps', 'bell'] as const;
 
 export default function Permissions() {
   const router = useRouter();
-  const stepSize = 32 * Math.max(1, useWindowDimensions().fontScale);
   const { source, onboarded } = useApp();
   const asking = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -29,27 +32,28 @@ export default function Permissions() {
   };
 
   return (
-    <Screen scroll>
-      <View style={{ paddingHorizontal: 24, paddingTop: 40, gap: 18 }}>
-        {onboarded && <Pressable accessibilityRole="button" accessibilityLabel={copy.games.close} onPress={() => router.back()} style={{ minWidth: 44, minHeight: 44, alignSelf: 'flex-end', justifyContent: 'center', alignItems: 'center' }}><Text allowFontScaling={false} style={type.title}>×</Text></Pressable>}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Mascot mood="ok" size={84} accessibilityLabel={copy.appName} />
-          <Text style={[type.display, { flex: 1, fontSize: 30, lineHeight: 38 }]}>{copy.onboarding.permTitle}</Text>
-        </View>
+    <Screen bleed bottom paddingBottom={8}>
+      <Scene mood="ok" variant="strip" header={onboarded && (
+        <View style={{ alignItems: 'flex-end', paddingHorizontal: 16 }}><CloseButton onPress={() => router.back()} /></View>
+      )}>
+        <Mascot mood="ok" size={124} accessibilityLabel={copy.appName} />
+      </Scene>
+      <View style={[sheetStyle, { flexGrow: 1, paddingHorizontal: 20, paddingTop: 18, gap: 10 }]}>
+        <Text style={type.heading}>{copy.onboarding.permTitle}</Text>
         <Text style={[type.body, { color: colors.ink2 }]}>{copy.onboarding.permBody}</Text>
         {copy.onboarding.steps.map((s, i) => (
-          <Card key={s.title} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
-            <View style={{ minWidth: stepSize, minHeight: stepSize, paddingHorizontal: 4, borderRadius: stepSize / 2, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={[type.bodyStrong, { color: colors.card }]}>{i + 1}</Text>
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={type.bodyStrong}>{s.title}</Text>
+          <View key={s.title} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10,
+            borderRadius: radius.lg, backgroundColor: colors.card }}>
+            <Sticker name={stepIcons[i]!} size={44} />
+            <View style={{ flex: 1, gap: 1 }}>
+              <Text style={type.cardTitle}>{s.title}</Text>
               <Text style={[type.caption, { color: colors.ink2 }]}>{s.body}</Text>
             </View>
-          </Card>
+          </View>
         ))}
-        <View style={{ backgroundColor: colors.blueSoft, borderRadius: 16, padding: 14 }}>
-          <Text style={[type.caption, { color: colors.blue }]}>{copy.onboarding.privacy}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 4 }}>
+          <Sticker name="lock" size={30} />
+          <Text style={[type.label, { color: colors.ink2, flex: 1 }]}>{copy.onboarding.privacy}</Text>
         </View>
         {error && (
           <View style={{ gap: 8 }}>
@@ -57,6 +61,7 @@ export default function Permissions() {
             <Button variant="ghost" label={copy.onboarding.openSettings} onPress={() => void openSystemSettings()} />
           </View>
         )}
+        <View style={{ flexGrow: 1 }} />
         <Button label={error ? copy.onboarding.retry : copy.onboarding.permCta} onPress={ask} disabled={busy} />
       </View>
     </Screen>

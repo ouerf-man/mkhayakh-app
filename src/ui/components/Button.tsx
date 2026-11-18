@@ -14,10 +14,10 @@ export function Button({ label, onPress, variant = 'primary', accessibilityLabel
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.xl, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch',
-        backgroundColor: primary ? (pressed ? colors.blueDark : colors.blue) : 'transparent',
+        backgroundColor: disabled ? colors.border : primary ? (pressed ? colors.blueDark : colors.blue) : 'transparent',
       })}
     >
-      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, textAlign: 'center', color: primary ? colors.card : colors.blue }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, textAlign: 'center', color: disabled ? colors.ink2 : primary ? colors.card : colors.blue }}>{label}</Text>
     </Pressable>
   );
 }

@@ -32,12 +32,12 @@ Commit: `feat(ui): add illustrated terrace and sticker assets`
 - [x] Test usage meter proportions and the over-limit mark in `__tests__/ui/homeText.test.ts`.
 - [x] Update `app/(tabs)/{index,_layout}.tsx`, `src/ui/homeText.ts`, `src/ui/components/{HpBadge,UsageBar,TabIcon,TrendLine}.tsx` and `src/ui/heal/HealCard.tsx` for the sheet, score, night styling, usage and healing. Keep the recovery paths and real-iOS totals. At accessibility sizes let the bubble and HP group expand vertically and stack the action buttons.
 
-Commit: `feat(home): build the terrace dashboard`
+Commit: `feat(home): build the terrace dashboard with scalable actions`
 
 ### Task 4 — Onboarding, break and result
 
-- [ ] Rebuild `app/(onboarding)/{welcome,permissions,baseline}.tsx` with the terrace, permission stickers and seven jasmine buds. Keep authorization, selection and notification ordering.
-- [ ] Rebuild `app/break.tsx` and `src/ui/games/GameResultView.tsx`; keep the timer, award and navigation behavior.
+- [x] Rebuild `app/(onboarding)/{welcome,permissions,baseline}.tsx` with the terrace, permission stickers and seven jasmine buds. Keep authorization, selection and notification ordering.
+- [x] Rebuild `app/break.tsx` and `src/ui/games/GameResultView.tsx`; keep the timer, award and navigation behavior. Add shared sticker chips and 44 pt close buttons, and restore the short blink in the happy and ok mascot poses.
 
 Commit: `feat(ui): refresh onboarding, breaks and game results`
 

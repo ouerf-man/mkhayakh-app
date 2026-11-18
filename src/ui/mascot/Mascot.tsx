@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, {
   Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withSpring, withTiming,
@@ -29,13 +29,13 @@ function Brain({ mood }: { mood: Exclude<Mood, 'yogurt'> }) {
   );
 }
 
-function Face({ mood }: { mood: Mood }) {
+function Face({ mood, blink }: { mood: Mood; blink: boolean }) {
   switch (mood) {
     case 'happy':
       return (
         <>
           <Path d="M-38 -18 q8 -4 12 4 M30 -22 q6 4 2 10" stroke={moodColors.happy.stroke} strokeWidth={2} fill="none" strokeLinecap="round" />
-          <Path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
+          <Path d={blink ? "M-16 4h12M4 4h12" : "M-16 4q6 -8 12 0M4 4q6 -8 12 0"} stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
           <Path d="M-10 14 q10 11 20 0" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
           <Circle cx={-22} cy={13} r={4} fill={colors.blush} />
           <Circle cx={22} cy={13} r={4} fill={colors.blush} />
@@ -45,8 +45,9 @@ function Face({ mood }: { mood: Mood }) {
     case 'ok':
       return (
         <>
-          <Circle cx={-10} cy={3} r={4} fill={FACE} />
-          <Circle cx={10} cy={3} r={4} fill={FACE} />
+          {blink ? <Path d="M-14 3h8M6 3h8" stroke={FACE} strokeWidth={3} strokeLinecap="round" /> : (
+            <><Circle cx={-10} cy={3} r={4} fill={FACE} /><Circle cx={10} cy={3} r={4} fill={FACE} /></>
+          )}
           <Path d="M-8 15 q8 4 16 0" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />
         </>
       );
@@ -102,6 +103,7 @@ export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityH
   mood: Mood; size: number; onPress?: () => void; accessibilityLabel: string; accessibilityHint?: string;
 }) {
   const reduced = useReducedMotion();
+  const [blink, setBlink] = useState(false);
   const breath = useSharedValue(1);
   const press = useSharedValue(1);
 
@@ -109,6 +111,20 @@ export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityH
     if (reduced) { breath.value = 1; return; }
     breath.value = withRepeat(withTiming(1.03, { duration: 1600, easing: Easing.inOut(Easing.quad) }), -1, true);
   }, [reduced, breath]);
+
+  useEffect(() => {
+    if (reduced || (mood !== 'happy' && mood !== 'ok')) return;
+    let open: ReturnType<typeof setTimeout>;
+    let close: ReturnType<typeof setTimeout>;
+    const queueBlink = () => {
+      close = setTimeout(() => {
+        setBlink(true);
+        open = setTimeout(() => { setBlink(false); queueBlink(); }, 120);
+      }, 3000 + 3000 * Math.random());
+    };
+    queueBlink();
+    return () => { clearTimeout(open); clearTimeout(close); };
+  }, [mood, reduced]);
 
   const style = useAnimatedStyle(() => ({ transform: [{ scale: breath.value * press.value }] }));
 
@@ -121,7 +137,7 @@ export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityH
     <Animated.View style={[{ width: size, height: size }, style]} testID={`mascot-${mood}`}>
       <Svg width={size} height={size} viewBox="-64 -60 128 128">
         {mood === 'yogurt' ? <Yogurt /> : <Brain mood={mood} />}
-        <Face mood={mood} />
+        <Face mood={mood} blink={!reduced && blink} />
       </Svg>
     </Animated.View>
   );

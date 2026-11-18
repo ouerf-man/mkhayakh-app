@@ -49,6 +49,7 @@ export const type = {
   hp: t(fonts.display, 64, 68),
   hpCompact: t(fonts.display, 46, 54),
   hpUnit: t(fonts.display, 22, 26),
+  tip: t(fonts.display, 26, 34),
   heading: t(fonts.display, 30, 38),
   cardTitle: t(fonts.displaySemi, 18, 24),
   label: t(fonts.bodyMedium, 13, 19),

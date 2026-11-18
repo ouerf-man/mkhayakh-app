@@ -164,7 +164,7 @@ export const ar = {
     noApps: 'لازم تختار تطبيق واحد على الأقل.',
     baselineTitle: 'جمعة نتعرّفو عليك',
     baselineBody: 'سبعة أيّام نقيسو برك، بلاش حتى منع.\nبعدها نقترحلك حدّ يومي يناسبك، و ننقّصوه شويّة بشويّة.',
-    baselineProgress: 'النهار 1 من 7',
+    baselineProgress: 'النهار {day} من 7',
     baselineNoLimit: 'الحدّ: مازال',
     baselineNote: 'من بعد: كل جمعة ننقّصو 15% حتّى توصل لـ 30 دقيقة في النهار.',
     baselineCta: 'فهمت، يلّا',
