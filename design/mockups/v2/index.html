@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخيّخ v2 boards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens: identity/colors.md, identity/typography.md (unchanged) */
+:root{
+  --bg:#FBF6EE; --card:#FFFFFF; --ink:#24161D; --ink2:#6B5A62; --border:#E9DFD3;
+  --blue:#1D5C9E; --blue-press:#174A80; --blueSoft:#DCE8F6; --pinkDeep:#B8386E; --sun:#F2B33D;
+  --wall:#F3EADB; --track:#EDE4D7;
+  --happy:#F4A6C1; --ok:#F2BDCB; --tired:#E8C0B0; --rot:#BCC78C; --yog:#A6B373;
+  --display:'Baloo Bhaijaan 2', system-ui, sans-serif;
+  --body:'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E7E0D6;color:var(--ink);font-family:var(--body)}
+::selection{background:var(--blueSoft);color:var(--ink)}
+bdi.num{unicode-bidi:isolate;direction:ltr}
+
+/* Gallery */
+.gallery{display:flex;flex-wrap:wrap;gap:40px 32px;justify-content:center;padding:40px 16px 64px}
+.board{display:flex;flex-direction:column;gap:12px;align-items:center}
+.board>figcaption{font:500 14px/20px var(--body);color:#5b4d54;max-width:390px;text-align:center}
+.solo{background:var(--bg)}
+.solo .gallery{display:block;padding:0}
+.solo .board.on{position:absolute;top:0;left:0}
+.solo .board>figcaption{display:none}
+.solo .board:not(.on){display:none}
+
+/* Phone */
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:44px;box-shadow:0 18px 40px -18px rgba(36,22,29,.35)}
+.solo .phone{border-radius:0;box-shadow:none}
+.status{height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0;direction:ltr;font:600 16px/1 -apple-system,system-ui,sans-serif;color:var(--ink)}
+.status .icons{display:flex;gap:6px;align-items:center}
+.night .status{color:#F5EEE6}
+
+/* Type */
+.t-large{font:800 34px/42px var(--display);margin:0}
+.t-title{font:600 21px/28px var(--display);margin:0}
+.t-body{font:400 17px/26px var(--body);margin:0}
+.t-cap{font:500 14px/20px var(--body);color:var(--ink2);margin:0}
+.t-micro{font:500 12px/16px var(--body);color:var(--ink2)}
+
+/* Tab bar */
+.tabbar{margin-top:auto;flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:7px 0 30px;background:rgba(255,255,255,.92);border-top:.5px solid var(--border)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;text-decoration:none;color:#8C7D84;font:500 11px/13px var(--body)}
+.tabbar a.on{color:var(--blue);font-weight:600}
+.tabbar svg{width:26px;height:26px}
+
+/* Buttons */
+.btn{height:50px;border-radius:25px;border:0;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(.215,.61,.355,1),background-color 120ms}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:active{background:var(--blue-press)}
+.btn-soft{background:var(--blueSoft);color:var(--blue)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,.tabbar a:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ---------- HOME ---------- */
+.home-head{padding:4px 22px 0;display:flex;flex-direction:column;gap:0}
+.scene{position:relative;height:304px;margin-top:6px;flex:none}
+.scene .wall{position:absolute;inset:0}
+.bubble{position:absolute;z-index:3;top:12px;right:22px;max-width:196px;background:var(--card);border-radius:20px;padding:10px 15px 11px;font:500 15px/22px var(--body);box-shadow:0 6px 18px -10px rgba(36,22,29,.35)}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:34px;width:18px;height:12px;background:var(--card);clip-path:path('M0 0 H18 C12 2 8 6 4 12 C5 7 3 3 0 0Z')}
+.mascot-btn{position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);width:176px;height:176px;border:0;padding:0;background:none;cursor:pointer}
+.readout{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 22px 0}
+.hp{display:flex;align-items:baseline;gap:10px;direction:rtl}
+.hp .n{font:800 64px/64px var(--display);font-variant-numeric:tabular-nums;direction:ltr}
+.hp .u{font:600 17px/1 var(--body);color:var(--ink2)}
+.hp .mood{font:600 20px/1 var(--display);padding-inline-start:12px;border-inline-start:1.5px solid var(--border);margin-inline-start:2px}
+.trend{display:flex;align-items:center;gap:6px;font:500 15px/22px var(--body)}
+.trend svg{width:14px;height:14px}
+.today{padding:18px 22px 0;display:flex;flex-direction:column;gap:10px}
+.today .row1{display:flex;justify-content:space-between;align-items:baseline}
+.meter{position:relative;height:14px;border-radius:7px;background:var(--track);display:flex;overflow:visible}
+.meter .seg{height:100%}
+.meter .seg:first-child{border-start-start-radius:7px;border-end-start-radius:7px}
+.meter .tick{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink)}
+.legend{display:flex;gap:16px}
+.legend span{display:flex;align-items:center;gap:6px;font:500 14px/20px var(--body);color:var(--ink2)}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.heal{margin:16px 16px 0;padding:16px;background:var(--card);border-radius:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--border),0 8px 22px -16px rgba(36,22,29,.3)}
+.heal.ask{box-shadow:0 0 0 2px var(--blue),0 10px 24px -14px rgba(29,92,158,.45)}
+.heal .row1{display:flex;justify-content:space-between;align-items:center}
+.pips{display:flex;gap:4px;align-items:center}
+.pips i{width:22px;height:8px;border-radius:4px;background:var(--track)}
+.pips i.f{background:var(--blue)}
+.heal .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* night */
+.night{background:#121829;color:#F5EEE6}
+.night .t-cap,.night .hp .u{color:#B4A9B0}
+.night .hp .mood{border-color:#2E3757}
+.night .meter{background:#2A3355}
+.night .meter .tick{background:#F5EEE6}
+.night .legend span{color:#B4A9B0}
+.night .heal{background:#1C2440;box-shadow:0 0 0 2px #8DB8EE}
+.night .pips i{background:#2A3355}
+.night .pips i.f{background:#8DB8EE}
+.night .btn-primary{background:#8DB8EE;color:#121829}
+.night .btn-soft{background:#26304F;color:#8DB8EE}
+.night .bubble{background:#F5EEE6;color:var(--ink)}
+.night .bubble::after{background:#F5EEE6}
+.night .tabbar{background:rgba(28,36,64,.94);border-color:#2A3355}
+.night .tabbar a{color:#8E8796}
+.night .tabbar a.on{color:#8DB8EE}
+
+/* ---------- GAME PICKER ---------- */
+.dim{position:absolute;inset:0;background:rgba(36,22,29,.38)}
+.sheet{position:absolute;inset:auto 0 0 0;height:640px;background:var(--bg);border-radius:28px 28px 0 0;padding:8px 16px 34px;display:flex;flex-direction:column;gap:12px}
+.grabber{width:36px;height:5px;border-radius:3px;background:#D8CCBE;margin:0 auto 6px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.close{width:32px;height:32px;border-radius:16px;border:0;background:#EDE4D7;display:grid;place-items:center;color:var(--ink2)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{background:var(--card);border-radius:22px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;text-align:start;border:0;font:inherit;color:inherit;box-shadow:0 1px 0 var(--border),0 8px 20px -16px rgba(36,22,29,.3)}
+.game.pick{grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px;box-shadow:0 0 0 2px var(--blue),0 10px 24px -14px rgba(29,92,158,.4)}
+.game .pv{height:92px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.game.pick .pv{width:132px;height:112px}
+.game .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;background:var(--sun);color:var(--ink);font:600 12px/16px var(--body);border-radius:8px;padding:3px 8px;margin-top:6px}
+.best{font:600 13px/18px var(--body);color:var(--ink);margin-top:4px}
+.best.none{color:var(--ink2);font-weight:500}
+
+/* ---------- SETTINGS (iOS inset grouped) ---------- */
+.scroll{flex:1;overflow:hidden;padding:0 16px}
+.grp-h{font:500 13px/18px var(--body);color:var(--ink2);padding:22px 16px 7px;margin:0}
+.grp{background:var(--card);border-radius:14px;overflow:hidden}
+.row{min-height:52px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;right:16px;left:0;height:.5px;background:var(--border)}
+.row .l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.row .l b{font:400 17px/24px var(--body)}
+.row .l small{font:400 13px/18px var(--body);color:var(--ink2)}
+.row .v{display:flex;align-items:center;gap:6px;color:var(--ink2);font:400 17px/24px var(--body);flex:none}
+.switch{width:51px;height:31px;border-radius:16px;background:#34C759;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16)}
+.switch.brand{background:var(--blue)}
+.stepper{display:flex;align-items:center;background:#EFEAE3;border-radius:9px;height:32px;flex:none}
+.stepper span{width:46px;display:grid;place-items:center;height:100%;color:var(--ink)}
+.stepper span+span{border-inline-start:.5px solid #D7CEC3}
+.grp-f{font:400 13px/18px var(--body);color:var(--ink2);padding:7px 16px 0;margin:0}
+.grp-f svg{width:13px;height:13px;vertical-align:-2px;margin-inline-end:4px}
+
+/* ---------- WELCOME ---------- */
+.welcome .scene{height:400px;margin-top:10px}
+.welcome .copy{padding:8px 28px 0;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.welcome .foot{margin-top:auto;padding:0 20px 40px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.steps{display:flex;gap:6px}
+.steps i{width:8px;height:8px;border-radius:4px;background:#DDD2C4}
+.steps i.on{width:22px;background:var(--blue)}
+
+/* ---------- STATS ---------- */
+.seg{display:flex;background:#EDE4D7;border-radius:10px;padding:2px;margin:8px 0 0}
+.seg span{flex:1;text-align:center;font:500 14px/30px var(--body);border-radius:8px;color:var(--ink)}
+.seg span.on{background:var(--card);font-weight:600;box-shadow:0 2px 6px -2px rgba(36,22,29,.2)}
+.sum{display:flex;align-items:center;gap:12px;padding:18px 4px 6px}
+.cal{background:var(--card);border-radius:22px;padding:12px 10px 14px;margin-top:10px}
+.cal .dow,.cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dow span{text-align:center;font:500 12px/22px var(--body);color:var(--ink2)}
+.day{height:46px;border-radius:12px;position:relative;display:grid;place-items:center;font:800 17px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.day small{position:absolute;top:4px;right:6px;font:500 10px/1 var(--body);color:rgba(36,22,29,.62)}
+.day.today{box-shadow:0 0 0 2.5px var(--blue)}
+.day.future{background:none;border:1.5px dashed #DDD2C4;color:transparent}
+.day.future small{color:var(--ink2)}
+.kv{display:flex;background:var(--card);border-radius:18px;margin-top:10px}
+.kv div{flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.kv div+div{border-inline-start:.5px solid var(--border)}
+.kv b{font:800 19px/24px var(--display)}
+</style>
+</head>
+<body>
+<main class="gallery" id="gallery"></main>
+
+<script>
+/* ---------- Mascot (identical geometry to design/mockups/source/Mascot.dc.html) ---------- */
+function mascot(mood, size){
+  const lobes = (dy)=>[[-28,-10+dy,22],[0,-22+dy*1.6,24],[28,-10+dy,22],[-20,14+dy,22],[20,14+dy,22]];
+  const blob = (fill,stroke,dy)=>{
+    const L=lobes(dy);
+    return `<g stroke="${stroke}" stroke-width="5" fill="${fill}">${L.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>
+    <g fill="${fill}">${L.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}<circle cx="0" cy="${6+dy*2}" r="24"/></g>`;
+  };
+  const m = {
+    happy:`${blob('#F4A6C1','#B34A72',0)}
+      <path d="M0 -44 C-6 -30 6 -22 0 -12" stroke="#B34A72" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-38 -18 q8 -4 12 4 M30 -22 q6 4 2 10" stroke="#B34A72" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0" stroke="#24161D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="-22" cy="13" r="4" fill="#E86A97"/><circle cx="22" cy="13" r="4" fill="#E86A97"/>
+      <path d="M44 -42 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M-50 -30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F2B33D"/>`,
+    ok:`${blob('#F2BDCB','#B85E7C',0)}
+      <path d="M0 -44 C-6 -30 6 -22 0 -12" stroke="#B85E7C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="-10" cy="3" r="4" fill="#24161D"/><circle cx="10" cy="3" r="4" fill="#24161D"/>
+      <path d="M-8 15 q8 4 16 0" stroke="#24161D" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    rotting:`${blob('#BCC78C','#6E7A3A',4)}
+      <circle cx="-24" cy="-14" r="5" fill="#8E9A55"/><circle cx="26" cy="20" r="4" fill="#8E9A55"/><circle cx="14" cy="-28" r="3" fill="#8E9A55"/>
+      <path d="M-11 4 m-6 0 a6 6 0 1 1 6 6 a3.5 3.5 0 1 1 -3 -4" stroke="#33380F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M11 4 m-6 0 a6 6 0 1 1 6 6 a3.5 3.5 0 1 1 -3 -4" stroke="#33380F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M-10 22 l5 -4 5 4 5 -4 5 4" stroke="#33380F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="flies"><circle cx="-48" cy="-36" r="2.5" fill="#33380F"/><circle cx="46" cy="-40" r="2.5" fill="#33380F"/>
+      <path d="M-52 -40 l-4 -3 M50 -44 l4 -3" stroke="#33380F" stroke-width="1.5" stroke-linecap="round"/></g>`,
+    tiny:`` };
+  return `<svg width="${size}" height="${size}" viewBox="-64 -60 128 128" role="img" aria-label="مخيّخ">${m[mood]}</svg>`;
+}
+/* little face for the odd-one-out preview */
+function face(odd){
+  return `<svg width="26" height="26" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" fill="#F4A6C1" stroke="#B34A72" stroke-width="3"/>
+  ${odd?'<path d="M-12 -4 h8 M4 -4 h8" stroke="#24161D" stroke-width="3.2" stroke-linecap="round"/>':'<circle cx="-8" cy="-4" r="3.6" fill="#24161D"/><circle cx="8" cy="-4" r="3.6" fill="#24161D"/>'}
+  <path d="M-7 8 q7 5 14 0" stroke="#24161D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+/* ---------- Sidi Bou window scene (drawn once, mood decides sky) ---------- */
+function windowScene({night=false, w=390, h=318, archW=232, archTop=18, sprig=true, moon=false}){
+  const cx=w/2, x0=cx-archW/2, x1=cx+archW/2, r=archW/2, sill=h-34;
+  const sky = night ? '#1C2440' : '#CFE3F5';
+  const sea = night ? '#2A3558' : '#8DB6E2';
+  const seaLine = night ? '#33406A' : '#A9CAEC';
+  const frame = night ? '#3E6FB0' : '#1D5C9E';
+  const wall = night ? '#121829' : '#FBF6EE';
+  const wallShade = night ? '#161D33' : '#EEE2D0';
+  const archPath = `M${x0} ${sill} V${archTop+r} A${r} ${r} 0 0 1 ${x1} ${archTop+r} V${sill} Z`;
+  const inner = archW-28, ri=inner/2, xi0=cx-ri, xi1=cx+ri, ti=archTop+14;
+  const innerPath = `M${xi0} ${sill} V${ti+ri} A${ri} ${ri} 0 0 1 ${xi1} ${ti+ri} V${sill} Z`;
+  return `<svg class="wall" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">
+    <defs><clipPath id="c${night?'n':'d'}${h}"><path d="${innerPath}"/></clipPath></defs>
+    <rect width="${w}" height="${h}" fill="${wall}"/>
+        <path d="${archPath}" fill="${frame}"/>
+    <g clip-path="url(#c${night?'n':'d'}${h})">
+      <rect x="${xi0}" y="${ti}" width="${inner}" height="${sill-ti}" fill="${sky}"/>
+      ${night?`<circle cx="${cx+52}" cy="${ti+58}" r="17" fill="#F5EEE6"/><circle cx="${cx+60}" cy="${ti+52}" r="15" fill="${sky}"/>
+        <circle cx="${cx-60}" cy="${ti+70}" r="1.6" fill="#F5EEE6"/><circle cx="${cx-30}" cy="${ti+40}" r="1.2" fill="#F5EEE6"/><circle cx="${cx+20}" cy="${ti+96}" r="1.3" fill="#F5EEE6"/>`
+      :`<circle cx="${cx-56}" cy="${ti+70}" r="14" fill="#FFF6DD"/>`}
+      <rect x="${xi0}" y="${sill-70}" width="${inner}" height="70" fill="${sea}"/>
+      <path d="M${xi0} ${sill-52} q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="${seaLine}" stroke-width="2.5" fill="none"/>
+      <path d="M${xi0} ${sill-30} q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="${seaLine}" stroke-width="2.5" fill="none" opacity=".7"/>
+    </g>
+    <rect x="${x0-18}" y="${sill}" width="${archW+36}" height="14" rx="7" fill="${frame}"/>
+    <rect x="${x0-10}" y="${sill+14}" width="${archW+20}" height="6" rx="3" fill="${night?'#2C4F80':'#174A80'}" opacity=".55"/>
+    ${sprig?`<g transform="translate(${x0+6} ${archTop+40}) scale(-1 1)">
+      <path d="M0 0 C10 18 14 40 30 62" stroke="#7E9A5A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M8 18 q10 -2 14 6 M20 44 q-10 2 -12 10" stroke="#7E9A5A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      ${[[6,10],[18,34],[30,62]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="6.5" fill="#fff" stroke="${night?'#2E3757':'#E9DFD3'}"/><circle r="2" fill="#F2B33D"/></g>`).join('')}
+    </g>`:''}
+  </svg>`;
+}
+
+/* ---------- Icons (one stroke family, from the existing mockups) ---------- */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>',
+  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
+  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8"/><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8"/><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5"/><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0"/><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5"/><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c.5 -4.5 2.5 -8 7 -10"/><path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z"/></svg>',
+  up:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 L12.5 10.5 H1.5Z" fill="currentColor"/></svg>',
+  down:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12 L12.5 3.5 H1.5Z" fill="currentColor"/></svg>',
+  x:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  chev:'<svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5 L1.5 7.5 L7.5 13.5" stroke="#C3B8AC" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+};
+const statusBar = `<div class="status"><span>9:41</span><span class="icons">
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.4 10.4 0 0 0 8 1C5.3 1 2.8 2 .9 3.8L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.1-1.2A6.8 6.8 0 0 0 8 4.3c-1.8 0-3.4.7-4.7 1.8l1.1 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.6 0-1.1.2-1.5.6L8 11.4l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>
+</span></div>`;
+const tabbar = (on)=>`<nav class="tabbar" aria-label="التبويبات">
+  <a href="#" class="${on==='home'?'on':''}" aria-current="${on==='home'?'page':'false'}">${I.home}الرئيسية</a>
+  <a href="#" class="${on==='stats'?'on':''}">${I.stats}الإحصائيات</a>
+  <a href="#" class="${on==='settings'?'on':''}">${I.gear}الإعدادات</a></nav>`;
+/* Bidi-safe signed HP, e.g. «+5 HP» stays «+5 HP» inside Arabic (fix for the reversed «HP 5+») */
+const hpTok = (s)=>`<bdi class="num" dir="ltr">${s}</bdi>`;
+
+/* ---------- Screens ---------- */
+const screens = [];
+
+screens.push({id:'home', cap:'Home · happy (86 HP). No card around the scene, no duplicate settings button; HP, mood and trend read as one line under the mascot; one card only, for the action.', html:`
+<div class="phone">${statusBar}
+  <header class="home-head"><h1 class="t-large">صباح الخير يا بطل</h1><p class="t-cap">الثلاثاء 28 أكتوبر</p></header>
+  <section class="scene" aria-label="مخيّخ">
+    ${windowScene({h:304})}
+    <p class="bubble">اليوم مخّك يلمع! كمّل هكّا</p>
+    <button class="mascot-btn" aria-label="بدّل كلام مخيّخ">${mascot('happy',176)}</button>
+  </section>
+  <section class="readout">
+    <div class="hp"><span class="n">86</span><span class="u">HP</span><span class="mood">مخّ فرحان</span></div>
+    <p class="trend" style="color:var(--blue)">${I.up}أحسن من الجمعة اللي فاتت بـ ${hpTok('12 HP')}</p>
+  </section>
+  <section class="today">
+    <div class="row1"><h2 class="t-title">اليوم</h2><span class="t-cap">18 من 60 دقيقة</span></div>
+    <div class="meter" role="img" aria-label="18 من 60 دقيقة"><span class="seg" style="width:18.3%;background:var(--blue)"></span><span class="seg" style="width:11.7%;background:#6E9BD0"></span></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>تيك توك · 11 د</span><span><i style="background:#6E9BD0"></i>إنستغرام · 7 د</span></div>
+  </section>
+  <section class="heal">
+    <div class="row1"><h2 class="t-title">داوي مخّك</h2><span class="pips" aria-label="0 من 15 HP اليوم"><i></i><i></i><i></i><span class="t-micro" style="margin-inline-start:6px">${hpTok('+0 / 15 HP')}</span></span></div>
+    <div class="btns"><a class="btn btn-primary" href="#">${I.brain}تمرين مخّ</a><a class="btn btn-soft" href="#">${I.leaf}استراحة</a></div>
+  </section>
+  ${tabbar('home')}
+</div>`});
+
+screens.push({id:'home-rot', cap:'Home · rotting, over the limit. Night falls in the window; the bar runs past the limit tick in pink; the heal card is the one lit thing on the page.', html:`
+<div class="phone night">${statusBar}
+  <header class="home-head"><h1 class="t-large">مسا الخير يا بطل</h1><p class="t-cap">الثلاثاء 28 أكتوبر</p></header>
+  <section class="scene" aria-label="مخيّخ">
+    ${windowScene({night:true,h:304})}
+    <p class="bubble">ساعة و نص سكرول؟ نتعفّن هوني</p>
+    <button class="mascot-btn" aria-label="بدّل كلام مخيّخ">${mascot('rotting',176)}</button>
+  </section>
+  <section class="readout">
+    <div class="hp"><span class="n">28</span><span class="u">HP</span><span class="mood">يتعفّن</span></div>
+    <p class="trend" style="color:#F4A6C1">${I.down}أقل من الجمعة اللي فاتت بـ ${hpTok('21 HP')}</p>
+  </section>
+  <section class="today">
+    <div class="row1"><h2 class="t-title">اليوم</h2><span class="t-cap" style="color:#F4A6C1">فتّ الحدّ بـ 32 دقيقة</span></div>
+    <div class="meter" role="img" aria-label="92 دقيقة، الحدّ 60"><span class="seg" style="width:65.2%;background:#8DB8EE"></span><span class="seg" style="width:34.8%;background:#F4A6C1;border-start-end-radius:7px;border-end-end-radius:7px"></span><span class="tick" style="right:65.2%"></span></div>
+    <div class="legend"><span><i style="background:#8DB8EE"></i>في الحدّ · 60 د</span><span><i style="background:#F4A6C1"></i>زايد · 32 د</span></div>
+  </section>
+  <section class="heal">
+    <div class="row1"><h2 class="t-title">عاوني نرجع لروحي</h2><span class="pips" aria-label="0 من 15 HP اليوم"><i></i><i></i><i></i><span class="t-micro" style="margin-inline-start:6px;color:#B4A9B0">${hpTok('+0 / 15 HP')}</span></span></div>
+    <div class="btns"><a class="btn btn-primary" href="#">${I.brain}تمرين مخّ</a><a class="btn btn-soft" href="#">${I.leaf}استراحة</a></div>
+  </section>
+  ${tabbar('home')}
+</div>`});
+
+const pvFocus = `<span style="font:800 30px/1 var(--display);color:#C62828">أزرق</span>`;
+const pvMath = `<span style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font:800 26px/1 var(--display);direction:ltr">7 + 5</span><span style="display:flex;gap:4px">${['11','12','13'].map((n,i)=>`<i style="font:600 12px/22px var(--body);font-style:normal;width:30px;border-radius:11px;text-align:center;background:${i===1?'var(--blue)':'#fff'};color:${i===1?'#fff':'var(--ink)'};box-shadow:0 0 0 1px var(--border)">${n}</i>`).join('')}</span></span>`;
+const pvMem = `<span style="display:grid;grid-template-columns:repeat(3,18px);gap:6px">${[0,1,0,0,0,1,1,0,0].map(o=>`<i style="width:18px;height:18px;border-radius:9px;background:${o?'var(--blue)':'#E3D9CC'}"></i>`).join('')}</span>`;
+const pvOdd = `<span style="display:grid;grid-template-columns:repeat(3,26px);gap:4px">${[0,0,0,0,1,0].map(o=>face(o)).join('')}</span>`;
+
+screens.push({id:'picker', cap:'Game picker. Each card previews the game itself instead of an icon in a circle; today\'s pick takes the full row. HP tokens are bidi-isolated.', html:`
+<div class="phone">${statusBar}
+  <div style="padding:4px 22px;opacity:.5"><h1 class="t-large">صباح الخير يا بطل</h1></div>
+  <div class="dim"></div>
+  <section class="sheet" role="dialog" aria-label="تمرين مخّ">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2 class="t-large" style="font-size:28px;line-height:36px">تمرين مخّ</h2><button class="close" aria-label="سكّر">${I.x}</button></div>
+    <p class="t-cap" style="padding:0 6px;margin-top:-6px">كمّل لعبة كاملة و اربح ${hpTok('+5 HP')} · باقيلك 3 ألعاب تداوي اليوم</p>
+    <div class="games">
+      <button class="game pick"><span class="pv">${pvFocus}</span><span class="meta"><b class="t-title">ركّز</b><span class="t-cap">انزل على لون الكتيبة، موش على الكلمة</span><span class="best">رقمك القياسي: 17</span><span class="tag">اقتراح اليوم</span></span></button>
+      <button class="game"><span class="pv">${pvMath}</span><span class="meta"><b class="t-title">حساب سريع</b><span class="t-cap">جمع و طرح ضدّ الوقت</span><span class="best">رقمك القياسي: 12</span></span></button>
+      <button class="game"><span class="pv">${pvMem}</span><span class="meta"><b class="t-title">تفكّر</b><span class="t-cap">شوف الترتيب و عاودو</span><span class="best">رقمك القياسي: الجولة 6</span></span></button>
+      <button class="game" style="grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px"><span class="pv" style="width:132px;height:84px">${pvOdd}</span><span class="meta"><b class="t-title">الغريب</b><span class="t-cap">لقى الوجه اللي موش كيف لخرين</span><span class="best none">مازلت ما لعبتش</span></span></button>
+    </div>
+  </section>
+</div>`});
+
+screens.push({id:'settings', cap:'Settings as an iOS inset grouped list: real switches instead of web checkboxes, a native stepper, privacy and disclaimer as group footers instead of a blue box.', html:`
+<div class="phone">${statusBar}
+  <header style="padding:4px 22px 0"><h1 class="t-large">الإعدادات</h1></header>
+  <div class="scroll">
+    <p class="grp-h">مخيّخ يراقب</p>
+    <div class="grp">
+      <div class="row" tabindex="0"><span class="l"><b>التطبيقات</b></span><span class="v">تيك توك، إنستغرام ${I.chev}</span></div>
+      <div class="row"><span class="l"><b>الحدّ اليومي · 60 د</b><small>مقترح من مخيّخ · الجمعة الجاية 50 د</small></span><span class="stepper" aria-label="الحدّ اليومي"><span aria-label="زيد 5 دقايق"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span aria-label="نقّص 5 دقايق"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.5 7h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span></div>
+      <div class="row"><span class="l"><b>«5 دقايق زادة» في النهار</b><small>كل مرّة ${hpTok('−5 HP')}</small></span><span class="v">3 مرّات</span></div>
+      <div class="row" tabindex="0"><span class="l"><b>وقت الراحة</b><small>ما نبعثلك حتى إشعار</small></span><span class="v"><bdi class="num">23:00 – 07:00</bdi> ${I.chev}</span></div>
+    </div>
+    <p class="grp-f">${I.lock}كل شي يتسجّل في تليفونك برك. بلاش حساب، بلاش سيرفر.</p>
+    <p class="grp-h">مخيّخ يحكي</p>
+    <div class="grp">
+      <div class="row"><span class="l"><b>الإشعارات</b></span><span class="switch brand" role="switch" aria-checked="true"></span></div>
+      <div class="row"><span class="l"><b>تقفيص مخيّخ</b><small>يتمسخر عليك كي تطوّل</small></span><span class="switch brand" role="switch" aria-checked="true"></span></div>
+    </div>
+    <p class="grp-f">الـ HP تقدير للضحك و التحفيز، موش قيس طبّي.</p>
+    <p class="grp-h">مخيّخ و انت</p>
+    <div class="grp">
+      <div class="row" tabindex="0"><span class="l"><b>قلّنا رأيك</b></span><span class="v">${I.chev}</span></div>
+      <div class="row" tabindex="0"><span class="l"><b>من وين جبنا المعلومات</b></span><span class="v">${I.chev}</span></div>
+    </div>
+  </div>
+  ${tabbar('settings')}
+</div>`});
+
+screens.push({id:'welcome', cap:'Welcome. The first screen opens on the same Sidi Bou window as home, so the world starts at hello; the generic blue circle is gone.', html:`
+<div class="phone welcome">${statusBar}
+  <section class="scene" aria-label="مخيّخ">
+    ${windowScene({h:400, archW:262, archTop:20})}
+    <p class="bubble" style="top:26px;right:18px">أهلا! أنا اللي في راسك</p>
+    <span class="mascot-btn" style="width:200px;height:200px;bottom:38px">${mascot('happy',200)}</span>
+  </section>
+  <div class="copy">
+    <h1 class="t-large">أهلا، أنا مخيّخ</h1>
+    <p class="t-body" style="color:var(--ink2)">أنا المخّ متاعك. كل ما تسكرولي برشا، نتعب.<br>خلّيني نعاونك نرجع فرحان.</p>
+  </div>
+  <div class="foot">
+    <span class="steps" aria-label="1 من 3"><i class="on"></i><i></i><i></i></span>
+    <a class="btn btn-primary" href="#" style="width:100%">يلّا نبداو</a>
+    <span class="t-cap">مجّاني 100%، بلاش اشتراك</span>
+  </div>
+</div>`});
+
+const hpM = [52,48,61,44,null,null,null, 38,55,63,58,49,66,70, 94,72,68,40,35,57,62, 71,75,69,64,80,77,73, 82,79,86];
+function moodFill(hp){ return hp>=80?'#F4A6C1':hp>=60?'#F2BDCB':hp>=40?'#E8C0B0':hp>=20?'#BCC78C':'#A6B373'; }
+// Oct 2026 starts on Thursday → Monday-first grid: 3 blanks
+const cells = [];
+for(let i=0;i<3;i++) cells.push('<span></span>');
+const vals=[52,48,61,44,38,55,63,58,49,66,70,94,72,68,40,35,57,62,71,75,69,64,80,77,73,82,79,86];
+for(let d=1; d<=31; d++){
+  const hp = vals[d-1];
+  if(d===28) cells.push(`<span class="day today" style="background:${moodFill(hp)}"><small>${d}</small>${hp}</span>`);
+  else if(d>28) cells.push(`<span class="day future"><small>${d}</small>·</span>`);
+  else cells.push(`<span class="day" style="background:${moodFill(hp)}"><small>${d}</small>${hp}</span>`);
+}
+screens.push({id:'stats', cap:'Stats · month. HP is the big number in each day, the date is small in the corner, so the two numbers stop competing; the two stat cards become one split row.', html:`
+<div class="phone">${statusBar}
+  <header style="padding:4px 22px 0"><h1 class="t-large">الإحصائيات</h1></header>
+  <div class="scroll">
+    <div class="seg" role="tablist"><span>اليوم</span><span class="on">الشهر</span><span>الكل</span></div>
+    <div class="sum">${mascot('ok',58)}<div><p class="t-cap">معدّل أكتوبر</p><p style="margin:0;font:800 26px/32px var(--display)">${hpTok('64 HP')} · لاباس</p><p class="trend" style="color:var(--blue);margin:0">${I.up}أحسن من سبتمبر بـ ${hpTok('9 HP')}</p></div></div>
+    <div class="cal">
+      <div class="dow"><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span><span>س</span><span>ح</span></div>
+      <div class="days">${cells.join('')}</div>
+      <div class="legend" style="flex-wrap:wrap;gap:6px 12px;padding:12px 4px 0">${[['مخّ فرحان','#F4A6C1'],['لاباس','#F2BDCB'],['تعبان','#E8C0B0'],['يتعفّن','#BCC78C'],['ياغورت','#A6B373']].map(([n,c])=>`<span style="font-size:12px"><i style="background:${c}"></i>${n}</span>`).join('')}</div>
+    </div>
+    <div class="kv"><div><span class="t-cap">أحسن نهار</span><b>12 أكتوبر · ${hpTok('94 HP')}</b></div><div><span class="t-cap">من نهار بديت</span><b>41 نهار · ${hpTok('61 HP')}</b></div></div>
+  </div>
+  ${tabbar('stats')}
+</div>`});
+
+/* ---------- Render ---------- */
+const solo = new URLSearchParams(location.search).get('s');
+if(solo) document.body.classList.add('solo');
+document.getElementById('gallery').innerHTML = screens.map(s=>`<figure class="board ${solo===s.id?'on':''}" id="${s.id}" style="margin:0">${s.html}<figcaption>${s.cap}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

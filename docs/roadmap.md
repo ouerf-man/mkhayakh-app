@@ -46,6 +46,20 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Per-app minutes on iOS** — needs our own `DeviceActivityReport` extension (library has none); display-only view embedded in home.
 - [ ] **Reels-only tracking on Android** — tell Instagram Reels apart from DMs via AccessibilityService (Play policy review risk).
 
+Ideas from the Brainrot / Unrot / ScreenZen review (2026-11-18). Brainrot (Smolworks, ~23K US ratings, 4.5★) and Unrot (~57K, 4.7★) both use a pink-brain mascot behind a hard paywall; their top complaint is "said free, then made me pay". All items below run on the device, with no backend.
+
+- [ ] **The window scene reacts to HP** — not only the face: sky goes from day to dusk to night, the jasmine sprig wilts, flies at rot, the sea goes grey at yogurt. Brainrot's withering world is what makes its screenshots work. The v2 mockups (`design/mockups/v2/`) start this with the night sky.
+- [ ] **Streak worlds + alternate app icons** — streaks (above) unlock new views from the window: Hammamet beach, the medina souk, the Douz desert, Sidi Bou at night. The mascot does something in each one (sunbathing, sipping tea). Pairs with "Mascot accessories".
+- [ ] **A question before the extra time** — before «5 دقايق زادة» counts, مخيّخ asks «لازمك بالحق توّا؟»: the big button says no («عندك الحق، نسكّر») and the small text one says yes. This is Brainrot's most-praised moment. Changes the spec §7 button rule; needs an owner decision and a device check of what the shield can open.
+- [ ] **Onboarding quiz with a darija profile** — 3–4 taps (when do you scroll most, how many hours) give a named profile, e.g. «سكرولي الليل». Add one honest number with its maths shown (hours a year you get back at the target limit). No scare spiral, no fake "analysing" bar, no rating prompt before use.
+- [ ] **Commitment tap** — the last onboarding step: tap 5 times to break the chain on the phone, then the shields go on. Very cheap; gives the start a moment.
+- [ ] **Cool-off before loosening** — raising the daily limit or the extra-tap count waits 10 minutes, with a cancel option (ScreenZen's settings lock). Lowering is instant.
+- [ ] **"Top offenders" and shield counts on home** — per-app minutes (see the `DeviceActivityReport` item above), plus a count of today's blocks vs extra taps.
+- [ ] **Name your مخيّخ** — optional, in settings; used in notifications. Brainrot users asked for it.
+- [ ] **Two more brain games** — a 3-digit code lock (logic) and a sliding tile puzzle (planning). Same +5 HP cap (D-020).
+- Widget note: Brainrot's widget is a known failure (it doesn't refresh). If we build ours, the monitor extension must write HP to the App Group and reload the WidgetKit timeline.
+- Store note: the first screenshot and subtitle say «مجّاني، بلاش حساب، بلاش اشتراك». That is our strongest edge over these apps.
+
 ### Money ideas (not decided — the core stays free, D-001)
 
 - [ ] **Ba9chich donations (owner's choice, Tunisian payments)** — D-033: public home-page section deferred until the owner supplies the URL. The link lives **outside the app**: owner's Instagram/TikTok bios and a simple website. Inside the app, only a «تابع مخيّخ» link to the owner's Instagram profile (no donation wording, no payment link). Reason: App Store rule 3.1.1 rejects in-app donation buttons/links that bypass In-App Purchase (outside the US storefront), and Google Play has similar billing rules. Apple IAP isn't an option for the owner today (no payouts to a Tunisian personal account).

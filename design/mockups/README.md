@@ -8,6 +8,8 @@ The approved look of every MVP screen (D-013). Use them as the visual reference 
 
 Where the spec (`docs/specs/`) and a mockup disagree, the spec wins.
 
+A v2 proposal (critique + redrawn home, picker, settings, welcome, stats) is in `v2/`, and the illustrated Sidi Bou terrace home that replaces v2's home is in `v3/`. Neither is **approved**: until the owner signs off, the boards below stay the reference.
+
 | Screenshot | Source | Screen | Notes |
 |---|---|---|---|
 | `Brand.png` | `Brand.dc.html` | Brand sheet | App icon, wordmark, 8 colors, fonts, the 5 mascot moods |
