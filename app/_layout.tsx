@@ -10,6 +10,7 @@ import { platformEnv } from '@/src/platform/env';
 import { createStoreCapture } from '@/src/platform/mock/storeCapture';
 import { createMmkvStore } from '@/src/platform/mmkvStore';
 import { AppProvider } from '@/src/state/AppProvider';
+import { colors } from '@/src/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,5 +22,17 @@ export default function RootLayout() {
   useEffect(() => { if (loaded) SplashScreen.hideAsync(); }, [loaded]);
   const { source, store } = useMemo(() => createStoreCapture(platformEnv()) ?? { source: createUsageSource(), store: createMmkvStore() }, []);
   if (!loaded) return null;
-  return <AppProvider source={source} store={store}><Stack screenOptions={{ headerShown: false }}><Stack.Screen name="heal" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.7, 1], sheetGrabberVisible: true, sheetCornerRadius: 28 }} /><Stack.Screen name="break" options={{ presentation: 'modal' }} /><Stack.Screen name="sources" options={{ presentation: 'modal' }} /><Stack.Screen name="game/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} /></Stack></AppProvider>;
+  return (
+    <AppProvider source={source} store={store}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="heal" options={{
+          presentation: 'formSheet', sheetAllowedDetents: [0.76, 1], sheetGrabberVisible: true,
+          sheetCornerRadius: 28, contentStyle: { backgroundColor: colors.bg },
+        }} />
+        <Stack.Screen name="break" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="sources" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="game/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+      </Stack>
+    </AppProvider>
+  );
 }

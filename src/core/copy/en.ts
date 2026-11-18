@@ -167,6 +167,8 @@ export const en = {
     languageCta: 'Continue',
   },
   stats: {
+    monthUp: '{diff} HP higher than {month}',
+    monthDown: '{diff} HP lower than {month}',
     title: 'Stats',
     tabs: { day: 'Today', month: 'Month', all: 'All' },
     monthAverage: '{month} average',

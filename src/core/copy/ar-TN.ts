@@ -172,6 +172,8 @@ export const ar = {
     languageCta: 'يلّا',
   },
   stats: {
+    monthUp: 'أحسن من {month} بـ {diff} HP',
+    monthDown: 'أقل من {month} بـ {diff} HP',
     title: 'الإحصائيات',
     tabs: { day: 'اليوم', month: 'الشهر', all: 'الكل' },
     monthAverage: 'معدّل {month}',

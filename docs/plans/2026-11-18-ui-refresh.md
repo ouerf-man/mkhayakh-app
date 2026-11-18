@@ -43,8 +43,8 @@ Commit: `feat(ui): refresh onboarding, breaks and game results`
 
 ### Task 5 — Game picker and stats
 
-- [ ] Update `app/heal.tsx` and `src/ui/games/GamePreview.tsx` for the terrace-backed picker with native game previews and records.
-- [ ] Update `app/(tabs)/stats.tsx` and `src/ui/components/Calendar.tsx` for the average sticker, calendar hierarchy and stat chips.
+- [x] Update `app/heal.tsx` and `src/ui/games/GamePreview.tsx` for the terrace-backed picker with native game previews and records. Keep the native detented presentation and dismiss gesture in `app/_layout.tsx`.
+- [x] Update `app/(tabs)/stats.tsx` and `src/ui/components/Calendar.tsx` for the average sticker, calendar hierarchy and stat chips. Keep a horizontally scrollable calendar at accessibility sizes and 44 pt segmented controls.
 
 Commit: `feat(ui): refresh the brain gym picker and stats`
 
