@@ -122,7 +122,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Plan: `docs/plans/2026-10-28-wave-2-ios-screen-time.md`. Spec §2, §3, §8 and §9 updated.
 
 ## D-018 — Publish through a partner's Apple Developer account
-- Date: 2026-10-28 · Status: active
+- Date: 2026-10-28 · Status: superseded by D-037
 - Decision: The owner doesn't pay the $99/year Apple Developer Program for now. A person with a paid account publishes مخيّخ and holds the Family Controls entitlement. Free Personal Teams can't use Family Controls, so a paid team is required even for device testing.
 - Consequences:
   - The App Store shows the partner as the seller. The partner's Team ID goes in `app.json` (`ios.appleTeamId`); App IDs, App Group and the entitlement request live in the partner's team. Our bundle ID `com.raedouerfelli.mkhayakh` can stay.
@@ -244,3 +244,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Supersedes: D-013 screen look for home, welcome, permissions, baseline, break, game result, game picker, stats and settings. Use v3 where both versions cover a screen, with the v2 stats calendar and settings. Existing brand tokens, fonts and code-drawn mascot (D-008) stay.
 - Decision: Illustrated raster terraces may sit behind the live mascot: scene-day for happy and ok, scene-tired for tired, scene-night for rotting and scene-yogurt for yogurt. Transparent sticker icons may illustrate content and actions. Tabs keep Tabler outline icons.
 - Scope: Reserve header space for the mechmoum streak on home. Streaks remain in the Later backlog. Keep scoring, healing, notification and shield behavior, with the signed HP reading-order fix on the shield.
+
+## D-037 — Resume Wave 2 on the owner's paid Apple Developer team
+- Date: 2026-11-18 · Status: active (owner confirmed in chat)
+- Decision: The owner confirmed that the team already configured in `app.json` now has paid Apple Developer Program membership. Use that team for Wave 2 development signing and phone verification. This supersedes the plan to use a publishing partner in D-018.
+- Consequence: The App Group, app and extension identifiers, device registration and development profiles belong to the owner's paid team. Family Controls Distribution approval remains a separate step. TestFlight upload, public publishing and App Store submission still require owner approval.

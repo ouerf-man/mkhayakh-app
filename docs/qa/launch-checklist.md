@@ -1,11 +1,11 @@
 # Mkhayakh launch checklist
 
-Prepared 2026-11-06. Every action below remains **open**. Simulator prep is not a Screen Time device sign-off, entitlement approval, TestFlight release or App Store submission. Obtain owner approval before any repository creation, push, publication, upload or submission.
+Prepared 2026-11-06. Simulator prep is not a Screen Time device sign-off, entitlement approval, TestFlight release or App Store submission. Obtain owner approval before any repository creation, push, publication, upload or submission.
 
 ## 1. Paid publishing team and identifiers
 
-- [ ] Partner/owner: activate paid Apple Developer Program membership. In [Apple Developer Account](https://developer.apple.com/account/) → Membership details, get the paid team’s Team ID. The current `app.json` Team ID is the supplied Personal Team; replace `expo.ios.appleTeamId` only after the paid ID is supplied (D-018).
-- [ ] Account → Certificates, Identifiers & Profiles → Identifiers: register the App Group `group.com.raedouerfelli.mkhayakh` and four App IDs: `com.raedouerfelli.mkhayakh`, `com.raedouerfelli.mkhayakh.ActivityMonitorExtension`, `com.raedouerfelli.mkhayakh.ShieldAction`, `com.raedouerfelli.mkhayakh.ShieldConfiguration`. Enable Family Controls and App Groups on all four; regenerate provisioning profiles. Organization team: invite the owner’s Apple ID; individual team: partner registers the iPhone UDID and handles signing. Regenerate `ios/` from app config; our Swift remains in `targets/`.
+- [x] Activate paid Apple Developer Program membership. On 2026-11-18 the owner confirmed the team configured in `app.json` was upgraded, so the Team ID stays the same (D-037).
+- [x] Account → Certificates, Identifiers & Profiles → Identifiers: register the App Group `group.com.raedouerfelli.mkhayakh` and four App IDs: `com.raedouerfelli.mkhayakh`, `com.raedouerfelli.mkhayakh.ActivityMonitorExtension`, `com.raedouerfelli.mkhayakh.ShieldAction`, `com.raedouerfelli.mkhayakh.ShieldConfiguration`. On 2026-11-18, verified Xcode-generated development profiles for all four IDs include Family Controls, the App Group and the owner's iPhone.
 
 ## 2. Family Controls Distribution
 

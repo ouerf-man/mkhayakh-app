@@ -1,6 +1,6 @@
 # Wave 2 device spike
 
-Status: **not run — paid Apple team and real iPhone required** (D-018).
+Status: **first iPhone launch verified; Screen Time spike pending**. The owner confirmed the existing team is now paid (D-037).
 
 Library: react-native-device-activity 0.6.1. Development environment: Expo SDK 58, React Native 0.88, Node 22.22. Date: 2026-10-28.
 
@@ -14,9 +14,16 @@ Library: react-native-device-activity 0.6.1. Development environment: Expo SDK 5
 
 ## Device gate — pending
 
-Task 1 step 5, all of Task 2, Task 3 step 4 and all of Task 9 are intentionally unticked. No device API behavior, event cap, accuracy, notification delivery, shield behavior or signing capability has been verified.
+Task 1 step 5 passed. Task 2, Task 3 step 4, Task 8 step 5b, and Tasks 9–10 remain open. Device API behavior, event capacity, accuracy, notification delivery and shield behavior still need verification.
 
-Run the spike checks in the plan after a paid partner team can sign all four App IDs and register the iPhone. Do not treat simulator or mocked tests as evidence that Screen Time works on hardware.
+Run the spike checks after the owner's team can sign all four App IDs and register the iPhone. Simulator or mocked tests do not establish Screen Time behavior on hardware.
+
+### 2026-11-18 — Task 1 step 5 signing attempt
+
+- The owner's iPhone 16 (iOS 26.6.2) paired, with Developer Mode enabled and TikTok and Instagram installed. Xcode 26.2 prepared the developer disk image and could query the device.
+- `npx expo run:ios --device` initially failed with exit 65 because development profiles were missing for the main app and all three extensions. An `xcodebuild` retry with `-allowProvisioningUpdates -allowProvisioningDeviceRegistration` reported `No Accounts: Add a new account in Accounts settings.` After the owner signed in, `xcodebuild -allowProvisioningUpdates` created the Apple Development identity and the four profiles. Verified that each profile belongs to the paid team, allows development, includes the registered phone, and contains Family Controls and the shared App Group entitlement.
+- The provisioning request returned transient network errors after caching the profiles. A direct Xcode build for the iPhone with the cached profiles succeeded. Verified the signed app and its three embedded extensions with `codesign`, including Family Controls and the App Group on all four.
+- Expo installed the verified signed debug build on the iPhone using `--binary`. CoreDevice confirmed the app launched, Metro served the iOS bundle, and the owner confirmed the onboarding screen was visible. Current checkout validation: 51 suites, 353 tests, typecheck and lint passed.
 
 ## Counters — pending
 
