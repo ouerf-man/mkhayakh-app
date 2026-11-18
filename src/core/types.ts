@@ -30,6 +30,7 @@ export interface Settings {
   onboardedAt: DateKey | null;
   baselineEndsOn: DateKey | null;
   limitMinutes: number | null;
+  limitReviewDone: boolean;
   limitSetOn: DateKey | null;
   limitIsOverride: boolean;
   extraTapsPerDay: number;
@@ -62,7 +63,8 @@ export interface UsageSource {
   authorizationStatus(): Promise<AuthStatus>;
   /** True once the user has chosen at least one app to track (the picker itself is a screen: app/pick-apps.tsx). */
   hasPickedApps(): Promise<boolean>;
-  getUsage(date: DateKey): Promise<DailyUsage>;
+  /** Null means no data for the date. A measured day with zero minutes is still usage data. */
+  getUsage(date: DateKey): Promise<DailyUsage | null>;
   getShieldTaps(date: DateKey): Promise<ShieldTaps>;
   applyPlan(plan: InterventionPlan): Promise<void>;
 }

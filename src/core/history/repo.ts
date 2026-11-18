@@ -1,4 +1,5 @@
 import { addDays, daysBetween } from '../dates';
+import { MAX_LIMIT, MIN_LIMIT } from '../limit/limit';
 import { countIn, dateKey, object, parse, safeHeal, validDay } from './validation';
 import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Settings } from '../types';
 import type { KeyValueStore } from './store';
@@ -15,6 +16,7 @@ export function defaultSettings(): Settings {
     onboardedAt: null,
     baselineEndsOn: null,
     limitMinutes: null,
+    limitReviewDone: false,
     limitSetOn: null,
     limitIsOverride: false,
     extraTapsPerDay: 3,
@@ -55,10 +57,12 @@ export class HistoryRepo {
     const onboardedAt = dateKey(value.onboardedAt) ? value.onboardedAt : null;
     const baselineEndsOn = onboardedAt
       ? dateKey(value.baselineEndsOn) && daysBetween(onboardedAt, value.baselineEndsOn) === 7 ? value.baselineEndsOn : addDays(onboardedAt, 7) : null;
-    const limitMinutes = onboardedAt && countIn(value.limitMinutes, 5, 600) ? value.limitMinutes : null;
+    const limitMinutes = onboardedAt && countIn(value.limitMinutes, MIN_LIMIT, MAX_LIMIT) ? value.limitMinutes : null;
     const quiet = object(value.quietHours);
     const time = (v: unknown): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
     return { onboardedAt, baselineEndsOn, limitMinutes,
+      // Older installs with a limit already began tapering under D-011.
+      limitReviewDone: limitMinutes !== null && (value.limitReviewDone === undefined || value.limitReviewDone === true),
       limitSetOn: limitMinutes === null ? null : dateKey(value.limitSetOn) ? value.limitSetOn : baselineEndsOn,
       limitIsOverride: typeof value.limitIsOverride === 'boolean' ? value.limitIsOverride : defaults.limitIsOverride,
       extraTapsPerDay: countIn(value.extraTapsPerDay, 0, 3) ? value.extraTapsPerDay : defaults.extraTapsPerDay,

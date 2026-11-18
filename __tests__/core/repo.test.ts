@@ -92,3 +92,11 @@ describe('damaged local data recovery (D-031)', () => {
     expect(repo.putBest('math', -1)).toBe(false);
   });
 });
+
+test.each([[undefined, 60, true], [undefined, null, false], ['yes', 60, false], [true, null, false], [false, 60, false], [true, 60, true]])(
+  'normalizes review state %s with a saved limit of %s', (limitReviewDone, limitMinutes, expected) => {
+    const store = createMemoryStore();
+    store.set('settings', JSON.stringify({ onboardedAt: '2026-10-01', limitMinutes, limitReviewDone }));
+    expect(new HistoryRepo(store).getSettings()).toMatchObject({ limitMinutes, limitReviewDone: expected });
+  },
+);

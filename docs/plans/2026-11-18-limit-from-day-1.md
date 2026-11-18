@@ -12,10 +12,12 @@ Commit: `docs: plan the day-one limit and day-eight review`
 
 ### Task 1 — Limit rules, history and scoring
 
-- [ ] Add failing core tests for day-one initialization, settings recovery, review eligibility and formula, accept/keep/skip, override and taper catch-up, and day-one records and HP.
-- [ ] Implement the limit rules in `src/core/limit/limit.ts` and the settings changes in the shared model and repository. Handle fresh onboarding and legacy installs with and without a limit.
-- [ ] Update history sync to use the limit immediately, preserve recorded past limits, and evaluate the review after the measuring days are available. Keep legacy no-limit records readable and distinguish missing usage through `UsageSource`.
-- [ ] Run the three checks and commit.
+- [x] Add failing core tests for day-one initialization, settings recovery, review eligibility and formula, accept/keep/skip, override and taper catch-up, and day-one records and HP.
+- [x] Implement the limit rules in `src/core/limit/limit.ts` and the settings changes in the shared model and repository. Handle fresh onboarding and legacy installs with and without a limit.
+- [x] Update history sync to use the limit immediately, preserve recorded past limits, and evaluate the review after the measuring days are available. Keep legacy no-limit records readable and distinguish missing usage through `UsageSource`.
+- [x] Run the three checks and commit.
+
+Spec clarifications: keep an existing taper during upgrade, retain historical limits, distinguish unavailable days from measured zero, and correct the 60-minute taper preview to 50. An override during the measuring week still follows the D-038 review timing.
 
 Commit: `feat(core): start daily limits before the measuring-week review`
 

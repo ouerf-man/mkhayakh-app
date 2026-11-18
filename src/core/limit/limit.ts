@@ -11,9 +11,8 @@ export function roundTo5(x: number): number {
   return Math.max(MIN_LIMIT, 5 * Math.round(x / 5));
 }
 
-export function startLimit(baselineMinutes: number[]): number {
-  if (baselineMinutes.length === 0) return DEFAULT_LIMIT;
-  return roundTo5(baselineMinutes.reduce((a, b) => a + b, 0) / baselineMinutes.length);
+export function clampLimit(minutes: number): number {
+  return Math.min(MAX_LIMIT, Math.max(MIN_LIMIT, minutes));
 }
 
 export function taperStep(limit: number): number {
@@ -22,7 +21,7 @@ export function taperStep(limit: number): number {
 }
 
 export function isInBaseline(s: Settings, date: DateKey): boolean {
-  return s.baselineEndsOn !== null && daysBetween(date, s.baselineEndsOn) > 0;
+  return s.onboardedAt !== null && s.baselineEndsOn !== null && s.onboardedAt <= date && date < s.baselineEndsOn;
 }
 
 export function baselineDay(s: Settings, date: DateKey): number {
@@ -30,27 +29,42 @@ export function baselineDay(s: Settings, date: DateKey): number {
   return Math.min(7, Math.max(1, daysBetween(s.onboardedAt, date) + 1));
 }
 
-export function resolveLimit(s: Settings, history: HistoryMap, date: DateKey): Settings {
-  if (!s.onboardedAt || !s.baselineEndsOn || isInBaseline(s, date)) return s;
-  let next = s;
-  if (next.limitMinutes === null) {
-    const minutes: number[] = [];
-    for (let d = s.onboardedAt; daysBetween(d, s.baselineEndsOn) > 0; d = addDays(d, 1)) {
-      const r = history[d];
-      if (r) minutes.push(r.usage.totalMinutes);
-    }
-    next = { ...next, limitMinutes: startLimit(minutes), limitSetOn: s.baselineEndsOn, limitIsOverride: false };
+/** Null means the review is not due. A due review without a lower suggestion is skipped. */
+export function evaluateLimitReview(s: Settings, history: HistoryMap, date: DateKey): { suggested: number | null } | null {
+  const { onboardedAt, baselineEndsOn, limitMinutes } = s;
+  if (s.limitReviewDone || !onboardedAt || !baselineEndsOn || date < baselineEndsOn || limitMinutes === null) return null;
+  let days = 0;
+  let minutes = 0;
+  for (let d = onboardedAt; d < baselineEndsOn; d = addDays(d, 1)) {
+    const record = history[d];
+    if (!record) continue;
+    days++;
+    minutes += record.usage.totalMinutes;
   }
-  const steps = Math.floor(daysBetween(next.limitSetOn!, date) / 7);
-  if (steps <= 0) return next;
-  let limit = next.limitMinutes!;
-  for (let i = 0; i < steps; i++) limit = taperStep(limit);
-  return { ...next, limitMinutes: limit, limitSetOn: addDays(next.limitSetOn!, 7 * steps) };
+  if (days < 3) return { suggested: null };
+  const suggested = Math.max(LIMIT_FLOOR, roundTo5(Math.min(limitMinutes, minutes / days) * TAPER));
+  return { suggested: suggested < limitMinutes ? suggested : null };
+}
+
+export function answerLimitReview(s: Settings, history: HistoryMap, date: DateKey, accept: boolean): Settings {
+  const suggestion = evaluateLimitReview(s, history, date)?.suggested;
+  if (suggestion == null) return s;
+  return { ...s, limitReviewDone: true, limitSetOn: date,
+    ...(accept ? { limitMinutes: suggestion, limitIsOverride: false } : {}) };
+}
+
+export function resolveLimit(s: Settings, date: DateKey): Settings {
+  if (!s.limitReviewDone || s.limitMinutes === null || !s.limitSetOn) return s;
+  const steps = Math.floor(daysBetween(s.limitSetOn, date) / 7);
+  if (steps <= 0) return s;
+  let limit = s.limitMinutes;
+  for (let i = 0; i < steps && limit > LIMIT_FLOOR; i++) limit = taperStep(limit);
+  return { ...s, limitMinutes: limit, limitSetOn: addDays(s.limitSetOn, 7 * steps) };
 }
 
 export function overrideLimit(s: Settings, delta: number, date: DateKey): Settings {
   if (s.limitMinutes === null) return s;
-  const limitMinutes = Math.min(MAX_LIMIT, Math.max(MIN_LIMIT, s.limitMinutes + delta));
+  const limitMinutes = clampLimit(s.limitMinutes + delta);
   return { ...s, limitMinutes, limitIsOverride: true, limitSetOn: date };
 }
 

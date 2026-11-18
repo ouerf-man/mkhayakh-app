@@ -10,7 +10,7 @@ A free iOS app that measures how long the user spends on TikTok and Instagram (p
 
 Success for the MVP:
 - A new user finishes onboarding in under 2 minutes.
-- After the 7-day baseline, the app proposes a limit and enforces it with the soft block.
+- The user sets a limit in onboarding and the soft block enforces it from day 1; on day 8 the app suggests a lower limit from the measured week (D-038).
 - Home, stats and notifications always show numbers that match the user's real usage (±5 min, the iOS granularity).
 
 Non-goals for the MVP: Android, widget, voice clips, share cards, accounts, backend, analytics (see `docs/roadmap.md`).
@@ -19,12 +19,12 @@ Non-goals for the MVP: Android, widget, voice clips, share cards, accounts, back
 
 ```
 app/                       expo-router screens
-  (onboarding)/            welcome, permissions, baseline
+  (onboarding)/            welcome, permissions, limit pick
   (tabs)/                  index (home), stats, settings
 src/core/                  pure TypeScript, no React Native imports
   types.ts                 DailyUsage, DayRecord, Settings, UsageSource
   score/                   computeHp, moodFor
-  limit/                   baseline + taper
+  limit/                   day-8 suggestion + taper
   trend/                   trend, aggregates (month, overall)
   copy/                    ar-TN strings + message picker
   history/                 HistoryRepo (MMKV)
@@ -67,14 +67,15 @@ export interface ShieldTaps {
 export interface DayRecord {
   usage: DailyUsage;
   taps: ShieldTaps;
-  limitMinutes: number | null;     // null during the baseline week
+  limitMinutes: number | null;     // null only for days before D-038 (old baseline)
   hp: number;                      // 0–100, computed with computeHp
 }
 
 export interface Settings {
   onboardedAt: DateKey | null;
-  baselineEndsOn: DateKey | null;  // onboardedAt + 7 days
-  limitMinutes: number | null;     // current limit; null during baseline
+  baselineEndsOn: DateKey | null;  // onboardedAt + 7 days: end of the measuring week, day-8 suggestion date
+  limitMinutes: number | null;     // current limit; set in onboarding (null only on pre-D-038 installs)
+  limitReviewDone: boolean;        // day-8 suggestion answered or skipped
   limitSetOn: DateKey | null;      // date of the last taper step or user override
   limitIsOverride: boolean;
   extraTapsPerDay: number;         // default 3
@@ -87,7 +88,7 @@ export interface UsageSource {
   requestAuthorization(): Promise<'granted' | 'denied'>;
   authorizationStatus(): Promise<'granted' | 'denied' | 'notDetermined'>;
   hasPickedApps(): Promise<boolean>;       // true once ≥1 app is picked; picking is a screen (app/pick-apps.tsx) rendering the platform picker
-  getUsage(date: DateKey): Promise<DailyUsage>;
+  getUsage(date: DateKey): Promise<DailyUsage | null>; // null if unavailable; a measured zero-minute day is still data
   getShieldTaps(date: DateKey): Promise<ShieldTaps>;
   applyPlan(plan: InterventionPlan): Promise<void>; // schedules, thresholds, messages
 }
@@ -133,13 +134,15 @@ hp = clamp(round(hp), 0, 100)
 - `overall(records)`: number of days with records and their mean HP.
 - `bestDay(records, month)`: the highest-HP day; ties go to the earliest.
 
-## 6. Daily limit (D-011)
+## 6. Daily limit (D-038, supersedes D-011)
 
-- **Baseline:** from `onboardedAt` for 7 days, `limitMinutes = null`. No shield, no 50/80/100% notifications, no +10 bonus. The evening notification still runs.
-- **Start limit:** on `baselineEndsOn`, `limit = roundTo5(mean totalMinutes of baseline days with data)`. If there's no data at all, `limit = 60`. A baseline under 30 min stays as is (never raised to 30). Sets `limitSetOn = baselineEndsOn`, `limitIsOverride = false`.
-- **Taper:** every 7 days after `limitSetOn`, `limit = max(30, roundTo5(limit × 0.85))`. If the limit is already ≤30, nothing changes. Steps are applied when the app opens (several steps at once if the app was closed for weeks).
-- **Override:** in settings, ±5 min per tap, range 5–600. Sets `limitIsOverride = true` and `limitSetOn = today`; the taper continues from the new value a week later.
-- **"Next week" preview:** settings shows the value the next taper step will give («الجمعة الجاية 51 د»).
+- **Day 1:** onboarding ends with a limit pick: stepper ±5 min, range 5–600, prefilled at 60, quick picks 30 / 45 / 60 / 90. Saves `limitMinutes`, `limitSetOn = onboardedAt`, `limitIsOverride = false`, `limitReviewDone = false`. Shield, 50/80/100% notifications and the +10 bonus work from day 1.
+- **Measuring week:** days 1–7 (`onboardedAt` until `baselineEndsOn`). No taper step in this week. Home shows the limit as usual plus a small «النهار X من 7» tag.
+- **Day-8 suggestion:** on the first open on or after `baselineEndsOn`, if ≥3 measuring-week days have data: `suggested = max(30, roundTo5(min(limit, mean totalMinutes) × 0.85))`. If `suggested < limit`, the home mascot offers it with accept / keep buttons; accept sets `limitMinutes = suggested`. Either answer sets `limitSetOn = today`, `limitReviewDone = true`. No data, too little data, or no lower value → `limitReviewDone = true`, `limitSetOn = baselineEndsOn`, no card.
+- **Taper:** every 7 days after `limitSetOn` (only once `limitReviewDone`), `limit = max(30, roundTo5(limit × 0.85))`. If the limit is already ≤30, nothing changes. Steps are applied when the app opens (several steps at once if the app was closed for weeks).
+- **Override:** in settings, ±5 min per tap, range 5–600. Sets `limitIsOverride = true` and `limitSetOn = today`. If the review is pending, the rule above still determines when tapering starts. Accepting a suggested limit clears the override; keeping the current limit preserves it.
+- **"Next week" preview:** settings shows the value the next taper step will give («الجمعة الجاية 50 د» for a 60-minute limit).
+- **Upgrading:** an older install that already has a limit keeps its existing taper and counts as reviewed. An older install without a limit keeps its original measuring-week dates and starts using the chosen limit on the day it picks. Past records keep their original limit and scoring.
 - `roundTo5(x) = 5 × round(x / 5)`, minimum 5.
 
 ## 7. Copy and tone (D-005, D-007)
@@ -166,9 +169,9 @@ Match the canvas boards. Notes per screen:
 | Screen | Content | Notes |
 |---|---|---|
 | Onboarding 1 | Mascot (happy), «أهلا، أنا مخيّخ», button «يلّا نبداو», «مجّاني 100%» | |
-| Onboarding 2 | 3 numbered steps, privacy note, button «نعطي الإذن» | Runs Family Controls `requestAuthorization` → the in-app picker → notification permission via `expo-notifications`, in that order (D-019). Notification denial does not block baseline onboarding. Denied → explain and offer «نعاود» (retry) or go to iOS Settings. |
-| Onboarding 3 | Baseline explainer, 7-day progress | Saves `onboardedAt`, `baselineEndsOn`. |
-| Home | Greeting, scene with mascot + speech bubble, HP + mood chip, trend, today's usage bar | Usage bar fills right-to-left; over the limit it turns `pinkDeep` and says «فتّ الحدّ بـ X دقيقة». During baseline it shows «النهار X من 7» instead of a limit. Per-app split only if `minutesByApp` exists. Tap mascot → random `bubble.{mood}` line + bounce. |
+| Onboarding 2 | 3 numbered steps, privacy note, button «نعطي الإذن» | Runs Family Controls `requestAuthorization` → the in-app picker → notification permission via `expo-notifications`, in that order (D-019). Notification denial does not block onboarding. Denied → explain and offer «نعاود» (retry) or go to iOS Settings. |
+| Onboarding 3 | Limit pick: stepper + quick picks, short note that مخيّخ will suggest a better limit after a week | Saves `onboardedAt`, `baselineEndsOn`, `limitMinutes` (§6). |
+| Home | Greeting, scene with mascot + speech bubble, HP + mood chip, trend, today's usage bar | Usage bar fills right-to-left; over the limit it turns `pinkDeep` and says «فتّ الحدّ بـ X دقيقة». During the measuring week a small «النهار X من 7» tag sits next to the limit; on day 8 the suggestion card appears (§6). Per-app split only if `minutesByApp` exists. Tap mascot → random `bubble.{mood}` line + bounce. |
 | Stats | Tabs اليوم / الشهر / الكل, month card, calendar (week starts Monday), best day, overall | Calendar cells: mood color + HP, today outlined, future days dashed. |
 | Settings | Tracked apps (opens `app/pick-apps.tsx`), daily limit stepper + next-week preview, extra taps per day, notifications, «تقفيص مخيّخ», privacy note, "fun estimate, not medical" line | |
 | Shield (native, wave 2) | Mascot PNG by tap count, title, subtitle, «نرجع», «5 دقايق زادة (باقيلك N)» | Apple fixes the layout: icon, title, subtitle, 2 buttons. |
@@ -185,7 +188,7 @@ Revised 2026-10-28 after reading `react-native-device-activity` v0.6.1 (D-017). 
 - **Authorization:** FamilyControls `.individual`. The status can read "not determined" for a moment after the user answers, so the app polls briefly.
 - **Picker:** Apple's picker view inside our own screen `app/pick-apps.tsx`, used by onboarding and settings. The selection is saved in the App Group under the id `tracked`.
 - **Monitors** (7 of Apple's max 20; names without `_`):
-  - `mkday` 00:00–23:59, repeating: events `m5`…`m600` every 5 min of total use, plus `l50`, `l80`, `l100` at 50/80/100% of the limit (no `l*` events during the baseline week).
+  - `mkday` 00:00–23:59, repeating: events `m5`…`m600` every 5 min of total use, plus `l50`, `l80`, `l100` at 50/80/100% of the limit (`l*` events from day 1).
   - `mknighta` 23:00–23:59 and `mknightb` 00:00–04:59: events every 5 min for night minutes.
   - `mkeve` 21:00–21:15: the evening notification.
   - `mkx2`, `mkx1`, `mkx0`: short delayed monitors started by «5 دقايق زادة» (see shield).
@@ -205,7 +208,8 @@ Revised 2026-10-28 after reading `react-native-device-activity` v0.6.1 (D-017). 
 | App not opened for days | On open, build records for every missed day from App Group data, then apply taper steps. |
 | Time zone or clock change | `DateKey` uses the current local zone; a day may be shorter or longer; accept it. |
 | No apps picked | Onboarding 2 can't continue; settings shows a warning. |
-| Fresh install, baseline day 1 | Home shows HP from day-1 usage, no trend («مازال بكري على المقارنة»). |
+| Fresh install, day 1 | Home shows HP from day-1 usage, no trend («مازال بكري على المقارنة»). |
+| Install from before D-038, still in the old baseline (`limitMinutes` null) | Home shows the limit pick once; then normal day-8 rules from `baselineEndsOn`. |
 | Reduce Motion on | Per `identity/motion.md`. |
 
 ## 11. Testing

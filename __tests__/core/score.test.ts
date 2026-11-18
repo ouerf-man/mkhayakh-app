@@ -20,10 +20,13 @@ describe('computeHp', () => {
   test('+10 when at or under the limit', () => {
     expect(computeHp(usage({ totalMinutes: 60 }), noTaps, 60)).toBe(95);
   });
+  test('the bonus and shield taps apply together on day one', () => {
+    expect(computeHp(usage({ totalMinutes: 60 }), { back: 2, extra: 1 }, 60)).toBe(94);
+  });
   test('no bonus over the limit', () => {
     expect(computeHp(usage({ totalMinutes: 61 }), noTaps, 60)).toBe(85);
   });
-  test('no bonus during baseline (limit null)', () => {
+  test('historical days from before limit activation retain their score', () => {
     expect(computeHp(usage({ totalMinutes: 10 }), noTaps, null)).toBe(98);
   });
   test('shield taps: +2 per back, −5 per extra', () => {

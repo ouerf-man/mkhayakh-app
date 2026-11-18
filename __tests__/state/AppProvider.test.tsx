@@ -28,7 +28,7 @@ test('finishOnboarding syncs today and applies a plan', async () => {
   await waitFor(() => expect(api.status).toBe('ready'));
   await act(() => api.finishOnboarding());
   expect(api.onboarded).toBe(true);
-  expect(api.todayRecord?.hp).toBe(90);
+  expect(api.todayRecord?.hp).toBe(100);
   expect(api.mood).toBe('happy');
   expect(source.lastPlan?.limitMinutes).toBeNull(); // baseline week
 });
@@ -54,7 +54,7 @@ test('an onboarded dev session resumes after the mock authorization restarts', a
   await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   expect(api.accessLost).toBe(false);
-  expect(api.todayRecord?.hp).toBe(90);
+  expect(api.todayRecord?.hp).toBe(100);
 });
 
 test('heal grants capped points, persists, and raises HP', async () => {
