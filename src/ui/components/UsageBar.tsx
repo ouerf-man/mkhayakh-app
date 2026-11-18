@@ -2,8 +2,9 @@ import { StyleSheet, useWindowDimensions, Text, View } from 'react-native';
 import { Sticker } from '../art';
 import { colors, night, radius, type } from '../theme';
 
-export function UsageBar({ title, line, pct, limitMark, breakdown, dark = false }: {
-  title: string; line: string; pct: number; limitMark: number | null; breakdown?: string[]; dark?: boolean;
+export function UsageBar({ title, line, pct, limitMark, limitLabel, measuringDay, breakdown, dark = false }: {
+  title: string; line: string; pct: number; limitMark: number | null; limitLabel?: string; measuringDay?: string;
+  breakdown?: string[]; dark?: boolean;
 }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const palette = dark ? night : colors;
@@ -24,6 +25,15 @@ export function UsageBar({ title, line, pct, limitMark, breakdown, dark = false 
             <View testID="usage-limit" style={{ position: 'absolute', width: 3, start: `${limitMark}%`, borderRadius: 2, top: -3, bottom: -3, backgroundColor: palette.ink }} />
           )}
         </View>
+        {(measuringDay || limitLabel) && (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            {measuringDay && (
+              <Text style={[type.label, { color: palette.ink2, backgroundColor: palette.border, borderRadius: radius.sm,
+                overflow: 'hidden', paddingHorizontal: 7, paddingVertical: 2 }]}>{measuringDay}</Text>
+            )}
+            {limitLabel && <Text style={[type.label, { color: palette.ink2 }]}>{limitLabel}</Text>}
+          </View>
+        )}
         {breakdown && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12 }}>
             {breakdown.map((item) => <Text key={item} style={[type.label, { color: palette.ink2 }]}>{item}</Text>)}

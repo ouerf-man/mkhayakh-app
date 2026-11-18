@@ -75,8 +75,8 @@ function Backdrop({ name, height, crop, top }: { name: SceneName; height: number
   );
 }
 
-export function Scene({ mood, variant = 'home', bubble, header, footer, children }: {
-  mood: Mood; variant?: SceneVariant; bubble?: string; header?: ReactNode; footer?: ReactNode; children?: ReactNode;
+export function Scene({ mood, variant = 'home', bubble, bubbleActions, header, footer, children }: {
+  mood: Mood; variant?: SceneVariant; bubble?: string; bubbleActions?: ReactNode; header?: ReactNode; footer?: ReactNode; children?: ReactNode;
 }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const insets = useSafeAreaInsets();
@@ -84,6 +84,7 @@ export function Scene({ mood, variant = 'home', bubble, header, footer, children
   const asset = sceneForMood[mood];
   const mascotTop = variant === 'home' ? homeTop[mood] : frame.mascotTop;
   const dark = asset === 'night' || asset === 'yogurt';
+  const flowBubble = large || !!bubbleActions;
   const headerView = header && <View style={{ paddingTop: insets.top + 2 }}>{header}</View>;
 
   return (
@@ -91,12 +92,12 @@ export function Scene({ mood, variant = 'home', bubble, header, footer, children
       {large && header && <View style={{ backgroundColor: fade[asset] }}>{headerView}</View>}
       <View style={{ minHeight: frame.height, backgroundColor: dark ? night.bg : colors.bg }}>
         <Backdrop name={asset} height={frame.artHeight} crop={frame.crop} top={variant === 'break' ? -breakInset : 0} />
-        <View style={{ height: footer || (large && bubble) ? frame.ledge : frame.height }} pointerEvents="box-none">
+        <View style={{ height: footer || (flowBubble && bubble) ? frame.ledge : frame.height }} pointerEvents="box-none">
           {!large && headerView}
           {variant !== 'strip' && children &&
             <View pointerEvents="none" style={[styles.mascotShadow, { top: frame.ledge - 12 }]} />}
           {children && <View style={[styles.mascot, { top: mascotTop }]}>{children}</View>}
-          {!!bubble && !large && (
+          {!!bubble && !flowBubble && (
             <View style={[styles.bubble, {
               bottom: (footer ? frame.ledge : frame.height) - frame.bubbleBottom - (mascotTop - frame.mascotTop),
             }]}>
@@ -104,7 +105,11 @@ export function Scene({ mood, variant = 'home', bubble, header, footer, children
             </View>
           )}
         </View>
-        {!!bubble && large && <View style={styles.flowBubble}><SpeechBubble text={bubble} tail={false} /></View>}
+        {!!bubble && flowBubble && (
+          <View style={[styles.flowBubble, bubbleActions ? { marginTop: 22 } : undefined]}>
+            <SpeechBubble text={bubble} tail={bubbleActions ? 'top' : false}>{bubbleActions}</SpeechBubble>
+          </View>
+        )}
         {footer}
       </View>
     </>

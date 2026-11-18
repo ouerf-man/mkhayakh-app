@@ -16,7 +16,7 @@ export function createStoreCapture(
   if (mode !== 'welcome') {
     new HistoryRepo(store).saveSettings({
       ...defaultSettings(), onboardedAt: addDays(today, -25), baselineEndsOn: addDays(today, -18),
-      limitMinutes: 90, limitSetOn: today, limitIsOverride: true,
+      limitMinutes: 90, limitSetOn: today, limitIsOverride: true, limitReviewDone: true,
     });
     const total = mode === 'happy' ? 50 : 220;
     source.setUsage({ date: today, totalMinutes: total, nightMinutes: mode === 'happy' ? 5 : 20,

@@ -33,9 +33,11 @@ Commit: `feat(ios): activate Screen Time limits from day one`
 
 ### Task 3 — Onboarding, home, settings and localized copy
 
-- [ ] Add failing screen and provider tests for limit picking, migration, the measuring-week tag and limit, accept/keep/no card, and the settings preview and stepper from day one. Verify stats still show usage and score.
-- [ ] Wire onboarding and review actions through `AppProvider`. Replace the baseline explainer with a picker, reuse accessible stepper controls, show the review in the home mascot bubble, and localize the flow in darija, French and English.
-- [ ] Run the three checks and commit.
+- [x] Add failing screen and provider tests for limit picking, migration, the measuring-week tag and limit, accept/keep/no card, and the settings preview and stepper from day one. Verify stats still show usage and score.
+- [x] Wire onboarding and review actions through `AppProvider`. Replace the baseline explainer with a picker, reuse accessible stepper controls, show the review in the home mascot bubble, and localize the flow in darija, French and English.
+- [x] Run the three checks and commit.
+
+Kept the existing `/baseline` route for onboarding, migration and existing links. Existing marketing fixtures are marked as reviewed so they retain their intended states.
 
 Commit: `feat(ui): pick a daily limit and review it with the mascot`
 

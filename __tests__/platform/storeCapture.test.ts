@@ -13,10 +13,11 @@ test('store capture is unavailable in release and on real iPhones', () => {
 test.each([['happy', 80, 100], ['low', 0, 59]] as const)('%s fixture calculates its HP from raw usage, without overriding scores', async (mode, min, max) => {
   const session = createStoreCapture(simulator, mode, now)!;
   const repo = new HistoryRepo(session.store);
-  const { history } = await syncHistory({ source: session.source, repo, settings: repo.getSettings(), today: '2026-11-06' });
+  const { history, limitSuggestion } = await syncHistory({ source: session.source, repo, settings: repo.getSettings(), today: '2026-11-06' });
   expect(history['2026-11-06']!.hp).toBeGreaterThanOrEqual(min);
   expect(history['2026-11-06']!.hp).toBeLessThanOrEqual(max);
   expect(Object.keys(history)).toHaveLength(26);
+  expect(limitSuggestion).toBeNull();
 });
 test('welcome starts without onboarding and each session is isolated in memory', () => {
   const first = createStoreCapture(simulator, 'welcome', now)!;

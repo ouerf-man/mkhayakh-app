@@ -12,7 +12,7 @@ function hash(s: string): number {
 /** Fake, deterministic usage for the simulator, tests and demos. Never used in release builds. */
 export class MockUsageSource implements UsageSource {
   lastPlan: InterventionPlan | null = null;
-  private usage = new Map<DateKey, DailyUsage>();
+  private usage = new Map<DateKey, DailyUsage | null>();
   private taps = new Map<DateKey, ShieldTaps>();
   private auth: AuthStatus;
   private scenario: Scenario;
@@ -23,6 +23,7 @@ export class MockUsageSource implements UsageSource {
   }
 
   setUsage(u: DailyUsage) { this.usage.set(u.date, u); }
+  setMissingUsage(date: DateKey) { this.usage.set(date, null); }
   setTaps(date: DateKey, t: ShieldTaps) { this.taps.set(date, t); }
   setAuth(a: AuthStatus) { this.auth = a; }
 
@@ -33,9 +34,9 @@ export class MockUsageSource implements UsageSource {
   async authorizationStatus() { return this.auth; }
   async hasPickedApps() { return true; }
 
-  async getUsage(date: DateKey): Promise<DailyUsage> {
+  async getUsage(date: DateKey): Promise<DailyUsage | null> {
     const set = this.usage.get(date);
-    if (set) return set;
+    if (set !== undefined) return set;
     const [min, max] = RANGE[this.scenario];
     const total = min + (hash(date) % (max - min + 1));
     const totalMinutes = 5 * Math.round(total / 5); // iOS reports in 5-minute steps

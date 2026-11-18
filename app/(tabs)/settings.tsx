@@ -9,9 +9,10 @@ import { openExternalLink, openSystemSettings } from '@/src/platform/openExterna
 import { chooseLanguage } from '@/src/platform/language';
 import { copy, getLanguage, isRtl, LANGS } from '@/src/core/copy';
 import { fill, formatHp } from '@/src/core/copy/copy';
-import { isInBaseline, nextTaperPreview } from '@/src/core/limit/limit';
+import { nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
 import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
+import { LimitStepper } from '@/src/ui/components/LimitStepper';
 import { colors, radius, type } from '@/src/ui/theme';
 
 function Group({ title, footer, children }: { title: string; footer?: string; children: ReactNode }) {
@@ -42,23 +43,6 @@ function Row({ title, sub, value, children, last }: { title: string; sub?: strin
       </View>
       {!last && <View style={{ height: StyleSheet.hairlineWidth, marginStart: 14, backgroundColor: colors.border }} />}
     </>
-  );
-}
-
-function LimitStepper({ onChange }: { onChange: (minutes: number) => void }) {
-  return (
-    <View style={{ flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', borderRadius: radius.sm, backgroundColor: colors.bg }}>
-      {([-5, 5] as const).map((delta) => (
-        <Pressable key={delta} accessibilityRole="button" accessibilityLabel={delta < 0 ? copy.settings.minus : copy.settings.plus}
-          onPress={() => onChange(delta)}
-          style={({ pressed }) => ({ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center',
-            borderRadius: radius.sm, backgroundColor: pressed ? colors.border : colors.bg })}>
-          <Svg width={16} height={16} viewBox="0 0 16 16" accessible={false}>
-            <Path d={delta < 0 ? 'M3 8h10' : 'M3 8h10M8 3v10'} stroke={colors.ink} strokeWidth={1.5} strokeLinecap="round" />
-          </Svg>
-        </Pressable>
-      ))}
-    </View>
   );
 }
 
@@ -124,10 +108,12 @@ export default function SettingsScreen() {
       } else await updateSettings({ notificationsOn: enabled });
     } finally { notificationBusy.current = false; }
   };
-  const baseline = isInBaseline(s, app.today) || s.limitMinutes === null;
-  const preview = nextTaperPreview(s.limitMinutes);
-  const limitSub = baseline ? copy.settings.limitBaseline
-    : `${s.limitIsOverride ? copy.settings.limitOverride : copy.settings.limitSuggested} · ${fill(copy.settings.nextWeek, { n: preview ?? 0 })}`;
+  const { limitMinutes } = s;
+  const preview = nextTaperPreview(limitMinutes);
+  const limitSub = preview === null ? undefined : [
+    ...(s.limitIsOverride ? [copy.settings.limitOverride] : []),
+    fill(copy.settings.nextWeek, { n: preview }),
+  ].join(' · ');
 
   return (
     <Screen>
@@ -136,10 +122,13 @@ export default function SettingsScreen() {
         <Group title={copy.settings.trackingGroup} footer={copy.settings.privacy}>
           <LinkRow title={copy.settings.apps} label={copy.settings.appsChange} value={copy.settings.appsChange}
             onPress={() => router.push('/pick-apps')} />
-          <Row title={copy.settings.limit} sub={limitSub}
-            value={baseline ? undefined : fill(copy.settings.limitValue, { n: s.limitMinutes ?? 0 })}>
-            {!baseline && <LimitStepper onChange={(delta) => void app.changeLimit(delta)} />}
-          </Row>
+          {limitMinutes === null ? (
+            <LinkRow title={copy.settings.limit} value={copy.onboarding.limitTitle} onPress={() => router.push('/baseline')} />
+          ) : (
+            <Row title={copy.settings.limit} sub={limitSub} value={fill(copy.settings.limitValue, { n: limitMinutes })}>
+              <LimitStepper minutes={limitMinutes} onChange={delta => void app.changeLimit(delta)} />
+            </Row>
+          )}
           <Row title={copy.settings.extraTaps} sub={formatHp(copy.settings.extraCost)}
             value={fill(copy.settings.extraTapsValue, { n: s.extraTapsPerDay })} last />
         </Group>

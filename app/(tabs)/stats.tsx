@@ -63,7 +63,7 @@ export default function Stats() {
             })} />
           )}
         </View>
-        {tab === 'day' && <Text style={type.body}>{fill(copy.stats.todayMinutes, { used: app.todayRecord?.usage.totalMinutes ?? 0 })}</Text>}
+        {tab === 'day' && app.todayRecord && <Text style={type.body}>{fill(copy.stats.todayMinutes, { used: app.todayRecord.usage.totalMinutes })}</Text>}
         {tab === 'month' && (
           <>
             <View style={{ backgroundColor: colors.card, borderRadius: radius.lg, padding: 9 }}>

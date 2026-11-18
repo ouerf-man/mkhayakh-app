@@ -12,7 +12,7 @@ export async function requestNotificationPermission(env: { isIosDevice: boolean 
   if (!env.isIosDevice) return;
   try {
     return allowed(await requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } }));
-  } catch { return; } // Tracking and baseline onboarding remain available.
+  } catch { return; } // Tracking and onboarding remain available.
 }
 
 /** Read-only check on Settings entry/foreground; never prompts in the background. */

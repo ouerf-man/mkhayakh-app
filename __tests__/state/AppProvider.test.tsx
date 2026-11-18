@@ -2,6 +2,8 @@ import { act, render, screen, waitFor } from '@testing-library/react-native';
 import { useEffect } from 'react';
 import { Text } from 'react-native';
 import { AppProvider, useApp } from '@/src/state/AppProvider';
+import { addDays } from '@/src/core/dates';
+import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
 import { createMemoryStore } from '@/src/core/history/store';
 import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 
@@ -26,7 +28,7 @@ test('finishOnboarding syncs today and applies a plan', async () => {
   source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
   await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   expect(api.onboarded).toBe(true);
   expect(api.todayRecord?.hp).toBe(100);
   expect(api.mood).toBe('happy');
@@ -38,7 +40,7 @@ test('lost authorization is flagged and nothing is synced', async () => {
   const store = createMemoryStore();
   await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   source.setAuth('denied');
   await act(() => api.refresh());
   expect(api.accessLost).toBe(true);
@@ -47,7 +49,7 @@ test('lost authorization is flagged and nothing is synced', async () => {
 test('an onboarded dev session resumes after the mock authorization restarts', async () => {
   const store = createMemoryStore();
   const first = await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   await first.unmount();
   const source = new MockUsageSource({ auth: 'notDetermined' });
   source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
@@ -62,7 +64,7 @@ test('heal grants capped points, persists, and raises HP', async () => {
   source.setUsage({ date: '2026-10-28', totalMinutes: 80, nightMinutes: 0 }); // 80 HP
   await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   let gained = 0;
   await act(async () => { gained = await api.heal('game'); });
   expect(gained).toBe(5);
@@ -88,7 +90,7 @@ test.each(['authorizationStatus', 'getUsage', 'applyPlan'] as const)('recovers f
   await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   const failure = jest.spyOn(source, method).mockRejectedValueOnce(new Error('unavailable'));
-  await act(async () => { await expect(api.finishOnboarding()).resolves.toBeUndefined(); });
+  await act(async () => { await expect(api.finishOnboarding(60)).resolves.toBe(true); });
   expect(api.status).toBe('ready');
   expect(api.syncError).toBe(true);
   failure.mockRestore();
@@ -101,7 +103,7 @@ test('revocation over midnight clears yesterday from today’s record', async ()
   let clock = new Date(2026, 9, 28, 23);
   const source = new MockUsageSource();
   await render(<AppProvider source={source} store={createMemoryStore()} now={() => clock}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   expect(api.todayRecord?.usage.date).toBe('2026-10-28');
   clock = new Date(2026, 9, 29, 1); source.setAuth('denied');
   await act(() => api.refresh());
@@ -113,7 +115,7 @@ test('revocation over midnight clears yesterday from today’s record', async ()
 test('missing app selection requires repicking and does not manufacture zero use', async () => {
   const source = new MockUsageSource();
   await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   jest.spyOn(source, 'hasPickedApps').mockResolvedValue(false);
   const usage = jest.spyOn(source, 'getUsage'); usage.mockClear();
   await act(() => api.refresh());
@@ -124,7 +126,7 @@ test('missing app selection requires repicking and does not manufacture zero use
 test('an older refresh cannot overwrite a later revocation or apply its plan', async () => {
   const source = new MockUsageSource(); const store = createMemoryStore();
   await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   const old = await source.getUsage('2026-10-28');
   let release!: (value: typeof old) => void;
   jest.spyOn(source, 'getUsage').mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
@@ -140,7 +142,7 @@ test('an older refresh cannot overwrite a later revocation or apply its plan', a
 test('storage read failures leave a ready error state and retry restores the saved session', async () => {
   const store = createMemoryStore();
   const first = await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding()); await first.unmount();
+  await act(() => api.finishOnboarding(60)); await first.unmount();
   const read = jest.spyOn(store, 'getString').mockImplementation(() => { throw new Error('disk unavailable'); });
   await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
@@ -152,7 +154,7 @@ test('storage read failures leave a ready error state and retry restores the sav
 test('failed local writes do not grant healing or claim a new record', async () => {
   const store = createMemoryStore();
   await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   jest.spyOn(store, 'set').mockImplementation(() => { throw new Error('disk full'); });
   let points = -1; let best = true;
   await act(async () => { points = await api.heal('game'); best = api.saveBest('math', 5); });
@@ -163,7 +165,7 @@ test('a midnight refresh failure still resets the visible daily healing allowanc
   let clock = new Date(2026, 9, 28, 23);
   const source = new MockUsageSource();
   await render(<AppProvider source={source} store={createMemoryStore()} now={() => clock}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding()); await act(() => api.heal('game'));
+  await act(() => api.finishOnboarding(60)); await act(() => api.heal('game'));
   expect(api.healToday.games).toBe(1);
   clock = new Date(2026, 9, 29, 1);
   jest.spyOn(source, 'getUsage').mockRejectedValueOnce(new Error('offline'));
@@ -176,9 +178,32 @@ test('the local day rolls over while the app stays open', async () => {
   jest.useFakeTimers();
   let clock = new Date(2026, 9, 28, 23, 59, 59);
   const app = await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={() => clock}><Probe /></AppProvider>);
-  await act(() => api.finishOnboarding());
+  await act(() => api.finishOnboarding(60));
   clock = new Date(2026, 9, 29);
   await act(async () => { jest.advanceTimersByTime(1000); });
   expect(api.today).toBe('2026-10-29');
   await app.unmount(); jest.useRealTimers();
+});
+
+test('completing the legacy picker keeps the original week and resolves the pending review only once', async () => {
+  const store = createMemoryStore(); const repo = new HistoryRepo(store);
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-21', baselineEndsOn: '2026-10-28' });
+  const source = new MockUsageSource();
+  for (let i = 0; i < 7; i++) {
+    source.setUsage({ date: addDays('2026-10-21', i), totalMinutes: 45, nightMinutes: 0 });
+  }
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.settings.limitMinutes).toBeNull();
+  expect(source.lastPlan).toBeNull();
+  await act(() => api.finishOnboarding(90));
+  expect(api.settings).toMatchObject({ onboardedAt: '2026-10-21', baselineEndsOn: '2026-10-28', limitMinutes: 90, limitReviewDone: false });
+  expect(api.limitSuggestion).toBe(40);
+  expect(source.lastPlan?.limitMinutes).toBe(90);
+  await act(() => api.answerReview(true));
+  await act(() => api.answerReview(false));
+  await act(() => api.refresh());
+  expect(api.limitSuggestion).toBeNull();
+  expect(api.settings).toMatchObject({ limitMinutes: 40, limitSetOn: '2026-10-28', limitReviewDone: true });
+  expect(source.lastPlan?.limitMinutes).toBe(40);
 });

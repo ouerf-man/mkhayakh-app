@@ -9,24 +9,25 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
 import Settings from '@/app/(tabs)/settings';
 
-async function setup(limitMinutes: number | null) {
+async function setup(limitMinutes: number | null, firstDay = false) {
   const store = createMemoryStore();
   const repo = new HistoryRepo(store);
-  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes, limitSetOn: '2026-10-22' });
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: firstDay ? '2026-10-28' : '2026-10-01', baselineEndsOn: firstDay ? '2026-11-04' : '2026-10-08',
+    limitMinutes, limitSetOn: firstDay ? '2026-10-28' : '2026-10-22', limitReviewDone: !firstDay });
   await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28, 10)}><Settings /></AppProvider>);
   return repo;
 }
 
-test('limit stepper changes the limit and marks it as override', async () => {
-  const repo = await setup(60);
+test('limit stepper works on day one and marks it as override', async () => {
+  const repo = await setup(60, true);
   await waitFor(() => expect(screen.getByText(fill(ar.settings.limitValue, { n: 60 }))).toBeTruthy());
   await act(async () => { await fireEvent.press(screen.getByLabelText(ar.settings.minus)); });
   expect(repo.getSettings()).toMatchObject({ limitMinutes: 55, limitIsOverride: true });
   expect(screen.getByText(fill(ar.settings.limitValue, { n: 55 }))).toBeTruthy();
 });
 
-test('shows next week preview', async () => {
-  await setup(60);
+test('shows next week preview on day one', async () => {
+  await setup(60, true);
   await waitFor(() => expect(screen.getByText(new RegExp(fill(ar.settings.nextWeek, { n: 50 })))).toBeTruthy());
 });
 
@@ -126,4 +127,9 @@ test('denied notification permission never turns the switch on', async () => {
   await fireEvent(screen.getByLabelText(ar.settings.notifications), 'valueChange', true);
   expect(repo.getSettings().notificationsOn).toBe(false);
   expect(Alert.alert).toHaveBeenCalledWith(ar.settings.notifications, ar.recovery.notification, expect.any(Array));
+});
+
+test('the limit stepper disables the control at its bound', async () => {
+  await setup(5, true);
+  expect(await screen.findByRole('button', { name: ar.settings.minus, disabled: true })).toBeTruthy();
 });

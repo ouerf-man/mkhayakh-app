@@ -6,7 +6,7 @@ import { defaultSettings, HistoryRepo } from '../core/history/repo';
 import type { KeyValueStore } from '../core/history/store';
 import { GAME_IDS } from '../core/games/rules';
 import { emptyHeal, grantHeal } from '../core/heal/heal';
-import { overrideLimit } from '../core/limit/limit';
+import { answerLimitReview, overrideLimit } from '../core/limit/limit';
 import { moodFor } from '../core/score/score';
 import { completeOnboarding, syncHistory } from '../core/sync';
 import { trend as computeTrend } from '../core/trend/trend';
@@ -24,6 +24,7 @@ interface AppStateShape {
   settings: Settings;
   history: HistoryMap;
   todayRecord: DayRecord | null;
+  limitSuggestion: number | null;
   mood: Mood;
   trend: TrendResult;
 }
@@ -31,7 +32,8 @@ interface AppActions {
   heal(kind: 'game' | 'break'): Promise<number>;
   saveBest(game: GameId, score: number): boolean;
   refresh(): Promise<void>;
-  finishOnboarding(): Promise<void>;
+  finishOnboarding(minutes: number): Promise<boolean>;
+  answerReview(accept: boolean): Promise<void>;
   changeLimit(delta: number): Promise<void>;
   updateSettings(patch: Partial<Settings>): Promise<void>;
   source: UsageSource;
@@ -54,7 +56,7 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
     return {
       healToday, best, syncError, needsApps: false,
       status: 'loading', onboarded: settings.onboardedAt !== null, accessLost: false, today: toDateKey(now()),
-      settings, history: {}, todayRecord: null, mood: 'happy', trend: { direction: 'none', diff: 0 },
+      settings, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 },
     };
   });
   const nowRef = useRef(now);
@@ -73,7 +75,7 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
       healToday = repo.getHeal(today); const best = readBest(repo);
       if (!stored.onboardedAt) {
         if (isCurrent()) setState(s => ({ ...s, status: 'ready', onboarded: false, accessLost: false, needsApps: false, syncError: false,
-          today, settings: stored!, history: {}, todayRecord: null, mood: 'happy', trend: { direction: 'none', diff: 0 }, healToday: healToday!, best }));
+          today, settings: stored!, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 }, healToday: healToday!, best }));
         return;
       }
       let authorization = await source.authorizationStatus();
@@ -85,19 +87,20 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
       if (authorization !== 'granted' || !picked) {
         const history = repo.getAll(); const todayRecord = history[today] ?? null;
         setState(s => ({ ...s, status: 'ready', onboarded: true, accessLost: authorization !== 'granted', needsApps: authorization === 'granted' && !picked,
-          syncError: false, today, settings: stored!, history, todayRecord, mood: moodFor(todayRecord?.hp ?? 100), trend: computeTrend(history, today),
+          syncError: false, today, settings: stored!, history, todayRecord, limitSuggestion: null, mood: moodFor(todayRecord?.hp ?? 100), trend: computeTrend(history, today),
           healToday: healToday!, best }));
         return;
       }
-      const { settings, history } = await syncHistory({ source, repo, settings: stored, today, isCurrent });
+      const { settings, history, limitSuggestion } = await syncHistory({ source, repo, settings: stored, today, isCurrent });
       if (!isCurrent()) return;
       const todayRecord = history[today] ?? null; const tr = computeTrend(history, today);
-      await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today }));
+      stored = settings;
+      if (settings.limitMinutes !== null) await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today }));
       if (!isCurrent()) return;
       setState({ healToday: repo.getHeal(today), best: readBest(repo), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
-        syncError: false, today, settings, history, todayRecord, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
+        syncError: false, today, settings, history, todayRecord, limitSuggestion, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
     } catch {
-      if (isCurrent()) setState(s => ({ ...s, status: 'ready', today, syncError: true,
+      if (isCurrent()) setState(s => ({ ...s, status: 'ready', today, syncError: true, limitSuggestion: null,
         ...(stored ? { settings: stored, onboarded: stored.onboardedAt !== null } : {}), todayRecord: s.today === today ? s.todayRecord : null, healToday: healToday ?? (s.today === today ? s.healToday : emptyHeal()) }));
     }
   }, [repo, source]);
@@ -118,9 +121,32 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
     return () => clearTimeout(timer);
   }, [refresh, state.today]);
 
-  const finishOnboarding = useCallback(async () => {
-    try { repo.saveSettings(completeOnboarding(repo.getSettings(), toDateKey(nowRef.current()))); await refresh(); } catch { reportFailure(); }
+  const finishOnboarding = useCallback(async (minutes: number) => {
+    try {
+      const settings = repo.getSettings();
+      const next = completeOnboarding(settings, toDateKey(nowRef.current()), minutes);
+      if (next !== settings) repo.saveSettings(next);
+      await refresh();
+      return true;
+    } catch {
+      reportFailure();
+      return false;
+    }
   }, [repo, refresh, reportFailure]);
+
+  const answerReview = useCallback(async (accept: boolean) => {
+    if (state.limitSuggestion === null || state.syncError) return;
+    try {
+      const settings = repo.getSettings();
+      const next = answerLimitReview(settings, repo.getAll(), toDateKey(nowRef.current()), accept);
+      if (next === settings) return;
+      // A stale card must not accept a different limit from the one it displayed.
+      if (settings.limitMinutes === state.settings.limitMinutes && (!accept || next.limitMinutes === state.limitSuggestion)) {
+        repo.saveSettings(next);
+      }
+      await refresh();
+    } catch { reportFailure(); }
+  }, [repo, refresh, reportFailure, state.limitSuggestion, state.syncError, state.settings.limitMinutes]);
 
   const changeLimit = useCallback(async (delta: number) => {
     try { repo.saveSettings(overrideLimit(repo.getSettings(), delta, toDateKey(nowRef.current()))); await refresh(); } catch { reportFailure(); }
@@ -148,8 +174,8 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
   }, [repo, reportFailure]);
 
   const value = useMemo(
-    () => ({ ...state, refresh, finishOnboarding, changeLimit, updateSettings, heal, saveBest, source }),
-    [state, refresh, finishOnboarding, changeLimit, updateSettings, heal, saveBest, source],
+    () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, source }),
+    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, source],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

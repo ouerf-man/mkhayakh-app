@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { addDays } from '@/src/core/dates';
 import { fill } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createMemoryStore } from '@/src/core/history/store';
@@ -7,7 +8,8 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
 import Home from '@/app/(tabs)/index';
 
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
+const mockRedirect = jest.fn<void, [{ href: string }]>();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }), Redirect: (props: { href: string }) => { mockRedirect(props); return null; } }));
 
 test('shows over-limit state with the rotting mascot', async () => {
   const store = createMemoryStore();
@@ -22,16 +24,18 @@ test('shows over-limit state with the rotting mascot', async () => {
 
 test('tapping the mascot changes the speech bubble line within the mood', async () => {
   const store = createMemoryStore();
-  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04', limitMinutes: 60, limitSetOn: '2026-10-28' });
   const source = new MockUsageSource();
   source.setUsage({ date: '2026-10-28', totalMinutes: 10, nightMinutes: 0 });
   await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
   await waitFor(() => expect(screen.getByTestId('mascot-happy')).toBeTruthy());
-  expect(screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: 98 }))).toHaveProp('accessibilityHint', ar.home.tapMascot);
+  expect(screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: 100 }))).toHaveProp('accessibilityHint', ar.home.tapMascot);
   expect(screen.getByTestId('hp-value')).toHaveProp('maxFontSizeMultiplier', 1.25);
+  expect(screen.getByText(fill(ar.home.measuringDay, { day: 1 }))).toBeTruthy();
+  expect(screen.getByText(fill(ar.home.usageOf, { used: 10, limit: 60 }))).toBeTruthy();
   const before = ar.bubble.happy.filter((l) => screen.queryByText(l));
   expect(before).toHaveLength(1);
-  await act(async () => { await fireEvent.press(screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: 98 }))); });
+  await act(async () => { await fireEvent.press(screen.getByLabelText(fill(ar.a11y.mascot, { mood: ar.moods.happy, hp: 100 }))); });
   const after = ar.bubble.happy.filter((l) => screen.queryByText(l));
   expect(after).toHaveLength(1);
   expect(after[0]).not.toBe(before[0]);
@@ -39,7 +43,7 @@ test('tapping the mascot changes the speech bubble line within the mood', async 
 
 test('low HP: mascot asks for help and the card is shown', async () => {
   const store = createMemoryStore();
-  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04', limitMinutes: 60, limitSetOn: '2026-10-28' });
   const source = new MockUsageSource();
   source.setUsage({ date: '2026-10-28', totalMinutes: 200, nightMinutes: 0 }); // 50 HP
   await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Home /></AppProvider>);
@@ -49,9 +53,52 @@ test('low HP: mascot asks for help and the card is shown', async () => {
 
 test('unknown usage after revocation never presents a perfect HP score', async () => {
   const store = createMemoryStore();
-  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04', limitMinutes: 60, limitSetOn: '2026-10-28' });
   await render(<AppProvider source={new MockUsageSource({ auth: 'denied' })} store={store} now={() => new Date(2026, 9, 28)}><Home /></AppProvider>);
   await waitFor(() => expect(screen.getByText(ar.home.accessLost)).toBeTruthy());
   expect(screen.queryByTestId('hp-value')).toBeNull();
   expect(screen.getByTestId('heal-card')).toBeTruthy();
+});
+
+function reviewSetup(withData: boolean, limitMinutes: number | null = 60) {
+  const store = createMemoryStore(); const repo = new HistoryRepo(store);
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04',
+    limitMinutes, limitSetOn: limitMinutes === null ? null : '2026-10-28' });
+  const source = new MockUsageSource();
+  for (let i = 0; i < 7; i++) {
+    const date = addDays('2026-10-28', i);
+    if (withData) source.setUsage({ date, totalMinutes: 40, nightMinutes: 0 });
+    else source.setMissingUsage(date);
+  }
+  source.setUsage({ date: '2026-11-04', totalMinutes: 20, nightMinutes: 0 });
+  const ui = <AppProvider source={source} store={store} now={() => new Date(2026, 10, 4, 10)}><Home /></AppProvider>;
+  return { repo, source, ui };
+}
+
+test.each([true, false])('the day-8 speech bubble can be answered (accept=%s)', async accept => {
+  const { repo, source, ui } = reviewSetup(true);
+  await render(ui);
+  expect(await screen.findByText(fill(ar.home.limitReview, { n: 35 }))).toBeTruthy();
+  expect(screen.queryByText(fill(ar.home.measuringDay, { day: 7 }))).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: accept ? ar.home.limitAccept : ar.home.limitKeep }));
+  await waitFor(() => expect(screen.queryByText(fill(ar.home.limitReview, { n: 35 }))).toBeNull());
+  const limitMinutes = accept ? 35 : 60;
+  expect(repo.getSettings()).toMatchObject({ limitMinutes, limitReviewDone: true, limitSetOn: '2026-11-04' });
+  expect(source.lastPlan?.limitMinutes).toBe(limitMinutes);
+  expect(screen.getByText(fill(ar.home.usageOf, { used: 20, limit: limitMinutes }))).toBeTruthy();
+});
+
+test('day 8 with no data keeps the limit and never displays a suggestion', async () => {
+  const { repo, ui } = reviewSetup(false);
+  await render(ui);
+  expect(await screen.findByText(fill(ar.home.usageOf, { used: 20, limit: 60 }))).toBeTruthy();
+  expect(screen.queryByRole('button', { name: ar.home.limitAccept })).toBeNull();
+  expect(repo.getSettings()).toMatchObject({ limitMinutes: 60, limitReviewDone: true, limitSetOn: '2026-11-04' });
+});
+
+test('a legacy install without a limit opens the picker', async () => {
+  mockRedirect.mockClear();
+  const { ui } = reviewSetup(true, null);
+  await render(ui);
+  await waitFor(() => expect(mockRedirect).toHaveBeenCalledWith({ href: '/baseline' }));
 });

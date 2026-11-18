@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
 import { isLowHp } from '@/src/core/heal/heal';
@@ -20,8 +20,10 @@ import { colors, isNightMood, night, type } from '@/src/ui/theme';
 export default function Home() {
   const router = useRouter();
   const app = useApp();
+  const { fontScale, width } = useWindowDimensions();
   const [taps, setTaps] = useState(0);
   if (app.status === 'loading') return <Screen>{null}</Screen>;
+  if (app.onboarded && app.settings.limitMinutes === null && !app.accessLost && !app.needsApps) return <Redirect href="/baseline" />;
 
   const hour = new Date().getHours();
   const date = fromDateKey(app.today);
@@ -31,12 +33,20 @@ export default function Home() {
   const low = isLowHp(hp, app.healToday);
   const lines = low ? copy.heal.ask : bubbles;
   const start = lines.indexOf(pickVariant(lines, app.today));
-  const bubble = lines[(start + taps) % lines.length]!;
+  const suggestion = app.syncError ? null : app.limitSuggestion;
+  const bubble = suggestion === null ? lines[(start + taps) % lines.length]! : fill(copy.home.limitReview, { n: suggestion });
+  const actions = suggestion !== null && (
+    <View style={{ flexDirection: fontScale > 1.3 || width < 360 ? 'column' : 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 }}>
+      <Button label={copy.home.limitAccept} onPress={() => void app.answerReview(true)} />
+      <Button label={copy.home.limitKeep} onPress={() => void app.answerReview(false)} variant="ghost" />
+    </View>
+  );
   const byApp = app.todayRecord?.usage.minutesByApp;
   const breakdown = byApp
     ? [fill(copy.home.appUsage, { n: byApp.tiktok ?? 0, app: copy.home.appTiktok }), fill(copy.home.appUsage, { n: byApp.instagram ?? 0, app: copy.home.appInstagram })]
     : undefined;
-  const showScore = !(app.accessLost || app.needsApps || app.syncError) || !!app.todayRecord;
+  const showScore = !!app.todayRecord;
+  const showScene = showScore || suggestion !== null;
   const dark = showScore && isNightMood(app.mood);
   const palette = dark ? night : colors;
   const header = (
@@ -47,11 +57,12 @@ export default function Home() {
   );
 
   return (
-    <Screen bleed={showScore} background={palette.bg} paddingBottom={10}>
-      {showScore ? (
-        <Scene mood={app.mood} bubble={bubble} header={header} footer={<HpBadge hp={hp} mood={app.mood} />}>
-          <Mascot mood={app.mood} size={196} accessibilityLabel={fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp })}
-            accessibilityHint={copy.home.tapMascot} onPress={() => setTaps((n) => n + 1)} />
+    <Screen bleed={showScene} background={palette.bg} paddingBottom={10}>
+      {showScene ? (
+        <Scene mood={app.mood} bubble={bubble} bubbleActions={actions} header={header} footer={showScore ? <HpBadge hp={hp} mood={app.mood} /> : undefined}>
+          <Mascot mood={app.mood} size={196} accessibilityLabel={showScore ? fill(copy.a11y.mascot, { mood: copy.moods[app.mood], hp }) : copy.appName}
+            accessibilityHint={suggestion === null ? copy.home.tapMascot : undefined}
+            onPress={suggestion === null ? () => setTaps((n) => n + 1) : undefined} />
         </Scene>
       ) : header}
       <View style={[sheetStyle, { backgroundColor: palette.bg, paddingTop: 12, paddingHorizontal: 16, gap: 10 }]}>
@@ -66,7 +77,8 @@ export default function Home() {
         {showScore && (
           <>
             <TrendLine text={t.trendLine} up={t.trendUp} dark={dark} />
-            <UsageBar title={copy.home.today} line={t.usageLine} pct={t.pct} limitMark={t.limitMark} breakdown={breakdown} dark={dark} />
+            <UsageBar title={copy.home.today} line={t.usageLine} pct={t.pct} limitMark={t.limitMark}
+              measuringDay={t.measuringDay} limitLabel={t.limitLabel} breakdown={breakdown} dark={dark} />
           </>
         )}
         <HealCard log={app.healToday} low={low} dark={dark} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />

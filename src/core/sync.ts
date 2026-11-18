@@ -1,11 +1,11 @@
 import { addDays, daysBetween } from './dates';
 import { countIn, validUsage } from './history/validation';
 import type { HistoryRepo } from './history/repo';
-import { clampLimit, DEFAULT_LIMIT, evaluateLimitReview, resolveLimit } from './limit/limit';
+import { clampLimit, evaluateLimitReview, resolveLimit } from './limit/limit';
 import { computeHp } from './score/score';
 import type { DateKey, DayRecord, HistoryMap, Settings, UsageSource } from './types';
 
-export function completeOnboarding(s: Settings, today: DateKey, minutes = DEFAULT_LIMIT): Settings {
+export function completeOnboarding(s: Settings, today: DateKey, minutes: number): Settings {
   if (s.limitMinutes !== null) return s;
   const onboardedAt = s.onboardedAt ?? today;
   return { ...s, onboardedAt, baselineEndsOn: s.baselineEndsOn ?? addDays(onboardedAt, 7),
