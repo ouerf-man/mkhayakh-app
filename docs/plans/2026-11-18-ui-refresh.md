@@ -29,8 +29,8 @@ Commit: `feat(ui): add illustrated terrace and sticker assets`
 
 ### Task 3 — Home
 
-- [ ] Test usage meter proportions and the over-limit mark in `__tests__/ui/homeText.test.ts`.
-- [ ] Update `app/(tabs)/{index,_layout}.tsx`, `src/ui/homeText.ts`, `src/ui/components/{HpBadge,UsageBar,TabIcon}.tsx` and `src/ui/heal/HealCard.tsx` for the sheet, score, night styling, usage and healing. Keep the recovery paths and real-iOS totals.
+- [x] Test usage meter proportions and the over-limit mark in `__tests__/ui/homeText.test.ts`.
+- [x] Update `app/(tabs)/{index,_layout}.tsx`, `src/ui/homeText.ts`, `src/ui/components/{HpBadge,UsageBar,TabIcon,TrendLine}.tsx` and `src/ui/heal/HealCard.tsx` for the sheet, score, night styling, usage and healing. Keep the recovery paths and real-iOS totals. At accessibility sizes let the bubble and HP group expand vertically and stack the action buttons.
 
 Commit: `feat(home): build the terrace dashboard`
 

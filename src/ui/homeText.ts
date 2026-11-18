@@ -9,10 +9,12 @@ export function homeText(o: { record: DayRecord | null; settings: Settings; tren
   let usageLine: string;
   let over = false;
   let pct = 0;
+  let limitMark: number | null = null;
   if (isInBaseline(o.settings, o.today) || limit === null) {
     usageLine = fill(copy.home.baselineDay, { day: baselineDay(o.settings, o.today) });
   } else {
     over = used > limit;
+    if (over) limitMark = 100 * limit / used;
     pct = Math.min(100, Math.round((used / limit) * 100));
     usageLine = over ? fill(copy.home.overBy, { over: used - limit }) : fill(copy.home.usageOf, { used, limit });
   }
@@ -22,5 +24,5 @@ export function homeText(o: { record: DayRecord | null; settings: Settings; tren
     : d === 'down' ? fill(copy.home.trendDown, { diff: Math.abs(o.trend.diff) })
     : d === 'flat' ? copy.home.trendFlat
     : copy.home.trendNone;
-  return { usageLine, over, pct, trendLine, trendUp: d === 'up' ? true : d === 'down' ? false : null };
+  return { usageLine, over, pct, limitMark, trendLine, trendUp: d === 'up' ? true : d === 'down' ? false : null };
 }

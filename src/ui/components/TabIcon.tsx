@@ -15,7 +15,7 @@ const PATHS = {
 
 export function TabIcon({ name, color, size = 28 }: { name: keyof typeof PATHS; color: ColorValue; size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <Svg accessible={false} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       {PATHS[name].map((d) => <Path key={d} d={d} />)}
       {name === 'settings' && <Circle cx={12} cy={12} r={3} />}
     </Svg>

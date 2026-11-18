@@ -47,6 +47,7 @@ const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle 
 
 export const type = {
   hp: t(fonts.display, 64, 68),
+  hpCompact: t(fonts.display, 46, 54),
   hpUnit: t(fonts.display, 22, 26),
   heading: t(fonts.display, 30, 38),
   cardTitle: t(fonts.displaySemi, 18, 24),

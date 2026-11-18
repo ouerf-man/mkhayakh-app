@@ -9,7 +9,7 @@ const noop = () => {};
 test('normal: progress and two buttons', async () => {
   const onPlay = jest.fn(), onRest = jest.fn();
   await render(<HealCard log={{ games: 1, breaks: 0 }} low={false} onPlay={onPlay} onRest={onRest} />);
-  expect(screen.getByText(formatHp(ar.heal.progress, { n: 5 }))).toBeTruthy();
+  expect(screen.getByText(formatHp(ar.heal.total, { n: 5 }))).toBeTruthy();
   await fireEvent.press(screen.getByText(ar.heal.play));
   await fireEvent.press(screen.getByText(ar.heal.rest));
   expect(onPlay).toHaveBeenCalled();
@@ -18,7 +18,7 @@ test('normal: progress and two buttons', async () => {
 
 test('low HP: blue outline', async () => {
   await render(<HealCard log={{ games: 0, breaks: 0 }} low onPlay={noop} onRest={noop} />);
-  expect(screen.getByTestId('heal-card')).toHaveStyle({ borderColor: colors.blue, borderWidth: 2 });
+  expect(screen.getByTestId('heal-play-ring')).toHaveStyle({ borderColor: colors.blue, borderWidth: 2 });
 });
 
 test('done: message, no buttons', async () => {

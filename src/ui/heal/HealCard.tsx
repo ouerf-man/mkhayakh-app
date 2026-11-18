@@ -1,40 +1,71 @@
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import { formatHp } from '../../core/copy/copy';
-import { healState } from '../../core/heal/heal';
+import { HEAL, healState } from '../../core/heal/heal';
 import type { HealLog } from '../../core/types';
-import { colors, fonts, radius, type } from '../theme';
+import { Sticker, type StickerName } from '../art';
+import { colors, night, radius, type } from '../theme';
 
-export function HealCard({ log, low, onPlay, onRest }: { log: HealLog; low: boolean; onPlay(): void; onRest(): void }) {
-  const st = healState(log);
-  const btn = (label: string, onPress: () => void, primary: boolean) => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={{ flex: 1, minHeight: 44, paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: primary ? colors.blue : colors.blueSoft }}
-    >
-      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, textAlign: 'center', color: primary ? colors.card : colors.blue }}>{label}</Text>
-    </Pressable>
-  );
-  const large = useWindowDimensions().fontScale > 1.3;
-  return (
-    <View
-      testID="heal-card"
-      style={{ marginHorizontal: 20, marginTop: 10, padding: 14, gap: 10, backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: low ? 2 : 1, borderColor: low ? colors.blue : colors.border }}
-    >
-      <View style={{ flexDirection: large ? 'column' : 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-        <Text style={type.title}>{copy.heal.title}</Text>
-        <Text style={[type.caption, { color: colors.ink2 }]}>{formatHp(copy.heal.progress, { n: st.pointsToday })}</Text>
+export function HealCard({ log, low, onPlay, onRest, dark = false }: {
+  log: HealLog; low: boolean; onPlay(): void; onRest(): void; dark?: boolean;
+}) {
+  const { fontScale, width } = useWindowDimensions();
+  const large = fontScale > 1.3 || width < 360;
+  const { pointsToday, done } = healState(log);
+  const palette = dark ? night : colors;
+  const progress = formatHp(copy.heal.total, { n: pointsToday });
+  const button = (label: string, reward: string, icon: StickerName, onPress: () => void, primary: boolean) => {
+    const ring = primary && low;
+    const ink = primary ? (dark ? night.bg : colors.card) : palette.ink;
+    return (
+      <View style={{ flex: 1 }}>
+        {ring && <View testID="heal-play-ring" pointerEvents="none"
+          style={{ position: 'absolute', top: -4, bottom: -4, start: -4, end: -4, borderWidth: 2, borderColor: palette.blue, borderRadius: radius.lg + 4 }} />}
+        <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={formatHp(reward)} onPress={onPress}
+          style={({ pressed }) => ({ flex: 1, flexDirection: 'row', minHeight: 76, padding: 10, alignItems: 'center', gap: 6,
+            borderRadius: radius.lg, opacity: pressed ? 0.83 : 1, backgroundColor: primary ? palette.blue : palette.card })}>
+          <Sticker name={icon} size={48} />
+          <View style={{ flex: 1 }}>
+            <Text style={[type.cardTitle, { color: ink }]}>{label}</Text>
+            <Text style={[type.label, { color: primary ? ink : palette.ink2 }]}>{formatHp(reward)}</Text>
+          </View>
+        </Pressable>
       </View>
-      {st.done ? (
-        <Text style={[type.caption, { fontSize: 15, color: colors.blue, paddingVertical: 12 }]}>{copy.heal.done}</Text>
+    );
+  };
+
+  return (
+    <View testID="heal-card" style={{ gap: 8 }}>
+      {done ? (
+        <View style={{ flexDirection: 'row', minHeight: 76, alignItems: 'center', gap: 10, borderRadius: radius.lg, padding: 12, backgroundColor: palette.card }}>
+          <Sticker name="mechmoum" size={52} />
+          <View style={{ flex: 1 }}>
+            <Text style={[type.cardTitle, { color: palette.ink }]}>{copy.heal.done}</Text>
+            <Text style={[type.label, { color: palette.ink2 }]}>{copy.heal.tomorrow}</Text>
+          </View>
+        </View>
       ) : (
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 10 }}>
-          {btn(copy.heal.play, onPlay, true)}
-          {btn(copy.heal.rest, onRest, false)}
+          {button(copy.heal.play, copy.heal.gameReward, 'gym', onPlay, true)}
+          {button(copy.heal.rest, copy.heal.breakReward, 'tea', onRest, false)}
         </View>
       )}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 6, paddingHorizontal: 4 }}>
+        <Text style={[type.label, { color: palette.ink2 }]}>{copy.heal.title}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <View style={{ flexDirection: 'row', gap: 4 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {Array.from({ length: HEAL.maxGames }, (_, i) => {
+              const portion = Math.max(0, Math.min(1, pointsToday / HEAL.gamePoints - i));
+              return (
+                <View key={i} style={{ width: 20, height: 6, borderRadius: 3, backgroundColor: palette.border, overflow: 'hidden' }}>
+                  <View style={{ width: `${100 * portion}%`, height: 6, borderRadius: 3, backgroundColor: palette.blue }} />
+                </View>
+              );
+            })}
+          </View>
+          <Text style={[type.label, { color: palette.ink2 }]}>{progress}</Text>
+        </View>
+      </View>
     </View>
   );
 }
