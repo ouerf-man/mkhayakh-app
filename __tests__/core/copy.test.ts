@@ -1,5 +1,5 @@
 import { ar } from '@/src/core/copy/ar-TN';
-import { fill, pickBubbles, pickTone, pickVariant } from '@/src/core/copy/copy';
+import { fill, formatHp, pickBubbles, pickTone, pickVariant } from '@/src/core/copy/copy';
 import { buildInterventionPlan } from '@/src/core/copy/plan';
 import { defaultSettings } from '@/src/core/history/repo';
 
@@ -82,7 +82,7 @@ describe('buildInterventionPlan', () => {
     expect(ar.shield.subtitle.roast).toContain(down.shield.subtitle);
     const up = buildInterventionPlan({ settings: base, trend: { direction: 'up', diff: 5 }, today: '2026-10-28' });
     expect(ar.shield.title.praise).toContain(up.shield.title);
-    expect(up.shield.back).toBe(ar.shield.back);
+    expect(up.shield.back).toBe(formatHp(ar.shield.back));
   });
   test('same day → same shield title', () => {
     const a = buildInterventionPlan({ settings: base, trend: { direction: 'flat', diff: 0 }, today: '2026-10-28' });

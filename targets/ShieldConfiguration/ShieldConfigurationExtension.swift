@@ -31,6 +31,15 @@ func buildLabel(text: String?, with color: UIColor?, placeholders: [String: Stri
   return nil
 }
 
+// App Group configurations can outlive the app version that wrote them.
+private func isolateSignedHP(_ text: String?) -> String? {
+  text?.replacingOccurrences(
+    of: "(?<!\\x{2066})[+−-][0-9]+(?:\\s*/\\s*[0-9]+)?\\s+HP\\b",
+    with: "\u{2066}$0\u{2069}",
+    options: .regularExpression
+  )
+}
+
 func loadImageFromAppGroupDirectory(relativeFilePath: String) -> UIImage? {
   let appGroupDirectory = getAppGroupDirectory()
 
@@ -106,10 +115,10 @@ func buildShield(placeholders: [String: String?], config: [String: Any]?)
       title: buildLabel(text: title, with: titleColor, placeholders: placeholders),
       subtitle: buildLabel(text: subtitle, with: subtitleColor, placeholders: placeholders),
       primaryButtonLabel: buildLabel(
-        text: primaryButtonLabel, with: primaryButtonLabelColor, placeholders: placeholders),
+        text: isolateSignedHP(primaryButtonLabel), with: primaryButtonLabelColor, placeholders: placeholders),
       primaryButtonBackgroundColor: primaryButtonBackgroundColor,
       secondaryButtonLabel: buildLabel(
-        text: secondaryButtonLabel, with: secondaryButtonLabelColor, placeholders: placeholders)
+        text: isolateSignedHP(secondaryButtonLabel), with: secondaryButtonLabelColor, placeholders: placeholders)
     )
     logger.log("shield initialized")
 

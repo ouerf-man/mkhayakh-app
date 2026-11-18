@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '@/src/core/copy';
-import { fill } from '@/src/core/copy/copy';
+import { fill, formatHp } from '@/src/core/copy/copy';
 import { GAME_IDS, suggestedGame } from '@/src/core/games/rules';
 import { healState } from '@/src/core/heal/heal';
 import { useApp } from '@/src/state/AppProvider';
@@ -26,7 +26,7 @@ export default function HealPicker() {
           </Pressable>
         </View>
         <Text style={[type.caption, { fontSize: 15, color: colors.ink2 }]}>
-          {st.gamesLeft > 0 ? fill(copy.games.pickerLine, { n: st.gamesLeft }) : copy.games.pickerFun}
+          {st.gamesLeft > 0 ? formatHp(copy.games.pickerLine, { n: st.gamesLeft }) : copy.games.pickerFun}
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {GAME_IDS.map((g) => {

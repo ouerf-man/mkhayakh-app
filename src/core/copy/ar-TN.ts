@@ -25,6 +25,10 @@ export const ar = {
   },
 
   heal: {
+    tomorrow: 'غدوة نعاودو',
+    gameReward: '+5 HP لكل لعبة',
+    breakReward: '+3 HP',
+    total: '+{n} / 15 HP',
     title: 'داوي مخّك',
     progress: '+{n} / 15 HP اليوم',
     play: 'تمرين مخّ',
@@ -74,6 +78,9 @@ export const ar = {
     },
   },
   breaks: {
+    bubble: 'نستنّاك هوني',
+    timer: '{n} ثواني',
+    timerDone: '10 ثواني · خلاص',
     title: 'استراحة',
     intro: 'سيب التليفون شويّة و عمل هاذي:',
     swap: 'بدّل الاقتراح',
@@ -116,8 +123,8 @@ export const ar = {
     overBy: 'فتّ الحدّ بـ {over} دقيقة',
     baselineDay: 'النهار {day} من 7 · مازلنا نتعرّفو',
     minutesToday: '{used} دقيقة',
-    trendUp: '▲ أحسن من الجمعة اللي فاتت بـ {diff} HP',
-    trendDown: '▼ أقل من الجمعة اللي فاتت بـ {diff} HP',
+    trendUp: 'أحسن من الجمعة اللي فاتت بـ {diff} HP',
+    trendDown: 'أقل من الجمعة اللي فاتت بـ {diff} HP',
     trendFlat: 'كيف الجمعة اللي فاتت تقريب',
     trendNone: 'مازال بكري على المقارنة',
     tapMascot: 'بدّل كلام مخيّخ',
@@ -137,6 +144,7 @@ export const ar = {
   },
 
   onboarding: {
+    welcomeBubble: 'أهلا! أنا اللي في راسك',
     welcomeTitle: 'أهلا، أنا مخيّخ',
     welcomeBody: 'أنا المخّ متاعك. كل ما تسكرولي برشا، نتعب.\nخلّيني نعاونك نرجع فرحان.',
     welcomeCta: 'يلّا نبداو',
@@ -229,6 +237,7 @@ export const ar = {
     'Oxford University Press اختارت «brain rot» كلمة العام 2024.',
   ],
   a11y: {
+    streak: '{n} نهارات تحت الحدّ',
     mascot: '{mood} · {hp} HP',
     language: '{name}، مختارة',
   },

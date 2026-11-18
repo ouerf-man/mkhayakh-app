@@ -1,3 +1,4 @@
+import { formatHp } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { buildMonitoringSetup } from '@/src/platform/ios/setup';
 import type { InterventionPlan } from '@/src/core/types';
@@ -76,7 +77,7 @@ test('4 shields s3→s0; extra button re-blocks 5 min later with the next shield
   const s = build();
   expect(s.shields.map((x) => x.id)).toEqual(['s3', 's2', 's1', 's0']);
   const s3 = s.shields[0]!;
-  expect(s3.config.secondaryButtonLabel).toBe(ar.shield.extra.replace('{left}', '3'));
+  expect(s3.config.secondaryButtonLabel).toBe(formatHp(ar.shield.extra, { left: 3 }));
   expect(s3.config.iconAppGroupRelativePath).toBe('shield-tired.png');
   expect(s3.actions.secondary).toEqual({
     behavior: 'defer',

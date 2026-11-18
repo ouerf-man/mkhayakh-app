@@ -1,7 +1,7 @@
 import { isInBaseline } from '../limit/limit';
 import type { DateKey, InterventionPlan, Settings, TrendResult } from '../types';
 import { copy } from './index';
-import { fill, pickTone, pickVariant } from './copy';
+import { formatHp, pickTone, pickVariant } from './copy';
 
 export function buildInterventionPlan(o: { settings: Settings; trend: TrendResult; today: DateKey }): InterventionPlan {
   const { settings, trend, today } = o;
@@ -22,8 +22,8 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
       // one variant per day (seeded), so the shield doesn't change text between taps
       title: pickVariant(copy.shield.title[shieldTone], `${today}:shield:title`),
       subtitle: pickVariant(copy.shield.subtitle[shieldTone], `${today}:shield:subtitle`),
-      back: copy.shield.back,
-      extra: fill(copy.shield.extra, { left: settings.extraTapsPerDay }), // wave 2 refills {left} per tap
+      back: formatHp(copy.shield.back),
+      extra: formatHp(copy.shield.extra, { left: settings.extraTapsPerDay }), // wave 2 refills {left} per tap
       noExtra: copy.shield.noExtra,
     },
     quietHours: settings.quietHours,

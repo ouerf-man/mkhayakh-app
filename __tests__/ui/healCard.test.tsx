@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { HealCard } from '@/src/ui/heal/HealCard';
-import { fill } from '@/src/core/copy/copy';
+import { formatHp } from '@/src/core/copy/copy';
 import { colors } from '@/src/ui/theme';
 
 const noop = () => {};
@@ -9,7 +9,7 @@ const noop = () => {};
 test('normal: progress and two buttons', async () => {
   const onPlay = jest.fn(), onRest = jest.fn();
   await render(<HealCard log={{ games: 1, breaks: 0 }} low={false} onPlay={onPlay} onRest={onRest} />);
-  expect(screen.getByText(fill(ar.heal.progress, { n: 5 }))).toBeTruthy();
+  expect(screen.getByText(formatHp(ar.heal.progress, { n: 5 }))).toBeTruthy();
   await fireEvent.press(screen.getByText(ar.heal.play));
   await fireEvent.press(screen.getByText(ar.heal.rest));
   expect(onPlay).toHaveBeenCalled();

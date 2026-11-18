@@ -23,6 +23,10 @@ export const fr = {
   },
 
   heal: {
+    tomorrow: 'On remet ça demain',
+    gameReward: '+5 HP par partie',
+    breakReward: '+3 HP',
+    total: '+{n} / 15 HP',
     title: 'Soigne ton cerveau',
     progress: '+{n} / 15 HP aujourd’hui',
     play: 'Jeu cérébral',
@@ -72,6 +76,9 @@ export const fr = {
     },
   },
   breaks: {
+    bubble: 'Je t’attends ici',
+    timer: '{n} s',
+    timerDone: '10 s · terminé',
     title: 'Pause',
     intro: 'Pose ton téléphone un moment et fais ça :',
     swap: 'Autre idée',
@@ -111,8 +118,8 @@ export const fr = {
     overBy: 'Limite dépassée de {over} minutes',
     baselineDay: 'Jour {day} sur 7 · on fait connaissance',
     minutesToday: '{used} minutes',
-    trendUp: '▲ Mieux que la semaine dernière de {diff} HP',
-    trendDown: '▼ Moins bien que la semaine dernière de {diff} HP',
+    trendUp: 'Mieux que la semaine dernière de {diff} HP',
+    trendDown: 'Moins bien que la semaine dernière de {diff} HP',
     trendFlat: 'À peu près comme la semaine dernière',
     trendNone: 'Trop tôt pour comparer',
     tapMascot: 'Changer ce que dit Mkhayakh',
@@ -132,6 +139,7 @@ export const fr = {
   },
 
   onboarding: {
+    welcomeBubble: 'Salut ! C’est moi dans ta tête',
     welcomeTitle: 'Salut, moi c’est Mkhayakh',
     welcomeBody: 'Je suis ton cerveau. Plus tu scrolles, plus je me fatigue.\nLaisse-moi t’aider à redevenir heureux.',
     welcomeCta: 'On commence',
@@ -222,6 +230,7 @@ export const fr = {
     'Oxford University Press a choisi « brain rot » comme mot de l’année 2024.',
   ],
   a11y: {
+    streak: '{n} jours sous la limite',
     mascot: '{mood} · {hp} HP',
     language: '{name}, sélectionnée',
   },

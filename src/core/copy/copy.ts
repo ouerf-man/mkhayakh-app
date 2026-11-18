@@ -5,6 +5,11 @@ export function fill(template: string, vars: Record<string, string | number>): s
   return template.replace(/\{(\w+)\}/g, (m, key: string) => (key in vars ? String(vars[key]) : m));
 }
 
+/** Keep a complete signed HP token left-to-right inside any localized sentence. */
+export function formatHp(template: string, vars: Record<string, string | number> = {}): string {
+  return fill(template, vars).replace(/(?<!\u2066)[+−-]\d+(?:\s*\/\s*\d+)?\s+HP\b/g, '\u2066$&\u2069');
+}
+
 export function pickTone(o: { trend: TrendDirection; pctOfLimit: number; roastOn: boolean }): Tone {
   if (o.trend === 'up') return 'praise';
   if (o.roastOn && o.pctOfLimit >= 80) return 'roast';

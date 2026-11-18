@@ -23,6 +23,10 @@ export const en = {
   },
 
   heal: {
+    tomorrow: 'See you tomorrow for more',
+    gameReward: '+5 HP per game',
+    breakReward: '+3 HP',
+    total: '+{n} / 15 HP',
     title: 'Heal your brain',
     progress: '+{n} / 15 HP today',
     play: 'Brain game',
@@ -72,6 +76,9 @@ export const en = {
     },
   },
   breaks: {
+    bubble: 'I’ll wait right here',
+    timer: '{n} s',
+    timerDone: '10 s · done',
     title: 'Break',
     intro: 'Put your phone down for a bit and do this:',
     swap: 'Another idea',
@@ -111,8 +118,8 @@ export const en = {
     overBy: 'Over the limit by {over} minutes',
     baselineDay: 'Day {day} of 7 · getting to know you',
     minutesToday: '{used} minutes',
-    trendUp: '▲ {diff} HP better than last week',
-    trendDown: '▼ {diff} HP lower than last week',
+    trendUp: '{diff} HP better than last week',
+    trendDown: '{diff} HP lower than last week',
     trendFlat: 'About the same as last week',
     trendNone: 'Too early to compare',
     tapMascot: 'Change what Mkhayakh says',
@@ -132,6 +139,7 @@ export const en = {
   },
 
   onboarding: {
+    welcomeBubble: 'Hey! I’m the one in your head',
     welcomeTitle: 'Hi, I’m Mkhayakh',
     welcomeBody: 'I’m your brain. The more you scroll, the more tired I get.\nLet me help you feel happy again.',
     welcomeCta: 'Let’s start',
@@ -222,6 +230,7 @@ export const en = {
     'Oxford University Press chose “brain rot” as its 2024 word of the year.',
   ],
   a11y: {
+    streak: '{n} days under the limit',
     mascot: '{mood} · {hp} HP',
     language: '{name}, selected',
   },

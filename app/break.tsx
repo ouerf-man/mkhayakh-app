@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { copy } from '@/src/core/copy';
-import { fill, pickVariant } from '@/src/core/copy/copy';
+import { formatHp, pickVariant } from '@/src/core/copy/copy';
 import { healState } from '@/src/core/heal/heal';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
@@ -48,8 +48,8 @@ function BreakContent() {
         <View style={{ flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 14, paddingHorizontal: 24 }}>
           <Mascot mood="happy" size={200} accessibilityLabel={copy.appName} />
           <Text style={type.display}>{copy.breaks.thanks}</Text>
-          <Text style={[type.title, { color: colors.blue }]}>{gained > 0 ? fill(copy.games.result.plus, { n: gained }) : copy.breaks.capped}</Text>
-          <Text style={[type.caption, { color: colors.ink2 }]}>{fill(copy.heal.progress, { n: healState(app.healToday).pointsToday })}</Text>
+          <Text style={[type.title, { color: colors.blue }]}>{gained > 0 ? formatHp(copy.games.result.plus, { n: gained }) : copy.breaks.capped}</Text>
+          <Text style={[type.caption, { color: colors.ink2 }]}>{formatHp(copy.heal.progress, { n: healState(app.healToday).pointsToday })}</Text>
           <Button label={copy.games.result.home} onPress={() => router.back()} />
         </View>
       </Screen>
@@ -84,9 +84,9 @@ function BreakContent() {
         {ready
           ? <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 52, color: colors.blue }}>{copy.breaks.ready}</Text>
           : <Countdown key={round} onReady={() => setReady(true)} />}
-        <Pressable accessibilityRole="button" accessibilityLabel={copy.breaks.done} accessibilityState={{ disabled: !ready }} disabled={!ready} onPress={done}
+        <Pressable accessibilityRole="button" accessibilityLabel={formatHp(copy.breaks.done)} accessibilityState={{ disabled: !ready }} disabled={!ready} onPress={done}
           style={{ alignSelf: 'stretch', minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.xl, alignItems: 'center', justifyContent: 'center', backgroundColor: ready ? colors.blue : colors.border }}>
-          <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, textAlign: 'center', color: ready ? colors.card : colors.ink2 }}>{copy.breaks.done}</Text>
+          <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, textAlign: 'center', color: ready ? colors.card : colors.ink2 }}>{formatHp(copy.breaks.done)}</Text>
         </Pressable>
       </View>
     </Screen>

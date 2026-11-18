@@ -1,6 +1,6 @@
 import { useWindowDimensions, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
-import { fill } from '../../core/copy/copy';
+import { fill, formatHp } from '../../core/copy/copy';
 import { HEAL_THRESHOLD, type GameResult } from '../../core/games/rules';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -13,7 +13,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
 }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const r = copy.games.result;
-  const pill = gained > 0 ? fill(r.plus, { n: gained })
+  const pill = gained > 0 ? formatHp(r.plus, { n: gained })
     : capped ? r.capped
     : fill(r.belowMin, { n: HEAL_THRESHOLD[result.game] });
   return (
@@ -34,7 +34,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
           </Card>
           <Card style={{ flex: 1, gap: 2 }}>
             <Text style={[type.caption, { color: colors.ink2 }]}>{r.healedToday}</Text>
-            <Text style={type.bodyStrong}>{fill(copy.heal.progress, { n: healedToday })}</Text>
+            <Text style={type.bodyStrong}>{formatHp(copy.heal.progress, { n: healedToday })}</Text>
           </Card>
         </View>
         <View style={{ flex: 1 }} />

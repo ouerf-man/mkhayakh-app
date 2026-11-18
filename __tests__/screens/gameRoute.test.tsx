@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { fill } from '@/src/core/copy/copy';
+import { fill, formatHp } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createMemoryStore } from '@/src/core/history/store';
 import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
@@ -22,7 +22,7 @@ test('a finished game over the threshold heals +5 and saves the best score', asy
   await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28, 10)}><GameRoute /></AppProvider>);
   await waitFor(() => expect(mockEnd).not.toBeNull());
   await act(async () => { mockEnd!({ game: 'focus', score: 14, finished: true }); });
-  await waitFor(() => expect(screen.getByText('+5 HP')).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(formatHp('+5 HP'))).toBeTruthy());
   expect(screen.getByText(ar.games.result.newBest)).toBeTruthy();
   expect(new HistoryRepo(store).getHeal('2026-10-28')).toEqual({ games: 1, breaks: 0 });
   await fireEvent.press(screen.getByText(ar.games.result.home));

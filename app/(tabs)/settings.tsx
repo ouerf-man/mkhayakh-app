@@ -7,7 +7,7 @@ import { notificationPermissionStatus, requestNotificationPermission } from '@/s
 import { openExternalLink, openSystemSettings } from '@/src/platform/openExternalLink';
 import { chooseLanguage } from '@/src/platform/language';
 import { copy, getLanguage, isRtl, LANGS } from '@/src/core/copy';
-import { fill } from '@/src/core/copy/copy';
+import { fill, formatHp } from '@/src/core/copy/copy';
 import { isInBaseline, nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
 import { Card } from '@/src/ui/components/Card';
@@ -113,7 +113,7 @@ export default function SettingsScreen() {
             </View>
           )}
         </Row>
-        <Row title={copy.settings.extraTaps} sub={copy.settings.extraCost} last>
+        <Row title={copy.settings.extraTaps} sub={formatHp(copy.settings.extraCost)} last>
           <Text style={type.bodyStrong}>{fill(copy.settings.extraTapsValue, { n: s.extraTapsPerDay })}</Text>
         </Row>
       </Card>

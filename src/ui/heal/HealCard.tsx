@@ -1,6 +1,6 @@
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
-import { fill } from '../../core/copy/copy';
+import { formatHp } from '../../core/copy/copy';
 import { healState } from '../../core/heal/heal';
 import type { HealLog } from '../../core/types';
 import { colors, fonts, radius, type } from '../theme';
@@ -25,7 +25,7 @@ export function HealCard({ log, low, onPlay, onRest }: { log: HealLog; low: bool
     >
       <View style={{ flexDirection: large ? 'column' : 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
         <Text style={type.title}>{copy.heal.title}</Text>
-        <Text style={[type.caption, { color: colors.ink2 }]}>{fill(copy.heal.progress, { n: st.pointsToday })}</Text>
+        <Text style={[type.caption, { color: colors.ink2 }]}>{formatHp(copy.heal.progress, { n: st.pointsToday })}</Text>
       </View>
       {st.done ? (
         <Text style={[type.caption, { fontSize: 15, color: colors.blue, paddingVertical: 12 }]}>{copy.heal.done}</Text>

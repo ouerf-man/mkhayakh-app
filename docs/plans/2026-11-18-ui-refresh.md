@@ -13,9 +13,9 @@ Commit: `docs: approve and plan the terrace UI refresh`
 
 ### Task 1 — Signed HP and translated copy
 
-- [ ] Add failing locale tests in `__tests__/core/signedHp.test.ts` for LTR isolation, including progress and shield labels.
-- [ ] Update `src/core/copy/{copy,plan,ar-TN,fr,en}.ts` and apply the helper in home healing, picker, result, break, settings and `src/platform/ios/setup.ts`. Handle App Group labels from older builds in `targets/ShieldConfiguration/ShieldConfigurationExtension.swift`.
-- [ ] Add the v3 copy and reward, timer and preview labels to all three dictionaries. Move trend arrow glyphs into native icons.
+- [x] Add failing locale tests in `__tests__/core/signedHp.test.ts` for LTR isolation, including progress and shield labels.
+- [x] Update `src/core/copy/{copy,plan,ar-TN,fr,en}.ts` and apply the helper in home healing, picker, result, break, settings and `src/platform/ios/setup.ts`. Handle App Group labels from older builds in `targets/ShieldConfiguration/ShieldConfigurationExtension.swift`.
+- [x] Add the v3 copy and reward, timer and preview labels to all three dictionaries. Remove the trend glyphs from copy for the native icons in Task 3. Update existing text checks for the isolate characters.
 
 Commit: `fix(copy): isolate signed HP and localize terrace copy`
 

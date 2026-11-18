@@ -1,5 +1,5 @@
 import { copy } from '../../core/copy';
-import { fill, pickVariant } from '../../core/copy/copy';
+import { formatHp, pickVariant } from '../../core/copy/copy';
 import type { DateKey, InterventionPlan } from '../../core/types';
 
 export const SELECTION_ID = 'tracked';
@@ -106,8 +106,8 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
         subtitle: left === 0 ? plan.shield.noExtra : left === total ? plan.shield.fact : plan.shield.subtitle,
         iconAppGroupRelativePath: iconFor(left, total),
         backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
-        primaryButtonLabel: plan.shield.back, primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
-        ...(left > 0 ? { secondaryButtonLabel: fill(copy.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
+        primaryButtonLabel: formatHp(plan.shield.back), primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
+        ...(left > 0 ? { secondaryButtonLabel: formatHp(copy.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
       },
       actions: {
         primary: { behavior: 'close' },
