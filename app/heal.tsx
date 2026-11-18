@@ -8,7 +8,7 @@ import type { GameId } from '@/src/core/types';
 import { useApp } from '@/src/state/AppProvider';
 import { Sticker } from '@/src/ui/art';
 import { CloseButton } from '@/src/ui/components/CloseButton';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { GamePreview } from '@/src/ui/games/GamePreview';
 import { colors, radius, type } from '@/src/ui/theme';
 
@@ -55,7 +55,7 @@ export default function HealPicker() {
       <View style={{ paddingHorizontal: 16, paddingTop: 14, gap: 8 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <Sticker name="gym" size={44} />
-          <Text style={[type.heading, { flex: 1 }]}>{copy.games.pickerTitle}</Text>
+          <ScreenHeading style={[type.heading, { flex: 1 }]}>{copy.games.pickerTitle}</ScreenHeading>
           <CloseButton onPress={() => router.back()} />
         </View>
         <Text style={[type.caption, { color: colors.ink2 }]}>

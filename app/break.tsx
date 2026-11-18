@@ -11,7 +11,7 @@ import { Button } from '@/src/ui/components/Button';
 import { CloseButton } from '@/src/ui/components/CloseButton';
 import { HpSticker } from '@/src/ui/components/HpBadge';
 import { Scene, sheetStyle } from '@/src/ui/components/Scene';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { useCountdown } from '@/src/ui/games/useCountdown';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { colors, radius, type } from '@/src/ui/theme';
@@ -68,7 +68,7 @@ function BreakContent() {
       </Scene>
       <View style={[sheetStyle, { paddingHorizontal: 16, paddingTop: 14, gap: 10 }]}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-          <Text style={type.title}>{copy.breaks.title}</Text>
+          <ScreenHeading style={type.title}>{copy.breaks.title}</ScreenHeading>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
             <Sticker name="hourglass" size={28} />
             {ready ? <Text style={[type.caption, { color: colors.ink2, flexShrink: 1 }]}>{copy.breaks.timerDone}</Text>

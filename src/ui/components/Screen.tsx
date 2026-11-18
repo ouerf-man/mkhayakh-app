@@ -1,7 +1,11 @@
 import { useState, type ReactNode } from 'react';
-import { Animated, type ColorValue } from 'react-native';
+import { Animated, Text, type ColorValue, type TextProps } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../theme';
+
+export function ScreenHeading(props: TextProps) {
+  return <Text {...props} accessibilityRole="header" maxFontSizeMultiplier={2} />;
+}
 
 export function Screen({ children, bleed = false, bottom = false, background = colors.bg, paddingBottom = 24 }: {
   children: ReactNode; scroll?: boolean; bleed?: boolean; bottom?: boolean; background?: ColorValue; paddingBottom?: number;

@@ -21,6 +21,12 @@
 - [x] Enabled Reduce Motion in the simulator's iOS Settings and relaunched. Three mascot-region captures had identical pixels across idle time and a tap. The tap still changed the speech bubble. The Settings stepper moved the limit from 160 to 165 minutes and the live Home scene switched from tired to ok. The scene animation is configured for 250 ms with Reduce Motion and 500 ms at the standard setting. [Reduce Motion capture](ui-refresh-screenshots/motion-after.png) · [Tired before limit change](ui-refresh-screenshots/motion-scene-before.png) · [OK after limit change](ui-refresh-screenshots/motion-scene-after.png)
 - [x] Checked RTL signed HP on the visible reward and progress labels, and checked all three locale formats in unit tests. A local Swift check verified new and previously persisted shield text. Live shield rendering and notification delivery remain real-device checks. The unsigned simulator reported Expo’s Keychain entitlement warning for push registration. [Launch checklist](launch-checklist.md)
 
+## Follow-up: clipped text and denied Screen Time access
+
+- [x] Rechecked Home, all onboarding screens, the app picker, Stats, Settings, Sources, break, game picker, and all four games in darija at standard and maximum iOS text sizes. Also ran a game to its result and claimed a break reward. Native Baloo line metrics restore Arabic marks that had been clipped even at standard size. At maximum size, the Settings and Stats headings fit without splitting words. [Before, cropped from simulator](ui-refresh-screenshots/title-clipping-before.png) · [After, cropped from simulator](ui-refresh-screenshots/title-clipping-after.png)
+- [x] Forced denied Screen Time access in the simulator. Home provides a recovery button and hides the unknown usage score. A denied request shows why access is needed and offers Retry and Open Settings at standard and maximum text size. Open Settings reached iOS Settings. The onboarding regression verifies the accessibility announcement, Settings handoff, and continuing to the picker after a successful retry. The real iPhone denial and re-grant remain device checks.
+- The temporary blue Expo refresh banner could also obscure the top of text during development. The final visual checks used a Metro session without live refresh.
+
 ## Validation
 
 - [x] `npm test` (51 suites, 353 tests), `npm run typecheck` and `npm run lint`.

@@ -8,7 +8,7 @@ import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
 import { OnboardingProgress } from '@/src/ui/components/OnboardingProgress';
 import { Scene, sheetStyle } from '@/src/ui/components/Scene';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { colors, radius, terrace, type } from '@/src/ui/theme';
 
@@ -44,7 +44,7 @@ export default function Baseline() {
         <Mascot mood="happy" size={124} accessibilityLabel={copy.appName} />
       </Scene>
       <View style={[sheetStyle, { flexGrow: 1, alignItems: 'stretch', paddingHorizontal: 20, paddingTop: 18, gap: 12 }]}>
-        <Text style={type.heading}>{copy.onboarding.baselineTitle}</Text>
+        <ScreenHeading style={type.heading}>{copy.onboarding.baselineTitle}</ScreenHeading>
         <Text style={[type.body, { color: colors.ink2 }]}>{copy.onboarding.baselineBody}</Text>
         <View style={{ gap: 9, padding: 12, backgroundColor: colors.card, borderRadius: radius.lg }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between' }}>

@@ -3,7 +3,7 @@ import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import type { GameId } from '../../core/types';
-import { Screen } from '../components/Screen';
+import { Screen, ScreenHeading } from '../components/Screen';
 import { colors, fonts, radius, type } from '../theme';
 
 export function GameFrame({ game, score, left, total, onQuit, children }: {
@@ -20,7 +20,7 @@ export function GameFrame({ game, score, left, total, onQuit, children }: {
             style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
             <Text allowFontScaling={false} style={[type.title, { color: colors.ink2 }]}>×</Text>
           </Pressable>
-          <Text style={[type.display, { fontSize: 26, lineHeight: 32, flex: 1, flexBasis: large ? '60%' : 'auto' }]}>{copy.games.names[game]}</Text>
+          <ScreenHeading style={[type.display, { fontSize: 26, flex: 1, flexBasis: large ? '60%' : 'auto' }]}>{copy.games.names[game]}</ScreenHeading>
           <View style={{ minWidth: 64, paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.blueSoft, alignItems: 'center' }}>
             <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, color: colors.blue }}>{fill(copy.games.score[game], { n: score })}</Text>
           </View>

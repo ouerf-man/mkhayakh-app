@@ -41,8 +41,8 @@ export const fonts = {
 } as const;
 
 const writingDirection = isRtl(getLanguage()) ? 'rtl' : 'ltr';
-const t = (fontFamily: string, fontSize: number, lineHeight: number): TextStyle => ({
-  fontFamily, fontSize, lineHeight, color: colors.ink, writingDirection,
+const t = (fontFamily: string, fontSize: number, lineHeight?: number): TextStyle => ({
+  fontFamily, fontSize, ...(lineHeight === undefined ? {} : { lineHeight }), color: colors.ink, writingDirection,
 });
 
 export const type = {
@@ -50,12 +50,13 @@ export const type = {
   calendarHp: t(fonts.display, 20, 23),
   hpCompact: t(fonts.display, 46, 68),
   hpUnit: t(fonts.display, 22, 26),
-  tip: t(fonts.display, 26, 34),
-  heading: t(fonts.display, 30, 38),
-  cardTitle: t(fonts.displaySemi, 18, 24),
+  // Use Baloo's native line metrics for copy so iOS has room for Arabic marks above the letters.
+  tip: t(fonts.display, 26),
+  heading: t(fonts.display, 30),
+  cardTitle: t(fonts.displaySemi, 18),
   label: t(fonts.bodyMedium, 13, 19),
-  display: t(fonts.display, 32, 40),
-  title: t(fonts.displaySemi, 22, 30),
+  display: t(fonts.display, 32),
+  title: t(fonts.displaySemi, 22),
   body: t(fonts.body, 17, 26),
   bodyStrong: t(fonts.bodySemi, 17, 26),
   caption: t(fonts.bodyMedium, 14, 20),

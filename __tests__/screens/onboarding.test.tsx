@@ -2,6 +2,7 @@ import { getCopy, setLanguage } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import Language from '@/app/(onboarding)/language';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { AccessibilityInfo, Linking } from 'react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
 import { createMemoryStore } from '@/src/core/history/store';
@@ -31,12 +32,25 @@ test('permissions granted → app picker, then baseline', async () => {
   await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/baseline'));
 });
 
-test('permissions denied → explains and offers retry', async () => {
-  await wrap(<Permissions />, new MockUsageSource({ auth: 'denied' }));
-  await fireEvent.press(screen.getByText(ar.onboarding.permCta));
-  await waitFor(() => expect(screen.getByText(ar.onboarding.permDenied)).toBeTruthy());
-  expect(screen.getByText(ar.onboarding.retry)).toBeTruthy();
-  expect(mockPush).not.toHaveBeenCalled();
+test('permissions denied → explains, opens Settings, and lets the user retry', async () => {
+  const source = new MockUsageSource({ auth: 'denied' });
+  jest.spyOn(source, 'requestAuthorization').mockResolvedValueOnce('denied').mockResolvedValueOnce('granted');
+  const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+  const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue();
+  try {
+    await wrap(<Permissions />, source);
+    await fireEvent.press(screen.getByRole('button', { name: ar.onboarding.permCta }));
+    await waitFor(() => expect(screen.getByText(ar.onboarding.permDenied)).toBeTruthy());
+    expect(announce).toHaveBeenCalledWith(ar.onboarding.permDenied);
+    expect(mockPush).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByRole('button', { name: ar.onboarding.openSettings }));
+    expect(openSettings).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByRole('button', { name: ar.onboarding.retry }));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/baseline'));
+  } finally {
+    openSettings.mockRestore();
+    announce.mockRestore();
+  }
 });
 
 const mockChoose = jest.fn<Promise<void>, [string]>(async () => {});

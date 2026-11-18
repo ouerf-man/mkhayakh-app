@@ -11,7 +11,7 @@ import { copy, getLanguage, isRtl, LANGS } from '@/src/core/copy';
 import { fill, formatHp } from '@/src/core/copy/copy';
 import { isInBaseline, nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { colors, radius, type } from '@/src/ui/theme';
 
 function Group({ title, footer, children }: { title: string; footer?: string; children: ReactNode }) {
@@ -132,7 +132,7 @@ export default function SettingsScreen() {
   return (
     <Screen>
       <View style={{ paddingHorizontal: 16, paddingTop: 6, gap: 14 }}>
-        <Text style={[type.display, { paddingHorizontal: 4 }]}>{copy.settings.title}</Text>
+        <ScreenHeading style={[type.display, { paddingHorizontal: 4 }]}>{copy.settings.title}</ScreenHeading>
         <Group title={copy.settings.trackingGroup} footer={copy.settings.privacy}>
           <LinkRow title={copy.settings.apps} label={copy.settings.appsChange} value={copy.settings.appsChange}
             onPress={() => router.push('/pick-apps')} />

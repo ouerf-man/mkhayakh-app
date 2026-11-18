@@ -5,7 +5,7 @@ import { copy, getLanguage, LANGS, type Lang } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import { chooseLanguage } from '@/src/platform/language';
 import { Button } from '@/src/ui/components/Button';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { colors, type } from '@/src/ui/theme';
 
@@ -18,7 +18,7 @@ export default function LanguageScreen() {
     <Screen>
       <View style={{ flexGrow: 1, alignItems: 'center', paddingHorizontal: 28, paddingTop: 48, paddingBottom: 40, gap: 16 }}>
         <Mascot mood="happy" size={160} accessibilityLabel={copy.appName} />
-        <Text style={[type.display, { textAlign: 'center' }]}>{copy.onboarding.languageTitle}</Text>
+        <ScreenHeading style={[type.display, { textAlign: 'center' }]}>{copy.onboarding.languageTitle}</ScreenHeading>
         {LANGS.map((l) => {
           const on = l === picked;
           return (

@@ -5,7 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { openExternalLink } from '@/src/platform/openExternalLink';
 import { FACT_SOURCES } from '@/src/core/facts';
 import { Card } from '@/src/ui/components/Card';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { colors, type } from '@/src/ui/theme';
 
 export default function Sources() {
@@ -17,7 +17,7 @@ function SourcesContent() {
   return (
     <Screen scroll>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 16 }}>
-        <Text style={[type.display, { fontSize: 26, lineHeight: 34, flex: 1 }]}>{copy.sources.title}</Text>
+        <ScreenHeading style={[type.display, { fontSize: 26, flex: 1 }]}>{copy.sources.title}</ScreenHeading>
         <Pressable accessibilityRole="button" accessibilityLabel={copy.games.close} onPress={() => router.back()} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Text allowFontScaling={false} style={[type.title, { color: colors.ink2 }]}>✕</Text>
         </Pressable>

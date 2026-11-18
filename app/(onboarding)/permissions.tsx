@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { AccessibilityInfo, Text, View } from 'react-native';
 import { openSystemSettings } from '@/src/platform/openExternalLink';
 import { copy } from '@/src/core/copy';
 import { useApp } from '@/src/state/AppProvider';
@@ -8,7 +8,7 @@ import { Button } from '@/src/ui/components/Button';
 import { Sticker } from '@/src/ui/art';
 import { CloseButton } from '@/src/ui/components/CloseButton';
 import { Scene, sheetStyle } from '@/src/ui/components/Scene';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { colors, radius, type } from '@/src/ui/theme';
 
@@ -21,13 +21,18 @@ export default function Permissions() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const showError = (message: string) => {
+    setError(message);
+    AccessibilityInfo.announceForAccessibility(message);
+  };
+
   const ask = async () => {
     if (asking.current) return;
     asking.current = true; setBusy(true); setError(null);
     try {
-      if ((await source.requestAuthorization()) !== 'granted') { setError(copy.onboarding.permDenied); return; }
+      if ((await source.requestAuthorization()) !== 'granted') { showError(copy.onboarding.permDenied); return; }
       router.push(onboarded ? '/pick-apps?next=/(tabs)' : '/pick-apps?next=/baseline');
-    } catch { setError(copy.recovery.sync); }
+    } catch { showError(copy.recovery.sync); }
     finally { asking.current = false; setBusy(false); }
   };
 
@@ -39,7 +44,7 @@ export default function Permissions() {
         <Mascot mood="ok" size={124} accessibilityLabel={copy.appName} />
       </Scene>
       <View style={[sheetStyle, { flexGrow: 1, paddingHorizontal: 20, paddingTop: 18, gap: 10 }]}>
-        <Text style={type.heading}>{copy.onboarding.permTitle}</Text>
+        <ScreenHeading style={type.heading}>{copy.onboarding.permTitle}</ScreenHeading>
         <Text style={[type.body, { color: colors.ink2 }]}>{copy.onboarding.permBody}</Text>
         {copy.onboarding.steps.map((s, i) => (
           <View key={s.title} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10,

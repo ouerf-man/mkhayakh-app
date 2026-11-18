@@ -5,7 +5,7 @@ import { copy } from '@/src/core/copy';
 import { createAppPicker } from '@/src/platform';
 import { requestNotificationPermission } from '@/src/platform/notificationPermission';
 import { useApp } from '@/src/state/AppProvider';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { colors, type } from '@/src/ui/theme';
 
 const Picker = createAppPicker();
@@ -40,7 +40,7 @@ export default function PickApps() {
     <Screen>
       <View style={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 32, gap: 12 }}>
         <Pressable accessibilityRole="button" accessibilityLabel={copy.games.close} onPress={cancel} style={{ minWidth: 44, minHeight: 44, alignSelf: 'flex-end', justifyContent: 'center', alignItems: 'center' }}><Text allowFontScaling={false} style={type.title}>×</Text></Pressable>
-        <Text style={[type.display, { fontSize: 28, lineHeight: 36 }]}>{copy.picker.title}</Text>
+        <ScreenHeading style={[type.display, { fontSize: 28 }]}>{copy.picker.title}</ScreenHeading>
         <Text style={[type.body, { color: colors.ink2 }]}>{copy.picker.hint}</Text>
         {error && <Text style={[type.body, { color: colors.pinkDeep }]}>{error === 'empty' ? copy.onboarding.noApps : copy.recovery.sync}</Text>}
         <View style={{ flex: 1, minHeight: fontScale > 1.3 ? height * 0.6 : 0 }}><Picker onDone={done} /></View>

@@ -10,7 +10,7 @@ import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
 import { HpBadge } from '@/src/ui/components/HpBadge';
 import { Scene, sheetStyle } from '@/src/ui/components/Scene';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { TrendLine } from '@/src/ui/components/TrendLine';
 import { UsageBar } from '@/src/ui/components/UsageBar';
 import { homeText } from '@/src/ui/homeText';
@@ -41,7 +41,7 @@ export default function Home() {
   const palette = dark ? night : colors;
   const header = (
     <View style={{ paddingStart: 20, paddingEnd: 76, paddingBottom: 8 }}>
-      <Text style={[type.heading, { color: palette.ink }]}>{hour < 15 ? copy.home.greetingMorning : copy.home.greetingEvening}</Text>
+      <ScreenHeading style={[type.heading, { color: palette.ink }]}>{hour < 15 ? copy.home.greetingMorning : copy.home.greetingEvening}</ScreenHeading>
       <Text style={[type.caption, { color: dark ? palette.ink : palette.ink2 }]}>{`${copy.weekdaysLong[date.getDay()]} ${date.getDate()} ${copy.months[date.getMonth()]}`}</Text>
     </View>
   );

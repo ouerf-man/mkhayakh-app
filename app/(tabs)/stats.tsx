@@ -9,7 +9,7 @@ import { bestDay, monthAverage, overall } from '@/src/core/trend/trend';
 import { useApp } from '@/src/state/AppProvider';
 import { Calendar } from '@/src/ui/components/Calendar';
 import { HpSticker, MoodChip } from '@/src/ui/components/HpBadge';
-import { Screen } from '@/src/ui/components/Screen';
+import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { StickerChip } from '@/src/ui/components/StickerChip';
 import { TrendLine } from '@/src/ui/components/TrendLine';
 import { Mascot } from '@/src/ui/mascot/Mascot';
@@ -38,7 +38,7 @@ export default function Stats() {
   return (
     <Screen paddingBottom={12}>
       <View style={{ paddingHorizontal: 16, paddingTop: 6, gap: 12 }}>
-        <Text style={[type.display, { paddingHorizontal: 4 }]}>{copy.stats.title}</Text>
+        <ScreenHeading style={[type.display, { paddingHorizontal: 4 }]}>{copy.stats.title}</ScreenHeading>
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 4, backgroundColor: colors.border, borderRadius: radius.sm, padding: 3 }}>
           {(['day', 'month', 'all'] as const).map((key) => (
             <Pressable key={key} accessibilityRole="tab" accessibilityLabel={copy.stats.tabs[key]} accessibilityState={{ selected: tab === key }}

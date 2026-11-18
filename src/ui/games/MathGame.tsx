@@ -35,7 +35,10 @@ export function MathGame({ seed, seconds = GAME_SECONDS, onEnd }: { seed: number
     <GameFrame game="math" score={score} left={left} total={seconds} onQuit={() => finish(false)}>
       <View style={{ flexGrow: 1, justifyContent: 'center', gap: 28 }}>
         <View style={{ minHeight: 220, padding: 12, borderRadius: radius.xl, backgroundColor: colors.card, borderWidth: wrong ? 2 : 1, borderColor: wrong ? colors.pinkDeep : colors.border, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ writingDirection: 'ltr', fontFamily: fonts.display, fontSize: 64, lineHeight: 76, textAlign: 'center', flexShrink: 1, color: colors.ink }}>{`${round.a} ${round.op === '+' ? '+' : '−'} ${round.b} = ?`}</Text>
+          <Text adjustsFontSizeToFit numberOfLines={1} maxFontSizeMultiplier={2}
+            style={{ alignSelf: 'stretch', writingDirection: 'ltr', fontFamily: fonts.display, fontSize: 64, textAlign: 'center', color: colors.ink }}>
+            {`${round.a} ${round.op === '+' ? '+' : '−'} ${round.b} = ?`}
+          </Text>
         </View>
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 12 }}>
           {round.options.map((n) => (
