@@ -54,6 +54,37 @@ test('reads usage and taps from the counters', async () => {
   expect(await src().getShieldTaps('2026-10-27')).toEqual({ back: 0, extra: 2 });
 });
 
+test('missing past usage is unavailable, while today and explicit zero counters can be measured as zero', async () => {
+  const source = src();
+  expect(await source.getUsage('2026-10-26')).toBeNull();
+  expect(await source.getUsage('2026-10-28')).toMatchObject({ totalMinutes: 0, nightMinutes: 0 });
+  m.__store['mk.min.2026-10-27'] = 0;
+  expect(await source.getUsage('2026-10-27')).toMatchObject({ totalMinutes: 0, nightMinutes: 0 });
+});
+
+test('overlapping limit changes configure and restart monitors in request order', async () => {
+  const source = src();
+  let release!: () => void;
+  let started!: () => void;
+  const firstStarted = new Promise<void>(resolve => { started = resolve; });
+  m.startMonitoring!.mockImplementationOnce(() => new Promise<void>(resolve => {
+    release = resolve;
+    started();
+  }));
+  const first = source.applyPlan(plan(60));
+  await firstStarted;
+  const second = source.applyPlan(plan(45));
+  await Promise.resolve();
+  expect(m.stopMonitoring).toHaveBeenCalledTimes(1);
+  release();
+  await Promise.all([first, second]);
+  const dayEvents = m.startMonitoring!.mock.calls.filter(([name]) => name === 'mkday').map(([, , events]) => events.at(-1).threshold);
+  expect(dayEvents).toEqual([{ hour: 1, minute: 0 }, { hour: 0, minute: 45 }]);
+  jest.clearAllMocks();
+  await source.applyPlan(plan(45));
+  expect(m.startMonitoring).not.toHaveBeenCalled();
+});
+
 test('applyPlan: shields + actions every time, monitors only when the restart key changes', async () => {
   const s = src();
   await s.applyPlan(plan(60));

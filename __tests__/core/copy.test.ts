@@ -68,7 +68,11 @@ describe('buildInterventionPlan', () => {
     expect(plan.messages.at100).toEqual(ar.messages.at100.praise);
     expect(plan.messages.evening).toEqual(ar.messages.evening.praise);
   });
-  test('no limit during baseline', () => {
+  test('a chosen limit is active during the measuring week', () => {
+    const plan = buildInterventionPlan({ settings: base, trend: { direction: 'none', diff: 0 }, today: '2026-10-03' });
+    expect(plan.limitMinutes).toBe(60);
+  });
+  test('missing legacy limit stays unset until the user picks one', () => {
     const plan = buildInterventionPlan({ settings: { ...base, limitMinutes: null }, trend: { direction: 'none', diff: 0 }, today: '2026-10-03' });
     expect(plan.limitMinutes).toBeNull();
   });

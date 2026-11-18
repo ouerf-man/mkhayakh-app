@@ -16,6 +16,7 @@ export class IosUsageSource implements UsageSource {
   private now: () => Date;
   private sleep: (ms: number) => Promise<void>;
   private iconsInstalled = false;
+  private pendingPlan = Promise.resolve();
 
   constructor(o: { now?: () => Date; sleep?: (ms: number) => Promise<void> } = {}) {
     this.now = o.now ?? (() => new Date());
@@ -45,15 +46,23 @@ export class IosUsageSource implements UsageSource {
     return !!metadata && metadata.applicationCount + metadata.categoryCount > 0;
   }
 
-  async getUsage(date: DateKey): Promise<DailyUsage> {
-    return readDailyUsage(num, date);
+  async getUsage(date: DateKey): Promise<DailyUsage | null> {
+    // Below the first threshold today is measured as zero. A missing past counter
+    // cannot tell us whether monitoring ran, so let sync preserve any existing record.
+    return readDailyUsage(num, date, date === toDateKey(this.now()));
   }
 
   async getShieldTaps(date: DateKey): Promise<ShieldTaps> {
     return readShieldTaps(num, date);
   }
 
-  async applyPlan(plan: InterventionPlan): Promise<void> {
+  applyPlan(plan: InterventionPlan): Promise<void> {
+    const pending = this.pendingPlan.then(() => this.installPlan(plan));
+    this.pendingPlan = pending.catch(() => {});
+    return pending;
+  }
+
+  private async installPlan(plan: InterventionPlan): Promise<void> {
     const selection = RNDA.getFamilyActivitySelectionId(SELECTION_ID);
     if (!selection) return;
     if (!this.iconsInstalled) { await installShieldIcons(); this.iconsInstalled = true; }

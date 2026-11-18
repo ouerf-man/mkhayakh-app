@@ -1,5 +1,8 @@
 import { formatHp } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
+import { buildInterventionPlan } from '@/src/core/copy/plan';
+import { defaultSettings } from '@/src/core/history/repo';
+import { completeOnboarding } from '@/src/core/sync';
 import { buildMonitoringSetup } from '@/src/platform/ios/setup';
 import type { InterventionPlan } from '@/src/core/types';
 
@@ -43,10 +46,30 @@ test('night monitors: 12 and 60 events', () => {
   expect(act(s, 'mknightb').events[0]!.eventName).toBe('n5');
 });
 
-test('baseline (no limit): no limit events, no blocking anywhere', () => {
+test('a legacy install without a chosen limit has no limit events or blocking', () => {
   const s = build(plan({ limitMinutes: null }));
   expect(act(s, 'mkday').events.some((e) => e.eventName.startsWith('l'))).toBe(false);
   expect(s.actions.flatMap((a) => a.actions).some((x) => x.type === 'blockSelection')).toBe(false);
+});
+
+test.each([
+  [5, [{ hour: 0, minute: 3 }, { hour: 0, minute: 4 }, { hour: 0, minute: 5 }], true],
+  [60, [{ hour: 0, minute: 30 }, { hour: 0, minute: 48 }, { hour: 1, minute: 0 }], true],
+  [600, [{ hour: 5, minute: 0 }, { hour: 8, minute: 0 }, { hour: 10, minute: 0 }], false],
+] as const)('onboarding with %i minutes activates the limit events on day one', (minutes, thresholds, notificationsOn) => {
+  const today = '2026-10-28';
+  const settings = completeOnboarding({ ...defaultSettings(), notificationsOn }, today, minutes);
+  const s = build(buildInterventionPlan({ settings, trend: { direction: 'none', diff: 0 }, today }));
+  const events = act(s, 'mkday').events.filter((e) => e.eventName.startsWith('l'));
+  expect(events.map(e => e.eventName)).toEqual(['l50', 'l80', 'l100']);
+  expect(events.map(e => e.threshold)).toEqual(thresholds);
+  expect(events.every(e => e.includesPastActivity)).toBe(true);
+  for (const event of events) {
+    expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', event.eventName).some(a => a.type === 'sendNotification')).toBe(notificationsOn);
+  }
+  expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l100')).toContainEqual(
+    { type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's3' },
+  );
 });
 
 test('limit actions: notify at 50/80, notify + block with shield s3 at 100', () => {

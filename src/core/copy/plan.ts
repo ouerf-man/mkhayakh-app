@@ -1,4 +1,3 @@
-import { isInBaseline } from '../limit/limit';
 import type { DateKey, InterventionPlan, Settings, TrendResult } from '../types';
 import { copy } from './index';
 import { formatHp, pickTone, pickVariant } from './copy';
@@ -9,7 +8,7 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
   const shieldTone = tone(100); // the shield only appears at 100%
   const eveningTone = trend.direction === 'up' ? 'praise' : trend.direction === 'down' && settings.roastOn ? 'roast' : 'neutral';
   return {
-    limitMinutes: isInBaseline(settings, today) ? null : settings.limitMinutes,
+    limitMinutes: settings.limitMinutes,
     extraTapsPerDay: settings.extraTapsPerDay,
     messages: {
       at50: [...copy.messages.at50[tone(50)]],

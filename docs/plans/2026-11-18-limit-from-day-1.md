@@ -23,9 +23,11 @@ Commit: `feat(core): start daily limits before the measuring-week review`
 
 ### Task 2 — Platform scheduling and usage
 
-- [ ] Add failing tests that connect day-one onboarding to the `mkday` limit events and actions, including notifications off and minimum/maximum limits. Cover missing historical iOS usage.
-- [ ] Schedule the day-one limit through the existing plan and keep the exact activity/event/shield names. Distinguish unavailable historical usage from current-day zero usage inside the existing iOS adapter. Keep platform details behind `UsageSource` and leave generated `ios/` alone.
-- [ ] Run the three checks and commit.
+- [x] Add failing tests that connect day-one onboarding to the `mkday` limit events and actions, including notifications off and minimum/maximum limits. Cover missing historical iOS usage.
+- [x] Schedule the day-one limit through the existing plan and keep the exact activity/event/shield names. Distinguish unavailable historical usage from current-day zero usage inside the existing iOS adapter. Keep platform details behind `UsageSource` and leave generated `ios/` alone.
+- [x] Run the three checks and commit.
+
+The existing event builder already registers every threshold once it receives a limit. Removed the measuring-week gate in the upstream plan, kept native names and Swift unchanged, and serialized monitor updates for overlapping limit changes. Spec §9 now explains absent historical counters.
 
 Commit: `feat(ios): activate Screen Time limits from day one`
 

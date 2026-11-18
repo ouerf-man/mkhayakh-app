@@ -30,7 +30,7 @@ test('finishOnboarding syncs today and applies a plan', async () => {
   expect(api.onboarded).toBe(true);
   expect(api.todayRecord?.hp).toBe(100);
   expect(api.mood).toBe('happy');
-  expect(source.lastPlan?.limitMinutes).toBeNull(); // baseline week
+  expect(source.lastPlan?.limitMinutes).toBe(60);
 });
 
 test('lost authorization is flagged and nothing is synced', async () => {
