@@ -1,0 +1,63 @@
+# Sidi Bou terrace UI refresh — implementation plan
+
+> Work in order. Tick each step with its task commit after `npm test`, `npm run typecheck` and `npm run lint` pass. Keep the behavior in the MVP, healing and wave 3 specs. Read D-036 and compare the approved v2 and v3 PNGs.
+
+**Goal:** Ship the approved v3 terrace screens and the v2 settings and stats calendar in the native app. Preserve the three languages, existing flows, tracking and healing rules. Streaks stay on the roadmap.
+
+### Task 0 — Approval and plan
+
+- [x] Record D-036 in `docs/decisions.md` and update `identity/imagery.md`, `identity/iconography.md` and `design/mockups/{v2,v3}/README.md`.
+- [x] Write this plan and review the board exports and existing screens.
+
+Commit: `docs: approve and plan the terrace UI refresh`
+
+### Task 1 — Signed HP and translated copy
+
+- [ ] Add failing locale tests in `__tests__/core/signedHp.test.ts` for LTR isolation, including progress and shield labels.
+- [ ] Update `src/core/copy/{copy,plan,ar-TN,fr,en}.ts` and apply the helper in home healing, picker, result, break, settings and `src/platform/ios/setup.ts`. Handle App Group labels from older builds in `targets/ShieldConfiguration/ShieldConfigurationExtension.swift`.
+- [ ] Add the v3 copy and reward, timer and preview labels to all three dictionaries. Move trend arrow glyphs into native icons.
+
+Commit: `fix(copy): isolate signed HP and localize terrace copy`
+
+### Task 2 — Artwork and shared scene
+
+- [ ] Create `scripts/export-ui-art.mjs`, `assets/ui/` and `src/ui/art.ts`, and add `npm run ui:art` in `package.json`.
+- [ ] Rebuild `src/ui/components/{Scene,SpeechBubble,Screen}.tsx`. Align the mascot with the terrace ledge and crossfade the scene in 500 ms or 250 ms with Reduce Motion.
+- [ ] Add night and terrace tokens and type sizes in `src/ui/theme/index.ts`.
+
+Commit: `feat(ui): add illustrated terrace and sticker assets`
+
+### Task 3 — Home
+
+- [ ] Test usage meter proportions and the over-limit mark in `__tests__/ui/homeText.test.ts`.
+- [ ] Update `app/(tabs)/{index,_layout}.tsx`, `src/ui/homeText.ts`, `src/ui/components/{HpBadge,UsageBar,TabIcon}.tsx` and `src/ui/heal/HealCard.tsx` for the sheet, score, night styling, usage and healing. Keep the recovery paths and real-iOS totals.
+
+Commit: `feat(home): build the terrace dashboard`
+
+### Task 4 — Onboarding, break and result
+
+- [ ] Rebuild `app/(onboarding)/{welcome,permissions,baseline}.tsx` with the terrace, permission stickers and seven jasmine buds. Keep authorization, selection and notification ordering.
+- [ ] Rebuild `app/break.tsx` and `src/ui/games/GameResultView.tsx`; keep the timer, award and navigation behavior.
+
+Commit: `feat(ui): refresh onboarding, breaks and game results`
+
+### Task 5 — Game picker and stats
+
+- [ ] Update `app/heal.tsx` and `src/ui/games/GamePreview.tsx` for the terrace-backed picker with native game previews and records.
+- [ ] Update `app/(tabs)/stats.tsx` and `src/ui/components/Calendar.tsx` for the average sticker, calendar hierarchy and stat chips.
+
+Commit: `feat(ui): refresh the brain gym picker and stats`
+
+### Task 6 — Settings
+
+- [ ] Update `app/(tabs)/settings.tsx` with inset groups, native Switch controls, a limit stepper and privacy and disclaimer footers. Retain the existing rows and actions.
+
+Commit: `feat(settings): adopt iOS inset groups and switches`
+
+### Task 7 — Simulator QA
+
+- [ ] Capture all changed screens, light home and all home moods on an iPhone 15/16-size simulator under `docs/qa/ui-refresh-screenshots/`.
+- [ ] Compare against the approved boards. Verify Reduce Motion, largest Dynamic Type and French and English text fit.
+- [ ] Write `docs/qa/ui-refresh-checklist.md` with results, intentional layout accommodations and unresolved gates.
+
+Commit: `docs(qa): verify the terrace refresh on iOS`

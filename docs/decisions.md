@@ -84,7 +84,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: The MVP scope is the list in `docs/roadmap.md` → "MVP". Everything else waits.
 
 ## D-013 — Brand identity v1 + screen mockups
-- Date: 2026-10-28 · Status: draft, under owner review
+- Date: 2026-10-28 · Status: screen look partly superseded by D-036
 - Decision: Visual identity lives in `identity/` (logo, colors, typography, imagery, iconography, motion). Look: Sidi Bou blue `#1D5C9E` as primary, jasmine cream `#FBF6EE` background, pink mascot. Fonts: Baloo Bhaijaan 2 (display) + IBM Plex Sans Arabic (body). Green is never "success" (green = rot).
 - Mockups of every MVP screen: Design canvas https://claude.ai/artifact/TGQSC2sxg1VjgpNNvt8USz (shared publicly, read-only, on 2026-10-28). Copies in the repo for agents: `design/mockups/png/` (screenshots) and `design/mockups/source/` (board sources).
 - Open: owner's per-screen feedback (what's OK, what's not).
@@ -238,3 +238,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - D-031 recovery pass: safe corrupted-storage reads, validated usage/counters, cancellable refreshes, denied/revoked permissions, empty/missing/cancelled selection, notification denial/revocation, external-link/settings failures, language-save/reload failures and midnight/date changes. Re-granting access preserves the existing baseline/history/limit. Unknown usage is not shown as a perfect score.
 - Validation: **50 suites / 347 tests pass**, typecheck/lint/site/store checks pass; brand regeneration is reproducible. Three actual simulator OS-language fresh installs and normal selected-language reloads passed. Normal reloads did not need close/reopen; the rejected-reload/unchanged-direction fallback is implemented and covered by unit simulation. Owner accepted the current French/English wording in chat.
 - Handoff: `docs/qa/wave-3-simulator-checklist.md` and `docs/qa/launch-checklist.md`. Paid-team signing, real-iPhone Screen Time/reinstall/token gates, Family Controls Distribution, a working Accessibility Inspector audit (D-032), public Pages publishing (D-028) and store submission remain open. Wave 2 is not device-verified or complete. Ba9chich remains deferred (D-033).
+
+## D-036 — UI refresh: Sidi Bou terrace (v3) + critique fixes (v2)
+- Date: 2026-11-18 · Status: active (owner approved v2 and v3)
+- Supersedes: D-013 screen look for home, welcome, permissions, baseline, break, game result, game picker, stats and settings. Use v3 where both versions cover a screen, with the v2 stats calendar and settings. Existing brand tokens, fonts and code-drawn mascot (D-008) stay.
+- Decision: Illustrated raster terraces may sit behind the live mascot: scene-day for happy and ok, scene-tired for tired, scene-night for rotting and scene-yogurt for yogurt. Transparent sticker icons may illustrate content and actions. Tabs keep Tabler outline icons.
+- Scope: Reserve header space for the mechmoum streak on home. Streaks remain in the Later backlog. Keep scoring, healing, notification and shield behavior, with the signed HP reading-order fix on the shield.

@@ -7,3 +7,4 @@
 - **RTL:** mirror directional icons (arrows, chevrons, back, progress); don't mirror clocks, checkmarks or the brain.
 - **Tab bar:** home `ti-home`, stats `ti-chart-bar`, settings `ti-settings`, each with a text label below (icons alone are unclear).
 - Custom icons (brain, HP heart) are drawn on the same 24 grid with a 2 px stroke.
+- **Illustrated stickers (D-036):** transparent raster art can illustrate content and actions. The tab bar keeps the Tabler outline set.

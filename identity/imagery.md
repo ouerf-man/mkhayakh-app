@@ -8,9 +8,9 @@ The app uses illustration only, no photography.
 - Five moods, each with a unique silhouette detail (sparkles, sweat drop, flies, melted puddle) so moods read even in one color.
 
 ## Backgrounds ("the place مخيّخ sits")
-- A soft scene behind the mascot, inspired by Sidi Bou Said: a blue arched window or door, a white wall, a jasmine branch, a sliver of sea.
-- Same flat style, muted (low-contrast) so the mascot stays the hero.
-- The scene shifts with the mood: bright day and jasmine for good moods; a messier room with a glowing phone for rot moods; and at night (after 23:00), a dark-blue sky with a moon.
+- D-036 places the live mascot on an illustrated Sidi Bou Said terrace facing the Gulf of Tunis and Bou Kornine. The blue chebbak, jasmine and pine-nut mint tea anchor the scene.
+- Raster scenes use muted, flat colors so the mascot stays the hero. Happy and ok use `scene-day`, tired uses `scene-tired`, rotting uses `scene-night` and yogurt uses `scene-yogurt`.
+- Use transparent illustrated stickers for supporting content and actions. Keep original art in `design/mockups/v3/art/` and export only app-sized derivatives.
 
 ## Small illustrations
 Onboarding and empty states use the mascot doing something (holding a phone, sleeping, reading). Never a new character.

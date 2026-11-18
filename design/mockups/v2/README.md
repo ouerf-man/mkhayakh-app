@@ -1,6 +1,6 @@
-# Mockups v2 (proposal, not approved)
+# Mockups v2
 
-Status: **proposal** (2026-11-18). The approved boards are still the ones in `../png` and `../source` (D-013). Nothing in the app changes until the owner signs off. After sign-off, a new decision supersedes D-013.
+Status: **approved** (2026-11-18, D-036). v3 takes precedence where both releases cover a screen. Settings and the stats calendar follow v2.
 
 - `index.html`: all boards in one standalone file. Open it in any browser. `?s=home` (also `home-rot`, `picker`, `settings`, `welcome`, `stats`) shows one screen at 390 × 844.
 - `png/`: exports at 2× (780 × 1688), made with headless Chrome.

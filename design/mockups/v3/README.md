@@ -1,6 +1,6 @@
-# v3: the Sidi Bou terrace (proposal, not approved)
+# v3: the Sidi Bou terrace
 
-Status: **proposal** (2026-11-18). It replaces the home board of `../v2/` only. The approved reference is still D-013 (`../png`). Building this needs a new owner decision on illustrated raster backgrounds.
+Status: **approved** (2026-11-18, D-036). v3 takes precedence where both releases cover a screen. Settings and the stats calendar follow v2.
 
 - `index.html`: open it in a browser. `?s=<id>` shows one screen at 390 × 844. Ids: `day`, `tired`, `night`, `yogurt` (home), `welcome`, `permissions`, `baseline`, `break`, `result`, `picker`, `stats`.
 - `png/`: 2× exports. `home-v3-overview.png`: the four home moods side by side. `screens-v3-overview.png`: the other seven screens.
@@ -33,7 +33,7 @@ The research came from Pinterest searches on Sidi Bou doors and windows, the sea
 
 - Scenes and icons: Codex CLI image generation (`art/prompt-*.md`), with our brand sheet and the Pinterest moodboards as references. The night scene is an edit of the day scene, so the framing matches exactly.
 - The mascot stays the code-drawn SVG (D-008), placed on top of the scene so it can still breathe, blink and react.
-- In the app, the scene would be one `Image` per mood (a dusk variant for tired is still to be made). The mascot, plaque and sheet stay native views.
+- The scene uses one raster per mood (happy and ok share the day art). The mascot, HP sticker and sheet stay native views.
 
 ## The other screens
 
@@ -73,7 +73,7 @@ Read the exact values in `index.html`; the summary below is for planning. iPhone
 | 20–39 | يتعفّن | `scene-night` | night ("Tunis night" tokens) |
 | 0–19 | ولّى ياغورت | `scene-yogurt` | night |
 
-After 23:00 any mood could switch to its night scene (`identity/imagery.md`). That is not drawn yet.
+The refresh uses the approved scene per mood. Time-of-day variants for each mood are outside this handoff.
 
 **Layers, top to bottom:**
 1. Scene: height 520, full bleed under the status bar. On top of it, a top fade 170 tall, sky-tinted, so the status bar and greeting stay readable.
@@ -96,7 +96,7 @@ After 23:00 any mood could switch to its night scene (`identity/imagery.md`). Th
 
 **Assets:** `assets/*.webp` are web-sized. Export app sizes (@2x, @3x) from the 1024 px originals in `art/`. The icons have transparent backgrounds.
 
-**Text:** every string already exists in `src/core/copy/ar-TN.ts` except the streak label. Wrap signed HP in U+2066 … U+2069 (see `../v2/README.md`, issue 1).
+**Text:** add the new strings listed above to the three locale files. Keep the streak pill out of the app. Wrap signed HP in U+2066 … U+2069 (see `../v2/README.md`, issue 1).
 
 **Motion** (`identity/motion.md`):
 - The mascot keeps breathing and blinking.
