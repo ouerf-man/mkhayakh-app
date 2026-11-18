@@ -1,0 +1,45 @@
+# Limit from day 1 — implementation plan
+
+> Follow AGENTS.md and D-038. Work in order. See each new regression test fail before implementing. Run `npm test`, `npm run typecheck` and `npm run lint` for every task, then tick its steps and commit. The MVP spec §6 defines the limit rules. Use D-036 for the native layouts and D-025 for darija. Keep the existing Wave 2 spike and unrelated workspace edits.
+
+**Goal:** Start with a daily limit, measure usage for seven days, and offer an optional lower limit from day 8. Preserve the history and settings of existing installs.
+
+### Task 0 — Plan
+
+- [x] Read the applicable decisions and spec sections, inspect the existing paths, and link this plan from AGENTS.md.
+
+Commit: `docs: plan the day-one limit and day-eight review`
+
+### Task 1 — Limit rules, history and scoring
+
+- [ ] Add failing core tests for day-one initialization, settings recovery, review eligibility and formula, accept/keep/skip, override and taper catch-up, and day-one records and HP.
+- [ ] Implement the limit rules in `src/core/limit/limit.ts` and the settings changes in the shared model and repository. Handle fresh onboarding and legacy installs with and without a limit.
+- [ ] Update history sync to use the limit immediately, preserve recorded past limits, and evaluate the review after the measuring days are available. Keep legacy no-limit records readable and distinguish missing usage through `UsageSource`.
+- [ ] Run the three checks and commit.
+
+Commit: `feat(core): start daily limits before the measuring-week review`
+
+### Task 2 — Platform scheduling and usage
+
+- [ ] Add failing tests that connect day-one onboarding to the `mkday` limit events and actions, including notifications off and minimum/maximum limits. Cover missing historical iOS usage.
+- [ ] Schedule the day-one limit through the existing plan and keep the exact activity/event/shield names. Distinguish unavailable historical usage from current-day zero usage inside the existing iOS adapter. Keep platform details behind `UsageSource` and leave generated `ios/` alone.
+- [ ] Run the three checks and commit.
+
+Commit: `feat(ios): activate Screen Time limits from day one`
+
+### Task 3 — Onboarding, home, settings and localized copy
+
+- [ ] Add failing screen and provider tests for limit picking, migration, the measuring-week tag and limit, accept/keep/no card, and the settings preview and stepper from day one. Verify stats still show usage and score.
+- [ ] Wire onboarding and review actions through `AppProvider`. Replace the baseline explainer with a picker, reuse accessible stepper controls, show the review in the home mascot bubble, and localize the flow in darija, French and English.
+- [ ] Run the three checks and commit.
+
+Commit: `feat(ui): pick a daily limit and review it with the mascot`
+
+### Task 4 — Simulator verification
+
+- [ ] Run a clean iOS simulator build with the dev-only mock source. Verify fresh onboarding, the day-one limit and over-limit UI, and the day-one plan's native action definitions.
+- [ ] Simulate day 8 with usage and verify accept and keep independently. Simulate day 8 without data, check migration and the settings preview, and compare the changed screens to the v3/v2 visuals. Verify RTL and Reduce Motion.
+- [ ] Record results and the remaining real-iPhone shield and notification gates in the simulator checklist and in this plan.
+- [ ] Run the three checks and commit.
+
+Commit: `docs: verify the day-one limit flow in the simulator`

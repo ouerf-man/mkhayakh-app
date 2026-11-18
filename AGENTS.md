@@ -17,6 +17,7 @@ are the shared memory between them — keep them current.
 | `docs/research.md` | Competitor review, iOS/Android platform limits, research behind the score. |
 | `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md`, `2026-11-03-healing-design.md` and `2026-11-05-wave-3-release-design.md`. |
 | `docs/plans/` | Done: wave 1, healing, and `2026-11-05-wave-3-release-prep.md` (simulator prep; owner-only public publishing step remains open). Current: `2026-10-28-wave-2-ios-screen-time.md` real-device gates and `docs/qa/launch-checklist.md` (paid team, iPhone, Inspector, publishing/submission). |
+| [Limit from day 1](docs/plans/2026-11-18-limit-from-day-1.md) | D-038 implementation and simulator checks. |
 | `docs/qa/` | Test checklists and spike reports (simulator, device). |
 | `targets/` | Our iOS extension Swift (copied once from react-native-device-activity, then ours). `ios/` is generated: never edit it. |
 | `identity/` | Brand identity: colors, type, logo, imagery, icons, motion. UI must match it. |
