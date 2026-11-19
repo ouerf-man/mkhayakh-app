@@ -7,7 +7,7 @@
 - Copyright: 2026 Raed Ouerfelli
 - Languages: Arabic (Tunisian darija), French, English. Localized texts: `ar/listing.md`, `fr/listing.md`, `en/listing.md`.
 - Public support email: **contact@ouerfelli-raed.com** (D-034). Instagram remains available as an alternative.
-- No App Store app record, submission or public Pages deployment has been created by this work. URLs below are planned destinations; verify they are live before submitting.
+- App Store Connect record created 2026-11-19: Apple ID `6836800678`, SKU `mkhayakh-ios`, primary language Arabic. No submission or public Pages deployment yet. URLs below are planned destinations; verify they are live before submitting.
 
 | Language | Support URL | Privacy URL | Marketing URL |
 |---|---|---|---|
