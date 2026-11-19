@@ -11,6 +11,8 @@ const NIGHT_A_MAX = 60;   // 23:00–23:59
 const NIGHT_B_MAX = 300;  // 00:00–04:59
 const EXTRA_DELAY_MS = 5 * 60_000;
 const APPLE_MIN_INTERVAL_MS = 15 * 60_000;
+// UIBlurEffect.Style.extraLight. Without a style iOS picks a dark material in dark mode and hides the ink title.
+const LIGHT_BLUR = 0 as const;
 
 type DC = { hour: number; minute: number };
 type RGB = { red: number; green: number; blue: number; alpha?: number };
@@ -18,7 +20,7 @@ type RGB = { red: number; green: number; blue: number; alpha?: number };
 export interface EventSpec { eventName: string; familyActivitySelection: string; threshold: DC; includesPastActivity?: boolean }
 export interface ActivitySpec { name: string; schedule: { intervalStart: DC; intervalEnd: DC; repeats: boolean }; events: EventSpec[] }
 export type ActionSpecItem =
-  | { type: 'sendNotification'; payload: { title: string; body: string } }
+  | { type: 'sendNotification'; payload: { title: string; body: string }; neverTriggerBefore?: Date }
   | { type: 'blockSelection'; familyActivitySelectionId: string; shieldId: string }
   | { type: 'unblockSelection'; familyActivitySelectionId: string }
   | { type: 'startMonitoring'; activityName: string; deviceActivityEvents: EventSpec[]; intervalStartDelayMs: number; intervalEndDelayMs: number };
@@ -28,7 +30,7 @@ export interface ShieldSpec {
   id: string;
   config: {
     title: string; subtitle: string; iconAppGroupRelativePath: string;
-    backgroundColor: RGB; titleColor: RGB; subtitleColor: RGB;
+    backgroundBlurStyle: typeof LIGHT_BLUR; backgroundColor: RGB; titleColor: RGB; subtitleColor: RGB;
     primaryButtonLabel: string; primaryButtonLabelColor: RGB; primaryButtonBackgroundColor: RGB;
     secondaryButtonLabel?: string; secondaryButtonLabelColor?: RGB;
   };
@@ -63,13 +65,20 @@ const extraActivity = (left: number) => `mkx${left}`;
 const iconFor = (left: number, total: number) =>
   left === 0 ? 'shield-yogurt.png' : left === total ? 'shield-tired.png' : 'shield-rotting.png';
 
-export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: string; today: DateKey }): MonitoringSetup {
-  const { plan, selection, today } = o;
+/**
+ * `quietUntil`: after a monitor restart iOS replays today's past use at once (includesPastActivity),
+ * so the 50% and 80% alerts are muted until then and only the 100% alert speaks.
+ */
+export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: string; today: DateKey; quietUntil?: Date }): MonitoringSetup {
+  const { plan, selection, today, quietUntil } = o;
   const limit = plan.limitMinutes;
   const total = plan.extraTapsPerDay;
-  const notify = (list: string[], slot: string): ActionSpecItem[] =>
+  const notify = (list: string[], slot: string, quiet?: Date): ActionSpecItem[] =>
     plan.notificationsOn && list.length
-      ? [{ type: 'sendNotification', payload: { title: copy.appName, body: pickVariant(list, `${today}:${slot}`) } }]
+      ? [{
+          type: 'sendNotification', payload: { title: copy.appName, body: pickVariant(list, `${today}:${slot}`) },
+          ...(quiet ? { neverTriggerBefore: quiet } : {}),
+        }]
       : [];
   const block = (left: number): ActionSpecItem => ({ type: 'blockSelection', familyActivitySelectionId: SELECTION_ID, shieldId: shieldId(left) });
 
@@ -87,8 +96,8 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
       { eventName: 'l100', familyActivitySelection: selection, threshold: dc(limit), includesPastActivity: true },
     );
     actions.push(
-      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l50', actions: notify(plan.messages.at50, 'at50') },
-      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80') },
+      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l50', actions: notify(plan.messages.at50, 'at50', quietUntil) },
+      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80', quietUntil) },
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l100', actions: [...notify(plan.messages.at100, 'at100'), block(total)] },
     );
     // Each extra-time tap starts a delayed monitor whose start re-blocks with the next shield.
@@ -105,7 +114,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
         title: plan.shield.title,
         subtitle: left === 0 ? plan.shield.noExtra : left === total ? plan.shield.fact : plan.shield.subtitle,
         iconAppGroupRelativePath: iconFor(left, total),
-        backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
+        backgroundBlurStyle: LIGHT_BLUR, backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
         primaryButtonLabel: formatHp(plan.shield.back), primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
         ...(left > 0 ? { secondaryButtonLabel: formatHp(copy.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
       },

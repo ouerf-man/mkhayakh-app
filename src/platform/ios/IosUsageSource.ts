@@ -6,6 +6,8 @@ import { buildMonitoringSetup, SELECTION_ID } from './setup';
 import { installShieldIcons } from './shieldIcons';
 
 const RESTART_KEY = 'mk.restartKey';
+const QUIET_KEY = 'mk.quietUntil';
+const CATCH_UP_QUIET_MS = 2 * 60_000;
 
 const num = (k: string): number | undefined => {
   const v = RNDA.userDefaultsGet<number>(k);
@@ -67,12 +69,21 @@ export class IosUsageSource implements UsageSource {
     if (!selection) return;
     if (!this.iconsInstalled) { await installShieldIcons(); this.iconsInstalled = true; }
 
-    const setup = buildMonitoringSetup({ plan, selection, today: toDateKey(this.now()) });
+    const now = this.now();
+    const today = toDateKey(now);
+    const { restartKey } = buildMonitoringSetup({ plan, selection, today });
+    // Restarting resets Apple's counting window, so only restart when the limit or the apps changed.
+    const restart = RNDA.userDefaultsGet<string>(RESTART_KEY) !== restartKey;
+    if (restart) RNDA.userDefaultsSet(QUIET_KEY, now.getTime() + CATCH_UP_QUIET_MS);
+    const quietMs = num(QUIET_KEY);
+    const quietUntil = quietMs === undefined ? undefined : new Date(quietMs);
+
+    // Actions go in before the restart: the replayed past-use events fire as soon as monitoring starts.
+    const setup = buildMonitoringSetup({ plan, selection, today, quietUntil });
     for (const s of setup.shields) RNDA.updateShieldWithId(s.config, s.actions, s.id);
     for (const a of setup.actions) RNDA.configureActions(a);
 
-    // Restarting resets Apple's counting window, so only restart when the limit or the apps changed.
-    if (RNDA.userDefaultsGet<string>(RESTART_KEY) !== setup.restartKey) {
+    if (restart) {
       RNDA.stopMonitoring(setup.activities.map((a) => a.name));
       for (const a of setup.activities) await RNDA.startMonitoring(a.name, a.schedule, a.events);
       RNDA.userDefaultsSet(RESTART_KEY, setup.restartKey);

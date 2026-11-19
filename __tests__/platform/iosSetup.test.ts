@@ -136,3 +136,16 @@ test('first block of the day shows the fact; later shields keep the tone subtitl
   expect(s.shields[1]!.config.subtitle).toBe('S');
   expect(s.shields[3]!.config.subtitle).toBe(ar.shield.noExtra);
 });
+
+test('shields force a light blur so dark mode keeps the cream look', () => {
+  for (const s of build().shields) expect(s.config.backgroundBlurStyle).toBe(0);
+});
+
+test('catch-up quiet window mutes only the 50% and 80% alerts', () => {
+  const quietUntil = new Date(2026, 9, 28, 10, 2);
+  const s = buildMonitoringSetup({ plan: plan(), selection: 'TOKEN', today: '2026-10-28', quietUntil });
+  expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l50')[0]).toMatchObject({ type: 'sendNotification', neverTriggerBefore: quietUntil });
+  expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l80')[0]).toMatchObject({ neverTriggerBefore: quietUntil });
+  expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l100')[0]).not.toHaveProperty('neverTriggerBefore');
+  expect(actionsFor(build(), 'mkday', 'eventDidReachThreshold', 'l50')[0]).not.toHaveProperty('neverTriggerBefore');
+});

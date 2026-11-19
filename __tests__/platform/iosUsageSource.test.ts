@@ -117,3 +117,15 @@ test('an empty or invalid saved selection is not considered tracked apps', async
   m.activitySelectionMetadata!.mockReturnValueOnce({ applicationCount: 0, categoryCount: 0 });
   expect(await src().hasPickedApps()).toBe(false);
 });
+
+test('a monitor restart mutes catch-up 50/80% alerts for 2 minutes and keeps that window on later syncs', async () => {
+  const s = src();
+  await s.applyPlan(plan(60));
+  const quiet = new Date(2026, 9, 28, 10, 2);
+  const l50 = () => m.configureActions!.mock.calls.map(([a]) => a).filter((a) => a.eventName === 'l50').at(-1).actions[0];
+  expect(l50().neverTriggerBefore).toEqual(quiet);
+  jest.clearAllMocks();
+  await s.applyPlan(plan(60));
+  expect(m.startMonitoring).not.toHaveBeenCalled();
+  expect(l50().neverTriggerBefore).toEqual(quiet);
+});
