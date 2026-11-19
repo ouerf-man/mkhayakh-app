@@ -15,7 +15,8 @@
           "ar",
           "fr",
           "en"
-        ]
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       },
       "appleTeamId": "V97T4V7LTZ"
     },
