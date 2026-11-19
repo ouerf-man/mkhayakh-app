@@ -21,6 +21,8 @@
 
 ## Later (backlog — don't forget)
 
+- [ ] **Home background follows the time of day** (owner, 2026-11-19) — today the Home scene follows Brain HP only (day/tired/night/yogurt by mood, `src/ui/art.tsx`); «night» means a tired brain, not real night. Idea: background shows real morning/evening/night, while the mascot's face and colors show HP. Needs new art per time of day and mood combination; check with the identity before drawing.
+- [ ] **Daily logic puzzles as healing games** (owner, 2026-11-19) — short puzzles that make the brain work, in the spirit of LinkedIn's daily games (grid logic, path-drawing, word links). Our own designs, not copies of LinkedIn's games or their names/look. One new puzzle per day, offline, same healing rules as the current 4 games (+5 HP, daily cap).
 - [ ] **Emoji in app text** — the owner wanted emoji in some lines (D-041), but emoji render as a missing-glyph box next to the brand fonts on iOS. Find a rendering fix (system emoji font for emoji runs) before adding them.
 
 Ordered by rough priority. Move an item into a spec before building it.
