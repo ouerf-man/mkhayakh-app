@@ -10,9 +10,9 @@ Mkhayakh helps people reduce time in apps they choose. It uses Family Controls w
 
 1. Choose Tunisian darija, French or English in onboarding. Continue through the welcome screen.
 2. Allow Screen Time access and select the apps to track. Notification permission is separate; it is optional for tracking/blocking.
-3. The first seven days form a baseline: usage is measured, with no enforced daily limit. An empty history on first install is expected; no fabricated usage appears in a release build.
+3. The last onboarding step asks for a daily limit (default 60 minutes). The limit, its notifications and the shield apply from day one. An empty history on first install is expected; no fabricated usage appears in a release build.
 4. Open Home, Stats and Settings from the tabs. Settings also opens the research Sources and language choice (a confirmed change restarts the app). The healing section on Home opens the game picker or the break timer; games and breaks do not require prior usage data.
-5. After the baseline, Settings shows the suggested daily limit and lets the user adjust it. A real shield appears only after an authorized, selected app reaches its limit on a device. It cannot be exercised in the iOS Simulator. Do not change the device date to bypass the baseline; use the completed real-device gate evidence attached for review.
+5. Settings shows the daily limit and lets the user adjust it at any time. After seven days, Home may suggest a lower limit from measured use; accepting it applies from the next day. A real shield appears only after an authorized, selected app reaches its limit on a device. It cannot be exercised in the iOS Simulator; use the completed real-device gate evidence attached for review.
 
 ## Shield actions
 

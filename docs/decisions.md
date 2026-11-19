@@ -261,3 +261,15 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-11-19 · Status: active (owner left the call to the agent: "as you see better") · Refines: D-038
 - Decision: Accepting the day-8 suggestion schedules the new limit for the next day. Today keeps the limit it started with for the block screen, the notifications and HP. The weekly taper counts from the day the new limit starts. Until then, مخيّخ's bubble says the new limit starts tomorrow and Settings shows «من غدوة N د». Changing the limit in Settings while it waits starts from the accepted value and applies at once.
 - Why: in simulator QA, accepting a lower limit after using more than it took away today's +10 under-limit bonus at once (88 → 78 HP) and would raise the block mid-day. Saying yes to a healthier limit should never feel like a penalty.
+
+## D-041 — Second darija review and word rules
+- Date: 2026-11-19 · Status: active (owner reviewed all lines on https://claude.ai/artifact/8R5c7V7xRCT5rh62vB8y1p) · Extends: D-025
+- Decision: The owner reviewed all 351 lines (app text and the Arabic App Store listing): 329 accepted, 22 changed and applied. Greetings no longer say «يا بطل», which only fits men: «صباح الفلّ» / «مسا الفلّ» (French «Bonjour toi» / «Bonsoir toi»). The store listings, support FAQ and App Review notes in all three languages now describe D-038 instead of the measuring-only week.
+- More word rules for darija copy:
+  - «فيسع» (quickly), not «بالزربة».
+  - «تاعب» for the mood name; «تعبت» when مخيّخ speaks, not «عييت» or «مخّي تعبان».
+  - «ارتاح / ارتحت» for what healing does, not «داوى / داويت» (the «داوي مخّك» name and «داويني» stay).
+  - «تمسخير مخيّخ» for the roast setting, not «تقفيص».
+  - «ألقى» (find), not «لقى»; «اغزر» (look), not «شوف»; «اعمل», not «عمل».
+  - «تعدّى» for time passing, not «مشى»; «باهي» rather than «ماشي الحال»; «تفكّر» (remember), not «فكّر».
+  - Address the user without gendered nouns.

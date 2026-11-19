@@ -14,8 +14,8 @@ Mkhayakh, c’est ton petit cerveau qui change chaque jour selon le temps passé
 
 Comment ça marche ?
 • Choisis les apps dans le sélecteur privé d’Apple et autorise Temps d’écran.
-• Les 7 premiers jours servent à apprendre tes habitudes, sans blocage.
-• Ensuite, un budget quotidien diminue progressivement. Tu peux l’ajuster.
+• Choisis une limite quotidienne dès le premier jour ; elle s’applique tout de suite.
+• Après une semaine, Mkhayakh propose une limite plus basse selon ton usage réel, puis elle diminue progressivement. Tu peux l’ajuster.
 • Ton Brain HP et la mascotte reflètent ta journée. Retrouve ton calendrier et ta progression dans les statistiques.
 • À la limite, un écran te propose de revenir en arrière ou de prendre 5 minutes supplémentaires, dans la limite que tu as choisie.
 

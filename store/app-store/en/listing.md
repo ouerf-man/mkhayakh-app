@@ -14,8 +14,8 @@ Meet Mkhayakh, a little brain that changes each day with the time you spend in y
 
 How it works
 • Pick apps in Apple’s private picker and allow Screen Time access.
-• The first 7 days learn your habits, with no blocking.
-• After that, a daily budget gradually steps down. You can adjust it.
+• Pick a daily limit on day one; it applies right away.
+• After a week, Mkhayakh suggests a lower limit from your real use, then it steps down gradually. You can adjust it.
 • Your Brain HP and mascot reflect your day. See your month and progress in Stats.
 • At your limit, a screen gives you a moment to stop. Go back, or take 5 more minutes within the allowance you chose.
 

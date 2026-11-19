@@ -111,8 +111,8 @@ export const fr = {
   bubbleImproving: ['Journée difficile, mais cette semaine est meilleure. Continue', 'Petite chute aujourd’hui, mais tu es sur la bonne voie', 'T’inquiète, toute la semaine s’est améliorée'],
   bubbleGentle: ['Un peu long aujourd’hui. Demain on recommence', 'Faisons une petite pause du téléphone', 'J’aimerais me reposer un peu avec toi'],
   home: {
-    greetingMorning: 'Bonjour champion',
-    greetingEvening: 'Bonsoir champion',
+    greetingMorning: 'Bonjour toi',
+    greetingEvening: 'Bonsoir toi',
     today: 'Aujourd’hui',
     usageOf: '{used} sur {limit} minutes',
     overBy: 'Limite dépassée de {over} minutes',
