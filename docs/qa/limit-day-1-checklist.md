@@ -23,7 +23,7 @@ Fix made during QA: the review buttons used the full-width 56 pt CTA style, whic
 ## Owner notes (behavior is per spec; flagged for a decision)
 
 - **Accepting can lower today's HP.** The new limit applies to today, so if today's usage is already above it, today loses the +10 under-limit bonus (seen: 88 → 78 HP after accepting 70 with 85 min used). Option: apply an accepted suggestion from tomorrow.
-- **Migration after day 8 shows two prompts back to back** (picker, then the suggestion). Only affects installs from before D-038, which today means development phones.
+- **Migration after day 8 shows two prompts back to back** (picker, then the suggestion). Not a concern: the app has no public installs yet (owner, 2026-11-19), so only development phones can hit it.
 
 ## Still open on a real iPhone (Wave 2 device gates)
 
