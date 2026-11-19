@@ -109,7 +109,8 @@ describe('block-screen facts (D-022)', () => {
     const settings = { ...defaultSettings(), onboardedAt: '2026-10-01', baselineEndsOn: '2026-10-08', limitMinutes: 60, limitSetOn: '2026-10-08' };
     const a = buildInterventionPlan({ settings, trend: { direction: 'flat', diff: 0 }, today: '2026-11-03' });
     const b = buildInterventionPlan({ settings, trend: { direction: 'down', diff: -5 }, today: '2026-11-03' });
-    expect(ar.facts).toContain(a.shield.fact);
+    const fact = ar.facts.find((f) => a.shield.fact === fill(ar.shield.factLine, { fact: f }));
+    expect(fact).toBeDefined();
     expect(b.shield.fact).toBe(a.shield.fact);
   });
 });

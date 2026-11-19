@@ -275,6 +275,7 @@ export const en = {
       neutral: ['You finished your time for today.', 'Today’s limit is reached.', 'See you tomorrow with fresh time.'],
       roast: ['Time’s up and you’re still hanging around?', 'Limit reached a while ago.', 'Mkhayakh can’t take any more reels.'],
     },
+    factLine: 'Science fact:\n{fact}',
     back: 'Go back (+2 HP)',
     extra: '5 more min (−5 HP · {left} left)',
     noExtra: 'Your extra 5 minutes are used up for today. See you tomorrow.',

@@ -1,6 +1,6 @@
 import type { DateKey, InterventionPlan, Settings, TrendResult } from '../types';
 import { copy } from './index';
-import { formatHp, pickTone, pickVariant } from './copy';
+import { fill, formatHp, pickTone, pickVariant } from './copy';
 
 export function buildInterventionPlan(o: { settings: Settings; trend: TrendResult; today: DateKey }): InterventionPlan {
   const { settings, trend, today } = o;
@@ -17,7 +17,7 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
       evening: [...copy.messages.evening[eveningTone]], // static text: the iOS extension can't insert today's minutes (D-017)
     },
     shield: {
-      fact: pickVariant(copy.facts, `${today}:fact`),
+      fact: fill(copy.shield.factLine, { fact: pickVariant(copy.facts, `${today}:fact`) }),
       // one variant per day (seeded), so the shield doesn't change text between taps
       title: pickVariant(copy.shield.title[shieldTone], `${today}:shield:title`),
       subtitle: pickVariant(copy.shield.subtitle[shieldTone], `${today}:shield:subtitle`),

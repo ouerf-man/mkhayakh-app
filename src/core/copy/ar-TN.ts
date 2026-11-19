@@ -283,6 +283,8 @@ export const ar = {
       roast: ['كمّلت الوقت و مازلت تحوّس؟', 'الحدّ كمل من بكري.', 'مخيّخ ماعادش يتحمّل ريلز.'],
     } satisfies ToneVariants,
     // Button labels stay fixed (spec §7)
+    // The shield shows one research line; the label says it is a sourced fact, not a joke.
+    factLine: 'معلومة علمية:\n{fact}',
     back: 'نرجع (+2 HP)',
     extra: '5 دقايق زادة (−5 HP · باقيلك {left})',
     noExtra: 'كمّلت الـ 5 دقايق متاع اليوم. نتلاقاو غدوة.',
