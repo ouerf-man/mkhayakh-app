@@ -277,6 +277,7 @@ export const fr = {
     },
     factLine: 'Fait scientifique :\n{fact}',
     back: 'Je sors (+2 HP)',
+    backPaid: 'Je sors',
     extra: '5 min de plus (−5 HP · reste {left})',
     extraLate: '5 min de plus (−10 HP)',
     noExtra: 'Tes 5 minutes en plus du jour sont finies. Maintenant, chaque rallonge coûte −10 HP.',

@@ -28,7 +28,7 @@ const m = RNDA as unknown as Record<string, jest.Mock> & { __store: Record<strin
 const plan = (limitMinutes: number | null = 60): InterventionPlan => ({
   limitMinutes, extraTapsPerDay: 3,
   messages: { at50: ['a'], at80: ['b'], at100: ['c'], evening: ['d'] },
-  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, extra: 'x', extraLate: 'y', noExtra: ar.shield.noExtra },
+  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, backPaid: 'b', extra: 'x', extraLate: 'y', noExtra: ar.shield.noExtra },
   quietHours: { start: '23:00', end: '07:00' }, notificationsOn: true,
 });
 const src = () => new IosUsageSource({ now: () => new Date(2026, 9, 28, 10), sleep: async () => {} });
@@ -88,7 +88,7 @@ test('overlapping limit changes configure and restart monitors in request order'
 test('applyPlan: shields + actions every time, monitors only when the restart key changes', async () => {
   const s = src();
   await s.applyPlan(plan(60));
-  expect(m.updateShieldWithId).toHaveBeenCalledTimes(4);
+  expect(m.updateShieldWithId).toHaveBeenCalledTimes(8);
   expect(m.startMonitoring).toHaveBeenCalledTimes(4);
   expect(m.stopMonitoring).toHaveBeenCalledWith(['mkday', 'mknighta', 'mknightb', 'mkeve']);
 

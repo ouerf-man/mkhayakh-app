@@ -60,7 +60,8 @@ function hash(s: string): string {
   return String(Math.abs(h));
 }
 
-const shieldId = (left: number) => `s${left}`;
+// `b` = the same block after its paid «نرجع»: the button no longer promises +2 HP (D-043).
+const shieldId = (left: number, backPaid = false) => `s${left}${backPaid ? 'b' : ''}`;
 const extraActivity = (left: number) => `mkx${left}`;
 const iconFor = (left: number, total: number) =>
   left === 0 ? 'shield-yogurt.png' : left === total ? 'shield-tired.png' : 'shield-rotting.png';
@@ -80,7 +81,8 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
           ...(quiet ? { neverTriggerBefore: quiet } : {}),
         }]
       : [];
-  const block = (left: number): ActionSpecItem => ({ type: 'blockSelection', familyActivitySelectionId: SELECTION_ID, shieldId: shieldId(left) });
+  const block = (left: number, backPaid = false): ActionSpecItem =>
+    ({ type: 'blockSelection', familyActivitySelectionId: SELECTION_ID, shieldId: shieldId(left, backPaid) });
 
   const dayEvents = steps('m', DAY_MAX, selection);
   const actions: ActionSpec[] = [
@@ -108,19 +110,20 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
   }
 
   const shields: ShieldSpec[] = [];
-  for (let left = total; left >= 0; left--) {
+  for (let left = total; left >= 0; left--) for (const backPaid of [false, true]) {
     shields.push({
-      id: shieldId(left),
+      id: shieldId(left, backPaid),
       config: {
         title: plan.shield.title,
         subtitle: left === 0 ? plan.shield.noExtra : left === total ? plan.shield.fact : plan.shield.subtitle,
         iconAppGroupRelativePath: iconFor(left, total),
         backgroundBlurStyle: LIGHT_BLUR, backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
-        primaryButtonLabel: formatHp(plan.shield.back), primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
+        primaryButtonLabel: backPaid ? plan.shield.backPaid : formatHp(plan.shield.back), primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
         secondaryButtonLabel: left > 0 ? formatHp(copy.shield.extra, { left }) : plan.shield.extraLate, secondaryButtonLabelColor: C.blue,
       },
       actions: {
-        primary: { behavior: 'close' },
+        // Only one «نرجع» per block pays; after it the block swaps to its twin without «+2 HP».
+        primary: backPaid ? { behavior: 'close' } : { behavior: 'close', actions: [block(left, true)] },
         secondary: { behavior: 'defer', actions: [
           { type: 'unblockSelection', familyActivitySelectionId: SELECTION_ID },
           { type: 'startMonitoring', activityName: extraActivity(Math.max(0, left - 1)), deviceActivityEvents: [],

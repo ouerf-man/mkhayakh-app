@@ -277,6 +277,7 @@ export const en = {
     },
     factLine: 'Science fact:\n{fact}',
     back: 'Go back (+2 HP)',
+    backPaid: 'Go back',
     extra: '5 more min (−5 HP · {left} left)',
     extraLate: '5 more min (−10 HP)',
     noExtra: 'Your extra 5 minutes for today are used up. From now on, each one costs −10 HP.',

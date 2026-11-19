@@ -286,6 +286,7 @@ export const ar = {
     // The shield shows one research line; the label says it is a sourced fact, not a joke.
     factLine: 'معلومة علمية:\n{fact}',
     back: 'نرجع (+2 HP)',
+    backPaid: 'نرجع',
     extra: '5 دقايق زادة (−5 HP · باقيلك {left})',
     extraLate: '5 دقايق زادة (−10 HP)',
     noExtra: 'كمّلت الـ 5 دقايق متاع اليوم. من توّا، كل زيادة بـ −10 HP.',

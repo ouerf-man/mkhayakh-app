@@ -10,13 +10,14 @@ const plan = (over: Partial<InterventionPlan> = {}): InterventionPlan => ({
   limitMinutes: 65,
   extraTapsPerDay: 3,
   messages: { at50: ['a', 'b', 'c'], at80: ['d', 'e', 'f'], at100: ['g', 'h', 'i'], evening: ['j', 'k', 'l'] },
-  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, extra: 'unused', extraLate: 'LATE', noExtra: ar.shield.noExtra },
+  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, backPaid: 'BACK', extra: 'unused', extraLate: 'LATE', noExtra: ar.shield.noExtra },
   quietHours: { start: '23:00', end: '07:00' },
   notificationsOn: true,
   ...over,
 });
 const build = (p = plan()) => buildMonitoringSetup({ plan: p, selection: 'TOKEN', today: '2026-10-28' });
 const act = (s: ReturnType<typeof build>, name: string) => s.activities.find((a) => a.name === name)!;
+const shield = (s: ReturnType<typeof build>, id: string) => s.shields.find((x) => x.id === id)!;
 const actionsFor = (s: ReturnType<typeof build>, activityName: string, callbackName: string, eventName?: string) =>
   s.actions.find((a) => a.activityName === activityName && a.callbackName === callbackName && a.eventName === eventName)?.actions ?? [];
 
@@ -96,10 +97,10 @@ test('notifications off → no sendNotification, blocking stays', () => {
   ]);
 });
 
-test('4 shields s3→s0; extra button re-blocks 5 min later with the next shield', () => {
+test('4 shields s3→s0, each with a paid-back twin; extra button re-blocks 5 min later with the next shield', () => {
   const s = build();
-  expect(s.shields.map((x) => x.id)).toEqual(['s3', 's2', 's1', 's0']);
-  const s3 = s.shields[0]!;
+  expect(s.shields.map((x) => x.id)).toEqual(['s3', 's3b', 's2', 's2b', 's1', 's1b', 's0', 's0b']);
+  const s3 = shield(s, 's3');
   expect(s3.config.secondaryButtonLabel).toBe(formatHp(ar.shield.extra, { left: 3 }));
   expect(s3.config.iconAppGroupRelativePath).toBe('shield-tired.png');
   expect(s3.actions.secondary).toEqual({
@@ -110,13 +111,13 @@ test('4 shields s3→s0; extra button re-blocks 5 min later with the next shield
     ],
   });
   expect(actionsFor(s, 'mkx2', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's2' }]);
-  const s0 = s.shields[3]!;
+  const s0 = shield(s, 's0');
   expect(s0.config.subtitle).toBe(ar.shield.noExtra);
   expect(s0.config.iconAppGroupRelativePath).toBe('shield-yogurt.png');
 });
 
 test('the last shield keeps a dearer extra that re-blocks with itself, so apps never lock until midnight', () => {
-  const s0 = build().shields[3]!;
+  const s0 = shield(build(), 's0');
   expect(s0.config.secondaryButtonLabel).toBe('LATE');
   expect(s0.actions.secondary).toEqual({
     behavior: 'defer',
@@ -128,8 +129,8 @@ test('the last shield keeps a dearer extra that re-blocks with itself, so apps n
   expect(actionsFor(build(), 'mkx0', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's0' }]);
   // With no daily extras the only shield still offers the dearer one.
   const none = build(plan({ extraTapsPerDay: 0 }));
-  expect(none.shields.map((x) => x.id)).toEqual(['s0']);
-  expect(none.shields[0]!.config.secondaryButtonLabel).toBe('LATE');
+  expect(none.shields.map((x) => x.id)).toEqual(['s0', 's0b']);
+  expect(shield(none, 's0').config.secondaryButtonLabel).toBe('LATE');
   expect(actionsFor(none, 'mkx0', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's0' }]);
 });
 
@@ -148,9 +149,10 @@ test('names never contain underscores (library parses keys on _)', () => {
 
 test('first block of the day shows the fact; later shields keep the tone subtitle', () => {
   const s = build();
-  expect(s.shields[0]!.config.subtitle).toBe('F');
-  expect(s.shields[1]!.config.subtitle).toBe('S');
-  expect(s.shields[3]!.config.subtitle).toBe(ar.shield.noExtra);
+  expect(shield(s, 's3').config.subtitle).toBe('F');
+  expect(shield(s, 's3b').config.subtitle).toBe('F');
+  expect(shield(s, 's2').config.subtitle).toBe('S');
+  expect(shield(s, 's0').config.subtitle).toBe(ar.shield.noExtra);
 });
 
 test('shields force a light blur so dark mode keeps the cream look', () => {
@@ -164,4 +166,19 @@ test('catch-up quiet window mutes only the 50% and 80% alerts', () => {
   expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l80')[0]).toMatchObject({ neverTriggerBefore: quietUntil });
   expect(actionsFor(s, 'mkday', 'eventDidReachThreshold', 'l100')[0]).not.toHaveProperty('neverTriggerBefore');
   expect(actionsFor(build(), 'mkday', 'eventDidReachThreshold', 'l50')[0]).not.toHaveProperty('neverTriggerBefore');
+});
+
+test('the first back tap of a block swaps to its twin, which no longer promises +2 HP', () => {
+  const s = build();
+  for (const left of [3, 2, 1, 0]) {
+    const fresh = shield(s, `s${left}`);
+    const paid = shield(s, `s${left}b`);
+    expect(fresh.config.primaryButtonLabel).toBe(formatHp(ar.shield.back));
+    expect(fresh.actions.primary).toEqual({ behavior: 'close', actions: [{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: `s${left}b` }] });
+    expect(paid.config.primaryButtonLabel).toBe('BACK');
+    expect(paid.actions.primary).toEqual({ behavior: 'close' });
+    // Same extra button and next step as the fresh shield.
+    expect(paid.config.secondaryButtonLabel).toBe(fresh.config.secondaryButtonLabel);
+    expect(paid.actions.secondary).toEqual(fresh.actions.secondary);
+  }
 });
