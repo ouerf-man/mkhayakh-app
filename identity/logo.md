@@ -10,7 +10,7 @@
 ## App icon
 - The happy مخيّخ (same shape and face as in the app), centered on a sky gradient that ends in Sidi Bou blue (`#6FB3F2` → `#1D5C9E`), with a small white jasmine (mechmoum) tucked on its top-right lobe (D-044).
 - The icon version is softly shaded: a pink radial gradient, one white shine on the top-left lobe, a slightly bolder outline and face, and a soft drop shadow.
-- The mascot spans about 71% of the icon width, including its outline, with clear room to the edges; it never touches them.
+- The mascot spans about 78% of the icon width, including its outline, close to the size of other apps' marks but never touching the edges.
 - Always the happy mood. The icon never shows rot moods.
 - Must stay readable at 29 pt (Settings) and 40 pt (Spotlight): check the face is still visible; if not, the small sizes drop the sparkle and blush.
 
