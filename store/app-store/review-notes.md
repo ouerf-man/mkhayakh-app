@@ -1,6 +1,6 @@
 # Mkhayakh 1.0 review notes
 
-Prepared locally; not submitted. Device verification and Family Controls Distribution approval remain launch gates. Replace this readiness note after the wave 2 gates pass; never submit an unverified build or a mock/demo usage source.
+Entered in App Store Connect on 2026-11-19 (text below, without this line). Build 1.0.0 (1) attached. The owner chose to submit without TestFlight; the real-device Screen Time gates in `docs/qa/launch-checklist.md` were not run before submission.
 
 ## Purpose and access
 
@@ -12,7 +12,7 @@ Mkhayakh helps people reduce time in apps they choose. It uses Family Controls w
 2. Allow Screen Time access and select the apps to track. Notification permission is separate; it is optional for tracking/blocking.
 3. The last onboarding step asks for a daily limit (default 60 minutes). The limit, its notifications and the shield apply from day one. An empty history on first install is expected; no fabricated usage appears in a release build.
 4. Open Home, Stats and Settings from the tabs. Settings also opens the research Sources and language choice (a confirmed change restarts the app). The healing section on Home opens the game picker or the break timer; games and breaks do not require prior usage data.
-5. Settings shows the daily limit and lets the user adjust it at any time. After seven days, Home may suggest a lower limit from measured use; accepting it applies from the next day. A real shield appears only after an authorized, selected app reaches its limit on a device. It cannot be exercised in the iOS Simulator; use the completed real-device gate evidence attached for review.
+5. Settings shows the daily limit and lets the user adjust it at any time. After seven days, Home may suggest a lower limit from measured use; accepting it applies from the next day. A real shield appears only after an authorized, selected app reaches its limit on a device. It cannot be exercised in the iOS Simulator.
 
 ## Shield actions
 
