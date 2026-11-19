@@ -258,7 +258,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Open: whether `DeviceActivityReport` can show last week's Screen Time during onboarding (display-only, research.md) — needs a device check before it is used to suggest the first limit.
 
 ## D-039 — Larger mascot in the app icon
-- Date: 2026-11-18 · Status: active (owner requested in chat)
+- Date: 2026-11-18 · Status: superseded by D-044 (owner requested in chat)
 - Decision: Enlarge the happy مخيّخ by 35% inside the app icon for better iPhone Home Screen readability. Widen the blue arch around the mascot and regenerate the icon assets from the master SVG (D-027).
 
 ## D-040 — An accepted day-8 limit starts the next day
@@ -288,3 +288,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: (1) Only one «نرجع» per block earns +2 HP: `min(back, extra + 1)`, so the first block and each block after a «5 دقايق زادة» pay once (max +8 a day with 3 extras). Opening a blocked app again and again no longer farms HP. After the paid tap the block swaps to a twin shield (`s3b`…`s0b`) whose button says only «نرجع», without «(+2 HP)» (owner, 2026-11-19); the next block starts fresh with «+2 HP». (2) The «5 دقايق زادة» button never disappears. The daily allowance (0–3, settings) still costs −5 HP each with «باقيلك N»; after it, the last shield (`s0`) offers «5 دقايق زادة (−10 HP)» and restarts its own 5-minute monitor (`mkx0`). Its subtitle says each extra now costs −10 HP. Settings say «كل مرّة −5 HP، و بعدهم −10 HP».
 - Why: the owner found (2026-11-19) that repeated «نرجع» taps could heal a brain over its limit back to 100, and that a full lock until midnight pushes people to delete the app (Brainrot's top complaint). Rising cost keeps friction without bricking the phone.
 - Ships after build 3 (needs a new build); store descriptions in `store/app-store/*/listing.md` updated for the next version.
+
+## D-044 — App icon: sky gradient, glossy مخيّخ and a jasmine
+- Date: 2026-11-20 · Status: active (owner picked «O2», a bit bigger) · Supersedes: D-039
+- Decision: The icon keeps the original مخيّخ that people saw in the owner's stories (same five lobes, fold line, closed happy eyes and blush) but drops the low-contrast blue arch. It now sits on a sky gradient ending in Sidi Bou blue, is softly shaded (pink gradient, a shine, slightly bolder lines, a soft shadow), spans about 71% of the width with room to the edges, and wears one small white jasmine (mechmoum) as the Tunisian touch. Source: `identity/logo/app-icon.svg`; exports in `store/logo/` (`npm run store:logo`).
+- Why: on the owner's iPhone the old icon read as a small pink blob next to other apps: the two close blues of the arch blurred, and the flat pastel pink on mid blue had little contrast. Bigger redesigns (new kawaii brain, peeking poses) were tried and dropped because they moved too far from the mascot people already know.
+- The in-app mascot is unchanged. Store marketing images that embed the icon (`scripts/compose-store-images.mjs`) are regenerated only when they are next needed.
