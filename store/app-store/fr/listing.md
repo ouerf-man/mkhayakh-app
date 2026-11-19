@@ -1,5 +1,5 @@
 ## Name
-Mkhayakh : stop brain rot
+Mkhayakh : soigne ton cerveau
 
 ## Subtitle
 Moins de scroll, plus de toi
