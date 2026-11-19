@@ -2,12 +2,12 @@
 
 ## MVP (iOS) — approved 2026-10-28
 
-1. **Onboarding (~5 screens):** مخيّخ introduces itself → Screen Time permission → pick TikTok and Instagram in Apple's picker (optional extras: YouTube, Snapchat, Facebook) → notification permission → explain the baseline week «جمعة نتعرّفو عليك».
-2. **Baseline week:** 7 days of measuring only, no blocking. The average sets the starting limit.
+1. **Onboarding (~5 screens):** مخيّخ introduces itself → Screen Time permission → pick TikTok and Instagram in Apple's picker (optional extras: YouTube, Snapchat, Facebook) → notification permission → pick a daily limit (D-038).
+2. **Measuring week:** the limit and soft block work from day 1; days 1–7 are measured, and on day 8 مخيّخ suggests a lower limit from the real average (D-038).
 3. **Home screen:** background, مخيّخ in its current mood, today's HP, trend arrow (vs last week), minutes used vs today's limit.
 4. **Stats screen:** today / this month / overall, calendar with one mascot face per day.
 5. **Score engine:** Brain HP formula (D-010), shared TypeScript, unit-tested.
-6. **Suggested limit:** baseline, then −15% per week down to 30 min/day (D-011).
+6. **Suggested limit:** user's pick on day 1, a data-based suggestion on day 8, then −15% per week down to 30 min/day (D-038).
 7. **Interventions:** darija notifications at 50%, 80%, 100% of the limit (roast or praise by trend, D-007); soft block shield at 100% (D-006).
 8. **Evening summary:** one static notification around 21:00 inviting the user to open the app; no live minutes or HP (D-017).
 9. **Settings:** change tracked apps, override the limit, notification and roast toggles. Quiet hours are dropped (D-017).

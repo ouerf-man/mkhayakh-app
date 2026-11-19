@@ -75,7 +75,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - On iOS, usage is known only in 5-minute steps (threshold events), and opens can't be counted.
 
 ## D-011 — Daily limit: baseline week, then taper
-- Date: 2026-10-28 · Status: active
+- Date: 2026-10-28 · Status: superseded by D-038 (the measuring-only week is dropped; the taper and the 30 min floor stay)
 - Decision: For the first 7 days the app only measures, with no blocking. The starting limit is the baseline average; it drops 15% per week until it reaches 30 min/day. The user can override it in settings.
 - Why: Hunt et al. 2018 (30 min/day of social media reduced loneliness and depression).
 
@@ -249,3 +249,10 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-11-18 · Status: active (owner confirmed in chat)
 - Decision: The owner confirmed that the team already configured in `app.json` now has paid Apple Developer Program membership. Use that team for Wave 2 development signing and phone verification. This supersedes the plan to use a publishing partner in D-018.
 - Consequence: The App Group, app and extension identifiers, device registration and development profiles belong to the owner's paid team. Family Controls Distribution approval remains a separate step. TestFlight upload, public publishing and App Store submission still require owner approval.
+
+## D-038 — Limit from day 1, measuring week, then a suggestion on day 8
+- Date: 2026-11-18 · Status: active (owner approved in chat) · Supersedes: D-011
+- Decision: Drop the measuring-only baseline week. At the end of onboarding the user sets a daily limit (stepper, ±5 min, 5–600, prefilled at 60 min, with quick picks 30 / 45 / 60 / 90). The shield, the 50/80/100% notifications and the +10 under-limit bonus work from day 1. The app still treats days 1–7 as a measuring week. On day 8 (`onboardedAt` + 7), if at least 3 of those days have data, مخيّخ suggests a new limit: `max(30, roundTo5(min(limit, mean daily minutes) × 0.85))`. The user accepts it or keeps the current limit; no suggestion is shown if it would not lower the limit. Either answer starts the weekly taper from that day: −15% every 7 days, down to 30 min/day (unchanged from D-011). Override in settings stays.
+- Why: a week with nothing happening loses new users before day 8; they install the app to scroll less today. Brainrot and similar apps block from day 1 (D-011 alternative reviewed 2026-11-18). Real usage data still drives the limit, a week later, as a suggestion instead of a silent change.
+- Migration: an install still in the old baseline (`limitMinutes` null) shows the same limit picker on next open.
+- Open: whether `DeviceActivityReport` can show last week's Screen Time during onboarding (display-only, research.md) — needs a device check before it is used to suggest the first limit.
