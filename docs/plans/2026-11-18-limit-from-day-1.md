@@ -43,9 +43,12 @@ Commit: `feat(ui): pick a daily limit and review it with the mascot`
 
 ### Task 4 — Simulator verification
 
-- [ ] Run a clean iOS simulator build with the dev-only mock source. Verify fresh onboarding, the day-one limit and over-limit UI, and the day-one plan's native action definitions.
-- [ ] Simulate day 8 with usage and verify accept and keep independently. Simulate day 8 without data, check migration and the settings preview, and compare the changed screens to the v3/v2 visuals. Verify RTL and Reduce Motion.
-- [ ] Record results and the remaining real-iPhone shield and notification gates in the simulator checklist and in this plan.
-- [ ] Run the three checks and commit.
+- [x] Add failing tests for isolated day-eight and migration simulator fixtures, then implement the fixtures behind the existing dev-only mock gate.
+- [x] Run a clean iOS simulator build with the dev-only mock source. Verify fresh onboarding, the day-one limit and over-limit UI, and the day-one plan's native action definitions.
+- [x] Simulate day 8 with usage and verify accept and keep independently. Simulate day 8 without data, check migration and the settings preview, and compare the changed screens to the v3/v2 visuals. Verify RTL and Reduce Motion.
+- [x] Record results and the remaining real-iPhone shield and notification gates in the simulator checklist and in this plan.
+- [x] Run the three checks and commit.
+
+Results: [simulator checklist](../qa/limit-day-1-checklist.md). Fixtures `limit-review`, `limit-review-empty` and `limit-migration` added to the dev-only capture source. QA found the review buttons too small (56 pt CTA shrinking to a circle in the bubble row); `Button` gained a `compact` size and the review buttons share the row equally. Two per-spec behaviors flagged for the owner in the checklist. Shield and notifications on a real iPhone remain Wave 2 device gates.
 
 Commit: `docs: verify the day-one limit flow in the simulator`

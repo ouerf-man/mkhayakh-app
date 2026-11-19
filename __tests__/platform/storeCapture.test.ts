@@ -36,3 +36,22 @@ test('recovery fixtures expose permission, missing-selection and API-failure sta
   await expect(failure.source.getUsage('2026-11-06')).rejects.toThrow();
   for (const mode of ['denied', 'missing', 'failure']) expect(createStoreCapture({ ...simulator, isDev: false }, mode, now)).toBeNull();
 });
+
+test.each([
+  ['limit-review', 60, 35, 8],
+  ['limit-review-empty', 60, null, 1],
+  ['limit-migration', null, null, 8],
+] as const)('%s isolates a reproducible day-eight state on the simulator', async (mode, limitMinutes, suggestion, days) => {
+  expect(createStoreCapture({ isDev: false, isIosDevice: false }, mode, now)).toBeNull();
+  expect(createStoreCapture({ isDev: true, isIosDevice: true }, mode, now)).toBeNull();
+  const first = createStoreCapture(simulator, mode, now)!;
+  const repo = new HistoryRepo(first.store);
+  const settings = repo.getSettings();
+  expect(settings).toMatchObject({ onboardedAt: '2026-10-30', baselineEndsOn: '2026-11-06', limitMinutes, limitReviewDone: false });
+  const result = await syncHistory({ source: first.source, repo, settings, today: '2026-11-06' });
+  expect(result.limitSuggestion).toBe(suggestion);
+  expect(Object.keys(result.history)).toHaveLength(days);
+  if (mode === 'limit-review-empty') expect(result.settings.limitReviewDone).toBe(true);
+  const second = createStoreCapture(simulator, mode, now)!;
+  expect(new HistoryRepo(second.store).getAll()).toEqual({});
+});

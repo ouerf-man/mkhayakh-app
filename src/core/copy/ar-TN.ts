@@ -123,7 +123,7 @@ export const ar = {
     overBy: 'فتّ الحدّ بـ {over} دقيقة',
     measuringDay: 'النهار {day} من 7',
     limitSummary: 'الحدّ {n} د',
-    limitReview: 'حسب استعمالك الجمْعة اللي فاتت، شنوة رايك في {n} دقيقة في النهار؟',
+    limitReview: 'حسب استعمالك الجمعة اللي فاتت، شنوة رايك في {n} دقيقة في النهار؟',
     limitAccept: 'نوافق',
     limitKeep: 'نخلّي الحدّ',
     minutesToday: '{used} دقيقة',

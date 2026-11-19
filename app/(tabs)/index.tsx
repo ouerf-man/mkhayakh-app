@@ -35,10 +35,12 @@ export default function Home() {
   const start = lines.indexOf(pickVariant(lines, app.today));
   const suggestion = app.syncError ? null : app.limitSuggestion;
   const bubble = suggestion === null ? lines[(start + taps) % lines.length]! : fill(copy.home.limitReview, { n: suggestion });
+  const stackActions = fontScale > 1.3 || width < 360;
+  const actionCell = stackActions ? undefined : { flex: 1 };
   const actions = suggestion !== null && (
-    <View style={{ flexDirection: fontScale > 1.3 || width < 360 ? 'column' : 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 }}>
-      <Button label={copy.home.limitAccept} onPress={() => void app.answerReview(true)} />
-      <Button label={copy.home.limitKeep} onPress={() => void app.answerReview(false)} variant="ghost" />
+    <View style={{ flexDirection: stackActions ? 'column' : 'row', gap: 8 }}>
+      <View style={actionCell}><Button label={copy.home.limitAccept} onPress={() => void app.answerReview(true)} size="compact" /></View>
+      <View style={actionCell}><Button label={copy.home.limitKeep} onPress={() => void app.answerReview(false)} variant="ghost" size="compact" /></View>
     </View>
   );
   const byApp = app.todayRecord?.usage.minutesByApp;
