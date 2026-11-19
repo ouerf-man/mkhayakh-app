@@ -9,6 +9,7 @@
 
 ## App icon
 - The happy مخيّخ, centered on Sidi Bou blue, framed by a lighter blue arch (a Sidi Bou Said window).
+- The mascot spans about 69% of the icon width, including its outline, to keep the face clear on the iPhone Home Screen.
 - Always the happy mood. The icon never shows rot moods.
 - Must stay readable at 29 pt (Settings) and 40 pt (Spotlight): check the face is still visible; if not, the small sizes drop the sparkle and blush.
 

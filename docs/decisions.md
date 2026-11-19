@@ -257,6 +257,10 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Migration: an install still in the old baseline (`limitMinutes` null) shows the same limit picker on next open.
 - Open: whether `DeviceActivityReport` can show last week's Screen Time during onboarding (display-only, research.md) — needs a device check before it is used to suggest the first limit.
 
+## D-039 — Larger mascot in the app icon
+- Date: 2026-11-18 · Status: active (owner requested in chat)
+- Decision: Enlarge the happy مخيّخ by 35% inside the app icon for better iPhone Home Screen readability. Widen the blue arch around the mascot and regenerate the icon assets from the master SVG (D-027).
+
 ## D-040 — An accepted day-8 limit starts the next day
 - Date: 2026-11-19 · Status: active (owner left the call to the agent: "as you see better") · Refines: D-038
 - Decision: Accepting the day-8 suggestion schedules the new limit for the next day. Today keeps the limit it started with for the block screen, the notifications and HP. The weekly taper counts from the day the new limit starts. Until then, مخيّخ's bubble says the new limit starts tomorrow and Settings shows «من غدوة N د». Changing the limit in Settings while it waits starts from the accepted value and applies at once.
