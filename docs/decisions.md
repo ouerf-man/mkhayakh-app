@@ -58,7 +58,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
   | 0–19 | ولّى ياغورت | melted puddle, X eyes |
 
 ## D-009 — Name: مخيّخ (Mkhayakh)
-- Date: 2026-10-28 · Status: active
+- Date: 2026-10-28 · Status: active; App Store title superseded by D-042
 - Decision: The app and the mascot are both called مخيّخ ("little brain"). Planned App Store title: «مخيّخ – Brain Rot» so English searches find it.
 
 ## D-010 — Brain HP score (draft formula)
@@ -278,3 +278,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
   - «تعدّى» for time passing, not «مشى»; «باهي» rather than «ماشي الحال»; «تفكّر» (remember), not «فكّر».
   - Address the user without gendered nouns.
 - Emoji: «عاوني نتفرهد، داويني 🥺» rendered as a missing-glyph box on iOS with the brand fonts (2026-11-19 simulator check), so 1.0 ships the line without the emoji. Adding emoji to app text needs a rendering fix first (see the Later backlog).
+
+## D-042 — Latin «Mkhayakh» in every App Store name
+- Date: 2026-11-19 · Status: active · Supersedes: the App Store title in D-009
+- Decision: Tunisians will search the store for «Mkhayakh» in Latin letters, so the Arabic listing's name is now «Mkhayakh: داوي مخّك» (was «مخيّخ: داوي مخّك»), like the French and English names. «مخيخ» (Arabic spelling without the shadda) is added to the Arabic keywords so Arabic-script searches still find the app. The mascot, the app text and the home-screen icon label stay «مخيّخ».
