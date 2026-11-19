@@ -888,7 +888,7 @@ Run `npx jest __tests__/scripts/exportBrandAssets.test.ts` and see the missing-s
 
 - [x] **Step 4: Commit** — `git add -A && git commit -m "feat(site): public home, privacy and support pages in 3 languages"`
 
-- [ ] **Step 5: Publish — owner step, do not run without the owner's OK in chat.** When the owner says yes: the owner signs in to the **personal** account (`gh auth login`, choose `ouerf-man`; never `ouerfman`), then:
+- [x] **Step 5: Publish — owner step, do not run without the owner's OK in chat.** Done 2026-11-19 with the owner's OK: public repo https://github.com/ouerf-man/mkhayakh (committed `site/` only, commits use the account's GitHub no-reply email, `.nojekyll` added), Pages from `main` root; all nine pages, `style.css` and assets return 200 at https://ouerf-man.github.io/mkhayakh/. When the owner says yes: the owner signs in to the **personal** account (`gh auth login`, choose `ouerf-man`; never `ouerfman`), then:
   ```bash
   gh repo create ouerf-man/mkhayakh --public --description "Mkhayakh: public pages"
   ```
