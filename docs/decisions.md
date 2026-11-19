@@ -256,3 +256,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Why: a week with nothing happening loses new users before day 8; they install the app to scroll less today. Brainrot and similar apps block from day 1 (D-011 alternative reviewed 2026-11-18). Real usage data still drives the limit, a week later, as a suggestion instead of a silent change.
 - Migration: an install still in the old baseline (`limitMinutes` null) shows the same limit picker on next open.
 - Open: whether `DeviceActivityReport` can show last week's Screen Time during onboarding (display-only, research.md) — needs a device check before it is used to suggest the first limit.
+
+## D-040 — An accepted day-8 limit starts the next day
+- Date: 2026-11-19 · Status: active (owner left the call to the agent: "as you see better") · Refines: D-038
+- Decision: Accepting the day-8 suggestion schedules the new limit for the next day. Today keeps the limit it started with for the block screen, the notifications and HP. The weekly taper counts from the day the new limit starts. Until then, مخيّخ's bubble says the new limit starts tomorrow and Settings shows «من غدوة N د». Changing the limit in Settings while it waits starts from the accepted value and applies at once.
+- Why: in simulator QA, accepting a lower limit after using more than it took away today's +10 under-limit bonus at once (88 → 78 HP) and would raise the block mid-day. Saying yes to a healthier limit should never feel like a penalty.

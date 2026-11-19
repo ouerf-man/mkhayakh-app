@@ -64,13 +64,23 @@ describe('measuring-week review', () => {
     expect(evaluateLimitReview(onboarded(), {}, today)).toEqual({ suggested: null });
     expect(evaluateLimitReview(onboarded(), history, today)).toEqual({ suggested: null });
   });
-  test.each([[true, 35], [false, 60]] as const)('answer %s starts taper on the answer day', (accept, limitMinutes) => {
+  test('keeping the limit starts taper on the answer day', () => {
     const s = onboarded({ limitIsOverride: true });
     const history = baselineHistory(40);
-    const next = answerLimitReview(s, history, '2026-10-10', accept);
-    expect(next).toMatchObject({ limitMinutes, limitReviewDone: true, limitSetOn: '2026-10-10', limitIsOverride: !accept });
+    const next = answerLimitReview(s, history, '2026-10-10', false);
+    expect(next).toMatchObject({ limitMinutes: 60, pendingLimit: null, limitReviewDone: true, limitSetOn: '2026-10-10', limitIsOverride: true });
     expect(resolveLimit(next, '2026-10-16')).toEqual(next);
-    expect(answerLimitReview(next, history, '2026-10-11', !accept)).toEqual(next);
+    expect(answerLimitReview(next, history, '2026-10-11', true)).toEqual(next);
+  });
+  test('accepting keeps today\'s limit and schedules the suggestion for tomorrow (D-040)', () => {
+    const s = onboarded({ limitIsOverride: true });
+    const history = baselineHistory(40);
+    const next = answerLimitReview(s, history, '2026-10-10', true);
+    expect(next).toMatchObject({ limitMinutes: 60, pendingLimit: { minutes: 35, from: '2026-10-11' }, limitReviewDone: true, limitSetOn: '2026-10-11' });
+    expect(resolveLimit(next, '2026-10-10')).toEqual(next);
+    expect(resolveLimit(next, '2026-10-11')).toMatchObject({ limitMinutes: 35, pendingLimit: null, limitIsOverride: false, limitSetOn: '2026-10-11' });
+    expect(resolveLimit(next, '2026-10-18')).toMatchObject({ limitMinutes: 30, pendingLimit: null, limitSetOn: '2026-10-18' });
+    expect(answerLimitReview(next, history, '2026-10-10', false)).toEqual(next);
   });
 });
 
@@ -103,6 +113,10 @@ describe('overrideLimit', () => {
   test('clamps to 5–600', () => {
     expect(overrideLimit({ ...s, limitMinutes: 5 }, -5, '2026-10-10').limitMinutes).toBe(5);
     expect(overrideLimit({ ...s, limitMinutes: 600 }, 5, '2026-10-10').limitMinutes).toBe(600);
+  });
+  test('a manual change while a suggestion waits starts from it and applies now', () => {
+    const pending = { ...s, pendingLimit: { minutes: 35, from: '2026-10-11' } };
+    expect(overrideLimit(pending, 5, '2026-10-10')).toMatchObject({ limitMinutes: 40, pendingLimit: null, limitIsOverride: true, limitSetOn: '2026-10-10' });
   });
   test('no-op when no limit has been picked', () => {
     const b = onboarded({ limitMinutes: null });

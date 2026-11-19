@@ -93,6 +93,19 @@ describe('damaged local data recovery (D-031)', () => {
   });
 });
 
+test.each([
+  [{ minutes: 35, from: '2026-10-09' }, 60, { minutes: 35, from: '2026-10-09' }],
+  [{ minutes: 35, from: '2026-10-09' }, null, null],
+  [{ minutes: 2, from: '2026-10-09' }, 60, null],
+  [{ minutes: 35, from: 'tomorrow' }, 60, null],
+  ['35', 60, null],
+  [undefined, 60, null],
+])('normalizes a waiting limit %j with a saved limit of %s', (pendingLimit, limitMinutes, expected) => {
+  const store = createMemoryStore();
+  store.set('settings', JSON.stringify({ onboardedAt: '2026-10-01', limitMinutes, limitReviewDone: true, pendingLimit }));
+  expect(new HistoryRepo(store).getSettings().pendingLimit).toEqual(expected);
+});
+
 test.each([[undefined, 60, true], [undefined, null, false], ['yes', 60, false], [true, null, false], [false, 60, false], [true, 60, true]])(
   'normalizes review state %s with a saved limit of %s', (limitReviewDone, limitMinutes, expected) => {
     const store = createMemoryStore();

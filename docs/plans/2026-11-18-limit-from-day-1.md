@@ -52,3 +52,12 @@ Commit: `feat(ui): pick a daily limit and review it with the mascot`
 Results: [simulator checklist](../qa/limit-day-1-checklist.md). Fixtures `limit-review`, `limit-review-empty` and `limit-migration` added to the dev-only capture source. QA found the review buttons too small (56 pt CTA shrinking to a circle in the bubble row); `Button` gained a `compact` size and the review buttons share the row equally. Two per-spec behaviors flagged for the owner in the checklist. Shield and notifications on a real iPhone remain Wave 2 device gates.
 
 Commit: `docs: verify the day-one limit flow in the simulator`
+
+### Task 5 — Accepted limit starts the next day (D-040)
+
+- [x] Add failing core, repo, sync, provider, home and settings tests: accept schedules `pendingLimit` for tomorrow, today's record and plan keep the old limit, the next sync applies it, the taper counts from it, invalid stored values are dropped, and a manual change while it waits starts from it.
+- [x] Implement `pendingLimit` in the shared model, repository, limit rules and stale-card guard. Show the waiting limit in the home bubble and Settings in darija, French and English.
+- [x] Update the spec §3/§6 and add D-040.
+- [x] Run the three checks, verify accept on the simulator, and commit.
+
+Commit: `feat(limit): start an accepted day-8 limit the next day`

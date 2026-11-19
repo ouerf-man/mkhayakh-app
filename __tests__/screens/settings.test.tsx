@@ -31,6 +31,18 @@ test('shows next week preview on day one', async () => {
   await waitFor(() => expect(screen.getByText(new RegExp(fill(ar.settings.nextWeek, { n: 50 })))).toBeTruthy());
 });
 
+test('an accepted suggestion shows when it starts; a manual change applies it now (D-040)', async () => {
+  const store = createMemoryStore();
+  const repo = new HistoryRepo(store);
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-20', baselineEndsOn: '2026-10-27', limitMinutes: 60,
+    limitSetOn: '2026-10-29', limitReviewDone: true, pendingLimit: { minutes: 35, from: '2026-10-29' } });
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28, 10)}><Settings /></AppProvider>);
+  await waitFor(() => expect(screen.getByText(fill(ar.settings.fromTomorrow, { n: 35 }))).toBeTruthy());
+  expect(screen.getByText(fill(ar.settings.limitValue, { n: 60 }))).toBeTruthy();
+  await act(async () => { await fireEvent.press(screen.getByLabelText(ar.settings.minus)); });
+  expect(repo.getSettings()).toMatchObject({ limitMinutes: 30, pendingLimit: null, limitIsOverride: true, limitSetOn: '2026-10-28' });
+});
+
 test('roast toggle saves', async () => {
   const repo = await setup(60);
   await waitFor(() => expect(screen.getByLabelText(ar.settings.roast)).toBeTruthy());

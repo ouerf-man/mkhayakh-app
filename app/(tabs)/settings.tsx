@@ -110,10 +110,11 @@ export default function SettingsScreen() {
   };
   const { limitMinutes } = s;
   const preview = nextTaperPreview(limitMinutes);
-  const limitSub = preview === null ? undefined : [
-    ...(s.limitIsOverride ? [copy.settings.limitOverride] : []),
-    fill(copy.settings.nextWeek, { n: preview }),
-  ].join(' · ');
+  const limitSub = s.pendingLimit ? fill(copy.settings.fromTomorrow, { n: s.pendingLimit.minutes })
+    : preview === null ? undefined : [
+      ...(s.limitIsOverride ? [copy.settings.limitOverride] : []),
+      fill(copy.settings.nextWeek, { n: preview }),
+    ].join(' · ');
 
   return (
     <Screen>

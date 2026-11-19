@@ -76,6 +76,7 @@ export interface Settings {
   baselineEndsOn: DateKey | null;  // onboardedAt + 7 days: end of the measuring week, day-8 suggestion date
   limitMinutes: number | null;     // current limit; set in onboarding (null only on pre-D-038 installs)
   limitReviewDone: boolean;        // day-8 suggestion answered or skipped
+  pendingLimit: { minutes: number; from: DateKey } | null; // accepted suggestion, starts `from` (D-040)
   limitSetOn: DateKey | null;      // date of the last taper step or user override
   limitIsOverride: boolean;
   extraTapsPerDay: number;         // default 3
@@ -138,9 +139,9 @@ hp = clamp(round(hp), 0, 100)
 
 - **Day 1:** onboarding ends with a limit pick: stepper ±5 min, range 5–600, prefilled at 60, quick picks 30 / 45 / 60 / 90. Saves `limitMinutes`, `limitSetOn = onboardedAt`, `limitIsOverride = false`, `limitReviewDone = false`. Shield, 50/80/100% notifications and the +10 bonus work from day 1.
 - **Measuring week:** days 1–7 (`onboardedAt` until `baselineEndsOn`). No taper step in this week. Home shows the limit as usual plus a small «النهار X من 7» tag.
-- **Day-8 suggestion:** on the first open on or after `baselineEndsOn`, if ≥3 measuring-week days have data: `suggested = max(30, roundTo5(min(limit, mean totalMinutes) × 0.85))`. If `suggested < limit`, the home mascot offers it with accept / keep buttons; accept sets `limitMinutes = suggested`. Either answer sets `limitSetOn = today`, `limitReviewDone = true`. No data, too little data, or no lower value → `limitReviewDone = true`, `limitSetOn = baselineEndsOn`, no card.
+- **Day-8 suggestion:** on the first open on or after `baselineEndsOn`, if ≥3 measuring-week days have data: `suggested = max(30, roundTo5(min(limit, mean totalMinutes) × 0.85))`. If `suggested < limit`, the home mascot offers it with accept / keep buttons; accept sets `pendingLimit = { minutes: suggested, from: tomorrow }` and `limitSetOn = tomorrow`; today keeps its limit everywhere (D-040). Keep sets `limitSetOn = today`. Either answer sets `limitReviewDone = true`. On the first sync on or after `from`, `limitMinutes = pendingLimit.minutes`, `limitIsOverride = false`, `pendingLimit = null`. While it waits, the home bubble says so (`home.limitFromTomorrow`) and Settings shows `settings.fromTomorrow` instead of the next-week preview. No data, too little data, or no lower value → `limitReviewDone = true`, `limitSetOn = baselineEndsOn`, no card.
 - **Taper:** every 7 days after `limitSetOn` (only once `limitReviewDone`), `limit = max(30, roundTo5(limit × 0.85))`. If the limit is already ≤30, nothing changes. Steps are applied when the app opens (several steps at once if the app was closed for weeks).
-- **Override:** in settings, ±5 min per tap, range 5–600. Sets `limitIsOverride = true` and `limitSetOn = today`. If the review is pending, the rule above still determines when tapering starts. Accepting a suggested limit clears the override; keeping the current limit preserves it.
+- **Override:** in settings, ±5 min per tap, range 5–600. Sets `limitIsOverride = true` and `limitSetOn = today`. With a `pendingLimit`, the step starts from its value, applies today and clears it. If the review is pending, the rule above still determines when tapering starts. Accepting a suggested limit clears the override; keeping the current limit preserves it.
 - **"Next week" preview:** settings shows the value the next taper step will give («الجمعة الجاية 50 د» for a 60-minute limit).
 - **Upgrading:** an older install that already has a limit keeps its existing taper and counts as reviewed. An older install without a limit keeps its original measuring-week dates and starts using the chosen limit on the day it picks. Past records keep their original limit and scoring.
 - `roundTo5(x) = 5 × round(x / 5)`, minimum 5.

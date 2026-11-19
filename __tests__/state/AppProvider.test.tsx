@@ -204,6 +204,6 @@ test('completing the legacy picker keeps the original week and resolves the pend
   await act(() => api.answerReview(false));
   await act(() => api.refresh());
   expect(api.limitSuggestion).toBeNull();
-  expect(api.settings).toMatchObject({ limitMinutes: 40, limitSetOn: '2026-10-28', limitReviewDone: true });
-  expect(source.lastPlan?.limitMinutes).toBe(40);
+  expect(api.settings).toMatchObject({ limitMinutes: 90, pendingLimit: { minutes: 40, from: '2026-10-29' }, limitSetOn: '2026-10-29', limitReviewDone: true });
+  expect(source.lastPlan?.limitMinutes).toBe(90);
 });

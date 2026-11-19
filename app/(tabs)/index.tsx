@@ -34,7 +34,10 @@ export default function Home() {
   const lines = low ? copy.heal.ask : bubbles;
   const start = lines.indexOf(pickVariant(lines, app.today));
   const suggestion = app.syncError ? null : app.limitSuggestion;
-  const bubble = suggestion === null ? lines[(start + taps) % lines.length]! : fill(copy.home.limitReview, { n: suggestion });
+  const waiting = app.settings.pendingLimit;
+  const bubble = suggestion !== null ? fill(copy.home.limitReview, { n: suggestion })
+    : waiting && taps === 0 ? fill(copy.home.limitFromTomorrow, { n: waiting.minutes })
+      : lines[(start + taps) % lines.length]!;
   const stackActions = fontScale > 1.3 || width < 360;
   const actionCell = stackActions ? undefined : { flex: 1 };
   const actions = suggestion !== null && (

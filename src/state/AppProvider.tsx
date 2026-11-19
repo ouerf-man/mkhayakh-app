@@ -141,7 +141,7 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
       const next = answerLimitReview(settings, repo.getAll(), toDateKey(nowRef.current()), accept);
       if (next === settings) return;
       // A stale card must not accept a different limit from the one it displayed.
-      if (settings.limitMinutes === state.settings.limitMinutes && (!accept || next.limitMinutes === state.limitSuggestion)) {
+      if (settings.limitMinutes === state.settings.limitMinutes && (!accept || next.pendingLimit?.minutes === state.limitSuggestion)) {
         repo.saveSettings(next);
       }
       await refresh();

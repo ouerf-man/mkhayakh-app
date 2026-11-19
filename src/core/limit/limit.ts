@@ -49,11 +49,20 @@ export function evaluateLimitReview(s: Settings, history: HistoryMap, date: Date
 export function answerLimitReview(s: Settings, history: HistoryMap, date: DateKey, accept: boolean): Settings {
   const suggestion = evaluateLimitReview(s, history, date)?.suggested;
   if (suggestion == null) return s;
-  return { ...s, limitReviewDone: true, limitSetOn: date,
-    ...(accept ? { limitMinutes: suggestion, limitIsOverride: false } : {}) };
+  if (!accept) return { ...s, limitReviewDone: true, limitSetOn: date };
+  // D-040: today keeps the limit it started with; the new one begins tomorrow and the taper counts from then.
+  const from = addDays(date, 1);
+  return { ...s, limitReviewDone: true, limitSetOn: from, pendingLimit: { minutes: suggestion, from } };
 }
 
-export function resolveLimit(s: Settings, date: DateKey): Settings {
+function applyPendingLimit(s: Settings, date: DateKey): Settings {
+  const p = s.pendingLimit;
+  if (!p || date < p.from) return s;
+  return { ...s, limitMinutes: p.minutes, limitIsOverride: false, pendingLimit: null };
+}
+
+export function resolveLimit(settings: Settings, date: DateKey): Settings {
+  const s = applyPendingLimit(settings, date);
   if (!s.limitReviewDone || s.limitMinutes === null || !s.limitSetOn) return s;
   const steps = Math.floor(daysBetween(s.limitSetOn, date) / 7);
   if (steps <= 0) return s;
@@ -64,8 +73,9 @@ export function resolveLimit(s: Settings, date: DateKey): Settings {
 
 export function overrideLimit(s: Settings, delta: number, date: DateKey): Settings {
   if (s.limitMinutes === null) return s;
-  const limitMinutes = clampLimit(s.limitMinutes + delta);
-  return { ...s, limitMinutes, limitIsOverride: true, limitSetOn: date };
+  // A manual change while a suggestion waits starts from the accepted value and applies now.
+  const limitMinutes = clampLimit((s.pendingLimit?.minutes ?? s.limitMinutes) + delta);
+  return { ...s, limitMinutes, limitIsOverride: true, limitSetOn: date, pendingLimit: null };
 }
 
 export function nextTaperPreview(limit: number | null): number | null {

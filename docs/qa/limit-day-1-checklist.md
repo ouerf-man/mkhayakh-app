@@ -11,7 +11,8 @@
 | Day 1 Home | [x] Limit 60 live from day 1, «النهار 1 من 7» tag next to the limit, over-limit segment and «فتّ الحدّ بـ 25 دقيقة». No trend yet. | [Day 1](limit-day-1-screenshots/day1-home-ar.jpg) |
 | Day 8 with usage (`limit-review`: 60 min limit, 40 min/day) | [x] Mascot bubble suggests 35 (= roundTo5(40 × 0.85)). Accept and keep buttons are equal width, 44 pt. | [Review, darija](limit-day-1-screenshots/day8-review-ar.jpg) |
 | Day 8 keep | [x] Limit stays 60, card gone, normal bubble back. Settings shows 60 and «next week 50». | [Keep](limit-day-1-screenshots/day8-keep-en.jpg) |
-| Day 8 accept | [x] Limit set to the suggestion, card gone, Settings preview follows (70 → next week 60). | [Accept](limit-day-1-screenshots/accept-over-limit-en.jpg) |
+| Day 8 accept, before D-040 | [x] Limit set to the suggestion at once, card gone, Settings preview follows (70 → next week 60). Led to D-040. | [Accept](limit-day-1-screenshots/accept-over-limit-en.jpg) |
+| Day 8 accept, after D-040 | [x] Bubble says «باهي! من غدوة الحدّ متاعك يولّي 35 دقيقة.» Today stays «20 من 60», HP 100. Settings shows «60 د · من غدوة 35 د». | [Home](limit-day-1-screenshots/accept-from-tomorrow-ar.jpg) · [Settings](limit-day-1-screenshots/settings-from-tomorrow-ar.jpg) |
 | Day 8 without measuring-week data (`limit-review-empty`) | [x] No card, limit unchanged. | [No data](limit-day-1-screenshots/day8-no-data-ar.jpg) |
 | Migration (`limit-migration`: pre-D-038 install, no limit) | [x] Limit picker opens without onboarding dots; after it, the day-8 card appears with 50 (60 × 0.85). | [Migration](limit-day-1-screenshots/migration-review-ar.jpg) |
 | RTL | [x] Darija screens mirror correctly: usage bar fills right to left, primary button on the right. | — |
@@ -22,7 +23,7 @@ Fix made during QA: the review buttons used the full-width 56 pt CTA style, whic
 
 ## Owner notes (behavior is per spec; flagged for a decision)
 
-- **Accepting can lower today's HP.** The new limit applies to today, so if today's usage is already above it, today loses the +10 under-limit bonus (seen: 88 → 78 HP after accepting 70 with 85 min used). Option: apply an accepted suggestion from tomorrow.
+- **Accepting could lower today's HP.** The new limit applied to today, so today lost the +10 under-limit bonus (seen: 88 → 78 HP after accepting 70 with 85 min used). Resolved by D-040: an accepted limit now starts the next day.
 - **Migration after day 8 shows two prompts back to back** (picker, then the suggestion). Not a concern: the app has no public installs yet (owner, 2026-11-19), so only development phones can hit it.
 
 ## Still open on a real iPhone (Wave 2 device gates)

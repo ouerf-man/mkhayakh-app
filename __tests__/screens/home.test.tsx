@@ -82,10 +82,14 @@ test.each([true, false])('the day-8 speech bubble can be answered (accept=%s)', 
   expect(screen.queryByText(fill(ar.home.measuringDay, { day: 7 }))).toBeNull();
   await fireEvent.press(screen.getByRole('button', { name: accept ? ar.home.limitAccept : ar.home.limitKeep }));
   await waitFor(() => expect(screen.queryByText(fill(ar.home.limitReview, { n: 35 }))).toBeNull());
-  const limitMinutes = accept ? 35 : 60;
-  expect(repo.getSettings()).toMatchObject({ limitMinutes, limitReviewDone: true, limitSetOn: '2026-11-04' });
-  expect(source.lastPlan?.limitMinutes).toBe(limitMinutes);
-  expect(screen.getByText(fill(ar.home.usageOf, { used: 20, limit: limitMinutes }))).toBeTruthy();
+  // D-040: an accepted limit starts tomorrow; today keeps 60 everywhere.
+  expect(repo.getSettings()).toMatchObject(accept
+    ? { limitMinutes: 60, pendingLimit: { minutes: 35, from: '2026-11-05' }, limitReviewDone: true, limitSetOn: '2026-11-05' }
+    : { limitMinutes: 60, pendingLimit: null, limitReviewDone: true, limitSetOn: '2026-11-04' });
+  expect(source.lastPlan?.limitMinutes).toBe(60);
+  expect(screen.getByText(fill(ar.home.usageOf, { used: 20, limit: 60 }))).toBeTruthy();
+  if (accept) expect(screen.getByText(fill(ar.home.limitFromTomorrow, { n: 35 }))).toBeTruthy();
+  else expect(screen.queryByText(fill(ar.home.limitFromTomorrow, { n: 35 }))).toBeNull();
 });
 
 test('day 8 with no data keeps the limit and never displays a suggestion', async () => {

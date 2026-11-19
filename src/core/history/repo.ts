@@ -19,6 +19,7 @@ export function defaultSettings(): Settings {
     limitReviewDone: false,
     limitSetOn: null,
     limitIsOverride: false,
+    pendingLimit: null,
     extraTapsPerDay: 3,
     quietHours: { start: '23:00', end: '07:00' },
     notificationsOn: true,
@@ -58,6 +59,9 @@ export class HistoryRepo {
     const baselineEndsOn = onboardedAt
       ? dateKey(value.baselineEndsOn) && daysBetween(onboardedAt, value.baselineEndsOn) === 7 ? value.baselineEndsOn : addDays(onboardedAt, 7) : null;
     const limitMinutes = onboardedAt && countIn(value.limitMinutes, MIN_LIMIT, MAX_LIMIT) ? value.limitMinutes : null;
+    const pending = object(value.pendingLimit);
+    const pendingLimit = limitMinutes !== null && pending && countIn(pending.minutes, MIN_LIMIT, MAX_LIMIT) && dateKey(pending.from)
+      ? { minutes: pending.minutes, from: pending.from } : null;
     const quiet = object(value.quietHours);
     const time = (v: unknown): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
     return { onboardedAt, baselineEndsOn, limitMinutes,
@@ -65,6 +69,7 @@ export class HistoryRepo {
       limitReviewDone: limitMinutes !== null && (value.limitReviewDone === undefined || value.limitReviewDone === true),
       limitSetOn: limitMinutes === null ? null : dateKey(value.limitSetOn) ? value.limitSetOn : baselineEndsOn,
       limitIsOverride: typeof value.limitIsOverride === 'boolean' ? value.limitIsOverride : defaults.limitIsOverride,
+      pendingLimit,
       extraTapsPerDay: countIn(value.extraTapsPerDay, 0, 3) ? value.extraTapsPerDay : defaults.extraTapsPerDay,
       notificationsOn: typeof value.notificationsOn === 'boolean' ? value.notificationsOn : defaults.notificationsOn,
       roastOn: typeof value.roastOn === 'boolean' ? value.roastOn : defaults.roastOn,

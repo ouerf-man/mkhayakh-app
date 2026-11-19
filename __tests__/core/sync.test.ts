@@ -85,6 +85,18 @@ test('migration preserves past no-limit records and applies the new limit from s
   expect(result.history['2026-10-08']).toMatchObject({ limitMinutes: 60, hp: 95 });
 });
 
+test('an accepted suggestion leaves today scored on the old limit and applies tomorrow (D-040)', async () => {
+  const { source, repo } = setup(40);
+  const settings = { ...repo.getSettings(), limitReviewDone: true, limitSetOn: '2026-10-11', pendingLimit: { minutes: 35, from: '2026-10-11' } };
+  const today = await syncHistory({ source, repo, settings, today: '2026-10-10' });
+  expect(today.history['2026-10-10']).toMatchObject({ limitMinutes: 60, hp: 100 });
+  expect(today.settings).toMatchObject({ limitMinutes: 60, pendingLimit: { minutes: 35, from: '2026-10-11' } });
+  const next = await syncHistory({ source, repo, settings: today.settings, today: '2026-10-11' });
+  expect(next.history['2026-10-10']!.limitMinutes).toBe(60);
+  expect(next.history['2026-10-11']).toMatchObject({ limitMinutes: 35 });
+  expect(next.settings).toMatchObject({ limitMinutes: 35, pendingLimit: null });
+});
+
 test('resumes from the last recorded day and recomputes it', async () => {
   const { source, repo, settings } = setup(60);
   await syncHistory({ source, repo, settings, today: '2026-10-03' });

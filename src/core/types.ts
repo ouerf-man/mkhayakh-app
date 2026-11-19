@@ -33,6 +33,8 @@ export interface Settings {
   limitReviewDone: boolean;
   limitSetOn: DateKey | null;
   limitIsOverride: boolean;
+  /** An accepted day-8 suggestion waiting for its first day (D-040). */
+  pendingLimit: { minutes: number; from: DateKey } | null;
   extraTapsPerDay: number;
   quietHours: { start: string; end: string };
   notificationsOn: boolean;
