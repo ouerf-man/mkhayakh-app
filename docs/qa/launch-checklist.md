@@ -50,6 +50,7 @@ Prepared 2026-11-06. Simulator prep is not a Screen Time device sign-off, entitl
 ## 6. Submit for review
 
 - [x] **Submitted for App Review 2026-11-19 ~17:05** (version 1.0.0, build 1; status «Waiting for Review»; automatic release on approval). Owner approved submitting without TestFlight and without the real-device Screen Time gates, knowing the shield, threshold alerts and «5 more min» flow were only covered by unit tests. If Apple rejects or users report a broken limit, run the device gates in section 2 first.
+- [ ] **Internal TestFlight set up 2026-11-19:** group «Owner» (automatic distribution), the account holder invited, build 1.0.0 (1) «Ready to Test». Quick device check with a 5-minute limit on one app: 50/80% alerts, shield at 5 min, «5 more min» re-block, «Go back» +2 HP, next-day reset. Record results here.
 - [ ] App Store Connect → app version: attach the verified release build, final localized metadata/screenshots and `review-notes.md`; resolve every pending gate above, then ask the owner for final approval to submit. Review the final privacy answers, age rating and working contact URLs. No submission has been made by this prep work.
 
 ## 7. After approval
