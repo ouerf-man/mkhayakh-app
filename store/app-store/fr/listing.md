@@ -17,7 +17,7 @@ Comment ça marche ?
 • Choisis une limite quotidienne dès le premier jour ; elle s’applique tout de suite.
 • Après une semaine, Mkhayakh propose une limite plus basse selon ton usage réel, puis elle diminue progressivement. Tu peux l’ajuster.
 • Ton Brain HP et la mascotte reflètent ta journée. Retrouve ton calendrier et ta progression dans les statistiques.
-• À la limite, un écran te propose de revenir en arrière ou de prendre 5 minutes supplémentaires, dans la limite que tu as choisie.
+• À la limite, un écran te propose de revenir en arrière ou de prendre 5 minutes supplémentaires. Après ta réserve du jour, chaque rallonge coûte −10 HP.
 
 Une petite pause pour ton cerveau
 Quatre jeux courts hors ligne : calcul, mémoire, attention et intrus. Termine un jeu avec le score minimum pour gagner +5 HP. Une pause hors de l’app rapporte +3 HP, deux fois par jour au maximum. Le total est limité à +15 HP par jour. Cela ne débloque pas les apps et ne rallonge pas ton budget.

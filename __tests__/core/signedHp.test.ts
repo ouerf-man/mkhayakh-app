@@ -14,6 +14,7 @@ test.each(LANGS)('%s isolates complete signed HP runs and preserves surrounding 
     [c.games.result.plus, { n: 5 }, '+5 HP'],
     [c.breaks.done, {}, '+3 HP'],
     [c.settings.extraCost, {}, '−5 HP'],
+    [c.settings.extraCost, {}, '−10 HP'],
   ] as const;
   for (const [template, vars, token] of cases) {
     const formatted = formatHp(template, vars);
@@ -32,5 +33,6 @@ test.each(LANGS)('%s isolates the HP in the persisted iOS shield buttons', (lang
   expect(plan.shield.extra).toContain('\u2066−5 HP\u2069');
   expect(shields[0]?.config.primaryButtonLabel).toContain('\u2066+2 HP\u2069');
   expect(shields[0]?.config.secondaryButtonLabel).toContain('\u2066−5 HP\u2069');
-  expect(shields.at(-1)?.config.secondaryButtonLabel).toBeUndefined();
+  expect(shields.at(-1)?.config.secondaryButtonLabel).toContain('\u2066−10 HP\u2069');
+  expect(shields.at(-1)?.config.subtitle).toContain('\u2066−10 HP\u2069');
 });

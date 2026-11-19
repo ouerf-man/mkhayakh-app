@@ -23,7 +23,8 @@ export function buildInterventionPlan(o: { settings: Settings; trend: TrendResul
       subtitle: pickVariant(copy.shield.subtitle[shieldTone], `${today}:shield:subtitle`),
       back: formatHp(copy.shield.back),
       extra: formatHp(copy.shield.extra, { left: settings.extraTapsPerDay }), // wave 2 refills {left} per tap
-      noExtra: copy.shield.noExtra,
+      extraLate: formatHp(copy.shield.extraLate),
+      noExtra: formatHp(copy.shield.noExtra),
     },
     quietHours: settings.quietHours,
     notificationsOn: settings.notificationsOn,

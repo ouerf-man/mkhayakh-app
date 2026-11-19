@@ -10,7 +10,7 @@ const plan = (over: Partial<InterventionPlan> = {}): InterventionPlan => ({
   limitMinutes: 65,
   extraTapsPerDay: 3,
   messages: { at50: ['a', 'b', 'c'], at80: ['d', 'e', 'f'], at100: ['g', 'h', 'i'], evening: ['j', 'k', 'l'] },
-  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, extra: 'unused', noExtra: ar.shield.noExtra },
+  shield: { title: 'T', subtitle: 'S', fact: 'F', back: ar.shield.back, extra: 'unused', extraLate: 'LATE', noExtra: ar.shield.noExtra },
   quietHours: { start: '23:00', end: '07:00' },
   notificationsOn: true,
   ...over,
@@ -111,10 +111,26 @@ test('4 shields s3→s0; extra button re-blocks 5 min later with the next shield
   });
   expect(actionsFor(s, 'mkx2', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's2' }]);
   const s0 = s.shields[3]!;
-  expect(s0.config.secondaryButtonLabel).toBeUndefined();
-  expect(s0.actions.secondary).toBeUndefined();
   expect(s0.config.subtitle).toBe(ar.shield.noExtra);
   expect(s0.config.iconAppGroupRelativePath).toBe('shield-yogurt.png');
+});
+
+test('the last shield keeps a dearer extra that re-blocks with itself, so apps never lock until midnight', () => {
+  const s0 = build().shields[3]!;
+  expect(s0.config.secondaryButtonLabel).toBe('LATE');
+  expect(s0.actions.secondary).toEqual({
+    behavior: 'defer',
+    actions: [
+      { type: 'unblockSelection', familyActivitySelectionId: 'tracked' },
+      { type: 'startMonitoring', activityName: 'mkx0', deviceActivityEvents: [], intervalStartDelayMs: 300_000, intervalEndDelayMs: 1_200_000 },
+    ],
+  });
+  expect(actionsFor(build(), 'mkx0', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's0' }]);
+  // With no daily extras the only shield still offers the dearer one.
+  const none = build(plan({ extraTapsPerDay: 0 }));
+  expect(none.shields.map((x) => x.id)).toEqual(['s0']);
+  expect(none.shields[0]!.config.secondaryButtonLabel).toBe('LATE');
+  expect(actionsFor(none, 'mkx0', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's0' }]);
 });
 
 test('restartKey changes only with limit or selection', () => {

@@ -53,7 +53,7 @@ export interface InterventionPlan {
   limitMinutes: number | null;
   extraTapsPerDay: number;
   messages: { at50: string[]; at80: string[]; at100: string[]; evening: string[] };
-  shield: { title: string; subtitle: string; fact: string; back: string; extra: string; noExtra: string };
+  shield: { title: string; subtitle: string; fact: string; back: string; extra: string; extraLate: string; noExtra: string };
   quietHours: { start: string; end: string };
   notificationsOn: boolean;
 }

@@ -1,7 +1,15 @@
 import { healPoints } from '../heal/heal';
 import type { DailyUsage, HealLog, Mood, ShieldTaps } from '../types';
 
-export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: number | null, heal?: HealLog): number {
+/** Extra-time taps after the daily allowance cost this much each (D-043). */
+export const LATE_EXTRA_COST = 10;
+
+/**
+ * `freeExtras`: the user's daily «5 دقايق زادة» allowance; taps beyond it cost LATE_EXTRA_COST.
+ * Only one «نرجع» pays per block (the first shield and one after each extra), so repeated
+ * opens of a blocked app can't farm HP (D-043).
+ */
+export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: number | null, heal?: HealLog, freeExtras = 3): number {
   let hp = 100;
   hp -= 0.25 * usage.totalMinutes;
   hp -= 0.25 * usage.nightMinutes;
@@ -9,8 +17,8 @@ export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: num
   if (usage.opens !== undefined) hp -= 0.5 * Math.max(0, usage.opens - 10);
   // Only legacy records can lack a limit.
   if (limitMinutes !== null && usage.totalMinutes <= limitMinutes) hp += 10;
-  hp += 2 * taps.back;
-  hp -= 5 * taps.extra;
+  hp += 2 * Math.min(taps.back, taps.extra + 1);
+  hp -= 5 * Math.min(taps.extra, freeExtras) + LATE_EXTRA_COST * Math.max(0, taps.extra - freeExtras);
   hp += healPoints(heal);
   return Math.min(100, Math.max(0, Math.round(hp)));
 }

@@ -48,7 +48,7 @@ export async function syncHistory(o: {
     if (!validUsage(usage, d) || !countIn(taps.back, 0, Number.MAX_SAFE_INTEGER) || !countIn(taps.extra, 0, Number.MAX_SAFE_INTEGER)) throw new Error('Invalid usage or shield counters');
     const limitMinutes = d !== today && (previous || beforeMigrationPick) ? previous?.limitMinutes ?? null : settings.limitMinutes;
     const heal = repo.getHeal(d);
-    const record = { usage, taps, heal, limitMinutes, hp: computeHp(usage, taps, limitMinutes, heal) };
+    const record = { usage, taps, heal, limitMinutes, hp: computeHp(usage, taps, limitMinutes, heal, settings.extraTapsPerDay) };
     history[d] = record;
     updated.push(record);
   }

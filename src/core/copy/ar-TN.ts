@@ -204,7 +204,7 @@ export const ar = {
     plus: 'زيد 5 دقايق',
     extraTaps: '«5 دقايق زادة» في النهار',
     extraTapsValue: '{n} مرّات',
-    extraCost: 'كل مرّة −5 HP',
+    extraCost: 'كل مرّة −5 HP، و بعدهم −10 HP',
     notifications: 'الإشعارات',
     roast: 'تمسخير مخيّخ',
     roastBody: 'يتمسخر عليك كي تطوّل',
@@ -287,6 +287,7 @@ export const ar = {
     factLine: 'معلومة علمية:\n{fact}',
     back: 'نرجع (+2 HP)',
     extra: '5 دقايق زادة (−5 HP · باقيلك {left})',
-    noExtra: 'كمّلت الـ 5 دقايق متاع اليوم. نتلاقاو غدوة.',
+    extraLate: '5 دقايق زادة (−10 HP)',
+    noExtra: 'كمّلت الـ 5 دقايق متاع اليوم. من توّا، كل زيادة بـ −10 HP.',
   },
 };

@@ -61,7 +61,7 @@ export interface DailyUsage {
 
 export interface ShieldTaps {
   back: number;   // «نرجع» taps
-  extra: number;  // «5 دقايق زادة» taps, max 3
+  extra: number;  // «5 دقايق زادة» taps; the first extraTapsPerDay cost −5, later ones −10 (D-043)
 }
 
 export interface DayRecord {
@@ -118,8 +118,8 @@ hp -= 5    if longestSessionMin > 30         // only if known (Android); one bin
                                            // since only the longest session is reported
 hp -= 0.5 × max(0, opens − 10)             // only if opens is known
 hp += 10   if limitMinutes != null and totalMinutes ≤ limitMinutes
-hp += 2 × taps.back
-hp -= 5 × taps.extra
+hp += 2 × min(taps.back, taps.extra + 1)   // one paid «نرجع» per block (D-043)
+hp -= 5 × min(taps.extra, extraTapsPerDay) + 10 × max(0, taps.extra − extraTapsPerDay)   // D-043
 hp = clamp(round(hp), 0, 100)
 ```
 

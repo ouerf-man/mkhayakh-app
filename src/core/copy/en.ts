@@ -199,7 +199,7 @@ export const en = {
     plus: 'Add 5 minutes',
     extraTaps: '“5 more minutes” per day',
     extraTapsValue: '{n} times',
-    extraCost: 'Each time −5 HP',
+    extraCost: 'Each time −5 HP, then −10 HP',
     notifications: 'Notifications',
     roast: 'Mkhayakh’s roasts',
     roastBody: 'Teases you when you overdo it',
@@ -278,6 +278,7 @@ export const en = {
     factLine: 'Science fact:\n{fact}',
     back: 'Go back (+2 HP)',
     extra: '5 more min (−5 HP · {left} left)',
-    noExtra: 'Your extra 5 minutes are used up for today. See you tomorrow.',
+    extraLate: '5 more min (−10 HP)',
+    noExtra: 'Your extra 5 minutes for today are used up. From now on, each one costs −10 HP.',
   },
 } satisfies typeof ar;

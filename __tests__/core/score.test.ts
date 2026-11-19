@@ -32,6 +32,17 @@ describe('computeHp', () => {
   test('shield taps: +2 per back, −5 per extra', () => {
     expect(computeHp(usage({ totalMinutes: 60 }), { back: 2, extra: 1 }, null)).toBe(84);
   });
+  test('only one back tap per block pays, so repeated opens can\'t farm HP', () => {
+    // 100 − 25 + 2 (one paid back, no extras)
+    expect(computeHp(usage({ totalMinutes: 100 }), { back: 20, extra: 0 }, 60)).toBe(77);
+    // two blocks (one extra) → two paid backs: 100 − 25 + 4 − 5
+    expect(computeHp(usage({ totalMinutes: 100 }), { back: 20, extra: 1 }, 60)).toBe(74);
+  });
+  test('extras beyond the daily allowance cost −10 each', () => {
+    // 100 − 25 − 3×5 − 2×10 + 2×5 paid backs
+    expect(computeHp(usage({ totalMinutes: 100 }), { back: 5, extra: 5 }, 60, undefined, 3)).toBe(50);
+    expect(computeHp(usage({ totalMinutes: 100 }), { back: 0, extra: 2 }, 60, undefined, 0)).toBe(55);
+  });
   test('Android-only fields apply only when present', () => {
     expect(computeHp(usage({ totalMinutes: 60, opens: 14 }), noTaps, null)).toBe(83);
     expect(computeHp(usage({ totalMinutes: 60, longestSessionMin: 45 }), noTaps, null)).toBe(80);
@@ -39,7 +50,7 @@ describe('computeHp', () => {
   });
   test('clamps to 0–100', () => {
     expect(computeHp(usage({ totalMinutes: 600 }), noTaps, null)).toBe(0);
-    expect(computeHp(usage(), { back: 5, extra: 0 }, 60)).toBe(100);
+    expect(computeHp(usage(), { back: 1, extra: 0 }, 60)).toBe(100);
   });
 });
 

@@ -101,7 +101,8 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l100', actions: [...notify(plan.messages.at100, 'at100'), block(total)] },
     );
     // Each extra-time tap starts a delayed monitor whose start re-blocks with the next shield.
-    for (let left = total - 1; left >= 0; left--) {
+    // The last shield keeps a dearer extra that restarts its own monitor, so the app is never locked until midnight (D-043).
+    for (let left = Math.max(0, total - 1); left >= 0; left--) {
       actions.push({ activityName: extraActivity(left), callbackName: 'intervalDidStart', actions: [block(left)] });
     }
   }
@@ -116,17 +117,15 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
         iconAppGroupRelativePath: iconFor(left, total),
         backgroundBlurStyle: LIGHT_BLUR, backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
         primaryButtonLabel: formatHp(plan.shield.back), primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
-        ...(left > 0 ? { secondaryButtonLabel: formatHp(copy.shield.extra, { left }), secondaryButtonLabelColor: C.blue } : {}),
+        secondaryButtonLabel: left > 0 ? formatHp(copy.shield.extra, { left }) : plan.shield.extraLate, secondaryButtonLabelColor: C.blue,
       },
       actions: {
         primary: { behavior: 'close' },
-        ...(left > 0
-          ? { secondary: { behavior: 'defer' as const, actions: [
-              { type: 'unblockSelection' as const, familyActivitySelectionId: SELECTION_ID },
-              { type: 'startMonitoring' as const, activityName: extraActivity(left - 1), deviceActivityEvents: [],
-                intervalStartDelayMs: EXTRA_DELAY_MS, intervalEndDelayMs: EXTRA_DELAY_MS + APPLE_MIN_INTERVAL_MS },
-            ] } }
-          : {}),
+        secondary: { behavior: 'defer', actions: [
+          { type: 'unblockSelection', familyActivitySelectionId: SELECTION_ID },
+          { type: 'startMonitoring', activityName: extraActivity(Math.max(0, left - 1)), deviceActivityEvents: [],
+            intervalStartDelayMs: EXTRA_DELAY_MS, intervalEndDelayMs: EXTRA_DELAY_MS + APPLE_MIN_INTERVAL_MS },
+        ] },
       },
     });
   }

@@ -35,7 +35,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Consequence: Full RTL layout (`I18nManager.forceRTL`, `start`/`end` styles, charts and bars fill right-to-left). Bundled Arabic font (candidates: IBM Plex Sans Arabic, Tajawal, Cairo). Western digits (45, not ٤٥). The native iOS shield screen needs the same text and font set up in Swift.
 
 ## D-006 — Limit behavior: soft block
-- Date: 2026-10-28 · Status: active
+- Date: 2026-10-28 · Status: active; the «نرجع» reward and the end of the extras superseded by D-043
 - Decision: When the daily limit is reached, show the iOS shield with مخيّخ. Main button «نرجع» closes the app (+2 HP). Secondary button «5 دقايق زادة» gives 5 more minutes, costs −5 HP, max 3 per day; after the 3rd it disappears until midnight.
 - Why: Real friction without "bricking" the phone (a top complaint about Brainrot).
 - Implementation: `ShieldAction` extension counts taps in the App Group; `ShieldConfiguration` picks the mascot image by count; the monitor resets at midnight.
@@ -69,7 +69,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
   - minutes between 23:00 and 05:00 count double
   - −0.5 per open beyond 10 (Android only)
   - +10 if the day ends under the limit
-  - shield buttons: +2 for «نرجع», −5 for «5 دقايق زادة»
+  - shield buttons: +2 for «نرجع», −5 for «5 دقايق زادة» (capped and extended by D-043)
 - Month = average daily HP. Overall = rolling average. Trend = last 7 days vs the previous 7.
 - Labeled in-app as a fun estimate, not medical advice (App Store health-claim rules).
 - On iOS, usage is known only in 5-minute steps (threshold events), and opens can't be counted.
@@ -282,3 +282,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 ## D-042 — Latin «Mkhayakh» in every App Store name
 - Date: 2026-11-19 · Status: active · Supersedes: the App Store title in D-009
 - Decision: Tunisians will search the store for «Mkhayakh» in Latin letters, so the Arabic listing's name is now «Mkhayakh: داوي مخّك» (was «مخيّخ: داوي مخّك»), like the French and English names. «مخيخ» (Arabic spelling without the shadda) is added to the Arabic keywords so Arabic-script searches still find the app. The mascot, the app text and the home-screen icon label stay «مخيّخ».
+
+## D-043 — One paid «نرجع» per block; extra time never runs out
+- Date: 2026-11-19 · Status: active · Supersedes: the «نرجع» reward and "after the 3rd it disappears until midnight" in D-006, the shield-button line of D-010
+- Decision: (1) Only one «نرجع» per block earns +2 HP: `min(back, extra + 1)`, so the first block and each block after a «5 دقايق زادة» pay once (max +8 a day with 3 extras). Opening a blocked app again and again no longer farms HP. The button label keeps «(+2 HP)». (2) The «5 دقايق زادة» button never disappears. The daily allowance (0–3, settings) still costs −5 HP each with «باقيلك N»; after it, the last shield (`s0`) offers «5 دقايق زادة (−10 HP)» and restarts its own 5-minute monitor (`mkx0`). Its subtitle says each extra now costs −10 HP. Settings say «كل مرّة −5 HP، و بعدهم −10 HP».
+- Why: the owner found (2026-11-19) that repeated «نرجع» taps could heal a brain over its limit back to 100, and that a full lock until midnight pushes people to delete the app (Brainrot's top complaint). Rising cost keeps friction without bricking the phone.
+- Ships after build 3 (needs a new build); store descriptions in `store/app-store/*/listing.md` updated for the next version.

@@ -199,7 +199,7 @@ export const fr = {
     plus: 'Ajouter 5 minutes',
     extraTaps: '« 5 minutes de plus » par jour',
     extraTapsValue: '{n} fois',
-    extraCost: 'Chaque fois −5 HP',
+    extraCost: 'Chaque fois −5 HP, puis −10 HP',
     notifications: 'Notifications',
     roast: 'Les piques de Mkhayakh',
     roastBody: 'Il se moque de toi quand tu abuses',
@@ -278,6 +278,7 @@ export const fr = {
     factLine: 'Fait scientifique :\n{fact}',
     back: 'Je sors (+2 HP)',
     extra: '5 min de plus (−5 HP · reste {left})',
-    noExtra: 'Tes 5 minutes en plus sont finies pour aujourd’hui. À demain.',
+    extraLate: '5 min de plus (−10 HP)',
+    noExtra: 'Tes 5 minutes en plus du jour sont finies. Maintenant, chaque rallonge coûte −10 HP.',
   },
 } satisfies typeof ar;
