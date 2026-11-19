@@ -21,6 +21,8 @@
 
 ## Later (backlog — don't forget)
 
+- [ ] **Emoji in app text** — the owner wanted emoji in some lines (D-041), but emoji render as a missing-glyph box next to the brand fonts on iOS. Find a rendering fix (system emoji font for emoji runs) before adding them.
+
 Ordered by rough priority. Move an item into a spec before building it.
 
 - [ ] **Android version** — Kotlin module around `UsageStatsManager` behind `UsageSource` (D-004). First Android release: tracking + notifications only.

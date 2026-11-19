@@ -277,3 +277,4 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
   - «ألقى» (find), not «لقى»; «اغزر» (look), not «شوف»; «اعمل», not «عمل».
   - «تعدّى» for time passing, not «مشى»; «باهي» rather than «ماشي الحال»; «تفكّر» (remember), not «فكّر».
   - Address the user without gendered nouns.
+- Emoji: «عاوني نتفرهد، داويني 🥺» rendered as a missing-glyph box on iOS with the brand fonts (2026-11-19 simulator check), so 1.0 ships the line without the emoji. Adding emoji to app text needs a rendering fix first (see the Later backlog).
