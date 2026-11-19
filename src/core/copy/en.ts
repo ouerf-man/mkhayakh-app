@@ -256,7 +256,7 @@ export const en = {
     at100: {
       praise: ['Time’s up. Tomorrow we do even better', 'That’s the limit. Rest and come back tomorrow', 'Enough for today, your brain thanks you'],
       neutral: ['You’ve reached your limit for today', 'Time’s up. Let’s close', 'That’s today’s limit'],
-      roast: ['Three hours of TikTok? Your brain is yogurt', 'Limit reached and you’re still scrolling?', 'That’s it, Mkhayakh is in a coma'],
+      roast: ['Limit reached? Your brain is yogurt', 'Limit reached and you’re still scrolling?', 'That’s it, Mkhayakh is in a coma'],
     },
     evening: {
       praise: ['Good day today. Come see a happy Mkhayakh', 'Well done today, come see your HP', 'Mkhayakh is proud of you, come say hi'],
