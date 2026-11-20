@@ -222,7 +222,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 
 
 ## D-033 — Defer Ba9chich until the owner has a link
-- Date: 2026-11-05 · Status: active (owner confirmed in chat)
+- Date: 2026-11-05 · Status: superseded by D-045 (owner confirmed in chat)
 - Decision: The owner has no Ba9chich URL yet. Keep it for later and omit the whole donation section from all three public home pages. No placeholder URL or donation wording in the app, privacy or support pages.
 - Consequence: keep the existing donation item in the Later backlog. Add the home-page section only after the owner supplies the exact URL. The remaining wave 3 public pages continue locally; publishing still requires owner approval (D-028).
 
@@ -294,3 +294,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: The icon keeps the original مخيّخ that people saw in the owner's stories (same five lobes, fold line, closed happy eyes and blush) but drops the low-contrast blue arch. It now sits on a sky gradient ending in Sidi Bou blue, is softly shaded (pink gradient, a shine, slightly bolder lines, a soft shadow), spans about 78% of the width (owner chose the biggest of three sizes) without touching the edges, and wears one small white jasmine (mechmoum) as the Tunisian touch. Source: `identity/logo/app-icon.svg`; exports in `store/logo/` (`npm run store:logo`).
 - Why: on the owner's iPhone the old icon read as a small pink blob next to other apps: the two close blues of the arch blurred, and the flat pastel pink on mid blue had little contrast. Bigger redesigns (new kawaii brain, peeking poses) were tried and dropped because they moved too far from the mascot people already know.
 - The in-app mascot is unchanged. Store marketing images that embed the icon (`scripts/compose-store-images.mjs`) are regenerated only when they are next needed.
+
+## D-045 — Ba9chich tip section on the public home pages
+- Date: 2026-11-20 · Status: active (owner asked for it in chat) · Supersedes: D-033
+- Decision: The owner's Ba9chich page is `https://ba9chich.com/RaedOuerfelli`. The three public home pages (ar, fr, en) get one short tip section above «تحب تسألنا؟»: the app is free with no ads or tracking, a tip is never required, and the app stays free for everyone. Button: «ابعث بقشيش على Ba9chich» / «Soutenir sur Ba9chich» / «Tip on Ba9chich».
+- Still not allowed: any donation wording or payment link inside the app (App Store rule 3.1.1, D-026), and Ba9chich on the privacy or support pages (their URLs are in the store listing; `scripts/check-site.mjs` enforces it).
+- Publishing the pages to GitHub Pages still needs the owner's OK (D-028).
