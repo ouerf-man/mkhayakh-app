@@ -306,6 +306,6 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Bug (owner's iPhone, build 4, device logs in `docs/qa/launch-checklist.md`): a second −10 HP extra inside 15 minutes restarted `mkx0` while its last interval was still running. iOS then never fired the new start, so the apps stayed open until midnight.
 - Fix: each extra-time tap takes the next of five re-block timers (`mkxp0`…`mkxp4`, round robin) and stores which shield comes back. Taps are at least 5 minutes apart and a timer is busy for at most extra + 15 minutes, so a timer is never reused while it runs. A re-block that fires on a later day than its tap is dropped (no shield right after midnight).
 - Extra length: the first extra is a quarter of the day's limit, rounded to 5, between 5 and 15 minutes. Every 2 extras it drops by 5 minutes, never under 5. The dearer extras after the daily allowance (−10 HP) are 5 minutes. Examples: limit 15–20 → 5, 5, 5; limit 30–45 → 10, 10, 5; limit 50+ → 15, 15, 10. HP costs are unchanged (−5, then −10).
-- The shield button shows the real length: «10 دقايق أخرين», «15 دقيقة أخرين» / «10 min de plus» / «10 min more».
-- Word (owner, 2026-11-20): the extra-time button says «أخرين», not «زادة» («5 دقايق أخرين», settings «دقايق أخرين»). 15 minutes is «15 دقيقة», which fits «أخرين» better than «ربع ساعة».
+- The shield button shows the real length: «10 دقايق أخرين», «ربع ساعة أخرى» / «10 min de plus» / «10 more min».
+- Word (owner, 2026-11-20): the extra-time button says «أخرين», not «زادة» («5 دقايق أخرين», settings «دقايق أخرين»). 15 minutes is «ربع ساعة أخرى» (owner).
 - Ships in 1.0.1 (1.0 build 5 stays in review).
