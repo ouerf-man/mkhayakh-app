@@ -60,4 +60,5 @@ Prepared 2026-11-06. Simulator prep is not a Screen Time device sign-off, entitl
 
 ## 7. After approval
 
+- [ ] **Publish the Ba9chich home-page section (D-045)** once Apple approves 1.0: owner chose 2026-11-20 to wait so App Review never sees a tip link mid-review. Push the committed `site/` change (commit 145c277) to GitHub Pages, then check `https://ba9chich.com/RaedOuerfelli` opens from all three home pages.
 - [ ] With owner approval, enable the App Store button on all three public home pages with the **actual** listing URL, verify it and publish the change. Use `store/social/` for launch posts/stories only when availability claims are true. Android assets in `store/google-play/` are preparation only; Android tracking is not implemented.
