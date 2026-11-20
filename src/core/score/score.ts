@@ -5,7 +5,7 @@ import type { DailyUsage, HealLog, Mood, ShieldTaps } from '../types';
 export const LATE_EXTRA_COST = 10;
 
 /**
- * `freeExtras`: the user's daily «5 دقايق زادة» allowance; taps beyond it cost LATE_EXTRA_COST.
+ * `freeExtras`: the user's daily «دقايق أخرين» allowance; taps beyond it cost LATE_EXTRA_COST.
  * Only one «نرجع» pays per block (the first shield and one after each extra), so repeated
  * opens of a blocked app can't farm HP (D-043).
  */
