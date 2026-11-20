@@ -47,7 +47,7 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Mascot blink and mood-change shake** — specified in `identity/motion.md`, not in wave 1.
 - [ ] **Editable "5 more minutes" count** — display-only for now. Quiet hours were dropped in D-017.
 - [ ] **Evening summary with minutes/HP** — wave 2 sends static text (D-017); needs a Swift patch to fill numbers from the App Group counters.
-- [ ] **Per-app minutes on iOS** — needs our own `DeviceActivityReport` extension (library has none); display-only view embedded in home.
+- [x] **Per-app minutes on iOS** — built for 1.0.1 (D-047): our own `DeviceActivityReport` extension, display-only card on home.
 - [ ] **Reels-only tracking on Android** — tell Instagram Reels apart from DMs via AccessibilityService (Play policy review risk).
 
 Ideas from the Brainrot / Unrot / ScreenZen review (2026-11-18). Brainrot (Smolworks, ~23K US ratings, 4.5★) and Unrot (~57K, 4.7★) both use a pink-brain mascot behind a hard paywall; their top complaint is "said free, then made me pay". All items below run on the device, with no backend.

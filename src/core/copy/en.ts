@@ -134,6 +134,7 @@ export const en = {
     appTiktok: 'TikTok',
     appInstagram: 'Instagram',
     appUsage: '{n} min · {app}',
+    byApp: 'Today by app',
   },
   tabs: { home: 'Home', stats: 'Stats', settings: 'Settings' },
   picker: {

@@ -18,6 +18,8 @@ Mkhayakh helps people reduce time in apps they choose. It uses Family Controls w
 
 The shield’s primary button is “Go back (+2 HP)” (darija: «نرجع» with the HP label). It closes the shielded app; only one “Go back” per block earns the reward. The secondary button, “N min more (−5 HP · N left)”, temporarily unblocks the chosen selection, records the penalty and starts a delayed monitor to reapply the next shield after that time. The length follows the daily limit: a quarter of it, between 5 and 15 minutes, shrinking by 5 minutes every two extras. After the user’s daily allowance it stays available as “5 more min (−10 HP)”, so the apps are never locked for the rest of the day. Exact wording follows the chosen app language; system text follows iOS.
 
+Home also shows today's minutes per tracked app. This card is Apple's DeviceActivityReport, drawn by the app's report extension (bundle ID com.raedouerfelli.mkhayakh.ActivityReport, Family Controls). The data stays inside Apple's sandboxed extension and never leaves the device.
+
 Completing a game or break changes HP only; it does not remove the shield or add screen time. Brain HP is a motivational estimate, not a diagnosis or health measurement. The sources screen cites the findings behind the educational facts.
 
 ## Permissions and contact

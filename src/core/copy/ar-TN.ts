@@ -139,6 +139,7 @@ export const ar = {
     appTiktok: 'TikTok',
     appInstagram: 'Instagram',
     appUsage: '{n} د · {app}',
+    byApp: 'اليوم حسب التطبيق',
   },
   tabs: { home: 'الرئيسية', stats: 'الإحصائيات', settings: 'الإعدادات' },
   picker: {

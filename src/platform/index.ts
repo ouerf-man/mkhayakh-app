@@ -1,8 +1,10 @@
 import type { ComponentType } from 'react';
 import type { UsageSource } from '../core/types';
 import type { AppPickerProps } from './AppPicker';
+import type { AppUsageViewProps } from './AppUsageView';
 import { platformEnv } from './env';
 import { IosAppPicker } from './ios/IosAppPicker';
+import { IosAppUsageView } from './ios/IosAppUsageView';
 import { IosUsageSource } from './ios/IosUsageSource';
 import { MockAppPicker } from './mock/MockAppPicker';
 import { MockUsageSource } from './mock/MockUsageSource';
@@ -20,4 +22,9 @@ export function createAppPicker(env: Env = platformEnv()): ComponentType<AppPick
   if (env.isIosDevice) return IosAppPicker;
   if (env.isDev) return MockAppPicker;
   throw new Error('No app picker for this platform yet.');
+}
+
+/** Per-app minutes on home. Null where the platform can't draw it (dev mock: the usage card shows its own split). */
+export function createAppUsageView(env: Env = platformEnv()): ComponentType<AppUsageViewProps> | null {
+  return env.isIosDevice ? IosAppUsageView : null;
 }

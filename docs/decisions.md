@@ -114,7 +114,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
   3. iOS 18.0 minimum (the library's extension default; covers iPhone XS/XR and newer).
   4. App picking moves to an in-app screen (`app/pick-apps.tsx`); `UsageSource.pickApps()` becomes `hasPickedApps()`.
   5. `createUsageSource()` returns `IosUsageSource` on a real iPhone (dev and release), the mock only in the simulator in dev builds. Supersedes the "release throws" part of D-016.
-  6. On iOS, home shows total minutes only (no per-app split: the library has no report extension).
+  6. On iOS, home shows total minutes only (no per-app split: the library has no report extension). Superseded by D-047 (own report extension).
   7. The evening notification has static text, without minutes or HP (extension notifications can't insert live numbers).
   8. Quiet hours are dropped: limit notifications only fire while the user is inside TikTok/Instagram, so they never wake anyone. The settings row is removed.
   9. «5 دقايق زادة» = unblock now + a monitor that starts 5 minutes later and re-blocks with the next of 4 prepared shields (`s3`→`s0`).
@@ -309,3 +309,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - The shield button shows the real length: «10 دقايق أخرين», «ربع ساعة أخرى» / «10 min de plus» / «10 more min».
 - Word (owner, 2026-11-20): the extra-time button says «أخرين», not «زادة» («5 دقايق أخرين», settings «دقايق أخرين»). 15 minutes is «ربع ساعة أخرى» (owner).
 - Ships in 1.0.1 (1.0 build 5 stays in review).
+
+## D-047 — Per-app minutes on home through Apple's Screen Time report
+- Date: 2026-11-20 · Status: active (owner asked in chat and approved the spec) · Replaces: D-008 point 6 (iOS home shows the total only)
+- Decision: Home gets a card «اليوم حسب التطبيق» listing each tracked app with its icon and today's minutes, drawn by our own `DeviceActivityReport` extension (`targets/ActivityReport`) and hosted by a local Expo module (`modules/activity-report`). The numbers stay inside Apple's sandboxed extension: HP, history and notifications keep using our threshold counters. Design: `docs/specs/2026-11-20-per-app-usage-design.md`.
+- Apple: the extension has its own bundle ID (`com.raedouerfelli.mkhayakh.ActivityReport`) and needs its own Family Controls distribution approval before 1.0.1 is uploaded (an upload without it fails like build 4 did, guideline 2.5.1).
+- Why: the owner wants to see which app eats the time. Apple's report is exact and private; a second event ladder per app would be coarse and double the events.
