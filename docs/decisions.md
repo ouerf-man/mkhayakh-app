@@ -300,3 +300,11 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: The owner's Ba9chich page is `https://ba9chich.com/RaedOuerfelli`. The three public home pages (ar, fr, en) get one short tip section above «تحب تسألنا؟»: the app is free with no ads or tracking, a tip is never required, and the app stays free for everyone. Button: «ابعث بقشيش على Ba9chich» / «Soutenir sur Ba9chich» / «Tip on Ba9chich».
 - Still not allowed: any donation wording or payment link inside the app (App Store rule 3.1.1, D-026), and Ba9chich on the privacy or support pages (their URLs are in the store listing; `scripts/check-site.mjs` enforces it).
 - Publishing the pages to GitHub Pages still needs the owner's OK (D-028).
+
+## D-046 — Extra time scales with the limit; re-block timers rotate
+- Date: 2026-11-20 · Status: active (owner asked for both in chat; picked "Fix + adaptive extras") · Refines: D-043, the fixed 5 minutes of D-006
+- Bug (owner's iPhone, build 4, device logs in `docs/qa/launch-checklist.md`): a second −10 HP extra inside 15 minutes restarted `mkx0` while its last interval was still running. iOS then never fired the new start, so the apps stayed open until midnight.
+- Fix: each extra-time tap takes the next of five re-block timers (`mkxp0`…`mkxp4`, round robin) and stores which shield comes back. Taps are at least 5 minutes apart and a timer is busy for at most extra + 15 minutes, so a timer is never reused while it runs. A re-block that fires on a later day than its tap is dropped (no shield right after midnight).
+- Extra length: the first extra is a quarter of the day's limit, rounded to 5, between 5 and 15 minutes. Every 2 extras it drops by 5 minutes, never under 5. The dearer extras after the daily allowance (−10 HP) are 5 minutes. Examples: limit 15–20 → 5, 5, 5; limit 30–45 → 10, 10, 5; limit 50+ → 15, 15, 10. HP costs are unchanged (−5, then −10).
+- The shield button shows the real length: «10 دقايق زادة», «ربع ساعة زادة» / «10 min de plus» / «10 min more».
+- Ships in 1.0.1 (1.0 build 5 stays in review).

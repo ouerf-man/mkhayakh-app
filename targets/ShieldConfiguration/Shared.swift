@@ -133,7 +133,12 @@ func executeGenericAction(
     updateBlock(triggeredBy: "shieldAction")
   }
 
-  if type == "blockSelection" {
+  // Mkhayakh extra time (D-046): rotate re-block timers so iOS never sees a running one restarted.
+  if type == "mkExtraStart" {
+    mkExtraStart(action: action, triggeredBy: triggeredBy)
+  } else if type == "mkExtraReblock" {
+    mkExtraReblock(action: action, placeholders: placeholders, triggeredBy: triggeredBy)
+  } else if type == "blockSelection" {
     if let familyActivitySelectionId = action["familyActivitySelectionId"] as? String {
       if let activitySelection = getFamilyActivitySelectionById(id: familyActivitySelectionId) {
         updateShield(
@@ -1890,4 +1895,60 @@ func stopMonitoringAction(
     center.stopMonitoring()
     logger.log("✅ Successfully stopped all monitoring from \(triggeredBy, privacy: .public)")
   }
+}
+
+// MARK: - Mkhayakh extra time (D-046)
+
+let MK_EXTRA_SLOTS = 5
+let MK_EXTRA_MIN_INTERVAL_MS = 15 * 60 * 1000
+
+func mkExtraSlotActivity(_ slot: Int) -> String { "mkxp\(slot)" }
+
+/// Shield «N دقايق زادة» tap: take the next timer slot, remember which shield comes back, start the timer.
+/// Taps are at least 5 minutes apart and a slot is busy for delay + 15 minutes, so five slots never overlap.
+@available(iOS 15.0, *)
+func mkExtraStart(action: [String: Any], triggeredBy: String) {
+  guard let store = userDefaults,
+    let shieldId = action["nextShieldId"] as? String,
+    let delayMs = action["delayMs"] as? Int
+  else {
+    logger.log("mkExtraStart: missing nextShieldId or delayMs")
+    return
+  }
+  let slot = ((store.integer(forKey: "mk.xnext") % MK_EXTRA_SLOTS) + MK_EXTRA_SLOTS) % MK_EXTRA_SLOTS
+  store.set(slot + 1, forKey: "mk.xnext")
+  store.set(shieldId, forKey: "mk.xshield.\(slot)")
+  store.set(Date().timeIntervalSince1970, forKey: "mk.xtapped.\(slot)")
+  startMonitoringAction(
+    activityName: mkExtraSlotActivity(slot),
+    deviceActivityEvents: [],
+    intervalStartDelayMs: delayMs,
+    intervalEndDelayMs: delayMs + MK_EXTRA_MIN_INTERVAL_MS,
+    triggeredBy: triggeredBy
+  )
+  logger.log("mkExtraStart: slot \(slot, privacy: .public) → \(shieldId, privacy: .public) in \(delayMs, privacy: .public) ms")
+}
+
+/// Timer start: block again with the stored shield, unless the tap was on an earlier day.
+@available(iOS 15.0, *)
+func mkExtraReblock(action: [String: Any], placeholders: [String: String?], triggeredBy: String) {
+  guard let store = userDefaults,
+    let slot = action["slot"] as? Int,
+    let selectionId = action["familyActivitySelectionId"] as? String,
+    let shieldId = store.string(forKey: "mk.xshield.\(slot)")
+  else {
+    logger.log("mkExtraReblock: nothing stored for this slot")
+    return
+  }
+  let tapped = Date(timeIntervalSince1970: store.double(forKey: "mk.xtapped.\(slot)"))
+  if !Calendar.current.isDate(tapped, inSameDayAs: Date()) {
+    logger.log("mkExtraReblock: slot \(slot, privacy: .public) tapped on an earlier day, skipped")
+    return
+  }
+  logger.log("mkExtraReblock: slot \(slot, privacy: .public) → \(shieldId, privacy: .public)")
+  executeGenericAction(
+    action: ["type": "blockSelection", "familyActivitySelectionId": selectionId, "shieldId": shieldId],
+    placeholders: placeholders,
+    triggeredBy: triggeredBy
+  )
 }

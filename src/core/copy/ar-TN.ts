@@ -202,7 +202,7 @@ export const ar = {
     limitValue: '{n} د',
     minus: 'نقّص 5 دقايق',
     plus: 'زيد 5 دقايق',
-    extraTaps: '«5 دقايق زادة» في النهار',
+    extraTaps: '«دقايق زادة» في النهار',
     extraTapsValue: '{n} مرّات',
     extraCost: 'كل مرّة −5 HP، و بعدهم −10 HP',
     notifications: 'الإشعارات',
@@ -287,8 +287,10 @@ export const ar = {
     factLine: 'معلومة علمية:\n{fact}',
     back: 'نرجع (+2 HP)',
     backPaid: 'نرجع',
-    extra: '5 دقايق زادة (−5 HP · باقيلك {left})',
+    extra: '{dur} زادة (−5 HP · باقيلك {left})',
+    // Extra length by limit (D-046)
+    duration: { 5: '5 دقايق', 10: '10 دقايق', 15: 'ربع ساعة' },
     extraLate: '5 دقايق زادة (−10 HP)',
-    noExtra: 'كمّلت الـ 5 دقايق متاع اليوم. من توّا، كل زيادة بـ −10 HP.',
+    noExtra: 'كمّلت الدقايق الزايدة متاع اليوم. من توّا، كل 5 دقايق زادة بـ −10 HP.',
   },
 };

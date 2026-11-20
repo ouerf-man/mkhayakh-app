@@ -5,6 +5,9 @@ import { readDailyUsage, readShieldTaps } from './readUsage';
 import { buildMonitoringSetup, SELECTION_ID } from './setup';
 import { installShieldIcons } from './shieldIcons';
 
+type ShieldActions = Parameters<typeof RNDA.updateShieldWithId>[1];
+type ActionConfig = Parameters<typeof RNDA.configureActions>[0];
+
 const RESTART_KEY = 'mk.restartKey';
 const QUIET_KEY = 'mk.quietUntil';
 const CATCH_UP_QUIET_MS = 2 * 60_000;
@@ -80,8 +83,9 @@ export class IosUsageSource implements UsageSource {
 
     // Actions go in before the restart: the replayed past-use events fire as soon as monitoring starts.
     const setup = buildMonitoringSetup({ plan, selection, today, quietUntil });
-    for (const s of setup.shields) RNDA.updateShieldWithId(s.config, s.actions, s.id);
-    for (const a of setup.actions) RNDA.configureActions(a);
+    // Our extension copies (targets/) also run the mkExtra* actions (D-046), which the library types don't list.
+    for (const s of setup.shields) RNDA.updateShieldWithId(s.config, s.actions as unknown as ShieldActions, s.id);
+    for (const a of setup.actions) RNDA.configureActions(a as unknown as ActionConfig);
 
     if (restart) {
       RNDA.stopMonitoring(setup.activities.map((a) => a.name));

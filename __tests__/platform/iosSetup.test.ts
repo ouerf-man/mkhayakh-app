@@ -97,20 +97,19 @@ test('notifications off → no sendNotification, blocking stays', () => {
   ]);
 });
 
-test('4 shields s3→s0, each with a paid-back twin; extra button re-blocks 5 min later with the next shield', () => {
+test('4 shields s3→s0, each with a paid-back twin; extra button re-blocks with the next shield after its length', () => {
   const s = build();
   expect(s.shields.map((x) => x.id)).toEqual(['s3', 's3b', 's2', 's2b', 's1', 's1b', 's0', 's0b']);
   const s3 = shield(s, 's3');
-  expect(s3.config.secondaryButtonLabel).toBe(formatHp(ar.shield.extra, { left: 3 }));
+  expect(s3.config.secondaryButtonLabel).toBe(formatHp(ar.shield.extra, { left: 3, dur: ar.shield.duration[15] }));
   expect(s3.config.iconAppGroupRelativePath).toBe('shield-tired.png');
   expect(s3.actions.secondary).toEqual({
     behavior: 'defer',
     actions: [
       { type: 'unblockSelection', familyActivitySelectionId: 'tracked' },
-      { type: 'startMonitoring', activityName: 'mkx2', deviceActivityEvents: [], intervalStartDelayMs: 300_000, intervalEndDelayMs: 1_200_000 },
+      { type: 'mkExtraStart', nextShieldId: 's2', delayMs: 15 * 60_000 },
     ],
   });
-  expect(actionsFor(s, 'mkx2', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's2' }]);
   const s0 = shield(s, 's0');
   expect(s0.config.subtitle).toBe(ar.shield.noExtra);
   expect(s0.config.iconAppGroupRelativePath).toBe('shield-yogurt.png');
@@ -123,15 +122,37 @@ test('the last shield keeps a dearer extra that re-blocks with itself, so apps n
     behavior: 'defer',
     actions: [
       { type: 'unblockSelection', familyActivitySelectionId: 'tracked' },
-      { type: 'startMonitoring', activityName: 'mkx0', deviceActivityEvents: [], intervalStartDelayMs: 300_000, intervalEndDelayMs: 1_200_000 },
+      { type: 'mkExtraStart', nextShieldId: 's0', delayMs: 5 * 60_000 },
     ],
   });
-  expect(actionsFor(build(), 'mkx0', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's0' }]);
   // With no daily extras the only shield still offers the dearer one.
   const none = build(plan({ extraTapsPerDay: 0 }));
   expect(none.shields.map((x) => x.id)).toEqual(['s0', 's0b']);
   expect(shield(none, 's0').config.secondaryButtonLabel).toBe('LATE');
-  expect(actionsFor(none, 'mkx0', 'intervalDidStart')).toEqual([{ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's0' }]);
+});
+
+test('extra-time re-blocks rotate through 5 timer slots, so a running timer is never restarted (D-046)', () => {
+  const s = build();
+  for (let slot = 0; slot < 5; slot++) {
+    expect(actionsFor(s, `mkxp${slot}`, 'intervalDidStart')).toEqual([{ type: 'mkExtraReblock', slot, familyActivitySelectionId: 'tracked' }]);
+  }
+  expect(actionsFor(s, 'mkxp5', 'intervalDidStart')).toEqual([]);
+  expect(s.actions.some((a) => /^mkx\d/.test(a.activityName))).toBe(false);
+});
+
+test('extra length follows the limit and drops every 2 extras (D-046)', () => {
+  const lengths = (limitMinutes: number) => {
+    const s = build(plan({ limitMinutes }));
+    return ['s3', 's2', 's1', 's0'].map((id) => {
+      const step = shield(s, id).actions.secondary!.actions!.find((a) => a.type === 'mkExtraStart');
+      return step && step.type === 'mkExtraStart' ? step.delayMs / 60_000 : null;
+    });
+  };
+  expect(lengths(20)).toEqual([5, 5, 5, 5]);
+  expect(lengths(30)).toEqual([10, 10, 5, 5]);
+  expect(lengths(45)).toEqual([10, 10, 5, 5]);
+  expect(lengths(60)).toEqual([15, 15, 10, 5]);
+  expect(shield(build(plan({ limitMinutes: 30 })), 's2').config.secondaryButtonLabel).toBe(formatHp(ar.shield.extra, { left: 2, dur: ar.shield.duration[10] }));
 });
 
 test('restartKey changes only with limit or selection', () => {

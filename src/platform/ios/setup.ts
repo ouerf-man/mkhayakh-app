@@ -1,5 +1,7 @@
 import { copy } from '../../core/copy';
 import { formatHp, pickVariant } from '../../core/copy/copy';
+import { extraMinutes, LATE_EXTRA_MINUTES } from '../../core/limit/extra';
+import { DEFAULT_LIMIT } from '../../core/limit/limit';
 import type { DateKey, InterventionPlan } from '../../core/types';
 
 export const SELECTION_ID = 'tracked';
@@ -9,8 +11,8 @@ const STEP = 5;
 const DAY_MAX = 600;      // 10 h of tracked use per day
 const NIGHT_A_MAX = 60;   // 23:00–23:59
 const NIGHT_B_MAX = 300;  // 00:00–04:59
-const EXTRA_DELAY_MS = 5 * 60_000;
-const APPLE_MIN_INTERVAL_MS = 15 * 60_000;
+// Extra-time re-block timers rotate (D-046): iOS drops a timer restarted while it still runs.
+export const EXTRA_SLOTS = 5;
 // UIBlurEffect.Style.extraLight. Without a style iOS picks a dark material in dark mode and hides the ink title.
 const LIGHT_BLUR = 0 as const;
 
@@ -23,7 +25,9 @@ export type ActionSpecItem =
   | { type: 'sendNotification'; payload: { title: string; body: string }; neverTriggerBefore?: Date }
   | { type: 'blockSelection'; familyActivitySelectionId: string; shieldId: string }
   | { type: 'unblockSelection'; familyActivitySelectionId: string }
-  | { type: 'startMonitoring'; activityName: string; deviceActivityEvents: EventSpec[]; intervalStartDelayMs: number; intervalEndDelayMs: number };
+  | { type: 'startMonitoring'; activityName: string; deviceActivityEvents: EventSpec[]; intervalStartDelayMs: number; intervalEndDelayMs: number }
+  | { type: 'mkExtraStart'; nextShieldId: string; delayMs: number }
+  | { type: 'mkExtraReblock'; slot: number; familyActivitySelectionId: string };
 export interface ActionSpec { activityName: string; callbackName: 'intervalDidStart' | 'eventDidReachThreshold'; eventName?: string; actions: ActionSpecItem[] }
 export interface ShieldButton { behavior: 'close' | 'defer'; actions?: ActionSpecItem[] }
 export interface ShieldSpec {
@@ -62,7 +66,7 @@ function hash(s: string): string {
 
 // `b` = the same block after its paid «نرجع»: the button no longer promises +2 HP (D-043).
 const shieldId = (left: number, backPaid = false) => `s${left}${backPaid ? 'b' : ''}`;
-const extraActivity = (left: number) => `mkx${left}`;
+const extraSlot = (slot: number) => `mkxp${slot}`;
 const iconFor = (left: number, total: number) =>
   left === 0 ? 'shield-yogurt.png' : left === total ? 'shield-tired.png' : 'shield-rotting.png';
 
@@ -102,13 +106,15 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80', quietUntil) },
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l100', actions: [...notify(plan.messages.at100, 'at100'), block(total)] },
     );
-    // Each extra-time tap starts a delayed monitor whose start re-blocks with the next shield.
-    // The last shield keeps a dearer extra that restarts its own monitor, so the app is never locked until midnight (D-043).
-    for (let left = Math.max(0, total - 1); left >= 0; left--) {
-      actions.push({ activityName: extraActivity(left), callbackName: 'intervalDidStart', actions: [block(left)] });
+    // Each extra-time tap (native mkExtraStart) takes the next timer slot and stores the shield that comes back;
+    // the slot's start re-blocks with it. The last shield keeps a dearer extra, so apps never lock until midnight (D-043).
+    for (let slot = 0; slot < EXTRA_SLOTS; slot++) {
+      actions.push({ activityName: extraSlot(slot), callbackName: 'intervalDidStart', actions: [{ type: 'mkExtraReblock', slot, familyActivitySelectionId: SELECTION_ID }] });
     }
   }
 
+  // Extra length (D-046): shield s{left} offers the day's paid extra number total − left + 1; s0 offers the dearer 5 minutes.
+  const minutesAt = (left: number) => (left > 0 ? extraMinutes(limit ?? DEFAULT_LIMIT, total - left + 1) : LATE_EXTRA_MINUTES);
   const shields: ShieldSpec[] = [];
   for (let left = total; left >= 0; left--) for (const backPaid of [false, true]) {
     shields.push({
@@ -119,15 +125,14 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
         iconAppGroupRelativePath: iconFor(left, total),
         backgroundBlurStyle: LIGHT_BLUR, backgroundColor: C.bg, titleColor: C.ink, subtitleColor: C.ink2,
         primaryButtonLabel: backPaid ? plan.shield.backPaid : formatHp(plan.shield.back), primaryButtonLabelColor: C.white, primaryButtonBackgroundColor: C.blue,
-        secondaryButtonLabel: left > 0 ? formatHp(copy.shield.extra, { left }) : plan.shield.extraLate, secondaryButtonLabelColor: C.blue,
+        secondaryButtonLabel: left > 0 ? formatHp(copy.shield.extra, { left, dur: copy.shield.duration[minutesAt(left)] }) : plan.shield.extraLate, secondaryButtonLabelColor: C.blue,
       },
       actions: {
         // Only one «نرجع» per block pays; after it the block swaps to its twin without «+2 HP».
         primary: backPaid ? { behavior: 'close' } : { behavior: 'close', actions: [block(left, true)] },
         secondary: { behavior: 'defer', actions: [
           { type: 'unblockSelection', familyActivitySelectionId: SELECTION_ID },
-          { type: 'startMonitoring', activityName: extraActivity(Math.max(0, left - 1)), deviceActivityEvents: [],
-            intervalStartDelayMs: EXTRA_DELAY_MS, intervalEndDelayMs: EXTRA_DELAY_MS + APPLE_MIN_INTERVAL_MS },
+          { type: 'mkExtraStart', nextShieldId: shieldId(Math.max(0, left - 1)), delayMs: minutesAt(left) * 60_000 },
         ] },
       },
     });

@@ -17,7 +17,7 @@ How it works
 • Pick a daily limit on day one; it applies right away.
 • After a week, Mkhayakh suggests a lower limit from your real use, then it steps down gradually. You can adjust it.
 • Your Brain HP and mascot reflect your day. See your month and progress in Stats.
-• At your limit, a screen gives you a moment to stop. Go back, or take 5 more minutes. After the allowance you chose, each extra costs −10 HP.
+• At your limit, a screen gives you a moment to stop. Go back, or take a few more minutes, sized to your limit. After the allowance you chose, each 5 more minutes cost −10 HP.
 
 Give your brain a break
 Four short offline games: math, memory, focus and odd one out. Finish a game with its minimum score to earn +5 HP. An off-app break earns +3 HP, at most twice a day. Total healing is capped at +15 HP a day. It does not unblock apps or extend your time limit.
