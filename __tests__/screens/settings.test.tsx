@@ -1,4 +1,4 @@
-import { ActionSheetIOS, Alert, Linking } from 'react-native';
+import { ActionSheetIOS, Alert, Linking, Platform } from 'react-native';
 import { LINKS } from '@/src/core/links';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { fill } from '@/src/core/copy/copy';
@@ -102,6 +102,29 @@ test('cancelling language selection leaves the current choice alone', async () =
   await act(() => { sheet.mock.calls[0]![1](3); });
   expect(alert).not.toHaveBeenCalled();
   expect(mockChoose).not.toHaveBeenCalled();
+});
+
+test('on Android the language choice is an alert (ActionSheetIOS does not exist there)', async () => {
+  const os = Platform.OS;
+  Object.defineProperty(Platform, 'OS', { configurable: true, get: () => 'android' });
+  try {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    const sheet = jest.spyOn(ActionSheetIOS, 'showActionSheetWithOptions').mockImplementation(() => {});
+    await setup(60);
+    await fireEvent.press(screen.getByText(ar.settings.language));
+    expect(sheet).not.toHaveBeenCalled();
+    const [title, , choices, options] = alert.mock.calls[0]!;
+    expect(title).toBe(ar.settings.language);
+    expect(choices!.map((b) => b.text)).toEqual([ar.languageNames.ar, ar.languageNames.fr, ar.languageNames.en]);
+    expect(options).toMatchObject({ cancelable: true });
+    await act(() => { choices![1]!.onPress!(); });
+    const confirm = alert.mock.calls[1]![2]!;
+    expect(confirm.map((b) => b.text)).toEqual([ar.settings.languageConfirmNo, ar.settings.languageConfirmYes]);
+    await act(() => { confirm[1]!.onPress!(); });
+    expect(mockChoose).toHaveBeenCalledWith('fr');
+  } finally {
+    Object.defineProperty(Platform, 'OS', { configurable: true, get: () => os });
+  }
 });
 
 test('shows the app version', async () => {

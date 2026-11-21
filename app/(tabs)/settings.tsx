@@ -65,20 +65,27 @@ function LinkRow({ title, sub, value, label = title, onPress, last }: {
   );
 }
 
+function confirmLanguage(index: number) {
+  const language = LANGS[index];
+  if (!language || language === getLanguage()) return;
+  Alert.alert(copy.settings.language, copy.settings.languageConfirm, [
+    { text: copy.settings.languageConfirmNo, style: 'cancel' },
+    { text: copy.settings.languageConfirmYes, onPress: () => void chooseLanguage(language) },
+  ]);
+}
+
 function pickLanguage() {
+  if (Platform.OS !== 'ios') {
+    // ActionSheetIOS does not exist on Android: the three languages as alert buttons; tapping outside cancels.
+    Alert.alert(copy.settings.language, undefined, LANGS.map((lang, i) => ({ text: copy.languageNames[lang], onPress: () => confirmLanguage(i) })), { cancelable: true });
+    return;
+  }
   ActionSheetIOS.showActionSheetWithOptions({
     title: copy.settings.language,
     options: [...LANGS.map((lang) => copy.languageNames[lang]), copy.settings.languageConfirmNo],
     cancelButtonIndex: LANGS.length,
     userInterfaceStyle: 'light',
-  }, (index) => {
-    const language = LANGS[index];
-    if (!language || language === getLanguage()) return;
-    Alert.alert(copy.settings.language, copy.settings.languageConfirm, [
-      { text: copy.settings.languageConfirmNo, style: 'cancel' },
-      { text: copy.settings.languageConfirmYes, onPress: () => void chooseLanguage(language) },
-    ]);
-  });
+  }, confirmLanguage);
 }
 
 export default function SettingsScreen() {
