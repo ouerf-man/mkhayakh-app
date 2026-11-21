@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
 import type { AppInfo, MkUsageNative } from '@/modules/usage-android';
 import { ar } from '@/src/core/copy/ar-TN';
 import { AndroidAppPicker } from '@/src/platform/android/AndroidAppPicker';
@@ -45,4 +46,17 @@ test('a failed list shows the Android error', async () => {
   const n = fake({ listLauncherApps: jest.fn(async () => { throw new Error('x'); }) });
   await render(<AndroidAppPicker onDone={jest.fn()} native={() => n} />);
   await waitFor(() => expect(screen.getByText(ar.android.noApps)).toBeTruthy());
+});
+
+test('inside the screen ScrollView the list is plain rows, not a nested VirtualizedList', async () => {
+  const n = fake();
+  await render(<ScrollView><AndroidAppPicker onDone={jest.fn()} native={() => n} /></ScrollView>);
+  await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(3));
+  const count = (node: unknown): number => {
+    if (!node || typeof node !== 'object') return 0;
+    if (Array.isArray(node)) return node.reduce((n: number, c) => n + count(c), 0);
+    const { type, children } = node as { type?: string; children?: unknown };
+    return (type === 'RCTScrollView' ? 1 : 0) + count(children);
+  };
+  expect(count(screen.toJSON())).toBe(1); // only the outer ScrollView
 });

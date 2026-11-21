@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FlatList, Image, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { mkUsage, type AppInfo, type MkUsageNative } from '../../../modules/usage-android';
 import { copy } from '../../core/copy';
 import { toDateKey } from '../../core/dates';
@@ -45,14 +45,12 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
   return (
     <View style={{ flex: 1, gap: 16 }}>
       {error && <Text style={[type.body, { color: colors.pinkDeep }]}>{error}</Text>}
-      <FlatList
-        style={{ flex: 1, borderRadius: radius.lg, backgroundColor: colors.card }}
-        data={apps ?? []}
-        keyExtractor={(a) => a.packageName}
-        renderItem={({ item }) => {
+      {/* Plain rows: the screen already scrolls, and a FlatList inside a ScrollView warns and renders every row anyway. */}
+      <View style={{ flex: 1, borderRadius: radius.lg, backgroundColor: colors.card, overflow: 'hidden' }}>
+        {(apps ?? []).map((item) => {
           const on = picked.has(item.packageName);
           return (
-            <Pressable accessibilityRole="checkbox" accessibilityLabel={item.label} accessibilityState={{ checked: on }}
+            <Pressable key={item.packageName} accessibilityRole="checkbox" accessibilityLabel={item.label} accessibilityState={{ checked: on }}
               onPress={() => toggle(item.packageName)}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10, minHeight: 56 }}>
               {item.icon ? <Image source={{ uri: item.icon }} style={{ width: 36, height: 36, borderRadius: 8 }} /> : <View style={{ width: 36, height: 36 }} />}
@@ -63,8 +61,8 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
               </View>
             </Pressable>
           );
-        }}
-      />
+        })}
+      </View>
       <Button label={copy.picker.done} onPress={done} />
     </View>
   );
