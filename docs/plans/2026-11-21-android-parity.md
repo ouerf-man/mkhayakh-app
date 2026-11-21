@@ -2091,7 +2091,7 @@ git commit -m "feat(android): block screen with the iOS shield texts and art (D-
 - Consumes: `MkUsageNative`, `AppInfo` (Task 4), `AppPickerProps` (`src/platform/AppPicker.ts`), `copy.android.noApps` (Task 5).
 - Produces: `AndroidAppPicker({ onDone, native? })`; `DEFAULT_PACKAGES = ['com.zhiliaoapp.musically', 'com.ss.android.ugc.trill', 'com.instagram.android']`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```tsx
 // __tests__/platform/androidAppPicker.test.tsx
@@ -2114,16 +2114,16 @@ test('TikTok and Instagram come first and are pre-checked on first pick', async 
   await render(<AndroidAppPicker onDone={jest.fn()} native={() => n} />);
   await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(3));
   const boxes = screen.getAllByRole('checkbox');
-  expect(boxes[0]).toHaveAccessibilityState({ checked: true });
-  expect(boxes[1]).toHaveAccessibilityState({ checked: true });
-  expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toHaveAccessibilityState({ checked: false });
+  expect(boxes[0]).toBeChecked();
+  expect(boxes[1]).toBeChecked();
+  expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).not.toBeChecked();
 });
 
 test('saved picks win over the defaults; done saves labels without icons', async () => {
   const n = fake({ getPickedApps: jest.fn(() => [{ packageName: 'com.whatsapp', label: 'WhatsApp' }]) });
   const onDone = jest.fn();
   await render(<AndroidAppPicker onDone={onDone} native={() => n} />);
-  await waitFor(() => expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toHaveAccessibilityState({ checked: true }));
+  await waitFor(() => expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toBeChecked());
   await fireEvent.press(screen.getByText(ar.picker.done));
   expect(n.setPickedApps).toHaveBeenCalledWith([{ packageName: 'com.whatsapp', label: 'WhatsApp' }], expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/));
   expect(onDone).toHaveBeenCalledWith(true);
@@ -2147,7 +2147,7 @@ test('a failed list shows the Android error', async () => {
 
 Run: `npx jest __tests__/platform/androidAppPicker.test.tsx` — Expected: FAIL (stub renders nothing).
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 ```tsx
 // src/platform/android/AndroidAppPicker.tsx
@@ -2226,12 +2226,12 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
 
 (If `colors.card` / `colors.blue` / `colors.pinkDeep` / `colors.ink` names differ, use the ones `src/platform/ios/IosAppPicker.tsx` and `app/(onboarding)/permissions.tsx` use — those are the names listed here.)
 
-- [ ] **Step 3: Run the tests**
+- [x] **Step 3: Run the tests**
 
 Run: `npx jest __tests__/platform/androidAppPicker.test.tsx __tests__/screens/pickApps.test.tsx`
 Expected: PASS.
 
-- [ ] **Step 4: Gate and commit**
+- [x] **Step 4: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 

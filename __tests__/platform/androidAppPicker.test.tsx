@@ -1,0 +1,48 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import type { AppInfo, MkUsageNative } from '@/modules/usage-android';
+import { ar } from '@/src/core/copy/ar-TN';
+import { AndroidAppPicker } from '@/src/platform/android/AndroidAppPicker';
+
+const apps: AppInfo[] = [
+  { packageName: 'com.whatsapp', label: 'WhatsApp' },
+  { packageName: 'com.instagram.android', label: 'Instagram' },
+  { packageName: 'com.zhiliaoapp.musically', label: 'TikTok' },
+];
+const fake = (o: Partial<MkUsageNative> = {}) => ({
+  listLauncherApps: jest.fn(async () => apps), getPickedApps: jest.fn(() => [] as AppInfo[]), setPickedApps: jest.fn(), ...o,
+}) as unknown as MkUsageNative;
+
+test('TikTok and Instagram come first and are pre-checked on first pick', async () => {
+  const n = fake();
+  await render(<AndroidAppPicker onDone={jest.fn()} native={() => n} />);
+  await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(3));
+  const boxes = screen.getAllByRole('checkbox');
+  expect(boxes[0]).toBeChecked();
+  expect(boxes[1]).toBeChecked();
+  expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).not.toBeChecked();
+});
+
+test('saved picks win over the defaults; done saves labels without icons', async () => {
+  const n = fake({ getPickedApps: jest.fn(() => [{ packageName: 'com.whatsapp', label: 'WhatsApp' }]) });
+  const onDone = jest.fn();
+  await render(<AndroidAppPicker onDone={onDone} native={() => n} />);
+  await waitFor(() => expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toBeChecked());
+  await fireEvent.press(screen.getByText(ar.picker.done));
+  expect(n.setPickedApps).toHaveBeenCalledWith([{ packageName: 'com.whatsapp', label: 'WhatsApp' }], expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/));
+  expect(onDone).toHaveBeenCalledWith(true);
+});
+
+test('nothing picked → onDone(false)', async () => {
+  const n = fake({ listLauncherApps: jest.fn(async () => [apps[0]!]) });
+  const onDone = jest.fn();
+  await render(<AndroidAppPicker onDone={onDone} native={() => n} />);
+  await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(1));
+  await fireEvent.press(screen.getByText(ar.picker.done));
+  expect(onDone).toHaveBeenCalledWith(false);
+});
+
+test('a failed list shows the Android error', async () => {
+  const n = fake({ listLauncherApps: jest.fn(async () => { throw new Error('x'); }) });
+  await render(<AndroidAppPicker onDone={jest.fn()} native={() => n} />);
+  await waitFor(() => expect(screen.getByText(ar.android.noApps)).toBeTruthy());
+});
