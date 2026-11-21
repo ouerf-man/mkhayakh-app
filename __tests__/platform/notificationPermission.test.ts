@@ -32,3 +32,12 @@ test('provisional notification authorization remains usable', async () => {
   jest.mocked(Notifications.getPermissionsAsync).mockResolvedValueOnce({ granted: false, ios: { status: 3 } } as never);
   await expect(notificationPermissionStatus({ isIosDevice: true })).resolves.toBe(true);
 });
+
+test('Android asks too (POST_NOTIFICATIONS on Android 13+)', async () => {
+  await expect(requestNotificationPermission({ isIosDevice: false, isAndroid: true })).resolves.toBe(true);
+  expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+});
+test('Android status read does not prompt', async () => {
+  await expect(notificationPermissionStatus({ isIosDevice: false, isAndroid: true })).resolves.toBe(true);
+  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+});

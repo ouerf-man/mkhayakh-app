@@ -943,7 +943,7 @@ git commit -m "copy(android): permission, service, battery and recovery texts (d
 - Consumes: `AndroidUsageSource` (Task 4). `AndroidAppPicker` and `AndroidAppUsageView` are created in Tasks 10 and 12; **this task adds temporary one-line stubs** for them so the factory compiles, and those tasks replace the stubs.
 - Produces: `platformEnv(): { isDev: boolean; isIosDevice: boolean; isAndroid?: boolean }`; factories return Android implementations when `isAndroid`.
 
-- [ ] **Step 1: Stubs (replaced in Tasks 10 and 12)**
+- [x] **Step 1: Stubs (replaced in Tasks 10 and 12)**
 
 ```tsx
 // src/platform/android/AndroidAppPicker.tsx
@@ -957,7 +957,7 @@ import type { AppUsageViewProps } from '../AppUsageView';
 export function AndroidAppUsageView(_: AppUsageViewProps) { return null; }
 ```
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 Append to `__tests__/platform/createUsageSource.test.ts`:
 
@@ -977,22 +977,25 @@ test('Android (emulator or phone, dev or release) → real Android source, picke
 });
 ```
 
-Append to `__tests__/platform/notificationPermission.test.ts` (keep its existing `expo-notifications` mock; if that file names the mocked request function differently, use its name):
+Append to `__tests__/platform/notificationPermission.test.ts` (uses the file's existing `expo-notifications` mock and top-level imports):
 
 ```ts
 test('Android asks too (POST_NOTIFICATIONS on Android 13+)', async () => {
-  const { requestNotificationPermission } = await import('@/src/platform/notificationPermission');
-  const result = await requestNotificationPermission({ isIosDevice: false, isAndroid: true });
-  expect(result).not.toBeUndefined();
+  await expect(requestNotificationPermission({ isIosDevice: false, isAndroid: true })).resolves.toBe(true);
+  expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+});
+test('Android status read does not prompt', async () => {
+  await expect(notificationPermissionStatus({ isIosDevice: false, isAndroid: true })).resolves.toBe(true);
+  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 ```
 
-- [ ] **Step 3: Run them to see them fail**
+- [x] **Step 3: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/createUsageSource.test.ts __tests__/platform/notificationPermission.test.ts`
 Expected: FAIL (Android env still gets the mock / throws; notification returns undefined).
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 `src/platform/env.ts`:
 
@@ -1050,12 +1053,12 @@ export async function notificationPermissionStatus(env: { isIosDevice: boolean; 
 
 (`requestPermissionsAsync({ ios: … })` is safe on Android: the `ios` options are ignored there.)
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/platform`
 Expected: PASS, including all existing iOS factory tests unchanged.
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 

@@ -1,4 +1,7 @@
-import { createAppPicker, createUsageSource } from '@/src/platform';
+import { createAppPicker, createAppUsageView, createUsageSource } from '@/src/platform';
+import { AndroidAppPicker } from '@/src/platform/android/AndroidAppPicker';
+import { AndroidAppUsageView } from '@/src/platform/android/AndroidAppUsageView';
+import { AndroidUsageSource } from '@/src/platform/android/AndroidUsageSource';
 import { IosAppPicker } from '@/src/platform/ios/IosAppPicker';
 import { IosUsageSource } from '@/src/platform/ios/IosUsageSource';
 import { MockAppPicker } from '@/src/platform/mock/MockAppPicker';
@@ -19,4 +22,13 @@ test('simulator in dev → mock', () => {
 });
 test('release without a real device source → refuses fake data', () => {
   expect(() => createUsageSource({ isDev: false, isIosDevice: false })).toThrow(/no usage source/i);
+});
+
+test('Android (emulator or phone, dev or release) → real Android source, picker and card', () => {
+  for (const isDev of [true, false]) {
+    const env = { isDev, isIosDevice: false, isAndroid: true };
+    expect(createUsageSource(env)).toBeInstanceOf(AndroidUsageSource);
+    expect(createAppPicker(env)).toBe(AndroidAppPicker);
+    expect(createAppUsageView(env)).toBe(AndroidAppUsageView);
+  }
 });
