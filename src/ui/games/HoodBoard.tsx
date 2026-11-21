@@ -36,33 +36,45 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
   const boardWidth = Math.min(width - 40, 380);
   const cell = (boardWidth - 8) / n;
   const ref = useRef<ComponentRef<typeof View>>(null);
-  const drag = useRef({ x0: 0, y0: 0, ox: 0, oy: 0, last: -1, erase: false });
+  const drag = useRef({ x0: 0, y0: 0, ox: 0, oy: 0, start: -1, last: -1, erase: false, moved: false });
 
   const at = (x: number, y: number) => {
     const col = Math.floor((x - drag.current.ox - 4) / cell), row = Math.floor((y - drag.current.oy - 4) / cell);
     return row >= 0 && row < n && col >= 0 && col < n ? row * n + col : -1;
   };
+  const measure = () => ref.current?.measureInWindow?.((x, y) => { drag.current.ox = x; drag.current.oy = y; });
+  // The board takes every touch from the first moment and blocks the native scroller (grant returns true),
+  // so a drag never scrolls the screen. A touch that stays put is a tap; one that moves paints dots
+  // (or erases them when it started on a dot). VoiceOver and tests still reach the cells' onPress.
   const handlers = {
-    onTouchStart: (e: GestureResponderEvent) => {
-      drag.current.x0 = e.nativeEvent.pageX; drag.current.y0 = e.nativeEvent.pageY;
-      ref.current?.measureInWindow((x, y) => { drag.current.ox = x; drag.current.oy = y; });
-    },
-    // A finger that moves takes over from the cell's tap (and, as the JS responder, keeps the screen from scrolling): it paints dots (or erases them when it started on a dot).
-    onMoveShouldSetResponderCapture: (e: GestureResponderEvent) =>
-      Math.abs(e.nativeEvent.pageX - drag.current.x0) + Math.abs(e.nativeEvent.pageY - drag.current.y0) > 6,
+    onLayout: measure,
+    onTouchStart: measure,
+    onStartShouldSetResponderCapture: () => true,
+    onMoveShouldSetResponderCapture: () => true,
     onResponderTerminationRequest: () => false,
-    onResponderGrant: () => {
-      const i = at(drag.current.x0, drag.current.y0);
-      drag.current.last = i;
-      if (i < 0) return;
-      drag.current.erase = board[i] === DOT;
-      onPaint(i, drag.current.erase, true);
+    onResponderGrant: (e: GestureResponderEvent) => {
+      const d = drag.current;
+      d.x0 = e.nativeEvent.pageX; d.y0 = e.nativeEvent.pageY; d.moved = false;
+      d.start = d.last = at(d.x0, d.y0);
+      return true;
     },
     onResponderMove: (e: GestureResponderEvent) => {
-      const i = at(e.nativeEvent.pageX, e.nativeEvent.pageY);
-      if (i < 0 || i === drag.current.last) return;
-      drag.current.last = i;
-      onPaint(i, drag.current.erase, false);
+      const d = drag.current;
+      const { pageX: x, pageY: y } = e.nativeEvent;
+      if (!d.moved) {
+        if (Math.abs(x - d.x0) + Math.abs(y - d.y0) <= 6 || d.start < 0) return;
+        d.moved = true;
+        d.erase = board[d.start] === DOT;
+        onPaint(d.start, d.erase, true);
+      }
+      const i = at(x, y);
+      if (i < 0 || i === d.last) return;
+      d.last = i;
+      onPaint(i, d.erase, false);
+    },
+    onResponderRelease: () => {
+      const d = drag.current;
+      if (!d.moved && d.start >= 0) onTap(d.start);
     },
   };
 
@@ -80,7 +92,7 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
 
   const h = puzzle.houses;
   return (
-    <View ref={ref} {...handlers}
+    <View ref={ref} testID="hood-board" {...handlers}
       style={{ direction: 'ltr', alignSelf: 'center', width: boardWidth, padding: 4, borderRadius: 18, backgroundColor: colors.card,
         borderWidth: 1, borderColor: colors.border }}>
       {Array.from({ length: n }, (_, r) => (

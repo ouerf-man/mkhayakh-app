@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { ar } from '@/src/core/copy/ar-TN';
 import { fill } from '@/src/core/copy/copy';
@@ -83,4 +84,46 @@ test('quitting reports not finished, once', async () => {
   await fireEvent.press(screen.getByText(ar.games.quitYes));
   expect(onEnd).toHaveBeenCalledTimes(1);
   expect(onEnd).toHaveBeenCalledWith({ game: 'hood', score: 0, finished: false });
+});
+
+describe('board touches (the board owns the finger, so the screen never scrolls under a drag)', () => {
+  const cellSize = (Math.min(Dimensions.get('window').width - 40, 380) - 8) / n;
+  const at = (i: number) => ({ nativeEvent: { pageX: 4 + ((i % n) + 0.5) * cellSize, pageY: 4 + (Math.floor(i / n) + 0.5) * cellSize } });
+
+  test('claims the touch at once and blocks the native scroll', async () => {
+    await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+    const board = screen.getByTestId('hood-board');
+    expect(board.props.onStartShouldSetResponderCapture(at(0))).toBe(true);
+    expect(board.props.onMoveShouldSetResponderCapture(at(0))).toBe(true);
+    let blocks: unknown;
+    await act(() => { blocks = board.props.onResponderGrant(at(0)); });
+    expect(blocks).toBe(true);
+    expect(board.props.onResponderTerminationRequest()).toBe(false);
+  });
+
+  test('a touch that does not move is a tap', async () => {
+    await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+    const board = screen.getByTestId('hood-board');
+    await act(() => { board.props.onResponderGrant(at(0)); board.props.onResponderRelease(at(0)); });
+    expect(screen.getByLabelText(label(0, 'dot'))).toBeTruthy();
+  });
+
+  test('a drag paints dots on the cells it crosses, and a drag from a dot erases', async () => {
+    await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+    const board = screen.getByTestId('hood-board');
+    await act(() => {
+      board.props.onResponderGrant(at(0));
+      board.props.onResponderMove(at(1));
+      board.props.onResponderMove(at(2));
+      board.props.onResponderRelease(at(2));
+    });
+    for (const i of [0, 1, 2]) expect(screen.getByLabelText(label(i, 'dot'))).toBeTruthy();
+    await act(() => {
+      board.props.onResponderGrant(at(1));
+      board.props.onResponderMove(at(2));
+      board.props.onResponderRelease(at(2));
+    });
+    expect(screen.getByLabelText(label(0, 'dot'))).toBeTruthy();
+    for (const i of [1, 2]) expect(screen.getByLabelText(label(i, 'empty'))).toBeTruthy();
+  });
 });
