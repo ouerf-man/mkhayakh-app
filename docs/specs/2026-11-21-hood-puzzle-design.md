@@ -47,8 +47,9 @@ design, not a copy of LinkedIn's games, names or look.
 Short sessions (1–3 min), easy first puzzle, saw-tooth difficulty, juicy feedback, a hint when stuck, stars, a natural
 stop that makes tomorrow matter, and a social share. Left out on purpose: paid lives, endless levels, nag notifications.
 
-- Hint («عاوني»): first points out a wrong brain or a dot on a solution cell; otherwise highlights the cells of the next
-  logic step with one short reason (`last` row/column/house, `taken`, `confined`, `blocks`). Unlimited, but counted.
+- Hint («عاوني»): first points out a wrong brain or a dot on a solution cell (pink ring); otherwise shows the next logic
+  step: the row/column/house it is about is tinted, the cells that prove it get a blue ring, the cells it decides get a
+  yellow ring, and one short line names both colors (`last` row/column/house, `confined`, `blocks`). Unlimited, but counted.
 - Stars: ★ solved · ★★ solved with no hint · ★★★ no hint and within par time (5×5 1:00, 6×6 1:30, 7×7 2:30, 8×8 4:00).
 - Juicy feedback: light haptic on a brain, selection haptic on a dot, error haptic on a conflict, success haptic on solve;
   a house fades to a jasmine tint when it holds a brain with no conflict; on solve the brains pop in a wave

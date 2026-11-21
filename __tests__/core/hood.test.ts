@@ -111,6 +111,30 @@ describe('logic engine and hints', () => {
     expect(brain.filter(Boolean)).toHaveLength(n);
   });
 
+  test('every step says which cells prove it (shown in blue)', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const q = generateHood(createRng(seed * 31 + 7), 6);
+      const m = q.size;
+      const brain = Array(m * m).fill(false); const out = Array(m * m).fill(false);
+      for (;;) {
+        const step = nextStep(m, q.houses, brain, out);
+        if (!step) break;
+        const free = (i: number) => !brain[i] && !out[i];
+        if (step.reason === 'taken') expect(step.because.every((i) => brain[i])).toBe(true);
+        if (step.reason.startsWith('last')) expect(step.because).toEqual([]);
+        if (step.reason.startsWith('confined') || step.reason === 'blocks') {
+          expect(step.because.length).toBeGreaterThan(0);
+          expect(step.because.every(free)).toBe(true);
+          expect(step.because.some((i) => step.cells.includes(i))).toBe(false);
+        }
+        if (step.reason === 'confinedRow') expect(new Set(step.because.map((i) => Math.floor(i / m))).size).toBe(1);
+        if (step.reason === 'confinedCol') expect(new Set(step.because.map((i) => i % m)).size).toBe(1);
+        if (step.reason === 'confinedHouse') expect(new Set(step.because.map((i) => q.houses[i])).size).toBe(1);
+        for (const c of step.cells) (step.kind === 'place' ? brain : out)[c] = true;
+      }
+    }
+  });
+
   test('hint points at a wrong brain first', () => {
     const b: Cell[] = Array(n * n).fill(EMPTY);
     const wrong = p.solution[0] === 0 ? 1 : 0;

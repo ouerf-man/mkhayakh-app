@@ -21,8 +21,11 @@ export interface LogicStep {
   kind: 'place' | 'rule-out';
   cells: number[];
   reason: StepReason;
-  /** The cells that explain the step (the row, column or house it is about). */
+  /** The row, column or house the step is about. */
   unit: number[];
+  /** The cells that prove it (shown in blue): the brain for `taken`, the unit's free cells for `confined`,
+   *  the free cells a brain would wipe out for `blocks`; empty for `last` (the unit itself is the reason). */
+  because: number[];
 }
 export type Hint =
   | { kind: 'wrongBrain'; cell: number }
@@ -156,7 +159,7 @@ export function nextStep(n: number, houses: number[], brain: boolean[], out: boo
   for (let i = 0; i < n * n; i++) {
     if (!brain[i]) continue;
     const cells = shadow(n, houses, i).filter(cand);
-    if (cells.length) return { kind: 'rule-out', cells, reason: 'taken', unit: [i] };
+    if (cells.length) return { kind: 'rule-out', cells, reason: 'taken', unit: [i], because: [i] };
   }
 
   const open = (cells: number[]) => !cells.some((i) => brain[i]);
@@ -165,7 +168,7 @@ export function nextStep(n: number, houses: number[], brain: boolean[], out: boo
     for (const cells of list) {
       if (!open(cells)) continue;
       const c = cells.filter(cand);
-      if (c.length === 1) return { kind: 'place', cells: c, reason, unit: cells };
+      if (c.length === 1) return { kind: 'place', cells: c, reason, unit: cells, because: [] };
     }
   }
 
@@ -177,7 +180,7 @@ export function nextStep(n: number, houses: number[], brain: boolean[], out: boo
     for (const [reason, line, lines] of [['confinedRow', row, u.rows], ['confinedCol', col, u.cols]] as const) {
       if (c.every((i) => line(i) === line(c[0]!))) {
         const rest = lines[line(c[0]!)]!.filter((i) => cand(i) && houses[i] !== houses[c[0]!]);
-        if (rest.length) return { kind: 'rule-out', cells: rest, reason, unit: cells };
+        if (rest.length) return { kind: 'rule-out', cells: rest, reason, unit: cells, because: c };
       }
     }
   }
@@ -187,7 +190,7 @@ export function nextStep(n: number, houses: number[], brain: boolean[], out: boo
       const c = cells.filter(cand);
       if (c.length === 0 || !c.every((i) => houses[i] === houses[c[0]!])) continue;
       const rest = u.houses[houses[c[0]!]!]!.filter((i) => cand(i) && !cells.includes(i));
-      if (rest.length) return { kind: 'rule-out', cells: rest, reason: 'confinedHouse', unit: cells };
+      if (rest.length) return { kind: 'rule-out', cells: rest, reason: 'confinedHouse', unit: cells, because: c };
     }
   }
 
@@ -197,7 +200,8 @@ export function nextStep(n: number, houses: number[], brain: boolean[], out: boo
     const gone = new Set([i, ...shadow(n, houses, i)]);
     for (const cells of all) {
       if (cells.includes(i) || !open(cells)) continue;
-      if (cells.filter(cand).every((j) => gone.has(j))) return { kind: 'rule-out', cells: [i], reason: 'blocks', unit: cells };
+      const free = cells.filter(cand);
+      if (free.every((j) => gone.has(j))) return { kind: 'rule-out', cells: [i], reason: 'blocks', unit: cells, because: free };
     }
   }
   return null;

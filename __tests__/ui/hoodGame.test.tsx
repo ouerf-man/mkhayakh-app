@@ -3,7 +3,7 @@ import { Dimensions } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { ar } from '@/src/core/copy/ar-TN';
 import { fill } from '@/src/core/copy/copy';
-import { generateHood } from '@/src/core/games/hood';
+import { EMPTY, generateHood, hint } from '@/src/core/games/hood';
 import type { HoodSpec } from '@/src/core/games/hoodDaily';
 import { createRng } from '@/src/core/games/rng';
 import { HoodGame } from '@/src/ui/games/HoodGame';
@@ -126,4 +126,14 @@ describe('board touches (the board owns the finger, so the screen never scrolls 
     expect(screen.getByLabelText(label(0, 'dot'))).toBeTruthy();
     for (const i of [1, 2]) expect(screen.getByLabelText(label(i, 'empty'))).toBeTruthy();
   });
+});
+
+test('a logic hint circles its reason in blue and its result in yellow', async () => {
+  await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+  const expected = hint(puzzle, Array(n * n).fill(EMPTY));
+  if (expected?.kind !== 'step') throw new Error('expected a logic step on an empty board');
+  await fireEvent.press(screen.getByLabelText(ar.hood.hint));
+  expect(screen.getByText(ar.hood.why[expected.step.reason])).toBeTruthy();
+  expect(screen.queryAllByTestId('hood-result')).toHaveLength(expected.step.cells.length);
+  expect(screen.queryAllByTestId('hood-reason')).toHaveLength(expected.step.because.filter((i) => !expected.step.cells.includes(i)).length);
 });

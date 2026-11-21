@@ -6,7 +6,8 @@ Date: 2026-11-21 · iPhone 17 Pro simulator, iOS 26.3 · debug dev-client build 
 - [x] First play is the 5×5 starter with the how-to tip and the starter tip.
 - [x] Tap cycles empty → dot → مخيّخ; dragging across a row paints dots; a house with a brain fades to the jasmine tint.
 - [x] Hint on a wrong brain: pink ring + «هالمخيّخ موش في بلاصتو».
-- [x] Hint on a clean board: a real logic step (a house confined to one row) with sun rings on the ruled-out cells and the house tinted.
+- [x] Logic hint: the house it is about is tinted, the cells that prove it are circled in blue, the cells it rules out in yellow, and the text names both colors (owner found the first version, yellow rings only, hard to follow).
+- [x] A vertical drag down a column paints dots and the screen does not scroll.
 - [x] Solving: celebration, then the result with +5 HP, 3 stars, «وقتك», «ابعثها لصاحبك»; after the starter the next button offers «لغز اليوم #1».
 - [x] Daily #1 (Saturday → 7×7) solved: +5 HP (healing 10/15, home HP 93 → 100), button «لغز زادة (باقي 2)».
 - [x] Share opens the iOS share sheet with «مخيّخ · مخاخ الحومة #1 (7×7)», stars, time, help and the site link.
@@ -14,7 +15,7 @@ Date: 2026-11-21 · iPhone 17 Pro simulator, iOS 26.3 · debug dev-client build 
 - [x] Accessibility-large text: picker cards stack; the game header wraps, the board keeps its size and the screen scrolls.
 - [x] «#1» stays «#1» in RTL text (LTR isolate in the copy).
 
-Fixed during this check: quick taps on the board were lost (toggling the screen's scroll on every touch cancelled the touch), hairlines crossed the white walls, the result's third button was cut off and said «لغز زادة» after the starter.
+Fixed during this check: drags that scrolled the screen (the board now claims the touch at once and blocks the native scroller), quick taps on the board were lost (toggling the screen's scroll on every touch cancelled the touch), hairlines crossed the white walls, the result's third button was cut off and said «لغز زادة» after the starter.
 
 Not checked here: French and English on the simulator (copy keys are covered by the parity test), the 8×8 Sunday board, haptics on a real phone, VoiceOver navigation of the board.
 

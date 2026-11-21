@@ -8,7 +8,8 @@ import { BRAIN, DOT, type Cell, type HoodPuzzle } from '../../core/games/hood';
 import { colors, houseFills, terrace } from '../theme';
 import { MiniFace } from './MiniFace';
 
-export interface BoardMark { cells: number[]; unit: number[]; tone: 'step' | 'wrong' }
+/** A hint on the board: `because` cells get a blue ring (the reason), `cells` a yellow one (the result), `unit` a blue tint. */
+export interface BoardMark { cells: number[]; unit: number[]; because: number[]; tone: 'step' | 'wrong' }
 
 const WALL = 3;
 const HAIR = 'rgba(36,22,29,0.08)';
@@ -105,7 +106,8 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
             const state = board[i];
             const stateName = state === BRAIN ? copy.hood.state.brain : state === DOT ? copy.hood.state.dot : copy.hood.state.empty;
             const ring = conflicts.has(i) || (mark?.tone === 'wrong' && mark.cells.includes(i)) ? colors.pinkDeep
-              : mark?.tone === 'step' && mark.cells.includes(i) ? colors.sun : null;
+              : mark?.tone === 'step' && mark.cells.includes(i) ? colors.sun
+                : mark?.because.includes(i) ? colors.blue : null;
             return (
               <Pressable key={c} onPress={() => onTap(i)} accessibilityRole="button"
                 accessibilityLabel={fill(copy.hood.cell, { r: r + 1, c: c + 1, h: k + 1, state: stateName })}
@@ -122,12 +124,13 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
                     borderRightWidth: right ? 0 : 1, borderBottomWidth: bottom ? 0 : 1, borderColor: HAIR }} />
                 )}
                 {houseDone.has(k) && <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: terrace.petal, opacity: 0.5 }} />}
-                {mark?.unit.includes(i) && !mark.cells.includes(i) && (
-                  <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: colors.sun, opacity: 0.14 }} />
+                {mark?.unit.includes(i) && (
+                  <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: colors.blue, opacity: 0.1 }} />
                 )}
                 {state === BRAIN && <Brain size={cell * 0.74} order={order.get(i) ?? 0} celebrate={celebrate} />}
                 {state === DOT && <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: colors.ink2 }} />}
-                {ring && <View pointerEvents="none" style={{ position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderRadius: 8, borderWidth: 3, borderColor: ring }} />}
+                {ring && <View pointerEvents="none" testID={ring === colors.blue ? 'hood-reason' : ring === colors.sun ? 'hood-result' : undefined}
+                  style={{ position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderRadius: 8, borderWidth: 3, borderColor: ring }} />}
               </Pressable>
             );
           })}

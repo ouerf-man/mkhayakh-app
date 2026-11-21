@@ -116,8 +116,8 @@ export function HoodGame({ spec, showTip, onEnd }: { spec: HoodSpec; showTip: bo
     if (!h) return;
     setHints((n) => n + 1);
     tapSoft();
-    if (h.kind === 'step') setNote({ text: copy.hood.why[h.step.reason], mark: { cells: h.step.cells, unit: h.step.unit, tone: 'step' } });
-    else setNote({ text: copy.hood.why[h.kind], mark: { cells: [h.cell], unit: [], tone: 'wrong' } });
+    if (h.kind === 'step') setNote({ text: copy.hood.why[h.step.reason], mark: { cells: h.step.cells, unit: h.step.unit, because: h.step.because, tone: 'step' } });
+    else setNote({ text: copy.hood.why[h.kind], mark: { cells: [h.cell], unit: [], because: [], tone: 'wrong' } });
   };
 
   const card = note ? { text: note.text, color: note.mark.tone === 'wrong' ? colors.pinkDeep : colors.ink, border: note.mark.tone === 'wrong' ? colors.pinkDeep : colors.sun }
