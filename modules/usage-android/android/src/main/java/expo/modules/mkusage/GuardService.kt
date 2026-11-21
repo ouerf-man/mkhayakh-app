@@ -9,9 +9,11 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.util.Log
 
 /**
  * Light guard (D-050): sleeps with the screen off, checks every 30 s under the limit and every 2 s
@@ -26,18 +28,23 @@ class GuardService : Service() {
 
     fun start(ctx: Context) {
       val store = Store(ctx)
-      if (GuardPlan.parse(store.planJson) == null || store.pickedPackages().isEmpty()) return
       val i = Intent(ctx, GuardService::class.java)
+      if (GuardPlan.parse(store.planJson) == null || store.pickedPackages().isEmpty()) {
+        try { ctx.stopService(i) } catch (e: Exception) { }
+        return
+      }
       try {
         if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
       } catch (e: Exception) { /* not allowed right now (background start); the next app open retries */ }
     }
   }
 
-  private val handler = Handler(Looper.getMainLooper())
+  private lateinit var thread: HandlerThread
+  private lateinit var handler: Handler
   private lateinit var store: Store
   private var tracker: Tracker? = null
   private var trackerDay: String? = null
+  private var trackerPicked: Set<String> = emptySet()
   private var catchUp = false
   private var screenOn = true
   private val tick = Runnable { runTick() }
@@ -52,6 +59,8 @@ class GuardService : Service() {
   override fun onCreate() {
     super.onCreate()
     store = Store(this)
+    thread = HandlerThread("mk-guard").also { it.start() }
+    handler = Handler(thread.looper)
     screenOn = getSystemService(PowerManager::class.java)?.isInteractive ?: true
     val filter = IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }
     if (Build.VERSION.SDK_INT >= 33) registerReceiver(screen, filter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(screen, filter)
@@ -59,12 +68,20 @@ class GuardService : Service() {
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     val plan = GuardPlan.parse(store.planJson)
+    try {
+      val n = if (plan != null) {
+        Notifier.channels(this, plan)
+        Notifier.ongoing(this, plan)
+      } else {
+        val label = applicationInfo.loadLabel(packageManager).toString()
+        Notifier.fallback(this, label)
+      }
+      if (Build.VERSION.SDK_INT >= 34) startForeground(Notifier.ONGOING_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+      else startForeground(Notifier.ONGOING_ID, n)
+    } catch (e: Exception) { // e.g. Android 15 refuses a foreground start from the background: do not crash-loop
+      stopSelf(); return START_NOT_STICKY
+    }
     if (plan == null || store.pickedPackages().isEmpty()) { stopSelf(); return START_NOT_STICKY }
-    Notifier.channels(this, plan)
-    val n = Notifier.ongoing(this, plan)
-    if (Build.VERSION.SDK_INT >= 34) startForeground(Notifier.ONGOING_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-    else startForeground(Notifier.ONGOING_ID, n)
-    tracker = null // the plan or the picked apps may have changed: count again from midnight
     handler.removeCallbacks(tick)
     handler.post(tick)
     return START_STICKY
@@ -72,6 +89,7 @@ class GuardService : Service() {
 
   override fun onDestroy() {
     handler.removeCallbacks(tick)
+    thread.quitSafely()
     try { unregisterReceiver(screen) } catch (e: IllegalArgumentException) { }
     super.onDestroy()
   }
@@ -80,8 +98,16 @@ class GuardService : Service() {
 
   private fun runTick() {
     if (!screenOn) return
-    val plan = GuardPlan.parse(store.planJson) ?: run { stopSelf(); return }
-    if (!Perms.usage(this)) { handler.postDelayed(tick, SLOW_MS); return } // access revoked: no counting, no blocking
+    var delay = SLOW_MS
+    try { delay = check(); if (delay == Long.MAX_VALUE) return } catch (e: Exception) { Log.w("MkGuard", "tick failed", e) }
+    handler.postDelayed(tick, delay)
+  }
+
+  /** One check; returns the wait before the next one (0 = stopped, do not repost). */
+  private fun check(): Long {
+    val plan = GuardPlan.parse(store.planJson)
+    if (plan == null || store.pickedPackages().isEmpty()) { stopSelf(); return Long.MAX_VALUE }
+    if (!Perms.usage(this)) return SLOW_MS // access revoked: no counting, no blocking
     val now = System.currentTimeMillis()
     val day = Day.key(now)
     if (store.day != day) { store.resetDay(day, plan.firstShieldId); tracker = null }
@@ -97,17 +123,19 @@ class GuardService : Service() {
     if (blocked && t.pickedInFront() != null && Perms.overlay(this) && !BlockActivity.visible) BlockActivity.show(this)
 
     val extraLeft = store.extraUntil - now
-    val near = minutes >= plan.limitMinutes - 2 || (extraLeft in 1..NEAR_MS)
-    handler.postDelayed(tick, if (near) FAST_MS else SLOW_MS)
+    val near = (minutes >= plan.limitMinutes - 2 && now >= store.extraUntil) || extraLeft in 1..NEAR_MS
+    return if (near) FAST_MS else SLOW_MS
   }
 
   private fun trackerFor(day: String, now: Long): Tracker {
-    tracker?.let { if (trackerDay == day) return it }
+    val picked = store.pickedPackages()
+    tracker?.let { if (trackerDay == day && trackerPicked == picked) return it }
     val from = Day.start(now)
-    val t = Tracker(store.pickedPackages(), from)
+    val t = Tracker(picked, from)
     t.feed(Events.read(this, from - LOOKBACK_MS, now))
     tracker = t
     trackerDay = day
+    trackerPicked = picked
     catchUp = true
     return t
   }

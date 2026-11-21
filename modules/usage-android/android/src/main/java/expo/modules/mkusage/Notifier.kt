@@ -16,7 +16,7 @@ object Notifier {
   fun channels(ctx: Context, plan: GuardPlan) {
     if (Build.VERSION.SDK_INT < 26) return
     val nm = ctx.getSystemService(NotificationManager::class.java)
-    nm.createNotificationChannel(NotificationChannel(GUARD, plan.ongoingTitle, NotificationManager.IMPORTANCE_MIN).apply { setShowBadge(false) })
+    nm.createNotificationChannel(NotificationChannel(GUARD, plan.ongoingTitle, NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
     nm.createNotificationChannel(NotificationChannel(ALERTS, plan.appName, NotificationManager.IMPORTANCE_DEFAULT))
   }
 
@@ -35,6 +35,13 @@ object Notifier {
     .setOngoing(true)
     .setContentIntent(openApp(ctx))
     .build()
+
+  /** Minimal notification for a start without a plan: startForeground must still be called in time. */
+  fun fallback(ctx: Context, title: String): Notification {
+    if (Build.VERSION.SDK_INT >= 26) ctx.getSystemService(NotificationManager::class.java)
+      .createNotificationChannel(NotificationChannel(GUARD, title, NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
+    return builder(ctx, GUARD).setSmallIcon(R.drawable.mk_notify).setContentTitle(title).setOngoing(true).build()
+  }
 
   fun alert(ctx: Context, title: String, body: String, id: Int) {
     val n = builder(ctx, ALERTS).setSmallIcon(R.drawable.mk_notify).setContentTitle(title).setContentText(body)
