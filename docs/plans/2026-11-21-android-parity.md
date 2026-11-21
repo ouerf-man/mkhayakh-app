@@ -746,7 +746,7 @@ git commit -m "feat(android): usage source over the MkUsage native module (D-050
 **Interfaces:**
 - Produces: `copy.android.{permBody, usageTitle, usageBody, overlayTitle, overlayBody, done, openNext, continue, pickerHint, noApps, ongoingTitle, ongoingBody, batteryTitle, batteryBody, batteryCta, recovery.{sync, settings, notification}}`; `setPlatformCopy(p: 'ios' | 'android'): void` — on Android, `copy.recovery.{sync,settings,notification}` and `copy.picker.hint` read the Android texts. iOS never calls it.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 // __tests__/core/platformCopy.test.ts
@@ -781,12 +781,12 @@ test('no Android text mentions iOS or Apple', () => {
 });
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [x] **Step 2: Run it to see it fail**
 
 Run: `npx jest __tests__/core/platformCopy.test.ts`
 Expected: FAIL, `setPlatformCopy` is not exported / `android` missing.
 
-- [ ] **Step 3: Add the copy (drafts; owner approves darija before release)**
+- [x] **Step 3: Add the copy (drafts; owner approves darija before release)**
 
 In `src/core/copy/ar-TN.ts`, insert before `  onboarding: {`:
 
@@ -870,7 +870,7 @@ In `src/core/copy/en.ts`, insert before `  onboarding: {`:
   },
 ```
 
-- [ ] **Step 4: Add the override switch**
+- [x] **Step 4: Add the override switch**
 
 In `src/core/copy/index.ts`, replace
 
@@ -905,7 +905,7 @@ export function setPlatformCopy(p: 'ios' | 'android'): void {
 }
 ```
 
-- [ ] **Step 5: Call it at boot on Android**
+- [x] **Step 5: Call it at boot on Android**
 
 In `src/platform/language.ts`: change the import `import { Alert, I18nManager } from 'react-native';` to `import { Alert, I18nManager, Platform } from 'react-native';`, add `setPlatformCopy` to the `../core/copy` import, and make the first two lines of `bootLanguage()`:
 
@@ -915,12 +915,12 @@ In `src/platform/language.ts`: change the import `import { Alert, I18nManager } 
   setLanguage(lang);
 ```
 
-- [ ] **Step 6: Run the tests**
+- [x] **Step 6: Run the tests**
 
 Run: `npx jest __tests__/core/platformCopy.test.ts __tests__/core/copyParity.test.ts __tests__/platform/language.test.ts`
 Expected: PASS.
 
-- [ ] **Step 7: Gate and commit**
+- [x] **Step 7: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 

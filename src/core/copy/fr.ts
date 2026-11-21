@@ -181,6 +181,28 @@ export const fr = {
     mockNote: 'Version test : les apps sont déjà choisies.',
   },
 
+  android: {
+    permBody: 'Pour compter le temps et bloquer les apps à la limite, j’ai besoin de deux autorisations dans les réglages du téléphone :',
+    usageTitle: 'Accès aux données d’utilisation',
+    usageBody: 'Sur la page qui s’ouvre, choisis Mkhayakh et active l’autorisation.',
+    overlayTitle: 'Affichage par-dessus les autres apps',
+    overlayBody: 'Pour afficher l’écran de pause par-dessus TikTok quand le temps est fini.',
+    done: 'Fait',
+    openNext: 'Ouvrir les réglages',
+    continue: 'Continuer',
+    pickerHint: 'Choisis TikTok et Instagram. Tu peux ajouter YouTube ou Snapchat.',
+    noApps: 'Aucune app trouvée. Réessaie.',
+    ongoingTitle: 'Mkhayakh veille',
+    ongoingBody: 'Je compte le temps des apps que tu as choisies.',
+    batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',
+    batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans les réglages de batterie, mets-le en « Non restreint ».',
+    batteryCta: 'Réglages de batterie',
+    recovery: {
+      sync: 'Impossible de mettre à jour tes données. Réessaie et vérifie les autorisations si besoin.',
+      settings: 'Impossible d’ouvrir les réglages. Ouvre les réglages du téléphone puis reviens dans Mkhayakh.',
+      notification: 'Les notifications sont désactivées sur le téléphone. Tu peux les autoriser dans les réglages. Le suivi fonctionne sans notifications.',
+    },
+  },
   onboarding: {
     welcomeBubble: 'Salut ! C’est moi dans ta tête',
     welcomeTitle: 'Salut, moi c’est Mkhayakh',
