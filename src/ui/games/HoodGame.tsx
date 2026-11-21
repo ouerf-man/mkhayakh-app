@@ -44,7 +44,6 @@ export function HoodGame({ spec, showTip, onEnd }: { spec: HoodSpec; showTip: bo
   const [hints, setHints] = useState(0);
   const [note, setNote] = useState<{ text: string; mark: BoardMark } | null>(null);
   const [solved, setSolved] = useState(false);
-  const [touching, setTouching] = useState(false);
   const { seconds, read } = useStopwatch(!solved);
   const conflicts = useMemo(() => findConflicts(puzzle, board), [puzzle, board]);
   const done = useRef(false);
@@ -127,13 +126,13 @@ export function HoodGame({ spec, showTip, onEnd }: { spec: HoodSpec; showTip: bo
         : null;
 
   return (
-    <GameFrame game="hood" elapsed={seconds} scrollEnabled={!touching} onQuit={() => finish({ game: 'hood', score: 0, finished: false })}>
+    <GameFrame game="hood" elapsed={seconds} onQuit={() => finish({ game: 'hood', score: 0, finished: false })}>
       <View style={{ gap: 14 }}>
         <Text style={[type.label, { textAlign: 'center', color: colors.ink2 }]}>
           {`${hoodTitle(spec)} · ${fill(copy.hood.size, { n: spec.size })}`}
         </Text>
         <HoodBoard puzzle={puzzle} board={board} conflicts={conflicts} mark={note?.mark ?? null} celebrate={solved}
-          onTap={tap} onPaint={paint} onTouch={setTouching} />
+          onTap={tap} onPaint={paint} />
         {card && (
           <View accessibilityLiveRegion="polite" style={{ padding: 12, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: card.border }}>
             <Text style={[type.caption, { color: card.color, textAlign: 'center' }]}>{card.text}</Text>

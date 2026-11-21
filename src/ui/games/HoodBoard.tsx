@@ -25,12 +25,11 @@ function Brain({ size, order, celebrate }: { size: number; order: number; celebr
 }
 
 /** The «مخاخ الحومة» board. Tap a cell to cycle it; drag from a cell to paint (or erase) dots. Always left-to-right. */
-export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, onPaint, onTouch }: {
+export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, onPaint }: {
   puzzle: HoodPuzzle; board: Cell[]; conflicts: Set<number>; mark: BoardMark | null; celebrate: boolean;
   onTap(i: number): void;
   /** `first` is the drag's first cell: the caller saves one undo step there. */
   onPaint(i: number, erase: boolean, first: boolean): void;
-  onTouch(active: boolean): void;
 }) {
   const n = puzzle.size;
   const { width } = useWindowDimensions();
@@ -46,12 +45,9 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
   const handlers = {
     onTouchStart: (e: GestureResponderEvent) => {
       drag.current.x0 = e.nativeEvent.pageX; drag.current.y0 = e.nativeEvent.pageY;
-      onTouch(true);
       ref.current?.measureInWindow((x, y) => { drag.current.ox = x; drag.current.oy = y; });
     },
-    onTouchEnd: () => onTouch(false),
-    onTouchCancel: () => onTouch(false),
-    // A finger that moves takes over from the cell's tap: it paints dots (or erases them when it started on a dot).
+    // A finger that moves takes over from the cell's tap (and, as the JS responder, keeps the screen from scrolling): it paints dots (or erases them when it started on a dot).
     onMoveShouldSetResponderCapture: (e: GestureResponderEvent) =>
       Math.abs(e.nativeEvent.pageX - drag.current.x0) + Math.abs(e.nativeEvent.pageY - drag.current.y0) > 6,
     onResponderTerminationRequest: () => false,
@@ -68,7 +64,6 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
       drag.current.last = i;
       onPaint(i, drag.current.erase, false);
     },
-    onResponderRelease: () => onTouch(false),
   };
 
   const houseDone = useMemo(() => {
@@ -104,15 +99,19 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
                 accessibilityLabel={fill(copy.hood.cell, { r: r + 1, c: c + 1, h: k + 1, state: stateName })}
                 style={{
                   width: cell, height: cell, alignItems: 'center', justifyContent: 'center', backgroundColor: houseFills[k % houseFills.length],
-                  borderTopWidth: top ? WALL : 0, borderBottomWidth: bottom ? WALL : 1, borderLeftWidth: left ? WALL : 0, borderRightWidth: right ? WALL : 1,
-                  borderTopColor: colors.card, borderLeftColor: colors.card,
-                  borderBottomColor: bottom ? colors.card : HAIR, borderRightColor: right ? colors.card : HAIR,
+                  borderTopWidth: top ? WALL : 0, borderBottomWidth: bottom ? WALL : 0, borderLeftWidth: left ? WALL : 0, borderRightWidth: right ? WALL : 0,
+                  borderColor: colors.card,
                   borderTopLeftRadius: round(top, left), borderTopRightRadius: round(top, right),
                   borderBottomLeftRadius: round(bottom, left), borderBottomRightRadius: round(bottom, right),
                 }}>
+                {/* Hairlines between cells of one house stay inside the cell, so they never cross a white wall. */}
+                {(!right || !bottom) && (
+                  <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0,
+                    borderRightWidth: right ? 0 : 1, borderBottomWidth: bottom ? 0 : 1, borderColor: HAIR }} />
+                )}
                 {houseDone.has(k) && <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: terrace.petal, opacity: 0.5 }} />}
                 {mark?.unit.includes(i) && !mark.cells.includes(i) && (
-                  <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: colors.sun, opacity: 0.18 }} />
+                  <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: colors.sun, opacity: 0.14 }} />
                 )}
                 {state === BRAIN && <Brain size={cell * 0.74} order={order.get(i) ?? 0} celebrate={celebrate} />}
                 {state === DOT && <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: colors.ink2 }} />}

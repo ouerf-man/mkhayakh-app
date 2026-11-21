@@ -73,7 +73,8 @@ stop that makes tomorrow matter, and a social share. Left out on purpose: paid l
 - Game: GameFrame header (quit ×, name + number, clock chip), the rule line, the board, a tip card (first plays) or
   hint card, then «رجّع» · «امسح» · «عاوني».
 - Result: same scene as other games; stars, «مخاخ الحومة #N · 1:58 · بلا مساعدة», chips «وقتك» and «ارتحت اليوم»,
-  buttons «ابعثها لصاحبك», «نرجع للدار», «لغز زادة (باقي N)» (hidden when none are left).
+  buttons «ابعثها لصاحبك», then «نرجع للدار» beside the next puzzle today: «لغز اليوم #N» after the starter,
+  «لغز زادة (باقي N)» after the daily one, or «ارجع غدوة» with the time left when none are left.
 
 ## 7. Removed
 

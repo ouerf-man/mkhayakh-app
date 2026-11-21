@@ -77,7 +77,8 @@ export const ar = {
     },
   },
   hood: {
-    daily: 'لغز اليوم #{n}',
+    // LRI…PDI keeps «#3» from flipping to «3#» in right-to-left text.
+    daily: 'لغز اليوم \u2066#{n}\u2069',
     starter: 'لغز التعلّم',
     extra: 'لغز زادة',
     size: '{n}×{n}',

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Share } from 'react-native';
-import { formatHp } from '@/src/core/copy/copy';
+import { fill, formatHp } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import type { GameResult } from '@/src/core/games/rules';
 import { createMemoryStore } from '@/src/core/history/store';
@@ -37,6 +37,6 @@ test('first play is the starter; solving it heals, saves progress and can be sha
   await fireEvent.press(screen.getByText(ar.hood.share));
   expect(share).toHaveBeenCalledWith({ message: expect.stringContaining('★★★') });
   // "again" now offers today's numbered daily puzzle
-  await fireEvent.press(screen.getByText(new RegExp(ar.hood.again.split(' (')[0]!)));
+  await fireEvent.press(screen.getByText(fill(ar.hood.daily, { n: 3 })));
   await waitFor(() => expect(mockSpec).toMatchObject({ kind: 'daily', number: 3, size: 5 }));
 });

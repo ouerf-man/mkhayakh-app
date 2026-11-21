@@ -23,15 +23,20 @@ const TIMED = { focus: FocusGame, memory: MemoryGame, odd: OddGame } as const;
 function shareMessage(result: GameResult): string {
   const { spec, solve } = result.hood!;
   const name = copy.games.names.hood;
-  const title = spec.kind === 'daily' ? `${name} #${spec.number}` : `${name} · ${spec.kind === 'extra' ? copy.hood.extra : copy.hood.starter}`;
+  const title = spec.kind === 'daily' ? `${name} \u2066#${spec.number}\u2069` : `${name} · ${spec.kind === 'extra' ? copy.hood.extra : copy.hood.starter}`;
   return fill(copy.hood.shareText, {
     title, size: fill(copy.hood.size, { n: spec.size }), stars: starText(solve.stars), time: formatClock(solve.seconds),
     help: solve.hints === 0 ? copy.hood.noHint : fill(copy.hood.withHints, { n: solve.hints }), link: LINKS.site,
   });
 }
 
-const extrasLeft = (p: HoodProgress, today: string) =>
-  p.day.date === today && p.day.daily ? HOOD_EXTRAS_PER_DAY - p.day.extras : HOOD_EXTRAS_PER_DAY;
+/** What the result's "again" button offers: today's daily puzzle, a bonus one, or nothing (D-048). */
+function againLabel(p: HoodProgress, today: string): string | null {
+  const next = nextHood(p, today);
+  if (!next) return null;
+  if (next.kind === 'daily') return fill(copy.hood.daily, { n: next.number });
+  return fill(copy.hood.again, { n: HOOD_EXTRAS_PER_DAY - (p.day.date === today ? p.day.extras : 0) });
+}
 
 export default function GameRoute() {
   const router = useRouter();
@@ -77,7 +82,7 @@ export default function GameRoute() {
           onHome={() => router.dismissTo('/(tabs)')}
           onAgain={again}
           hood={end.result.hood && end.hood ? {
-            extrasLeft: extrasLeft(end.hood, app.today),
+            againLabel: againLabel(end.hood, app.today),
             nextIn: fill(copy.hood.inTime, wait),
             onShare: () => { void Share.share({ message: shareMessage(end.result) }).catch(() => undefined); },
           } : undefined}

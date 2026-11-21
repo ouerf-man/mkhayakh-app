@@ -13,8 +13,8 @@ import { colors, radius, type } from '../theme';
 import { hoodTitle } from './HoodGame';
 import { Stars } from './Stars';
 
-/** For «مخاخ الحومة» (D-048): extras left today (0 = none) and the time until tomorrow's puzzle. */
-export interface HoodResultExtras { extrasLeft: number; nextIn: string; onShare(): void }
+/** For «مخاخ الحومة» (D-048): the label of the next puzzle today (null = none left) and the time until tomorrow's. */
+export interface HoodResultExtras { againLabel: string | null; nextIn: string; onShare(): void }
 
 export function GameResultView({ result, gained, capped, best, isNewBest, healedToday, onHome, onAgain, hood }: {
   result: GameResult; gained: number; capped: boolean; best: number | null; isNewBest: boolean; healedToday: number; onHome(): void; onAgain(): void;
@@ -43,7 +43,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
         <Mascot mood={mood} size={196} accessibilityLabel={copy.appName} />
       </Scene>
       <View style={[sheetStyle, { paddingHorizontal: 16, paddingTop: 26, gap: 12 }]}>
-        {puzzle && <Stars n={puzzle.solve.stars} />}
+        {puzzle && <Stars n={puzzle.solve.stars} size={34} />}
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 10 }}>
           {puzzle
             ? <StickerChip icon="medal" label={copy.hood.time} value={formatClock(puzzle.solve.seconds)} />
@@ -53,10 +53,11 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
         {puzzle && hood ? (
           <>
             <Button label={copy.hood.share} onPress={hood.onShare} />
-            <Button variant="ghost" label={r.home} onPress={onHome} />
-            {hood.extrasLeft > 0
-              ? <Button variant="ghost" label={fill(copy.hood.again, { n: hood.extrasLeft })} onPress={onAgain} />
-              : <Text style={[type.caption, { textAlign: 'center', color: colors.ink2 }]}>{fill(copy.hood.comeBack, { t: hood.nextIn })}</Text>}
+            {!hood.againLabel && <Text style={[type.caption, { textAlign: 'center', color: colors.ink2 }]}>{fill(copy.hood.comeBack, { t: hood.nextIn })}</Text>}
+            <View style={{ flexDirection: large ? 'column' : 'row', gap: 8 }}>
+              <View style={{ flex: large ? 0 : 1 }}><Button variant="ghost" label={r.home} onPress={onHome} /></View>
+              {hood.againLabel && <View style={{ flex: large ? 0 : 1 }}><Button variant="ghost" label={hood.againLabel} onPress={onAgain} /></View>}
+            </View>
           </>
         ) : (
           <>

@@ -25,7 +25,7 @@ const hoodResult = { game: 'hood' as const, score: 118, finished: true,
 test('puzzle result: stars, time, share and extras (D-048)', async () => {
   const onShare = jest.fn(); const onAgain = jest.fn();
   await render(<GameResultView {...props} result={hoodResult} best={null} isNewBest={false} onAgain={onAgain}
-    hood={{ extrasLeft: 2, nextIn: wait, onShare }} />);
+    hood={{ againLabel: fill(ar.hood.again, { n: 2 }), nextIn: wait, onShare }} />);
   expect(screen.getByLabelText(fill(ar.hood.stars, { n: 2 }))).toBeTruthy();
   expect(screen.getByText(ar.hood.time)).toBeTruthy();
   expect(screen.getByText(`${fill(ar.hood.daily, { n: 3 })} · ${fill(ar.games.result.line.hood, { n: '1:58' })} · ${ar.hood.noHint}`)).toBeTruthy();
@@ -36,7 +36,7 @@ test('puzzle result: stars, time, share and extras (D-048)', async () => {
   expect(screen.queryByText(ar.games.result.newBest)).toBeNull();
 });
 test('puzzle result with no extras left says come back tomorrow', async () => {
-  await render(<GameResultView {...props} result={hoodResult} best={null} isNewBest={false} hood={{ extrasLeft: 0, nextIn: wait, onShare: jest.fn() }} />);
+  await render(<GameResultView {...props} result={hoodResult} best={null} isNewBest={false} hood={{ againLabel: null, nextIn: wait, onShare: jest.fn() }} />);
   expect(screen.getByText(fill(ar.hood.comeBack, { t: wait }))).toBeTruthy();
   expect(screen.queryByText(fill(ar.hood.again, { n: 0 }))).toBeNull();
 });

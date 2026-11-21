@@ -7,8 +7,8 @@ export function ScreenHeading(props: TextProps) {
   return <Text {...props} accessibilityRole="header" maxFontSizeMultiplier={2} />;
 }
 
-export function Screen({ children, bleed = false, bottom = false, background = colors.bg, paddingBottom = 24, scrollEnabled = true }: {
-  children: ReactNode; scroll?: boolean; bleed?: boolean; bottom?: boolean; background?: ColorValue; paddingBottom?: number; scrollEnabled?: boolean;
+export function Screen({ children, bleed = false, bottom = false, background = colors.bg, paddingBottom = 24 }: {
+  children: ReactNode; scroll?: boolean; bleed?: boolean; bottom?: boolean; background?: ColorValue; paddingBottom?: number;
 }) {
   const { top } = useSafeAreaInsets();
   const [offset] = useState(() => new Animated.Value(0));
@@ -16,7 +16,7 @@ export function Screen({ children, bleed = false, bottom = false, background = c
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: background }} edges={bleed ? (bottom ? ['bottom'] : []) : (bottom ? ['top', 'bottom'] : ['top'])}>
-      <Animated.ScrollView testID="screen-scroll" style={{ flex: 1 }} scrollEnabled={scrollEnabled} contentContainerStyle={{ flexGrow: 1, paddingBottom }}
+      <Animated.ScrollView testID="screen-scroll" style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingBottom }}
         scrollEventThrottle={16}
         onScroll={bleed ? Animated.event([{ nativeEvent: { contentOffset: { y: offset } } }], { useNativeDriver: true }) : undefined}>
         {children}

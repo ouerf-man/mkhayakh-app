@@ -8,14 +8,14 @@ import { Screen, ScreenHeading } from '../components/Screen';
 import { colors, fonts, radius, type } from '../theme';
 
 /** Timed games pass `left`/`total`; «مخاخ الحومة» passes `elapsed` for a calm count-up clock (D-048). */
-export function GameFrame({ game, score = 0, left = 0, total = 1, elapsed, scrollEnabled, onQuit, children }: {
-  game: GameId; score?: number; left?: number; total?: number; elapsed?: number; scrollEnabled?: boolean; onQuit(): void; children: ReactNode;
+export function GameFrame({ game, score = 0, left = 0, total = 1, elapsed, onQuit, children }: {
+  game: GameId; score?: number; left?: number; total?: number; elapsed?: number; onQuit(): void; children: ReactNode;
 }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const [confirm, setConfirm] = useState(false);
   const pct = Math.round((left / total) * 100);
   return (
-    <Screen scrollEnabled={scrollEnabled}>
+    <Screen>
       <View style={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
           <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quit} onPress={() => setConfirm(true)}
