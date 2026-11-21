@@ -1,7 +1,6 @@
 import { createRng, randInt } from '@/src/core/games/rng';
-import { earnsHeal, GAME_IDS, HEAL_THRESHOLD, suggestedGame } from '@/src/core/games/rules';
+import { earnsHeal, GAME_IDS, HEAL_THRESHOLD } from '@/src/core/games/rules';
 import { FOCUS_COLORS, focusRound } from '@/src/core/games/focus';
-import { mathRound, maxOperand } from '@/src/core/games/math';
 import { checkInput, memorySequence, stepsForRound } from '@/src/core/games/memory';
 import { oddRound } from '@/src/core/games/odd';
 
@@ -17,15 +16,16 @@ describe('rng', () => {
 });
 
 describe('rules', () => {
-  test('thresholds from the spec', () => expect(HEAL_THRESHOLD).toEqual({ focus: 10, math: 8, memory: 2, odd: 6 }));
+  test('thresholds from the spec', () => expect(HEAL_THRESHOLD).toEqual({ focus: 10, memory: 2, odd: 6, hood: 0 }));
   test('heals only when finished and at the threshold', () => {
     expect(earnsHeal({ game: 'focus', score: 10, finished: true })).toBe(true);
     expect(earnsHeal({ game: 'focus', score: 9, finished: true })).toBe(false);
     expect(earnsHeal({ game: 'focus', score: 30, finished: false })).toBe(false);
   });
-  test('daily suggestion is stable and valid', () => {
-    expect(GAME_IDS).toContain(suggestedGame('2026-11-03'));
-    expect(suggestedGame('2026-11-03')).toBe(suggestedGame('2026-11-03'));
+  test('the daily puzzle leads the list (D-048)', () => {
+    expect(GAME_IDS).toEqual(['hood', 'focus', 'memory', 'odd']);
+    expect(earnsHeal({ game: 'hood', score: 75, finished: true })).toBe(true);
+    expect(earnsHeal({ game: 'hood', score: 0, finished: false })).toBe(false);
   });
 });
 
@@ -43,23 +43,6 @@ describe('focus', () => {
   });
 });
 
-describe('math', () => {
-  test('difficulty steps', () => {
-    expect([maxOperand(0), maxOperand(5), maxOperand(10)]).toEqual([10, 20, 50]);
-  });
-  test('answers are right, never negative, 3 distinct sorted options', () => {
-    const rng = createRng(3);
-    for (let i = 0; i < 500; i++) {
-      const r = mathRound(rng, i % 15);
-      expect(r.answer).toBe(r.op === '+' ? r.a + r.b : r.a - r.b);
-      expect(r.answer).toBeGreaterThanOrEqual(0);
-      expect(new Set(r.options).size).toBe(3);
-      expect(r.options).toContain(r.answer);
-      expect([...r.options].sort((x, y) => x - y)).toEqual(r.options);
-      expect(Math.max(r.a, r.b)).toBeLessThanOrEqual(maxOperand(i % 15));
-    }
-  });
-});
 
 describe('memory', () => {
   test('round n has n + 2 steps', () => expect([stepsForRound(1), stepsForRound(4)]).toEqual([3, 6]));

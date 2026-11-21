@@ -78,11 +78,22 @@ test('saveBest reports new records and exposes best scores', async () => {
   await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   let isNew = false;
-  await act(() => { isNew = api.saveBest('math', 9); });
+  await act(() => { isNew = api.saveBest('odd', 9); });
   expect(isNew).toBe(true);
-  await waitFor(() => expect(api.best.math).toBe(9));
-  await act(() => { isNew = api.saveBest('math', 4); });
+  await waitFor(() => expect(api.best.odd).toBe(9));
+  await act(() => { isNew = api.saveBest('odd', 4); });
   expect(isNew).toBe(false);
+});
+
+test('saveHood records a solve and exposes hood progress (D-048)', async () => {
+  const store = createMemoryStore();
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.hood.solved).toBe(0);
+  await act(() => { api.saveHood({ kind: 'daily', number: 1, size: 6, seed: 1 }, { seconds: 50, stars: 3, hints: 0 }); });
+  await waitFor(() => expect(api.hood.solved).toBe(1));
+  expect(api.hood.day.daily).toEqual({ seconds: 50, stars: 3, hints: 0 });
+  expect(new HistoryRepo(store).getHood('2026-10-28').solved).toBe(1);
 });
 
 test.each(['authorizationStatus', 'getUsage', 'applyPlan'] as const)('recovers from a rejected %s without hanging or an unhandled rejection', async method => {
@@ -157,7 +168,7 @@ test('failed local writes do not grant healing or claim a new record', async () 
   await act(() => api.finishOnboarding(60));
   jest.spyOn(store, 'set').mockImplementation(() => { throw new Error('disk full'); });
   let points = -1; let best = true;
-  await act(async () => { points = await api.heal('game'); best = api.saveBest('math', 5); });
+  await act(async () => { points = await api.heal('game'); best = api.saveBest('odd', 5); });
   expect(points).toBe(0); expect(best).toBe(false); expect(api.syncError).toBe(true);
 });
 

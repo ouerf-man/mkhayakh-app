@@ -4,9 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createRng } from '@/src/core/games/rng';
 import { focusRound } from '@/src/core/games/focus';
-import { mathRound } from '@/src/core/games/math';
 import { FocusGame } from '@/src/ui/games/FocusGame';
-import { MathGame } from '@/src/ui/games/MathGame';
 import { MemoryGame } from '@/src/ui/games/MemoryGame';
 import { OddGame } from '@/src/ui/games/OddGame';
 
@@ -22,13 +20,6 @@ test('focus: right ink scores, timer end reports finished', async () => {
   expect(Haptics.impactAsync).toHaveBeenCalledWith(Haptics.ImpactFeedbackStyle.Light);
   await act(() => { jest.advanceTimersByTime(6000); });
   expect(onEnd).toHaveBeenCalledWith({ game: 'focus', score: 1, finished: true });
-});
-
-test('math: right answer scores', async () => {
-  await render(<MathGame seed={2} seconds={60} onEnd={jest.fn()} />);
-  const first = mathRound(createRng(2), 0);
-  await fireEvent.press(screen.getByLabelText(String(first.answer)));
-  expect(screen.getByText(fill(ar.games.score.focus, { n: 1 }))).toBeTruthy();
 });
 
 test('memory: wrong tile ends the game with rounds completed', async () => {
@@ -51,7 +42,7 @@ test('odd: quitting reports not finished', async () => {
 });
 
 test.each([
-  ['focus', FocusGame], ['math', MathGame], ['memory', MemoryGame], ['odd', OddGame],
+  ['focus', FocusGame], ['memory', MemoryGame], ['odd', OddGame],
 ] as const)('%s reports quit only once even if its timer later expires', async (game, Game) => {
   const onEnd = jest.fn();
   await render(<Game seed={4} seconds={5} onEnd={onEnd} />);

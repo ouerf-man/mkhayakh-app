@@ -4,6 +4,7 @@ import { buildInterventionPlan } from '../core/copy/plan';
 import { toDateKey } from '../core/dates';
 import { defaultSettings, HistoryRepo } from '../core/history/repo';
 import type { KeyValueStore } from '../core/history/store';
+import { emptyHoodProgress, recordHood, type HoodProgress, type HoodSolve, type HoodSpec } from '../core/games/hoodDaily';
 import { GAME_IDS } from '../core/games/rules';
 import { emptyHeal, grantHeal } from '../core/heal/heal';
 import { answerLimitReview, overrideLimit } from '../core/limit/limit';
@@ -15,6 +16,7 @@ import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Mood, Settings, T
 interface AppStateShape {
   healToday: HealLog;
   best: Record<GameId, number | null>;
+  hood: HoodProgress;
   status: 'loading' | 'ready';
   onboarded: boolean;
   accessLost: boolean;
@@ -31,6 +33,7 @@ interface AppStateShape {
 interface AppActions {
   heal(kind: 'game' | 'break'): Promise<number>;
   saveBest(game: GameId, score: number): boolean;
+  saveHood(spec: HoodSpec, solve: HoodSolve): HoodProgress;
   refresh(): Promise<void>;
   finishOnboarding(minutes: number): Promise<boolean>;
   answerReview(accept: boolean): Promise<void>;
@@ -51,10 +54,11 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
   const [state, setState] = useState<AppStateShape>(() => {
     let settings = defaultSettings(); let healToday = emptyHeal();
     let best = Object.fromEntries(GAME_IDS.map(g => [g, null])) as Record<GameId, number | null>;
+    let hood = emptyHoodProgress(toDateKey(now()));
     let syncError = false;
-    try { settings = repo.getSettings(); healToday = repo.getHeal(toDateKey(now())); best = readBest(repo); } catch { syncError = true; }
+    try { settings = repo.getSettings(); healToday = repo.getHeal(toDateKey(now())); best = readBest(repo); hood = repo.getHood(toDateKey(now())); } catch { syncError = true; }
     return {
-      healToday, best, syncError, needsApps: false,
+      healToday, best, hood, syncError, needsApps: false,
       status: 'loading', onboarded: settings.onboardedAt !== null, accessLost: false, today: toDateKey(now()),
       settings, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 },
     };
@@ -72,10 +76,10 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
     let healToday: HealLog | undefined;
     try {
       stored = repo.getSettings();
-      healToday = repo.getHeal(today); const best = readBest(repo);
+      healToday = repo.getHeal(today); const best = readBest(repo); const hood = repo.getHood(today);
       if (!stored.onboardedAt) {
         if (isCurrent()) setState(s => ({ ...s, status: 'ready', onboarded: false, accessLost: false, needsApps: false, syncError: false,
-          today, settings: stored!, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 }, healToday: healToday!, best }));
+          today, settings: stored!, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 }, healToday: healToday!, best, hood }));
         return;
       }
       let authorization = await source.authorizationStatus();
@@ -88,7 +92,7 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
         const history = repo.getAll(); const todayRecord = history[today] ?? null;
         setState(s => ({ ...s, status: 'ready', onboarded: true, accessLost: authorization !== 'granted', needsApps: authorization === 'granted' && !picked,
           syncError: false, today, settings: stored!, history, todayRecord, limitSuggestion: null, mood: moodFor(todayRecord?.hp ?? 100), trend: computeTrend(history, today),
-          healToday: healToday!, best }));
+          healToday: healToday!, best, hood }));
         return;
       }
       const { settings, history, limitSuggestion } = await syncHistory({ source, repo, settings: stored, today, isCurrent });
@@ -97,7 +101,7 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
       stored = settings;
       if (settings.limitMinutes !== null) await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today }));
       if (!isCurrent()) return;
-      setState({ healToday: repo.getHeal(today), best: readBest(repo), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
+      setState({ healToday: repo.getHeal(today), best: readBest(repo), hood: repo.getHood(today), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
         syncError: false, today, settings, history, todayRecord, limitSuggestion, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
     } catch {
       if (isCurrent()) setState(s => ({ ...s, status: 'ready', today, syncError: true, limitSuggestion: null,
@@ -173,9 +177,19 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
     } catch { reportFailure(); return false; }
   }, [repo, reportFailure]);
 
+  const saveHood = useCallback((spec: HoodSpec, solve: HoodSolve) => {
+    const today = toDateKey(nowRef.current());
+    try {
+      const next = recordHood(repo.getHood(today), today, spec, solve);
+      repo.putHood(next);
+      setState((s) => ({ ...s, hood: next }));
+      return next;
+    } catch { reportFailure(); return recordHood(emptyHoodProgress(today), today, spec, solve); }
+  }, [repo, reportFailure]);
+
   const value = useMemo(
-    () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, source }),
-    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, source],
+    () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, source }),
+    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, source],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

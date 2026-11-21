@@ -18,9 +18,16 @@ test('quit asks first; "no" keeps playing, "yes" quits', async () => {
 });
 
 test('shows score and seconds left', async () => {
-  await render(<GameFrame game="math" score={8} left={34} total={60} onQuit={() => {}}><Text>x</Text></GameFrame>);
-  expect(screen.getByText(fill(ar.games.score.math, { n: 8 }))).toBeTruthy();
+  await render(<GameFrame game="focus" score={8} left={34} total={60} onQuit={() => {}}><Text>x</Text></GameFrame>);
+  expect(screen.getByText(fill(ar.games.score.focus, { n: 8 }))).toBeTruthy();
   expect(screen.getByText(new RegExp(fill(ar.games.secondsLeft, { n: 34 })))).toBeTruthy();
+});
+
+test('the puzzle shows a count-up clock and only its rule, no countdown (D-048)', async () => {
+  await render(<GameFrame game="hood" elapsed={75} onQuit={() => {}}><Text>x</Text></GameFrame>);
+  expect(screen.getByText('1:15')).toBeTruthy();
+  expect(screen.getByText(ar.games.rules.hood)).toBeTruthy();
+  expect(screen.queryByText(new RegExp(fill(ar.games.secondsLeft, { n: 0 })))).toBeNull();
 });
 
 function Clock({ onEnd }: { onEnd: () => void }) {
