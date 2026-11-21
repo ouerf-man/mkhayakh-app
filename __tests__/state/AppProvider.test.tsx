@@ -78,10 +78,10 @@ test('saveBest reports new records and exposes best scores', async () => {
   await render(<AppProvider source={new MockUsageSource()} store={createMemoryStore()} now={now}><Probe /></AppProvider>);
   await waitFor(() => expect(api.status).toBe('ready'));
   let isNew = false;
-  await act(() => { isNew = api.saveBest('math', 9); });
+  await act(() => { isNew = api.saveBest('odd', 9); });
   expect(isNew).toBe(true);
-  await waitFor(() => expect(api.best.math).toBe(9));
-  await act(() => { isNew = api.saveBest('math', 4); });
+  await waitFor(() => expect(api.best.odd).toBe(9));
+  await act(() => { isNew = api.saveBest('odd', 4); });
   expect(isNew).toBe(false);
 });
 
@@ -168,7 +168,7 @@ test('failed local writes do not grant healing or claim a new record', async () 
   await act(() => api.finishOnboarding(60));
   jest.spyOn(store, 'set').mockImplementation(() => { throw new Error('disk full'); });
   let points = -1; let best = true;
-  await act(async () => { points = await api.heal('game'); best = api.saveBest('math', 5); });
+  await act(async () => { points = await api.heal('game'); best = api.saveBest('odd', 5); });
   expect(points).toBe(0); expect(best).toBe(false); expect(api.syncError).toBe(true);
 });
 

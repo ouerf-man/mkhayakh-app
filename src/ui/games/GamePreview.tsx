@@ -4,12 +4,31 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { copy } from '../../core/copy';
 import { MEMORY_TILES } from '../../core/games/memory';
 import type { GameId } from '../../core/types';
-import { colors, radius, type } from '../theme';
+import { colors, houseFills, radius, type } from '../theme';
 import { MiniFace } from './MiniFace';
 
 const highlighted = [1, 3, 8];
-const operands = [7, 5];
-const answer = operands[0]! + operands[1]!;
+const PREVIEW_HOUSES = [0, 0, 1, 1, 0, 2, 2, 1, 3, 2, 2, 1, 3, 3, 2, 1];
+const PREVIEW_BRAINS = [1, 7, 8, 14];
+
+function HoodPreview() {
+  return (
+    <View style={{ direction: 'ltr', borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: colors.card }}>
+      {[0, 1, 2, 3].map((row) => (
+        <View key={row} style={{ flexDirection: 'row' }}>
+          {[0, 1, 2, 3].map((col) => {
+            const i = row * 4 + col;
+            return (
+              <View key={col} style={{ width: 20, height: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: houseFills[PREVIEW_HOUSES[i]!] }}>
+                {PREVIEW_BRAINS.includes(i) && <MiniFace size={18} />}
+              </View>
+            );
+          })}
+        </View>
+      ))}
+    </View>
+  );
+}
 
 function MemoryPreview() {
   const reduced = useReducedMotion();
@@ -42,19 +61,7 @@ export function GamePreview({ game, side }: { game: GameId; side: boolean }) {
       {game === 'focus' && (
         <Text maxFontSizeMultiplier={1} style={[type.tip, { color: colors.focusRed }]}>{copy.games.colors.blue}</Text>
       )}
-      {game === 'math' && (
-        <View style={{ direction: 'ltr', alignItems: 'center', gap: 2 }}>
-          <Text maxFontSizeMultiplier={1} style={[type.title, { writingDirection: 'ltr' }]}>{operands.join(' + ')}</Text>
-          <View style={{ flexDirection: 'row', gap: 3 }}>
-            {[answer + 1, answer, answer - 1].map((value) => (
-              <Text key={value} maxFontSizeMultiplier={1} style={[type.micro, { minWidth: 23, textAlign: 'center', borderRadius: radius.pill,
-                overflow: 'hidden', color: value === answer ? colors.card : colors.ink, backgroundColor: value === answer ? colors.blue : colors.card }]}>
-                {value}
-              </Text>
-            ))}
-          </View>
-        </View>
-      )}
+      {game === 'hood' && <HoodPreview />}
       {game === 'memory' && <MemoryPreview />}
       {game === 'odd' && (
         <View>

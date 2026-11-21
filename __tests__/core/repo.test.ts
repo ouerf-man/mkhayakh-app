@@ -101,11 +101,11 @@ describe('damaged local data recovery (D-031)', () => {
     expect(repo.getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
     store.set('heal.2026-10-28', '{broken');
     expect(repo.getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
-    store.set('best.math', 'NaN');
-    expect(repo.getBest('math')).toBeNull();
-    expect(repo.putBest('math', 7)).toBe(true);
-    expect(repo.putBest('math', Infinity)).toBe(false);
-    expect(repo.putBest('math', -1)).toBe(false);
+    store.set('best.odd', 'NaN');
+    expect(repo.getBest('odd')).toBeNull();
+    expect(repo.putBest('odd', 7)).toBe(true);
+    expect(repo.putBest('odd', Infinity)).toBe(false);
+    expect(repo.putBest('odd', -1)).toBe(false);
   });
 });
 

@@ -1,19 +1,21 @@
 import { useState, type ReactNode } from 'react';
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
+import { formatClock } from '../../core/games/hoodDaily';
 import { fill } from '../../core/copy/copy';
 import type { GameId } from '../../core/types';
 import { Screen, ScreenHeading } from '../components/Screen';
 import { colors, fonts, radius, type } from '../theme';
 
-export function GameFrame({ game, score, left, total, onQuit, children }: {
-  game: GameId; score: number; left: number; total: number; onQuit(): void; children: ReactNode;
+/** Timed games pass `left`/`total`; «مخاخ الحومة» passes `elapsed` for a calm count-up clock (D-048). */
+export function GameFrame({ game, score = 0, left = 0, total = 1, elapsed, scrollEnabled, onQuit, children }: {
+  game: GameId; score?: number; left?: number; total?: number; elapsed?: number; scrollEnabled?: boolean; onQuit(): void; children: ReactNode;
 }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const [confirm, setConfirm] = useState(false);
   const pct = Math.round((left / total) * 100);
   return (
-    <Screen>
+    <Screen scrollEnabled={scrollEnabled}>
       <View style={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
           <Pressable accessibilityRole="button" accessibilityLabel={copy.games.quit} onPress={() => setConfirm(true)}
@@ -22,14 +24,18 @@ export function GameFrame({ game, score, left, total, onQuit, children }: {
           </Pressable>
           <ScreenHeading style={[type.display, { fontSize: 26, flex: 1, flexBasis: large ? '60%' : 'auto' }]}>{copy.games.names[game]}</ScreenHeading>
           <View style={{ minWidth: 64, paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.blueSoft, alignItems: 'center' }}>
-            <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, color: colors.blue }}>{fill(copy.games.score[game], { n: score })}</Text>
+            <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, color: colors.blue, writingDirection: 'ltr' }}>
+              {elapsed === undefined ? fill(copy.games.score[game], { n: score }) : formatClock(elapsed)}
+            </Text>
           </View>
         </View>
-        <View style={{ height: 10, borderRadius: 5, backgroundColor: colors.border, flexDirection: 'row', overflow: 'hidden' }}>
-          <View style={{ width: `${pct}%`, height: 10, borderRadius: 5, backgroundColor: left <= 10 ? colors.pinkDeep : colors.blue }} />
-        </View>
+        {elapsed === undefined && (
+          <View style={{ height: 10, borderRadius: 5, backgroundColor: colors.border, flexDirection: 'row', overflow: 'hidden' }}>
+            <View style={{ width: `${pct}%`, height: 10, borderRadius: 5, backgroundColor: left <= 10 ? colors.pinkDeep : colors.blue }} />
+          </View>
+        )}
         <Text style={[type.caption, { textAlign: 'center', color: colors.ink2 }]}>
-          {`${copy.games.rules[game]} · ${fill(copy.games.secondsLeft, { n: left })}`}
+          {elapsed === undefined ? `${copy.games.rules[game]} · ${fill(copy.games.secondsLeft, { n: left })}` : copy.games.rules[game]}
         </Text>
         {confirm && (
           <View style={{ padding: 14, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, gap: 10 }}>

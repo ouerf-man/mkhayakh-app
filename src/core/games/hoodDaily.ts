@@ -16,6 +16,20 @@ export interface HoodSolve { seconds: number; stars: 1 | 2 | 3; hints: number }
 export interface HoodDay { date: DateKey; daily: HoodSolve | null; extras: number }
 export interface HoodProgress { day: HoodDay; /** puzzles solved, ever */ solved: number }
 
+/** 75 → "1:15" (Western digits in every language, D-029). */
+export function formatClock(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** Hours and minutes from `now` until the next local midnight (the next daily puzzle). */
+export function untilMidnight(now: Date): { h: number; m: number } {
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const minutes = Math.max(1, Math.ceil((midnight.getTime() - now.getTime()) / 60_000));
+  return { h: Math.floor(minutes / 60), m: minutes % 60 };
+}
+
 export function dailyNumber(date: DateKey): number {
   return daysBetween(HOOD_EPOCH, date) + 1;
 }

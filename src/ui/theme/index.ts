@@ -10,6 +10,9 @@ export const colors = {
   blush: '#E86A97', sweat: '#6FB6E8', rotSpot: '#8E9A55', rotInk: '#33380F', yogurtInk: '#2C320C', daySky: '#CFE3F5', daySea: '#7FB2E5', duskSky: '#EAD8C3', duskSea: '#9DB7CF', nightSky: '#1C2440', nightSea: '#2A3558', moon: '#F5EEE6',
 } as const;
 
+/** «مخاخ الحومة» house fills (D-048): soft brand tints, never green (green = rot). */
+export const houseFills = ['#DCE8F6', '#F9DCE6', '#FBE8BF', '#E6DDF3', '#F8D9C6', '#D3E9EF', '#EADDE2', '#EFE3CF'] as const;
+
 export const night = {
   bg: '#121829', card: '#1C2440', ink: '#F5EEE6', ink2: '#B4A9B0',
   blue: '#8DB8EE', pinkDeep: '#F4A6C1', border: '#2A3558',
