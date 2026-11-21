@@ -2,13 +2,13 @@
   "expo": {
     "name": "Mkhayakh",
     "slug": "mkhayakh",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./store/logo/app-icon-1024-store.png",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.raedouerfelli.mkhayakh",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
@@ -67,7 +67,8 @@
         }
       ],
       "expo-asset",
-      "expo-notifications"
+      "expo-notifications",
+      "./plugins/withExtensionBuildNumbers"
     ],
     "locales": {
       "ar": "./locales/ar.json",
