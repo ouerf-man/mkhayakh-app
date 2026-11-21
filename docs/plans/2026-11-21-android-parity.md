@@ -505,7 +505,7 @@ git commit -m "feat(android): guard plan with the same shields as iOS (D-050)"
   - `mkUsage(): MkUsageNative` (lazy; never called on iOS)
 - Produces (`AndroidUsageSource`): `new AndroidUsageSource({ native?: () => MkUsageNative; now?: () => Date })`, implements `UsageSource`.
 
-- [ ] **Step 1: Module config and JS surface**
+- [x] **Step 1: Module config and JS surface**
 
 ```json
 // modules/usage-android/expo-module.config.json
@@ -550,7 +550,7 @@ export function mkUsage(): MkUsageNative {
 }
 ```
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```ts
 // __tests__/platform/androidUsageSource.test.ts
@@ -638,12 +638,12 @@ test('applyPlan stores the guard plan JSON; no limit → nothing stored', async 
 });
 ```
 
-- [ ] **Step 3: Run them to see them fail**
+- [x] **Step 3: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/androidUsageSource.test.ts`
 Expected: FAIL, "Cannot find module '@/src/platform/android/AndroidUsageSource'".
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 ```ts
 // src/platform/android/AndroidUsageSource.ts
@@ -711,7 +711,7 @@ export class AndroidUsageSource implements UsageSource {
 }
 ```
 
-- [ ] **Step 5: Keep tests away from the native module**
+- [x] **Step 5: Keep tests away from the native module**
 
 Append to `jest.setup.ts`:
 
@@ -719,12 +719,12 @@ Append to `jest.setup.ts`:
 jest.mock('@/modules/usage-android', () => ({ mkUsage: () => { throw new Error('MkUsage native module is not available in tests; pass a fake'); } }));
 ```
 
-- [ ] **Step 6: Run the tests**
+- [x] **Step 6: Run the tests**
 
 Run: `npx jest __tests__/platform/androidUsageSource.test.ts`
 Expected: PASS (8 tests). The fake is passed explicitly, so the throwing global mock is never hit.
 
-- [ ] **Step 7: Gate and commit**
+- [x] **Step 7: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
