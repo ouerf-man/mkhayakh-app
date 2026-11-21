@@ -1081,7 +1081,7 @@ git commit -m "feat(android): use the Android source on Android, iOS unchanged (
 - Produces the `MkUsage` native module with exactly the functions of `MkUsageNative` (Task 4). `setPickedApps` and `setPlan` call `GuardService.start(ctx)` — `GuardService` arrives in Task 8, so **in this task those two calls are added in Task 8, not here**.
 - Produces Kotlin: `enum class Kind { FG, BG, OFF }`, `data class Ev(pkg, cls, kind, t)`, `class Tracker(picked: Set<String>, from: Long)` with `feed(events)`, `totalMs(now)`, `pickedInFront()`, `lastT`; `object Events { fun read(ctx, from, to): List<Ev> }`; `object Perms { usage(ctx), overlay(ctx) }`; `object Day { key(ms), start(ms) }`; `class Store(ctx)`.
 
-- [ ] **Step 1: Gradle and manifest**
+- [x] **Step 1: Gradle and manifest**
 
 ```gradle
 // modules/usage-android/android/build.gradle
@@ -1129,7 +1129,7 @@ dependencies {
 
 (The `<application>` entries for the service, block screen and receiver are added in Tasks 8 and 9.)
 
-- [ ] **Step 2: Write the failing Kotlin test**
+- [x] **Step 2: Write the failing Kotlin test**
 
 ```kotlin
 // modules/usage-android/android/src/test/java/expo/modules/mkusage/TrackerTest.kt
@@ -1181,7 +1181,7 @@ class TrackerTest {
 }
 ```
 
-- [ ] **Step 3: Implement the pure tracker**
+- [x] **Step 3: Implement the pure tracker**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/Tracker.kt
@@ -1231,7 +1231,7 @@ class Tracker(private val picked: Set<String>, private val from: Long) {
 }
 ```
 
-- [ ] **Step 4: Platform helpers**
+- [x] **Step 4: Platform helpers**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/Events.kt
@@ -1421,7 +1421,7 @@ object Apps {
 }
 ```
 
-- [ ] **Step 5: The Expo module**
+- [x] **Step 5: The Expo module**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/MkUsageModule.kt
@@ -1492,7 +1492,7 @@ class MkUsageModule : Module() {
 }
 ```
 
-- [ ] **Step 6: Build the app and run the Kotlin test**
+- [x] **Step 6: Build the app and run the Kotlin test**
 
 Run (build env from Global Constraints):
 
@@ -1509,12 +1509,12 @@ Expected: a project like `:usage-android`. Then (use the name printed):
 
 Expected: `BUILD SUCCESSFUL` for both; `TrackerTest` 5 tests pass.
 
-- [ ] **Step 7: Check iOS does not link the module**
+- [x] **Step 7: Check iOS does not link the module**
 
 Run: `npx expo-modules-autolinking resolve --platform apple --json | grep -c usage-android`
 Expected: `0`.
 
-- [ ] **Step 8: Gate and commit**
+- [x] **Step 8: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
