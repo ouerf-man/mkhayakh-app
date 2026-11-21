@@ -2679,7 +2679,7 @@ git commit -m "feat(android): per-app card on home and battery tip in settings (
 **Files:**
 - Create: `docs/qa/android-checklist.md`
 
-- [ ] **Step 1: Build, install, start Metro**
+- [x] **Step 1: Build, install, start Metro**
 
 ```bash
 npx expo run:android --device emulator-5554
@@ -2687,7 +2687,7 @@ npx expo run:android --device emulator-5554
 
 Expected: app opens on the Pixel 9 emulator. Install TikTok or Instagram from the Play Store on the emulator (sign in with a test Google account), or use any two installed apps (e.g. Chrome, YouTube) as picked apps for the checks.
 
-- [ ] **Step 2: Write the checklist and run every line**
+- [x] **Step 2: Write the checklist and run every line**
 
 Create `docs/qa/android-checklist.md` with this table and fill the Result column (✓ / ✗ + note). To fast-forward time, set a small limit (the smallest the limit picker allows) and use the app for real; do not change the device clock (usage events depend on it).
 
@@ -2721,11 +2721,11 @@ Date · device (Pixel 9 emulator, API 36) · build (debug)
 | 21 | Battery tip hidden on the emulator (manufacturer Google) | Settings tab | |
 ```
 
-- [ ] **Step 3: Fix what fails**
+- [x] **Step 3: Fix what fails**
 
 For each ✗, fix it in the task's code (TDD where it is TS), re-run the line, and note the fix in the Result column.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/qa/android-checklist.md
