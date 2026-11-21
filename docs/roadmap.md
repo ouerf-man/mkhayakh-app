@@ -27,7 +27,7 @@
 
 Ordered by rough priority. Move an item into a spec before building it.
 
-- [ ] **Android version** — Kotlin module around `UsageStatsManager` behind `UsageSource` (D-004). First Android release: tracking + notifications only.
+- [ ] **Android version** — in progress: full iOS parity with blocking (D-050, spec `docs/specs/2026-11-21-android-parity-design.md`).
 - [ ] **Android fake call** — full-screen overlay where مخيّخ "calls" you while scrolling. Needs `SYSTEM_ALERT_WINDOW` or a user-granted full-screen intent (Android 14+). iOS can't do this.
 - [ ] **Home-screen widget** — mascot + HP. Needs a WidgetKit (Swift) extension on iOS.
 - [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing.
