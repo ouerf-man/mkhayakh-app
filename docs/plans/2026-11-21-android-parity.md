@@ -344,7 +344,7 @@ git commit -m "feat(android): usage events to sessions and daily usage (D-050)"
   - `buildGuardPlan(plan: InterventionPlan, rtl: boolean): GuardPlan | null` (null when `limitMinutes` is null)
   - Uses `copy.android.ongoingTitle` / `copy.android.ongoingBody` from Task 5. **Run Task 5 before this task** (see "Execution order" at the end: 1, 2, 5, 3, 4, 6…).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // __tests__/platform/androidPlan.test.ts
@@ -412,12 +412,12 @@ test('the JSON survives a round trip (it is what the service reads)', () => {
 });
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/androidPlan.test.ts`
 Expected: FAIL, "Cannot find module '@/src/platform/android/plan'". (If `defaultSettings` is not exported from `src/core/history/repo`, import it from where `__tests__/screens/onboarding.test.tsx` imports it — it is imported from `@/src/core/history/repo` there.)
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```ts
 // src/platform/android/plan.ts
@@ -471,12 +471,12 @@ export function buildGuardPlan(plan: InterventionPlan, rtl: boolean): GuardPlan 
 }
 ```
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests**
 
 Run: `npx jest __tests__/platform/androidPlan.test.ts`
 Expected: PASS (7 tests). If the texts test fails on `back`, compare with `setup.ts` line `primaryButtonLabel: backPaid ? plan.shield.backPaid : formatHp(plan.shield.back)` — the expressions must stay identical.
 
-- [ ] **Step 5: Gate and commit**
+- [x] **Step 5: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
