@@ -3,10 +3,108 @@ package expo.modules.mkusage
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 
+/** Our shield (D-050): same texts, art and buttons as the iOS shield, drawn from the stored plan. Colors: identity/colors.md. */
 class BlockActivity : Activity() {
   companion object {
     @Volatile var visible = false
-    fun show(ctx: Context) { }
+    private val BG = Color.rgb(251, 246, 238)
+    private val INK = Color.rgb(36, 22, 29)
+    private val INK2 = Color.rgb(107, 90, 98)
+    private val BLUE = Color.rgb(29, 92, 158)
+
+    fun show(ctx: Context) {
+      ctx.startActivity(Intent(ctx, BlockActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+    }
+  }
+
+  private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+
+  override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render() }
+  override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); render() }
+
+  override fun onResume() {
+    super.onResume()
+    // The block no longer applies (new day, or an extra is running): close without counting a tap.
+    val store = Store(this)
+    val now = System.currentTimeMillis()
+    if (store.day != Day.key(now) || now < store.extraUntil) { finish(); return }
+    visible = true
+  }
+
+  override fun onPause() { super.onPause(); visible = false }
+
+  @Deprecated("Back leaves the blocked app like «نرجع», without a tap")
+  override fun onBackPressed() { goHome() }
+
+  private fun render() {
+    val store = Store(this)
+    val plan = GuardPlan.parse(store.planJson) ?: run { finish(); return }
+    val s = plan.shield(store.shieldId)
+    val art = when (s.mood) { "yogurt" -> R.drawable.mk_shield_yogurt; "rotting" -> R.drawable.mk_shield_rotting; else -> R.drawable.mk_shield_tired }
+
+    val root = LinearLayout(this).apply {
+      orientation = LinearLayout.VERTICAL
+      gravity = Gravity.CENTER
+      setBackgroundColor(BG)
+      setPadding(dp(28), dp(48), dp(28), dp(40))
+      layoutDirection = if (plan.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+    }
+    root.addView(ImageView(this).apply { setImageResource(art); contentDescription = plan.appName }, LinearLayout.LayoutParams(dp(160), dp(160)))
+    root.addView(text(s.title, 24f, INK, bold = true), wrap(top = 24))
+    root.addView(text(s.subtitle, 16f, INK2), wrap(top = 10))
+    root.addView(space(), LinearLayout.LayoutParams(1, 0, 1f))
+    root.addView(text(s.back, 17f, Color.WHITE, bold = true).apply {
+      background = GradientDrawable().apply { setColor(BLUE); cornerRadius = dp(28).toFloat() }
+      setPadding(dp(20), dp(16), dp(20), dp(16))
+      setOnClickListener { onBack(store, s) }
+    }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    root.addView(text(s.extra, 16f, BLUE, bold = true).apply {
+      setPadding(dp(20), dp(16), dp(20), dp(8))
+      setOnClickListener { onExtra(store, s) }
+    }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    setContentView(root)
+  }
+
+  private fun text(value: String, sp: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
+    text = value
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+    setTextColor(color)
+    gravity = Gravity.CENTER
+    if (bold) typeface = Typeface.DEFAULT_BOLD
+  }
+
+  private fun space() = View(this)
+  private fun wrap(top: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(top) }
+
+  private fun onBack(store: Store, s: Shield) {
+    store.addTap("back", Day.key(System.currentTimeMillis()))
+    s.backTwin?.let { store.shieldId = it }
+    goHome()
+  }
+
+  private fun onExtra(store: Store, s: Shield) {
+    store.addTap("extra", Day.key(System.currentTimeMillis()))
+    store.extraUntil = System.currentTimeMillis() + s.extraMinutes * 60_000L
+    store.shieldId = s.nextId
+    GuardService.start(this)
+    finish()
+  }
+
+  private fun goHome() {
+    startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    finish()
   }
 }

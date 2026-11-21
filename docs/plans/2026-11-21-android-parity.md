@@ -1910,7 +1910,7 @@ git commit -m "feat(android): light guard service with notifications and boot re
 - Consumes: `Store`, `GuardPlan`, `Day`, `GuardService.start` (Tasks 7–8).
 - Produces: `BlockActivity.show(ctx: Context)`, `BlockActivity.visible`. Taps: «نرجع» → `back` +1 (every tap, like `ShieldActionExtension.swift`), swaps to `backTwin` when there is one, goes to the home screen. Extra → `extra` +1, `extraUntil = now + extraMinutes`, shield becomes `nextId`, closes.
 
-- [ ] **Step 1: Write the failing art test**
+- [x] **Step 1: Write the failing art test**
 
 ```ts
 // __tests__/platform/androidShieldArt.test.ts
@@ -1925,7 +1925,7 @@ test.each(['tired', 'rotting', 'yogurt'])('the Android block screen uses the sam
 
 Run: `npx jest __tests__/platform/androidShieldArt.test.ts` — Expected: FAIL (files missing).
 
-- [ ] **Step 2: Copy the art**
+- [x] **Step 2: Copy the art**
 
 ```bash
 for m in tired rotting yogurt; do cp assets/shield/$m.png modules/usage-android/android/src/main/res/drawable-nodpi/mk_shield_$m.png; done
@@ -1933,7 +1933,7 @@ for m in tired rotting yogurt; do cp assets/shield/$m.png modules/usage-android/
 
 Run: `npx jest __tests__/platform/androidShieldArt.test.ts` — Expected: PASS.
 
-- [ ] **Step 3: The block screen**
+- [x] **Step 3: The block screen**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/BlockActivity.kt
@@ -1972,7 +1972,15 @@ class BlockActivity : Activity() {
 
   override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render() }
   override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); render() }
-  override fun onResume() { super.onResume(); visible = true }
+  override fun onResume() {
+    super.onResume()
+    // The block no longer applies (new day, or an extra is running): close without counting a tap.
+    val store = Store(this)
+    val now = System.currentTimeMillis()
+    if (store.day != Day.key(now) || now < store.extraUntil) { finish(); return }
+    visible = true
+  }
+
   override fun onPause() { super.onPause(); visible = false }
 
   @Deprecated("Back leaves the blocked app like «نرجع», without a tap")
@@ -2039,7 +2047,7 @@ class BlockActivity : Activity() {
 }
 ```
 
-- [ ] **Step 4: Manifest entry**
+- [x] **Step 4: Manifest entry**
 
 Inside `<application>` in the module manifest, add:
 
@@ -2053,7 +2061,7 @@ Inside `<application>` in the module manifest, add:
         android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 ```
 
-- [ ] **Step 5: Build and install on the emulator**
+- [x] **Step 5: Build and install on the emulator**
 
 ```bash
 cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a && cd ..
@@ -2062,7 +2070,7 @@ cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a &
 
 Expected: `BUILD SUCCESSFUL`, `Success`.
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 

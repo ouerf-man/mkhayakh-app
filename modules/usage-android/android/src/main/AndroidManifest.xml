@@ -29,5 +29,12 @@
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
       </intent-filter>
     </receiver>
+    <activity
+        android:name="expo.modules.mkusage.BlockActivity"
+        android:exported="false"
+        android:excludeFromRecents="true"
+        android:launchMode="singleTask"
+        android:taskAffinity="com.raedouerfelli.mkhayakh.block"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar" />
   </application>
 </manifest>
