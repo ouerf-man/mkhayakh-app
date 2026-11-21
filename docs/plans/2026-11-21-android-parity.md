@@ -2015,10 +2015,12 @@ class BlockActivity : Activity() {
       setPadding(dp(28), dp(48), dp(28), dp(40))
       layoutDirection = if (plan.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
     }
+    // Mascot, title and subtitle sit centered in the space above the buttons, like the iOS shield.
+    root.addView(space(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
     root.addView(ImageView(this).apply { setImageResource(art); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(dp(160), dp(160)))
     root.addView(text(s.title, 24f, INK, bold = true), wrap(top = 24))
     root.addView(text(s.subtitle, 16f, INK2), wrap(top = 10))
-    root.addView(space(), LinearLayout.LayoutParams(1, 0, 1f))
+    root.addView(space(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
     root.addView(text(s.back, 17f, Color.WHITE, bold = true).apply {
       background = GradientDrawable().apply { setColor(BLUE); cornerRadius = dp(28).toFloat() }
       setPadding(dp(20), dp(16), dp(20), dp(16))
@@ -2037,6 +2039,8 @@ class BlockActivity : Activity() {
       setBackgroundColor(BG)
       addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
+    // The window's decor view exists only after setContentView: set it first, then the bar appearance (else NPE).
+    setContentView(scroll)
     // Edge-to-edge (API 35+): keep content clear of the system bars and cutout; dark bar icons on the light background.
     val base = intArrayOf(dp(28), dp(48), dp(28), dp(40))
     if (Build.VERSION.SDK_INT >= 30) {
@@ -2049,8 +2053,8 @@ class BlockActivity : Activity() {
         WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
         WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
       )
+      scroll.requestApplyInsets()
     }
-    setContentView(scroll)
   }
 
   private fun TextView.asButton() {
@@ -2066,7 +2070,8 @@ class BlockActivity : Activity() {
     text = value
     setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
     setTextColor(color)
-    gravity = Gravity.CENTER
+    gravity = Gravity.CENTER // horizontal for the texts, vertical inside the buttons
+    textAlignment = View.TEXT_ALIGNMENT_CENTER // every wrapped line centered, also in RTL
     if (bold) typeface = Typeface.DEFAULT_BOLD
   }
 
