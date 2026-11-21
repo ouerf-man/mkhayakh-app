@@ -186,7 +186,7 @@ export const fr = {
     usageTitle: 'Accès aux données d’utilisation',
     usageBody: 'Sur la page qui s’ouvre, choisis Mkhayakh et active l’autorisation.',
     overlayTitle: 'Affichage par-dessus les autres apps',
-    overlayBody: 'Pour afficher l’écran de pause par-dessus TikTok quand le temps est fini.',
+    overlayBody: 'Dans la liste qui s’ouvre, choisis Mkhayakh et active l’autorisation. Pour afficher l’écran de pause par-dessus TikTok.',
     done: 'Fait',
     openNext: 'Ouvrir les réglages',
     continue: 'Continuer',

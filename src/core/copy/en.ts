@@ -186,7 +186,7 @@ export const en = {
     usageTitle: 'Usage access',
     usageBody: 'On the page that opens, pick Mkhayakh and turn the permission on.',
     overlayTitle: 'Display over other apps',
-    overlayBody: 'So I can show the break screen over TikTok when time is up.',
+    overlayBody: 'In the list that opens, pick Mkhayakh and turn it on. So I can show the break screen over TikTok.',
     done: 'Done',
     openNext: 'Open settings',
     continue: 'Continue',

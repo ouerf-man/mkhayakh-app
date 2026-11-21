@@ -1,6 +1,6 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Text, useWindowDimensions, View } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
 import { isLowHp } from '@/src/core/heal/heal';
@@ -87,7 +87,7 @@ export default function Home() {
             <TrendLine text={t.trendLine} up={t.trendUp} dark={dark} />
             <UsageBar title={copy.home.today} line={t.usageLine} pct={t.pct} limitMark={t.limitMark}
               measuringDay={t.measuringDay} limitLabel={t.limitLabel} breakdown={breakdown} dark={dark} />
-            {AppUsageView && (
+            {AppUsageView && (Platform.OS !== 'android' || Object.keys(byApp ?? {}).length > 0) && (
               <View testID="app-usage" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.card, gap: 8 }}>
                 <Text style={[type.cardTitle, { color: palette.ink }]}>{copy.home.byApp}</Text>
                 <AppUsageView dark={dark} />
