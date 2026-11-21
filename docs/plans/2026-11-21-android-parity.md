@@ -807,7 +807,7 @@ In `src/core/copy/ar-TN.ts`, insert before `  onboarding: {`:
     ongoingBody: 'نحسب الوقت متاع التطبيقات اللي اخترتهم.',
     batteryTitle: 'باش مخيّخ ما يوقفش',
     batteryBody: 'التليفون متاعك ينجم يسكّر مخيّخ في الخلفية. في «معلومات التطبيق» ← «البطارية»، اختار «بلا تقييد».',
-    batteryCta: 'إعدادات البطارية',
+    batteryCta: 'معلومات التطبيق',
     recovery: {
       sync: 'ما نجّمناش نحدّثو المعطيات. عاود جرّب، و ثبت الأذونات كان يلزم.',
       settings: 'ما نجّمناش نحلّو الإعدادات. افتح إعدادات التليفون وحدك و ارجع لمخيّخ.',
@@ -834,7 +834,7 @@ In `src/core/copy/fr.ts`, insert before `  onboarding: {`:
     ongoingBody: 'Je compte le temps des apps que tu as choisies.',
     batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',
     batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans « Infos sur l’appli » → « Batterie », choisis « Non restreinte ».',
-    batteryCta: 'Réglages de batterie',
+    batteryCta: 'Infos sur l’appli',
     recovery: {
       sync: 'Impossible de mettre à jour tes données. Réessaie et vérifie les autorisations si besoin.',
       settings: 'Impossible d’ouvrir les réglages. Ouvre les réglages du téléphone puis reviens dans Mkhayakh.',
@@ -861,7 +861,7 @@ In `src/core/copy/en.ts`, insert before `  onboarding: {`:
     ongoingBody: 'Counting the time on the apps you picked.',
     batteryTitle: 'Keep Mkhayakh running',
     batteryBody: 'Your phone may close Mkhayakh in the background. In “App info” → “Battery”, choose “Unrestricted”.',
-    batteryCta: 'Battery settings',
+    batteryCta: 'App info',
     recovery: {
       sync: 'Couldn’t update your data. Try again and check the permissions if needed.',
       settings: 'Couldn’t open Settings. Open your phone’s settings yourself, then return to Mkhayakh.',
@@ -2504,7 +2504,7 @@ Spec corrected: notifications are asked after picking apps, like iOS (D-019)."
 - Consumes: `useApp().todayRecord.usage.minutesByApp` (package → minutes), `MkUsageNative.getPickedApps/getApps/openBatterySettings`, `copy.home.appUsage` (`'{n} د · {app}'`), `copy.heal.byApp`, `copy.android.battery*`.
 - Produces: `AndroidAppUsageView({ dark, native? })`, `BatteryTip({ manufacturer?, native? })`, `AGGRESSIVE = ['xiaomi','redmi','poco','oppo','realme','vivo','huawei','honor','samsung','oneplus']`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```tsx
 // __tests__/platform/androidAppUsageView.test.tsx
@@ -2553,7 +2553,7 @@ test('hidden on Google Pixel', async () => {
 
 Run: `npx jest __tests__/platform/androidAppUsageView.test.tsx __tests__/platform/batteryTip.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 2: Implement the card**
+- [x] **Step 2: Implement the card**
 
 ```tsx
 // src/platform/android/AndroidAppUsageView.tsx
@@ -2605,7 +2605,7 @@ export function AndroidAppUsageView({ dark, native = mkUsage }: AppUsageViewProp
 
 (`night` and `colors` come from `src/ui/theme` — `app/(tabs)/index.tsx` uses both. If `night.blue` does not exist, use `colors.blue` for the bar in both themes.)
 
-- [ ] **Step 3: Implement the battery tip**
+- [x] **Step 3: Implement the battery tip**
 
 ```tsx
 // src/platform/android/BatteryTip.tsx
@@ -2631,7 +2631,7 @@ export function BatteryTip({ manufacturer = Device.manufacturer ?? '', native = 
 }
 ```
 
-- [ ] **Step 4: Home and Settings hooks**
+- [x] **Step 4: Home and Settings hooks**
 
 In `app/(tabs)/index.tsx`, change
 
@@ -2653,12 +2653,12 @@ In `app/(tabs)/settings.tsx`: add `Platform` to the `react-native` import, `impo
         {Platform.OS === 'android' && <BatteryTip />}
 ```
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/platform/androidAppUsageView.test.tsx __tests__/platform/batteryTip.test.tsx __tests__/screens/home.test.tsx __tests__/screens/settings.test.tsx`
 Expected: PASS (home and settings tests unchanged).
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 

@@ -196,7 +196,7 @@ export const en = {
     ongoingBody: 'Counting the time on the apps you picked.',
     batteryTitle: 'Keep Mkhayakh running',
     batteryBody: 'Your phone may close Mkhayakh in the background. In “App info” → “Battery”, choose “Unrestricted”.',
-    batteryCta: 'Battery settings',
+    batteryCta: 'App info',
     recovery: {
       sync: 'Couldn’t update your data. Try again and check the permissions if needed.',
       settings: 'Couldn’t open Settings. Open your phone’s settings yourself, then return to Mkhayakh.',

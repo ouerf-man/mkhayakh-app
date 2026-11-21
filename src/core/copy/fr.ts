@@ -196,7 +196,7 @@ export const fr = {
     ongoingBody: 'Je compte le temps des apps que tu as choisies.',
     batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',
     batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans « Infos sur l’appli » → « Batterie », choisis « Non restreinte ».',
-    batteryCta: 'Réglages de batterie',
+    batteryCta: 'Infos sur l’appli',
     recovery: {
       sync: 'Impossible de mettre à jour tes données. Réessaie et vérifie les autorisations si besoin.',
       settings: 'Impossible d’ouvrir les réglages. Ouvre les réglages du téléphone puis reviens dans Mkhayakh.',

@@ -50,7 +50,7 @@ export default function Home() {
     </View>
   );
   const byApp = app.todayRecord?.usage.minutesByApp;
-  const breakdown = byApp
+  const breakdown = byApp && !AppUsageView
     ? [fill(copy.home.appUsage, { n: byApp.tiktok ?? 0, app: copy.home.appTiktok }), fill(copy.home.appUsage, { n: byApp.instagram ?? 0, app: copy.home.appInstagram })]
     : undefined;
   const showScore = !!app.todayRecord;

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { useWindowDimensions, AppState, ActionSheetIOS, Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Platform, useWindowDimensions, AppState, ActionSheetIOS, Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import Svg, { Path } from 'react-native-svg';
 import { LINKS } from '@/src/core/links';
@@ -12,6 +12,7 @@ import { fill, formatHp } from '@/src/core/copy/copy';
 import { nextTaperPreview } from '@/src/core/limit/limit';
 import { useApp } from '@/src/state/AppProvider';
 import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
+import { BatteryTip } from '@/src/platform/android/BatteryTip';
 import { LimitStepper } from '@/src/ui/components/LimitStepper';
 import { colors, radius, type } from '@/src/ui/theme';
 
@@ -120,6 +121,7 @@ export default function SettingsScreen() {
     <Screen>
       <View style={{ paddingHorizontal: 16, paddingTop: 6, gap: 14 }}>
         <ScreenHeading style={[type.display, { paddingHorizontal: 4 }]}>{copy.settings.title}</ScreenHeading>
+        {Platform.OS === 'android' && <BatteryTip />}
         <Group title={copy.settings.trackingGroup} footer={copy.settings.privacy}>
           <LinkRow title={copy.settings.apps} label={copy.settings.appsChange} value={copy.settings.appsChange}
             onPress={() => router.push('/pick-apps')} />
