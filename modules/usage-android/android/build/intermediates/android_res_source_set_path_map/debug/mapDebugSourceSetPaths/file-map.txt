@@ -1,9 +1,0 @@
-expo.modules.mkusage.usage-android-pngs-0 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/build/generated/res/pngs/debug
-expo.modules.mkusage.usage-android-updated_navigation_xml-1 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/build/generated/updated_navigation_xml/debug
-expo.modules.mkusage.usage-android-mergeDebugResources-2 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-expo.modules.mkusage.usage-android-mergeDebugResources-3 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-expo.modules.mkusage.usage-android-debug-4 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/build/intermediates/merged_res/debug/mergeDebugResources
-expo.modules.mkusage.usage-android-debug-5 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/build/intermediates/packaged_res/debug/packageDebugResources
-expo.modules.mkusage.usage-android-debug-6 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/src/debug/res
-expo.modules.mkusage.usage-android-main-7 /Users/raedouerfelli/Developer/Mkhayakh/.claude/worktrees/android-parity/modules/usage-android/android/src/main/res
-gradleHome-0 /Users/raedouerfelli/.gradle
