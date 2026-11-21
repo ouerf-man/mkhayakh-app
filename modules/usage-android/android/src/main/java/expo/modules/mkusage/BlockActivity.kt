@@ -99,6 +99,8 @@ class BlockActivity : Activity() {
       setBackgroundColor(BG)
       addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
+    // The window's decor view exists only after setContentView: set it first, then the bar appearance (else NPE).
+    setContentView(scroll)
     // Edge-to-edge (API 35+): keep content clear of the system bars and cutout; dark bar icons on the light background.
     val base = intArrayOf(dp(28), dp(48), dp(28), dp(40))
     if (Build.VERSION.SDK_INT >= 30) {
@@ -111,8 +113,8 @@ class BlockActivity : Activity() {
         WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
         WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
       )
+      scroll.requestApplyInsets()
     }
-    setContentView(scroll)
   }
 
   private fun TextView.asButton() {
