@@ -54,6 +54,22 @@ describe('heal and best scores', () => {
   });
 });
 
+describe('hood progress (D-048)', () => {
+  test('defaults to a fresh day, then persists', () => {
+    const repo = new HistoryRepo(createMemoryStore());
+    expect(repo.getHood('2026-11-23')).toEqual({ day: { date: '2026-11-23', daily: null, extras: 0 }, solved: 0 });
+    const p = { day: { date: '2026-11-23', daily: { seconds: 70, stars: 2 as const, hints: 0 }, extras: 1 }, solved: 4 };
+    repo.putHood(p);
+    expect(repo.getHood('2026-11-23')).toEqual(p);
+    expect(repo.getHood('2026-11-24')).toEqual({ day: { date: '2026-11-24', daily: null, extras: 0 }, solved: 4 });
+    expect(repo.getAll()).toEqual({});
+  });
+  test('broken values are ignored', () => {
+    const store = createMemoryStore(); store.set('hood.day', '{broken'); store.set('hood.solved', '-3');
+    expect(new HistoryRepo(store).getHood('2026-11-23')).toEqual({ day: { date: '2026-11-23', daily: null, extras: 0 }, solved: 0 });
+  });
+});
+
 describe('damaged local data recovery (D-031)', () => {
   test.each(['{broken', 'null', '[]', '"text"'])('invalid settings %s safely default', raw => {
     const store = createMemoryStore(); store.set('settings', raw);

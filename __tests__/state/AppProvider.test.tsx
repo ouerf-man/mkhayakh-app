@@ -85,6 +85,17 @@ test('saveBest reports new records and exposes best scores', async () => {
   expect(isNew).toBe(false);
 });
 
+test('saveHood records a solve and exposes hood progress (D-048)', async () => {
+  const store = createMemoryStore();
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.hood.solved).toBe(0);
+  await act(() => { api.saveHood({ kind: 'daily', number: 1, size: 6, seed: 1 }, { seconds: 50, stars: 3, hints: 0 }); });
+  await waitFor(() => expect(api.hood.solved).toBe(1));
+  expect(api.hood.day.daily).toEqual({ seconds: 50, stars: 3, hints: 0 });
+  expect(new HistoryRepo(store).getHood('2026-10-28').solved).toBe(1);
+});
+
 test.each(['authorizationStatus', 'getUsage', 'applyPlan'] as const)('recovers from a rejected %s without hanging or an unhandled rejection', async method => {
   const source = new MockUsageSource();
   await render(<AppProvider source={source} store={createMemoryStore()} now={now}><Probe /></AppProvider>);

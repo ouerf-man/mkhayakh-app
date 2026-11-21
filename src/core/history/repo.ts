@@ -1,11 +1,14 @@
 import { addDays, daysBetween } from '../dates';
 import { MAX_LIMIT, MIN_LIMIT } from '../limit/limit';
 import { countIn, dateKey, object, parse, safeHeal, validDay } from './validation';
+import { parseHoodDay, type HoodProgress } from '../games/hoodDaily';
 import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Settings } from '../types';
 import type { KeyValueStore } from './store';
 
 const HEAL_PREFIX = 'heal.';
 const BEST_PREFIX = 'best.';
+const HOOD_DAY_KEY = 'hood.day';
+const HOOD_SOLVED_KEY = 'hood.solved';
 
 
 const DAY_PREFIX = 'day.';
@@ -93,6 +96,18 @@ export class HistoryRepo {
     const raw = this.kv.getString(BEST_PREFIX + game);
     const score = raw === undefined || raw.trim() === '' ? NaN : Number(raw);
     return countIn(score, 0, Number.MAX_SAFE_INTEGER) ? score : null;
+  }
+
+  /** «مخاخ الحومة» progress for `today` (D-048); broken values fall back to a fresh day (D-031). */
+  getHood(today: DateKey): HoodProgress {
+    const raw = this.kv.getString(HOOD_SOLVED_KEY);
+    const solved = raw === undefined || raw.trim() === '' ? NaN : Number(raw);
+    return { day: parseHoodDay(parse(this.kv.getString(HOOD_DAY_KEY)), today), solved: countIn(solved, 0, Number.MAX_SAFE_INTEGER) ? solved : 0 };
+  }
+
+  putHood(p: HoodProgress): void {
+    this.kv.set(HOOD_DAY_KEY, JSON.stringify(p.day));
+    this.kv.set(HOOD_SOLVED_KEY, String(p.solved));
   }
 
   /** Saves the score if it beats the record; returns true for a new record. */
