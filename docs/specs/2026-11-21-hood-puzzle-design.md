@@ -75,7 +75,7 @@ stop that makes tomorrow matter, and a social share. Left out on purpose: paid l
   hint card, then «رجّع» · «امسح» · «عاوني».
 - Result: same scene as other games; stars, «مخاخ الحومة #N · 1:58 · بلا مساعدة», chips «وقتك» and «ارتحت اليوم»,
   buttons «ابعثها لصاحبك», then «نرجع للدار» beside the next puzzle today: «لغز اليوم #N» after the starter,
-  «لغز زادة (باقي N)» after the daily one, or «ارجع غدوة» with the time left when none are left.
+  «لغز آخر (باقي N)» after the daily one, or «ارجع غدوة» with the time left when none are left.
 
 ## 7. Removed
 

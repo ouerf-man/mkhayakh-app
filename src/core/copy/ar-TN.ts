@@ -80,11 +80,11 @@ export const ar = {
     // LRI…PDI keeps «#3» from flipping to «3#» in right-to-left text.
     daily: 'لغز اليوم \u2066#{n}\u2069',
     starter: 'لغز التعلّم',
-    extra: 'لغز زادة',
+    extra: 'لغز آخر',
     size: '{n}×{n}',
     solvedToday: 'حلّيت لغز اليوم',
-    extrasOne: 'باقيلك لغز زادة اليوم',
-    extrasMany: 'باقيلك {n} ألغاز زادة اليوم',
+    extrasOne: 'باقيلك لغز آخر اليوم',
+    extrasMany: 'باقيلك {n} ألغاز أخرين اليوم',
     comeBack: 'ارجع غدوة: اللغز الجاي بعد {t}',
     inTime: '{h} س و {m} د',
     undo: 'رجّع',
@@ -113,7 +113,7 @@ export const ar = {
     stars: '{n} نجوم من 3',
     share: 'ابعثها لصاحبك',
     shareText: 'مخيّخ · {title} ({size})\n{stars} · {time} · {help}\n{link}',
-    again: 'لغز زادة (باقي {n})',
+    again: 'لغز آخر (باقي {n})',
   },
   breaks: {
     bubble: 'نستنّاك هوني',
