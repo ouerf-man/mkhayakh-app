@@ -7,10 +7,16 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.window.OnBackInvokedDispatcher
+import android.widget.ScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -26,13 +32,21 @@ class BlockActivity : Activity() {
 
     fun show(ctx: Context) {
       ctx.startActivity(Intent(ctx, BlockActivity::class.java)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
     }
   }
 
   private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
-  override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render() }
+  private var acted = false
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    if (Build.VERSION.SDK_INT >= 33) {
+      onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { goHome() }
+    }
+    render()
+  }
   override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); render() }
 
   override fun onResume() {
@@ -50,6 +64,7 @@ class BlockActivity : Activity() {
   override fun onBackPressed() { goHome() }
 
   private fun render() {
+    acted = false
     val store = Store(this)
     val plan = GuardPlan.parse(store.planJson) ?: run { finish(); return }
     val s = plan.shield(store.shieldId)
@@ -62,20 +77,51 @@ class BlockActivity : Activity() {
       setPadding(dp(28), dp(48), dp(28), dp(40))
       layoutDirection = if (plan.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
     }
-    root.addView(ImageView(this).apply { setImageResource(art); contentDescription = plan.appName }, LinearLayout.LayoutParams(dp(160), dp(160)))
+    root.addView(ImageView(this).apply { setImageResource(art); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(dp(160), dp(160)))
     root.addView(text(s.title, 24f, INK, bold = true), wrap(top = 24))
     root.addView(text(s.subtitle, 16f, INK2), wrap(top = 10))
     root.addView(space(), LinearLayout.LayoutParams(1, 0, 1f))
     root.addView(text(s.back, 17f, Color.WHITE, bold = true).apply {
       background = GradientDrawable().apply { setColor(BLUE); cornerRadius = dp(28).toFloat() }
       setPadding(dp(20), dp(16), dp(20), dp(16))
+      minHeight = dp(48)
+      asButton()
       setOnClickListener { onBack(store, s) }
     }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     root.addView(text(s.extra, 16f, BLUE, bold = true).apply {
       setPadding(dp(20), dp(16), dp(20), dp(8))
+      minHeight = dp(48)
+      asButton()
       setOnClickListener { onExtra(store, s) }
     }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-    setContentView(root)
+    val scroll = ScrollView(this).apply {
+      isFillViewport = true
+      setBackgroundColor(BG)
+      addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
+    // Edge-to-edge (API 35+): keep content clear of the system bars and cutout; dark bar icons on the light background.
+    val base = intArrayOf(dp(28), dp(48), dp(28), dp(40))
+    if (Build.VERSION.SDK_INT >= 30) {
+      scroll.setOnApplyWindowInsetsListener { _, insets ->
+        val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        root.setPadding(base[0] + i.left, base[1] + i.top, base[2] + i.right, base[3] + i.bottom)
+        insets
+      }
+      window.insetsController?.setSystemBarsAppearance(
+        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+      )
+    }
+    setContentView(scroll)
+  }
+
+  private fun TextView.asButton() {
+    accessibilityDelegate = object : View.AccessibilityDelegate() {
+      override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(host, info)
+        info.className = android.widget.Button::class.java.name
+      }
+    }
   }
 
   private fun text(value: String, sp: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
@@ -90,12 +136,14 @@ class BlockActivity : Activity() {
   private fun wrap(top: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(top) }
 
   private fun onBack(store: Store, s: Shield) {
+    if (acted) return; acted = true
     store.addTap("back", Day.key(System.currentTimeMillis()))
     s.backTwin?.let { store.shieldId = it }
     goHome()
   }
 
   private fun onExtra(store: Store, s: Shield) {
+    if (acted) return; acted = true
     store.addTap("extra", Day.key(System.currentTimeMillis()))
     store.extraUntil = System.currentTimeMillis() + s.extraMinutes * 60_000L
     store.shieldId = s.nextId

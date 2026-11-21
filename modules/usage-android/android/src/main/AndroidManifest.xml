@@ -32,6 +32,7 @@
     <activity
         android:name="expo.modules.mkusage.BlockActivity"
         android:exported="false"
+        android:enableOnBackInvokedCallback="false"
         android:excludeFromRecents="true"
         android:launchMode="singleTask"
         android:taskAffinity="com.raedouerfelli.mkhayakh.block"
