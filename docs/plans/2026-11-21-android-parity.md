@@ -136,7 +136,7 @@ git commit -m "chore(android): iOS fingerprint baseline before Android work (D-0
   - `sessionsFrom(events: UsageEvent[], picked: ReadonlySet<string>, from: number, to: number): Session[]`
   - `summarize(date: DateKey, sessions: Session[]): DailyUsage` (`minutesByApp` keyed by package name)
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // __tests__/platform/androidUsageMath.test.ts
@@ -219,12 +219,12 @@ test('per-app minutes never exceed the total (history validation)', () => {
 });
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/androidUsageMath.test.ts`
 Expected: FAIL, "Cannot find module '@/src/platform/android/usageMath'".
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```ts
 // src/platform/android/usageMath.ts
@@ -304,12 +304,12 @@ export function summarize(date: DateKey, sessions: Session[]): DailyUsage {
 }
 ```
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests**
 
 Run: `npx jest __tests__/platform/androidUsageMath.test.ts`
 Expected: PASS (12 tests).
 
-- [ ] **Step 5: Gate and commit**
+- [x] **Step 5: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
