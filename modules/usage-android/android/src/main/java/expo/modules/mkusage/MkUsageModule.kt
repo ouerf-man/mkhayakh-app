@@ -47,6 +47,7 @@ class MkUsageModule : Module() {
       val store = Store(ctx)
       store.setPicked(apps.mapNotNull { a -> a["packageName"]?.let { it to (a["label"] ?: it) } })
       if (store.since == null) store.since = today
+      GuardService.start(ctx)
     }
     Function("monitoringSince") { Store(ctx).since }
 
@@ -56,7 +57,10 @@ class MkUsageModule : Module() {
       }
     }
 
-    Function("setPlan") { json: String -> Store(ctx).planJson = json }
+    Function("setPlan") { json: String ->
+      Store(ctx).planJson = json
+      GuardService.start(ctx)
+    }
     Function("getTaps") { date: String ->
       val (back, extra) = Store(ctx).taps(date)
       mapOf("back" to back, "extra" to extra)

@@ -14,4 +14,20 @@
       <category android:name="android.intent.category.LAUNCHER" />
     </intent>
   </queries>
+  <application>
+    <service
+        android:name="expo.modules.mkusage.GuardService"
+        android:exported="false"
+        android:foregroundServiceType="specialUse">
+      <property
+          android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          android:value="Digital wellbeing: checks which app the user picked is in front to enforce the user's own daily limit" />
+    </service>
+    <receiver android:name="expo.modules.mkusage.BootReceiver" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+  </application>
 </manifest>

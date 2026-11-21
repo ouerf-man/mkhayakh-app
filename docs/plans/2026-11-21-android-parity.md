@@ -1537,7 +1537,7 @@ git commit -m "feat(android): MkUsage native module, usage events and tracker (D
 - Consumes: `Tracker`, `Events`, `Perms`, `Day`, `Store` (Task 7); plan JSON shape `GuardPlan` (Task 3).
 - Produces: `GuardService.start(ctx)`; `GuardPlan.parse(json): GuardPlan?`; `BlockActivity.show(ctx)` and `BlockActivity.visible` are referenced here and created in Task 9 — **Task 9 must land before the next build**, so build only at the end of Task 9 (this task's Step 6 builds with a temporary `BlockActivity` stub).
 
-- [ ] **Step 1: Plan parsing**
+- [x] **Step 1: Plan parsing**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/GuardPlan.kt
@@ -1590,7 +1590,7 @@ data class GuardPlan(
 }
 ```
 
-- [ ] **Step 2: Notifications**
+- [x] **Step 2: Notifications**
 
 Copy the icon: `mkdir -p modules/usage-android/android/src/main/res/drawable-nodpi && cp assets/android-icon-monochrome.png modules/usage-android/android/src/main/res/drawable-nodpi/mk_notify.png`
 
@@ -1641,7 +1641,7 @@ object Notifier {
 }
 ```
 
-- [ ] **Step 3: The service**
+- [x] **Step 3: The service**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/GuardService.kt
@@ -1771,7 +1771,7 @@ class GuardService : Service() {
 }
 ```
 
-- [ ] **Step 4: Boot receiver**
+- [x] **Step 4: Boot receiver**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/BootReceiver.kt
@@ -1789,7 +1789,7 @@ class BootReceiver : BroadcastReceiver() {
 }
 ```
 
-- [ ] **Step 5: Manifest entries and service start from the module**
+- [x] **Step 5: Manifest entries and service start from the module**
 
 In `AndroidManifest.xml`, add before `</manifest>`:
 
@@ -1830,7 +1830,7 @@ In `MkUsageModule.kt`, end `setPickedApps` and `setPlan` with a start:
     }
 ```
 
-- [ ] **Step 6: Temporary BlockActivity stub so this task builds (replaced in Task 9)**
+- [x] **Step 6: Temporary BlockActivity stub so this task builds (replaced in Task 9)**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/BlockActivity.kt
@@ -1850,7 +1850,7 @@ class BlockActivity : Activity() {
 Run: `cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a`
 Expected: `BUILD SUCCESSFUL`.
 
-- [ ] **Step 7: Gate and commit**
+- [x] **Step 7: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
