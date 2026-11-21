@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily puzzle mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FBF6EE; --card:#FFFFFF; --ink:#24161D; --ink2:#6B5A62; --border:#E9DFD3; --blue:#1D5C9E; --blueSoft:#DCE8F6; --pinkDeep:#B8386E; --sun:#F2B33D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background:#E8E1D6; font-family:'IBM Plex Sans Arabic',sans-serif; color:var(--ink); padding:24px; }
+  .row { display:flex; gap:24px; flex-wrap:wrap; justify-content:center; }
+  .phone { width:390px; min-height:844px; background:var(--bg); border-radius:44px; overflow:hidden; padding:58px 20px 28px; display:flex; flex-direction:column; gap:14px; position:relative; box-shadow:0 10px 30px rgba(36,22,29,.15); }
+  .cap { position:absolute; top:-30px; left:0; right:0; text-align:center; font:600 14px 'IBM Plex Sans Arabic'; color:var(--ink2); }
+  .wrap { position:relative; padding-top:30px; }
+  .head { display:flex; align-items:center; gap:12px; }
+  .x { width:44px; height:44px; border-radius:22px; background:var(--card); border:1px solid var(--border); display:grid; place-items:center; font:600 22px 'Baloo Bhaijaan 2'; color:var(--ink2); }
+  h1 { font:800 26px 'Baloo Bhaijaan 2'; flex:1; }
+  .chip { padding:6px 12px; border-radius:999px; background:var(--blueSoft); color:var(--blue); font:600 16px 'IBM Plex Sans Arabic'; min-width:64px; text-align:center; direction:ltr; }
+  .rule { font:500 14px/20px 'IBM Plex Sans Arabic'; color:var(--ink2); text-align:center; }
+  .grid { direction:ltr; display:grid; gap:0; background:#fff; border-radius:22px; padding:6px; box-shadow:0 2px 0 var(--border); }
+  .cell { aspect-ratio:1; display:grid; place-items:center; position:relative; }
+  .dot { width:9px; height:9px; border-radius:5px; background:#9C8C93; }
+  .bad { box-shadow: inset 0 0 0 3px var(--pinkDeep); border-radius:10px; }
+  .tools { display:flex; gap:10px; }
+  .btn { flex:1; min-height:48px; border-radius:999px; display:grid; place-items:center; font:600 16px 'IBM Plex Sans Arabic'; background:var(--card); border:1px solid var(--border); color:var(--ink); }
+  .btn.primary { background:var(--blue); color:#fff; border:none; }
+  .hint { padding:10px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); display:flex; gap:10px; align-items:center; font:500 13px/19px 'IBM Plex Sans Arabic'; color:var(--ink2); }
+  .legend { display:flex; gap:6px; align-items:center; }
+  /* picker */
+  .card { background:var(--card); border-radius:20px; padding:10px; display:flex; gap:8px; align-items:center; border:2px solid var(--blue); }
+  .card.small { border:1px solid var(--border); flex-direction:column; align-items:stretch; flex:1; }
+  .card .prev { width:116px; min-height:96px; border-radius:16px; background:var(--bg); display:grid; place-items:center; }
+  .ct { font:600 18px 'Baloo Bhaijaan 2'; }
+  .cl { font:500 13px/19px 'IBM Plex Sans Arabic'; color:var(--ink2); }
+  .badge { align-self:flex-start; padding:2px 7px; border-radius:10px; background:var(--sun); font:500 12px 'IBM Plex Sans Arabic'; display:inline-block; margin-top:4px; }
+  .done { color:var(--blue); font:600 13px 'IBM Plex Sans Arabic'; }
+  /* result */
+  .sky { margin:-58px -20px 0; height:420px; background:linear-gradient(#CFE3F5,#E2EEFA); display:grid; place-items:center; position:relative; }
+  .bubble { position:absolute; top:84px; background:#fff; padding:10px 16px; border-radius:18px; font:800 22px 'Baloo Bhaijaan 2'; }
+  .hp { position:absolute; bottom:22px; background:var(--sun); padding:6px 16px; border-radius:999px; font:800 28px 'Baloo Bhaijaan 2'; direction:ltr; }
+  .sheet { background:var(--bg); border-radius:30px 30px 0 0; margin:-24px -20px 0; padding:26px 16px 0; display:flex; flex-direction:column; gap:12px; }
+  .stats { display:flex; gap:10px; }
+  .stat { flex:1; background:#fff; border-radius:16px; padding:10px 12px; border:1px solid var(--border); }
+  .stat b { font:800 24px 'Baloo Bhaijaan 2'; display:block; direction:ltr; text-align:right; }
+  .notes { max-width:1218px; margin:28px auto 0; background:#fff; border-radius:20px; padding:18px 22px; font:400 15px/24px 'IBM Plex Sans Arabic'; direction:ltr; text-align:left; }
+  .notes h2 { font:800 20px 'Baloo Bhaijaan 2'; margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <!-- 1. Game -->
+  <div class="wrap"><div class="cap">1 · اللعبة (6×6)</div>
+  <div class="phone">
+    <div class="head">
+      <div class="x">×</div>
+      <h1>الجيران <span style="font:600 15px 'IBM Plex Sans Arabic';color:var(--ink2)">#1</span></h1>
+      <div class="chip">1:12</div>
+    </div>
+    <div class="rule">حطّ مخيّخ واحد في كل صف، كل عمود و كل دار. و ما يتلاصقوش، حتى بالقطر.</div>
+    <div class="grid" id="grid"></div>
+    <div class="hint">
+      <span class="legend"><span class="dot"></span></span>
+      <span>انزل مرّة: نقطة (موش هوني). مرّتين: مخيّخ. اسحب صبعك باش تحطّ برشا نقاط.</span>
+    </div>
+    <div class="tools">
+      <div class="btn">↶ رجّع</div>
+      <div class="btn">امسح</div>
+      <div class="btn" style="border-color:var(--sun);background:#FFF6E2">✦ عاوني</div>
+    </div>
+  </div></div>
+
+  <!-- 2. Picker -->
+  <div class="wrap"><div class="cap">2 · تمرين مخّ (اللعبة الجديدة في الفوق)</div>
+  <div class="phone" style="gap:10px">
+    <div class="head"><h1 style="font-size:30px">تمرين مخّ</h1><div class="x">×</div></div>
+    <div class="rule" style="text-align:right">كمّل لعبة كاملة و اربح +5 HP · باقيلك 3 ألعاب تداوي اليوم</div>
+    <div class="card">
+      <div class="prev"><div id="mini" style="direction:ltr;display:grid;grid-template-columns:repeat(4,20px);border-radius:8px;overflow:hidden"></div></div>
+      <div style="flex:1">
+        <div class="ct">الجيران</div>
+        <div class="cl">مخيّخ واحد في كل صف، عمود و دار</div>
+        <div class="cl" style="color:var(--ink)">🏅 أسرع وقت: 1:42</div>
+        <span class="badge">لغز اليوم #1</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="card small"><div class="prev" style="width:auto;min-height:80px"><span style="font:800 26px 'Baloo Bhaijaan 2';color:#C62828">أزرق</span></div><div class="ct">ركّز</div><div class="cl">انزل على لون الكتيبة، موش على الكلمة</div></div>
+      <div class="card small"><div class="prev" style="width:auto;min-height:80px">● ● ●</div><div class="ct">تفكّر</div><div class="cl">شوف الترتيب و عاودو</div></div>
+    </div>
+    <div class="card" style="border:1px solid var(--border)"><div class="prev">🙂🙂🙂</div><div style="flex:1"><div class="ct">الغريب</div><div class="cl">ألقى الوجه اللي موش كيف لخرين</div></div></div>
+    <div class="cl" style="text-align:center;margin-top:8px">بعد ما تحلّو: «✓ حلّيتو · ★★ · اللغز الجاي بعد 7:12»</div>
+  </div></div>
+
+  <!-- 3. Result -->
+  <div class="wrap"><div class="cap">3 · النتيجة</div>
+  <div class="phone">
+    <div class="sky">
+      <div class="bubble">برافو، مخّك يتنفّس!</div>
+      <svg width="190" height="190" viewBox="-64 -60 128 128"><g stroke="#B34A72" stroke-width="5" fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"/><circle cx="0" cy="-22" r="24"/><circle cx="28" cy="-10" r="22"/><circle cx="-20" cy="14" r="22"/><circle cx="20" cy="14" r="22"/></g><g fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"/><circle cx="0" cy="-22" r="24"/><circle cx="28" cy="-10" r="22"/><circle cx="-20" cy="14" r="22"/><circle cx="20" cy="14" r="22"/><circle cx="0" cy="6" r="24"/></g><path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0" stroke="#24161D" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <div class="hp">+5 HP</div>
+    </div>
+    <div class="sheet">
+      <div style="display:flex;justify-content:center;gap:6px"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#F2B33D" stroke="#C98A10" stroke-width="1.2"/></svg><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#F2B33D" stroke="#C98A10" stroke-width="1.2"/></svg><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#E9DFD3" stroke="#C98A10" stroke-width="1.2"/></svg></div>
+      <div style="text-align:center;font:500 13px 'IBM Plex Sans Arabic'">الجيران #1 · حلّيتها في 1:58 · بلا مساعدة</div>
+      <div class="stats">
+        <div class="stat"><span class="cl">رقمك القياسي</span><b>1:42</b></div>
+        <div class="stat"><span class="cl">ارتحت اليوم</span><b>+5 / 15 HP</b></div>
+      </div>
+      <div class="btn primary">ابعثها لصاحبك</div>
+      <div class="btn">نرجع للدار</div>
+      <div class="btn">لغز زادة (باقي 2 اليوم)</div>
+    </div>
+  </div></div>
+</div>
+
+<div class="notes">
+  <h2>«الجيران» · Les Voisins · Neighbors</h2>
+  Classic public genre (one-per-row/column/region, "Star Battle" family) drawn as a Sidi Bou neighborhood: colored blocks are <b>houses</b> («دار») split by white-washed walls; you place tiny مخيّخ brains. Same numbered puzzle for everyone each day (seeded by date) so friends compare. Week saw-tooth: 5×5 Mon, 6×6 Tue–Wed, 7×7 Thu, 6×6 Fri (relief), 7×7 Sat, 8×8 Sun. Hint («عاوني») shows one logical step. Stars: ★ solved, ★★ no hint, ★★★ no hint + under par time. Share a spoiler-free result. Daily puzzle + 2 extras a day, then «ارجع غدوة». Unique solution, solvable without guessing. Solving heals +5 HP within today's caps.</div>
+
+<script>
+  const P = {"n":6,"g":[0,0,2,2,1,1,0,0,2,1,1,1,4,2,2,1,3,3,4,4,4,3,3,5,4,5,5,5,3,5,4,4,5,5,5,5]};
+  const fills = ['#DCE8F6','#F9DCE6','#FBE8BF','#E6DDF3','#F8D9C6','#D3E9EF','#EADDE2','#EFE3CF'];
+  const brains = new Set([0*6+1, 2*6+2]);
+  const dots = new Set([0,2,3,4,5,6,7,8,13,19,25,31,9,20,21,15,14+6-0,3*6+1,3*6+3,1*6+3,2*6+1,2*6+3]);
+  const bad = new Set([]);
+  const face = '<svg width="34" height="34" viewBox="-64 -60 128 128"><g stroke="#B34A72" stroke-width="7" fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"/><circle cx="0" cy="-22" r="24"/><circle cx="28" cy="-10" r="22"/><circle cx="-20" cy="14" r="22"/><circle cx="20" cy="14" r="22"/></g><g fill="#F4A6C1"><circle cx="-28" cy="-10" r="22"/><circle cx="0" cy="-22" r="24"/><circle cx="28" cy="-10" r="22"/><circle cx="-20" cy="14" r="22"/><circle cx="20" cy="14" r="22"/><circle cx="0" cy="6" r="24"/></g><path d="M-16 4 q6 -8 12 0 M4 4 q6 -8 12 0" stroke="#24161D" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-10 14 q10 11 20 0" stroke="#24161D" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+  function draw(el, n, g, size, show) {
+    el.style.gridTemplateColumns = `repeat(${n}, ${size ? size + 'px' : '1fr'})`;
+    for (let i = 0; i < n * n; i++) {
+      const r = Math.floor(i / n), c = i % n, k = g[i];
+      const d = document.createElement('div');
+      d.className = 'cell';
+      const W = size ? 2 : 4, w = '#FFFFFF';
+      const top = r === 0 || g[i - n] !== k, bot = r === n - 1 || g[i + n] !== k, lef = c === 0 || g[i - 1] !== k, rig = c === n - 1 || g[i + 1] !== k;
+      d.style.background = fills[k];
+      d.style.borderTop = top ? `${W}px solid ${w}` : `1px solid rgba(36,22,29,.08)`;
+      d.style.borderBottom = bot ? `${W}px solid ${w}` : '0';
+      d.style.borderLeft = lef ? `${W}px solid ${w}` : `1px solid rgba(36,22,29,.08)`;
+      d.style.borderRight = rig ? `${W}px solid ${w}` : '0';
+      const rad = size ? 4 : 12;
+      d.style.borderRadius = `${top && lef ? rad : 0}px ${top && rig ? rad : 0}px ${bot && rig ? rad : 0}px ${bot && lef ? rad : 0}px`;
+      if (show) {
+        if (brains.has(i)) d.innerHTML = face;
+        else if (dots.has(i)) d.innerHTML = '<span class="dot"></span>';
+        if (bad.has(i)) d.classList.add('bad');
+      }
+      el.appendChild(d);
+    }
+  }
+  draw(document.getElementById('grid'), 6, P.g, 0, true);
+  draw(document.getElementById('mini'), 4, [0,0,1,1,0,2,2,1,3,2,2,1,3,3,2,1], 20, false);
+</script>
+</body>
+</html>
