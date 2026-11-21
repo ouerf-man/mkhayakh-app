@@ -323,3 +323,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Word (owner, 2026-11-21): a bonus puzzle is «لغز آخر» / «ألغاز أخرين», not «زادة», like the extra-time button in D-046.
 - Store texts that still say "math" (`store/app-store/*/listing.md`) are updated with the release that ships this game, by the session doing releases.
 - Validation: unit and UI tests, typecheck and lint pass; simulator check in darija with screenshots in `docs/qa/hood-simulator-checklist.md`. French/English on the simulator, the 8×8 board and real-phone haptics are not checked yet.
+
+## D-049 — Android package ID matches the iOS bundle ID
+- Date: 2026-11-21 · Status: active (owner said commit it in chat)
+- Decision: `app.json` sets `android.package` to `com.raedouerfelli.mkhayakh`, the same as `ios.bundleIdentifier`. It becomes the Play Store ID and cannot change after the first upload.
+- Context: first Android dev build on the emulator (Pixel 9, API 36). Android still runs on the dev mock usage source only; the `UsageStatsManager` module stays in the roadmap (D-002, D-004).

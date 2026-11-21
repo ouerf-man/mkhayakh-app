@@ -22,6 +22,7 @@
       "appleTeamId": "V97T4V7LTZ"
     },
     "android": {
+      "package": "com.raedouerfelli.mkhayakh",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
