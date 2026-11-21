@@ -173,21 +173,11 @@ func handleAction(
 ) {
   CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication)
 
-  if let shieldActionConfig = getActivitySelectionPrefixedConfigFromUserDefaults(
-    keyPrefix: SHIELD_ACTIONS_FOR_SELECTION_PREFIX,
-    fallbackKey: SHIELD_ACTIONS_KEY,
-    applicationToken: applicationToken,
-    webDomainToken: webdomainToken,
-    categoryToken: categoryToken
-  ) {
+  // One selection ("tracked"): read the current shield's actions directly, without asking
+  // DeviceActivityCenter or decoding selections (same reason as ShieldConfigurationExtension).
+  if let shieldActionConfig = userDefaults?.dictionary(forKey: SHIELD_ACTIONS_KEY)
+    ?? userDefaults?.dictionary(forKey: SHIELD_ACTIONS_FOR_SELECTION_PREFIX + "_tracked") {
     let actionButton = action == .primaryButtonPressed ? "primary" : "secondary"
-    let familyActivitySelectionId = getPossibleFamilyActivitySelectionIds(
-      applicationToken: applicationToken,
-      webDomainToken: webdomainToken,
-      categoryToken: categoryToken,
-      onlyFamilySelectionIdsContainingMonitoredActivityNames: true,
-      sortByGranularity: true
-    ).first
     if let configForSelectedAction = shieldActionConfig[actionButton] as? [String: Any] {
       let placeholders: [String: String?] = [
         "action": actionButton,
@@ -197,7 +187,7 @@ func handleAction(
           ? WebDomain(
             token: webdomainToken!
           ).domain : nil,
-        "familyActivitySelectionId": familyActivitySelectionId?.id
+        "familyActivitySelectionId": "tracked"
       ]
 
       let response = handleShieldAction(

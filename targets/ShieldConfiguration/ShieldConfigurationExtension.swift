@@ -41,9 +41,9 @@ private func isolateSignedHP(_ text: String?) -> String? {
 }
 
 func loadImageFromAppGroupDirectory(relativeFilePath: String) -> UIImage? {
-  let appGroupDirectory = getAppGroupDirectory()
+  guard let appGroupDirectory = getAppGroupDirectory() else { return nil }
 
-  let fileURL = appGroupDirectory!.appendingPathComponent(relativeFilePath)
+  let fileURL = appGroupDirectory.appendingPathComponent(relativeFilePath)
 
   // Load the image data
   guard let imageData = try? Data(contentsOf: fileURL) else {
@@ -128,111 +128,49 @@ func buildShield(placeholders: [String: String?], config: [String: Any]?)
   return ShieldConfiguration()
 }
 
+/// Mkhayakh has one selection ("tracked") and every block writes its shield to the fallback key
+/// (updateShield in Shared.swift). The library's per-selection lookup asked DeviceActivityCenter
+/// and decoded every saved selection on each draw. On the owner's iPhone (2026-11-21) iOS sometimes
+/// drew its own grey "Restricted" screen first and ours after a tap: most likely that work ran past
+/// iOS's time limit on a cold start.
+/// So the shield reads the saved design directly and never calls Screen Time while drawing.
+private func savedShieldConfig() -> [String: Any]? {
+  CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication)
+  if let config = userDefaults?.dictionary(forKey: FALLBACK_SHIELD_CONFIGURATION_KEY) { return config }
+  if let config = userDefaults?.dictionary(forKey: SHIELD_CONFIGURATION_FOR_SELECTION_PREFIX + "_tracked") {
+    return config
+  }
+  logger.error("mkShield: no saved shield design, iOS shows its default")
+  return nil
+}
+
+private func mkShield(name: String?, kind: String) -> ShieldConfiguration {
+  let started = Date()
+  let shield = buildShield(placeholders: ["applicationOrDomainDisplayName": name], config: savedShieldConfig())
+  let ms = Int(Date().timeIntervalSince(started) * 1000)
+  logger.notice("mkShield: drew \(kind, privacy: .public) shield in \(ms, privacy: .public) ms")
+  return shield
+}
+
 // Override the functions below to customize the shields used in various situations.
 // The system provides a default appearance for any methods that your subclass doesn't override.
 // Make sure that your class name matches the NSExtensionPrincipalClass in your Info.plist.
 class ShieldConfigurationExtension: ShieldConfigurationDataSource {
   override func configuration(shielding application: Application) -> ShieldConfiguration {
-    // Customize the shield as needed for applications.
-
-    let config = getActivitySelectionPrefixedConfigFromUserDefaults(
-      keyPrefix: SHIELD_CONFIGURATION_FOR_SELECTION_PREFIX,
-      fallbackKey: FALLBACK_SHIELD_CONFIGURATION_KEY,
-      applicationToken: application.token
-    )
-
-    let placeholders: [String: String?] = [
-      "applicationOrDomainDisplayName": application.localizedDisplayName,
-      "token": "\(application.token!.hashValue)",
-      "tokenType": "application",
-      "familyActivitySelectionId": getPossibleFamilyActivitySelectionIds(
-        applicationToken: application.token
-      ).first?.id
-    ]
-
-    return buildShield(
-      placeholders: placeholders,
-      config: config
-    )
+    mkShield(name: application.localizedDisplayName, kind: "application")
   }
 
   override func configuration(shielding application: Application, in category: ActivityCategory)
     -> ShieldConfiguration {
-
-    logger.log("shielding application category")
-
-    let config = getActivitySelectionPrefixedConfigFromUserDefaults(
-      keyPrefix: SHIELD_CONFIGURATION_FOR_SELECTION_PREFIX,
-      fallbackKey: FALLBACK_SHIELD_CONFIGURATION_KEY,
-      applicationToken: application.token,
-      categoryToken: category.token
-    )
-
-    let placeholders = [
-      "applicationOrDomainDisplayName": application.localizedDisplayName,
-      "token": "\(category.token!.hashValue)",
-      "tokenType": "application_category",
-      "familyActivitySelectionId": getPossibleFamilyActivitySelectionIds(
-        applicationToken: application.token,
-        categoryToken: category.token
-      ).first?.id
-    ]
-
-    return buildShield(
-      placeholders: placeholders,
-      config: config
-    )
+    mkShield(name: application.localizedDisplayName, kind: "application_category")
   }
 
   override func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {
-    logger.log("shielding web domain")
-
-    let config = getActivitySelectionPrefixedConfigFromUserDefaults(
-      keyPrefix: SHIELD_CONFIGURATION_FOR_SELECTION_PREFIX,
-      fallbackKey: FALLBACK_SHIELD_CONFIGURATION_KEY,
-      webDomainToken: webDomain.token
-    )
-
-    let placeholders = [
-      "applicationOrDomainDisplayName": webDomain.domain,
-      "token": "\(webDomain.token!.hashValue)",
-      "tokenType": "web_domain",
-      "familyActivitySelectionId": getPossibleFamilyActivitySelectionIds(
-        webDomainToken: webDomain.token
-      ).first?.id
-    ]
-
-    return buildShield(
-      placeholders: placeholders,
-      config: config
-    )
+    mkShield(name: webDomain.domain, kind: "web_domain")
   }
 
   override func configuration(shielding webDomain: WebDomain, in category: ActivityCategory)
     -> ShieldConfiguration {
-
-    logger.log("shielding web domain category")
-
-    let config = getActivitySelectionPrefixedConfigFromUserDefaults(
-      keyPrefix: SHIELD_CONFIGURATION_FOR_SELECTION_PREFIX,
-      fallbackKey: FALLBACK_SHIELD_CONFIGURATION_KEY,
-      webDomainToken: webDomain.token,
-      categoryToken: category.token
-    )
-
-    let placeholders = [
-      "applicationOrDomainDisplayName": webDomain.domain,
-      "token": "\(category.token!.hashValue)",
-      "tokenType": "web_domain_category",
-      "familyActivitySelectionId": getPossibleFamilyActivitySelectionIds(
-        webDomainToken: webDomain.token,
-        categoryToken: category.token
-      ).first?.id
-    ]
-
-    return buildShield(
-      placeholders: placeholders,
-      config: config
-    )
+    mkShield(name: webDomain.domain, kind: "web_domain_category")
   }
 }
