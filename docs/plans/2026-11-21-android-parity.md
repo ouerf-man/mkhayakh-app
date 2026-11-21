@@ -806,7 +806,7 @@ In `src/core/copy/ar-TN.ts`, insert before `  onboarding: {`:
     ongoingTitle: 'مخيّخ يراقب',
     ongoingBody: 'نحسب الوقت متاع التطبيقات اللي اخترتهم.',
     batteryTitle: 'باش مخيّخ ما يوقفش',
-    batteryBody: 'التليفون متاعك ينجم يسكّر مخيّخ في الخلفية. في إعدادات البطارية، خلّيه «بلا تقييد».',
+    batteryBody: 'التليفون متاعك ينجم يسكّر مخيّخ في الخلفية. في «معلومات التطبيق» ← «البطارية»، اختار «بلا تقييد».',
     batteryCta: 'إعدادات البطارية',
     recovery: {
       sync: 'ما نجّمناش نحدّثو المعطيات. عاود جرّب، و ثبت الأذونات كان يلزم.',
@@ -833,7 +833,7 @@ In `src/core/copy/fr.ts`, insert before `  onboarding: {`:
     ongoingTitle: 'Mkhayakh veille',
     ongoingBody: 'Je compte le temps des apps que tu as choisies.',
     batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',
-    batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans les réglages de batterie, mets-le en « Non restreint ».',
+    batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans « Infos sur l’appli » → « Batterie », choisis « Non restreinte ».',
     batteryCta: 'Réglages de batterie',
     recovery: {
       sync: 'Impossible de mettre à jour tes données. Réessaie et vérifie les autorisations si besoin.',
@@ -860,7 +860,7 @@ In `src/core/copy/en.ts`, insert before `  onboarding: {`:
     ongoingTitle: 'Mkhayakh is watching',
     ongoingBody: 'Counting the time on the apps you picked.',
     batteryTitle: 'Keep Mkhayakh running',
-    batteryBody: 'Your phone may close Mkhayakh in the background. In battery settings, set it to “Unrestricted”.',
+    batteryBody: 'Your phone may close Mkhayakh in the background. In “App info” → “Battery”, choose “Unrestricted”.',
     batteryCta: 'Battery settings',
     recovery: {
       sync: 'Couldn’t update your data. Try again and check the permissions if needed.',

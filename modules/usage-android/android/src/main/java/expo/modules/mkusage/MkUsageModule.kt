@@ -1,6 +1,5 @@
 package expo.modules.mkusage
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -13,13 +12,16 @@ class MkUsageModule : Module() {
   private val ctx: Context
     get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
 
-  /** Opens a settings page for this app, or the generic page when the phone has no per-app one. */
+  /** Opens a settings page for this app, then the generic page, then general settings. Never throws to JS. */
   private fun open(action: String, withPackage: Boolean = true) {
     val base = Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    try {
-      ctx.startActivity(if (withPackage) Intent(base).setData(Uri.parse("package:${ctx.packageName}")) else base)
-    } catch (e: ActivityNotFoundException) {
-      ctx.startActivity(base)
+    val tries = buildList {
+      if (withPackage) add(Intent(base).setData(Uri.parse("package:${ctx.packageName}")))
+      add(base)
+      add(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+    for (i in tries) {
+      try { ctx.startActivity(i); return } catch (e: Exception) { /* try the next page */ }
     }
   }
 
