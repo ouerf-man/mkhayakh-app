@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { AccessibilityInfo, Text, View } from 'react-native';
+import { AccessibilityInfo, Platform, Text, View } from 'react-native';
+import { AndroidPermissions } from '@/src/platform/android/AndroidPermissions';
 import { openSystemSettings } from '@/src/platform/openExternalLink';
 import { copy } from '@/src/core/copy';
 import { useApp } from '@/src/state/AppProvider';
@@ -14,7 +15,7 @@ import { colors, radius, type } from '@/src/ui/theme';
 
 const stepIcons = ['hourglass', 'apps', 'bell'] as const;
 
-export default function Permissions() {
+function IosPermissions() {
   const router = useRouter();
   const { source, onboarded } = useApp();
   const asking = useRef(false);
@@ -71,4 +72,9 @@ export default function Permissions() {
       </View>
     </Screen>
   );
+}
+
+/** iOS asks once in a system dialog; Android needs two Settings pages (D-050). */
+export default function Permissions() {
+  return Platform.OS === 'android' ? <AndroidPermissions /> : <IosPermissions />;
 }

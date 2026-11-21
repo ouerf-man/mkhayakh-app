@@ -2304,7 +2304,7 @@ git commit -m "feat(android): launcher app picker with TikTok and Instagram firs
 - Consumes: `MkUsageNative` (Task 4), `copy.android.*` (Task 5), `useApp()` (`src/state/AppProvider`).
 - Produces: `AndroidPermissions({ native? })` screen body; routes to `/pick-apps?next=/baseline` (onboarding) or `/pick-apps?next=/(tabs)` (re-grant) when both grants are on.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```tsx
 // __tests__/platform/androidPermissions.test.tsx
@@ -2354,7 +2354,7 @@ test('coming back to the app re-reads the grants; both on → continue to the pi
     for (const cb of listeners) cb('active');
     await fireEvent.press(await screen.findByRole('button', { name: ar.android.continue }));
     expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/baseline');
-  } finally { spy.mockRestore(); }
+  } finally { spy.mockImplementation(() => ({ remove: jest.fn() }) as never); } // RN's jest setup already mocks AppState; mockRestore would blank it for later tests
 });
 
 test('each row says when it is done', async () => {
@@ -2367,7 +2367,7 @@ test('each row says when it is done', async () => {
 
 Run: `npx jest __tests__/platform/androidPermissions.test.tsx` — Expected: FAIL (module missing).
 
-- [ ] **Step 2: Implement the Android screen body**
+- [x] **Step 2: Implement the Android screen body**
 
 ```tsx
 // src/platform/android/AndroidPermissions.tsx
@@ -2451,7 +2451,7 @@ export function AndroidPermissions({ native = mkUsage }: { native?: () => MkUsag
 }
 ```
 
-- [ ] **Step 3: Route to it on Android only**
+- [x] **Step 3: Route to it on Android only**
 
 In `app/(onboarding)/permissions.tsx`:
 1. Add `Platform` to the `react-native` import and `import { AndroidPermissions } from '@/src/platform/android/AndroidPermissions';`.
@@ -2465,7 +2465,7 @@ export default function Permissions() {
 }
 ```
 
-- [ ] **Step 4: Spec correction (notifications stay optional)**
+- [x] **Step 4: Spec correction (notifications stay optional)**
 
 In `docs/specs/2026-11-21-android-parity-design.md`, Flows §1, replace the sentence starting "On Android the permissions screen shows a 3-step checklist" through "`notDetermined` from the three." with:
 
@@ -2473,12 +2473,12 @@ In `docs/specs/2026-11-21-android-parity-design.md`, Flows §1, replace the sent
 On Android the permissions screen shows a 2-step checklist instead of iOS's one system dialog: Usage access and Display over other apps (each opens its system page). Status is read again when the app comes back to the front; each done row shows a check, and the main button opens the next missing one. Notifications stay optional like on iOS (D-019): they are asked right after picking apps, with the normal Android 13+ dialog. `requestAuthorization()` resolves `granted` only when both grants are on; it never opens Settings (refresh also calls it). `authorizationStatus()` is `granted`, `denied` once asked, else `notDetermined`.
 ```
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/platform/androidPermissions.test.tsx __tests__/screens/onboarding.test.tsx`
 Expected: PASS — the onboarding tests run on the iOS path (`Platform.OS` is `ios` in jest-expo) and must pass unchanged.
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
