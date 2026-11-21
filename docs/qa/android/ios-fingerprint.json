@@ -1,0 +1,261 @@
+{
+  "ios": {
+    "bundleIdentifier": "com.raedouerfelli.mkhayakh",
+    "supportsTablet": false,
+    "infoPlist": {
+      "CFBundleDevelopmentRegion": "ar",
+      "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+      "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+      "CFBundleName": "$(PRODUCT_NAME)",
+      "CFBundlePackageType": "$(PRODUCT_BUNDLE_PACKAGE_TYPE)",
+      "CFBundleInfoDictionaryVersion": "6.0",
+      "CFBundleSignature": "????",
+      "LSMinimumSystemVersion": "12.0",
+      "LSRequiresIPhoneOS": true,
+      "NSAppTransportSecurity": {
+        "NSAllowsArbitraryLoads": true,
+        "NSExceptionDomains": {
+          "localhost": {
+            "NSExceptionAllowsInsecureHTTPLoads": true
+          }
+        }
+      },
+      "UILaunchStoryboardName": "SplashScreen",
+      "UIRequiredDeviceCapabilities": [
+        "armv7"
+      ],
+      "UIViewControllerBasedStatusBarAppearance": false,
+      "UIStatusBarStyle": "UIStatusBarStyleDefault",
+      "CADisableMinimumFrameDurationOnPhone": true,
+      "CFBundleLocalizations": [
+        "ar",
+        "fr",
+        "en"
+      ],
+      "ITSAppUsesNonExemptEncryption": false,
+      "CFBundleShortVersionString": "1.0.1",
+      "CFBundleVersion": "6",
+      "RCTMetroPort": "$(RCT_METRO_PORT)",
+      "CFBundleURLTypes": [
+        {
+          "CFBundleURLSchemes": [
+            "mkhayakh",
+            "com.raedouerfelli.mkhayakh"
+          ]
+        },
+        {
+          "CFBundleURLSchemes": [
+            "exp+mkhayakh"
+          ]
+        }
+      ],
+      "UIRequiresFullScreen": false,
+      "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait",
+        "UIInterfaceOrientationPortraitUpsideDown"
+      ],
+      "CFBundleDisplayName": "مخيّخ",
+      "NSBonjourServices": [
+        "_expo._tcp"
+      ],
+      "NSLocalNetworkUsageDescription": "Expo Dev Launcher uses the local network to discover and connect to development servers running on your computer.",
+      "UIUserInterfaceStyle": "Light",
+      "REACT_NATIVE_DEVICE_ACTIVITY_APP_GROUP": "$(REACT_NATIVE_DEVICE_ACTIVITY_APP_GROUP)",
+      "NSUserActivityTypes": [
+        "$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route"
+      ]
+    },
+    "appleTeamId": "V97T4V7LTZ",
+    "entitlements": {
+      "aps-environment": "development",
+      "com.apple.security.application-groups": [
+        "group.com.raedouerfelli.mkhayakh"
+      ],
+      "com.apple.developer.family-controls": true
+    }
+  },
+  "iosMods": [],
+  "appleModules": [
+    {
+      "name": "@expo/dom-webview",
+      "pods": [
+        "ExpoDomWebView"
+      ]
+    },
+    {
+      "name": "@expo/log-box",
+      "pods": [
+        "ExpoLogBox"
+      ]
+    },
+    {
+      "name": "@kingstinct/expo-apple-targets",
+      "pods": [
+        "ExtensionStorage"
+      ]
+    },
+    {
+      "name": "activity-report",
+      "pods": [
+        "MkActivityReport"
+      ]
+    },
+    {
+      "name": "expo",
+      "pods": [
+        "Expo"
+      ]
+    },
+    {
+      "name": "expo-application",
+      "pods": [
+        "ExpoApplication"
+      ]
+    },
+    {
+      "name": "expo-asset",
+      "pods": [
+        "ExpoAsset"
+      ]
+    },
+    {
+      "name": "expo-constants",
+      "pods": [
+        "EXConstants"
+      ]
+    },
+    {
+      "name": "expo-dev-client",
+      "pods": [
+        "expo-dev-client"
+      ]
+    },
+    {
+      "name": "expo-dev-launcher",
+      "pods": [
+        "expo-dev-launcher"
+      ]
+    },
+    {
+      "name": "expo-dev-menu",
+      "pods": [
+        "expo-dev-menu"
+      ]
+    },
+    {
+      "name": "expo-dev-menu-interface",
+      "pods": [
+        "expo-dev-menu-interface"
+      ]
+    },
+    {
+      "name": "expo-device",
+      "pods": [
+        "ExpoDevice"
+      ]
+    },
+    {
+      "name": "expo-file-system",
+      "pods": [
+        "ExpoFileSystem"
+      ]
+    },
+    {
+      "name": "expo-font",
+      "pods": [
+        "ExpoFont"
+      ]
+    },
+    {
+      "name": "expo-glass-effect",
+      "pods": [
+        "ExpoGlassEffect"
+      ]
+    },
+    {
+      "name": "expo-haptics",
+      "pods": [
+        "ExpoHaptics"
+      ]
+    },
+    {
+      "name": "expo-json-utils",
+      "pods": [
+        "EXJSONUtils"
+      ]
+    },
+    {
+      "name": "expo-keep-awake",
+      "pods": [
+        "ExpoKeepAwake"
+      ]
+    },
+    {
+      "name": "expo-linking",
+      "pods": [
+        "ExpoLinking"
+      ]
+    },
+    {
+      "name": "expo-localization",
+      "pods": [
+        "ExpoLocalization"
+      ]
+    },
+    {
+      "name": "expo-manifests",
+      "pods": [
+        "EXManifests"
+      ]
+    },
+    {
+      "name": "expo-modules-core",
+      "pods": [
+        "ExpoModulesCore",
+        "ExpoModulesWorklets"
+      ]
+    },
+    {
+      "name": "expo-modules-jsi",
+      "pods": [
+        "ExpoModulesJSI"
+      ]
+    },
+    {
+      "name": "expo-notifications",
+      "pods": [
+        "ExpoNotifications"
+      ]
+    },
+    {
+      "name": "expo-router",
+      "pods": [
+        "ExpoRouter"
+      ]
+    },
+    {
+      "name": "expo-splash-screen",
+      "pods": [
+        "ExpoSplashScreen"
+      ]
+    },
+    {
+      "name": "expo-status-bar",
+      "pods": [
+        "ExpoStatusBar"
+      ]
+    },
+    {
+      "name": "expo-updates-interface",
+      "pods": [
+        "EXUpdatesInterface"
+      ]
+    },
+    {
+      "name": "react-native-device-activity",
+      "pods": [
+        "ReactNativeDeviceActivity"
+      ]
+    }
+  ]
+}

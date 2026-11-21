@@ -57,7 +57,8 @@
     "site:check": "node scripts/check-site.mjs",
     "store:check": "node scripts/check-store.mjs",
     "store:images": "node --experimental-strip-types scripts/compose-store-images.mjs",
-    "ui:art": "node scripts/export-ui-art.mjs"
+    "ui:art": "node scripts/export-ui-art.mjs",
+    "ios:fingerprint": "node scripts/ios-fingerprint.mjs"
   },
   "private": true
 }

@@ -57,7 +57,7 @@
 **Interfaces:**
 - Produces: `npm run ios:fingerprint -- --write` (baseline) and `npm run ios:fingerprint -- --check` (exit 1 on any difference). Used again in Task 15.
 
-- [ ] **Step 1: Write the script**
+- [x] **Step 1: Write the script**
 
 ```js
 // scripts/ios-fingerprint.mjs
@@ -97,7 +97,7 @@ if (process.argv.includes('--write')) {
 }
 ```
 
-- [ ] **Step 2: Add the npm script**
+- [x] **Step 2: Add the npm script**
 
 In `package.json` `"scripts"`, after `"ui:art"`, add:
 
@@ -105,12 +105,12 @@ In `package.json` `"scripts"`, after `"ui:art"`, add:
     "ios:fingerprint": "node scripts/ios-fingerprint.mjs"
 ```
 
-- [ ] **Step 3: Write the baseline and check it**
+- [x] **Step 3: Write the baseline and check it**
 
 Run: `npm run ios:fingerprint -- --write && npm run ios:fingerprint -- --check`
 Expected: `iOS fingerprint written…` then `iOS fingerprint unchanged`. Open the JSON: `appleModules` must list `activity-report` (or its pod `MkActivityReport`) and `react-native-device-activity`, and `ios.infoPlist` / `ios.entitlements` must be present.
 
-- [ ] **Step 4: Gate and commit**
+- [x] **Step 4: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
