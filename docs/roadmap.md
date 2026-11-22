@@ -34,10 +34,11 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Darija voice clips** — recorded by a Tunisian voice actor; used as notification sounds (≤30 s on iOS) and on the shield.
 - [x] **Brain gym** — four short offline games with thresholds, records and capped healing (D-021, D-024).
 - [ ] **Reading lessons + quiz by interest** — parked by the owner (2026-10-29): every lesson and quiz needs fact-checking and darija review, too costly for now. Would need an onboarding "what do you study/work on" step and bundled offline content (no network, D-001).
+- [ ] **Time-of-day chart in stats** (D-052 left it out) — when in the day the scrolling happens. iOS needs hourly segments inside the Screen Time report extension (Swift); Android needs a new per-hour field in `DailyUsage`.
 - [ ] **Bedtime mode** — stricter rules between 23:00 and 05:00.
 - [ ] **Ramadan mode** — schedule and copy adapted to Ramadan.
 - [ ] **Mascot accessories** — unlocked by streaks.
-- [ ] **Streaks** — days in a row under the limit.
+- [ ] **Streaks** — days in a row under the limit. Current and best streak are shown in stats (D-052); mascot rewards for streaks are still open.
 - [ ] **Duo mode** — a friend is notified when you break your limit (needs some sync; check it doesn't break "no backend").
 - [x] **Alternatives suggestions** — darija ideas instead of scrolling («اخرج تمشّى»، «اقرا صفحتين»، «اشرب كاس ماء»، «كلّم واحد من العايلة تتفقّدو، ولّا صاحبك» — inclusive wording, never a specific person like «أمّك»).
 - [ ] **Permission-revoked detection** — sad مخيّخ notification if the user turns off Screen Time access.
