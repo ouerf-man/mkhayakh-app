@@ -6,6 +6,7 @@ import { addDays, fromDateKey, monthOf } from '@/src/core/dates';
 import { moodFor } from '@/src/core/score/score';
 import { buildMonthCells } from '@/src/core/trend/calendar';
 import { bestDay, monthAverage, overall } from '@/src/core/trend/trend';
+import { createAppUsageView } from '@/src/platform';
 import { useApp } from '@/src/state/AppProvider';
 import { Calendar } from '@/src/ui/components/Calendar';
 import { HpSticker, MoodChip } from '@/src/ui/components/HpBadge';
@@ -13,15 +14,19 @@ import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { StickerChip } from '@/src/ui/components/StickerChip';
 import { TrendLine } from '@/src/ui/components/TrendLine';
 import { Mascot } from '@/src/ui/mascot/Mascot';
+import { AllView } from '@/src/ui/stats/AllView';
+import { DayView } from '@/src/ui/stats/DayView';
 import { colors, radius, type } from '@/src/ui/theme';
 
 type Tab = 'day' | 'month' | 'all';
+
+const AppUsageView = createAppUsageView();
 
 export default function Stats() {
   const app = useApp();
   const { fontScale, width } = useWindowDimensions();
   const large = fontScale > 1.3 || width < 360;
-  const [tab, setTab] = useState<Tab>('month');
+  const [tab, setTab] = useState<Tab>('day');
   const month = monthOf(app.today);
   const monthName = copy.months[fromDateKey(app.today).getMonth()]!;
   const avg = monthAverage(app.history, month);
@@ -63,7 +68,7 @@ export default function Stats() {
             })} />
           )}
         </View>
-        {tab === 'day' && app.todayRecord && <Text style={type.body}>{fill(copy.stats.todayMinutes, { used: app.todayRecord.usage.totalMinutes })}</Text>}
+        {tab === 'day' && <DayView AppUsageView={AppUsageView} large={large} />}
         {tab === 'month' && (
           <>
             <View style={{ backgroundColor: colors.card, borderRadius: radius.lg, padding: 9 }}>
@@ -77,7 +82,7 @@ export default function Stats() {
             </View>
           </>
         )}
-        {tab === 'all' && <Text style={type.bodyStrong}>{fill(copy.stats.daysAndHp, { days: all.days, hp: all.averageHp ?? 0 })}</Text>}
+        {tab === 'all' && <AllView large={large} />}
       </View>
     </Screen>
   );

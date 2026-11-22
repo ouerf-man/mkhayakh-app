@@ -239,6 +239,7 @@ export const ar = {
       capTop: 'السقف 100 HP',
       capBottom: 'ما ينزلش تحت 0',
       total: 'اليوم',
+      totalValue: '{hp} HP',
       plus: '+{n} HP',
       minus: '−{n} HP',
     },

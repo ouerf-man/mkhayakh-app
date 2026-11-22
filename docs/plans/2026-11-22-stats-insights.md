@@ -192,7 +192,7 @@ export function tips(o, scope) {
 - Modify: `src/core/copy/ar-TN.ts`, `src/core/copy/fr.ts`, `src/core/copy/en.ts` (the `stats` block)
 - Test: existing `__tests__/core/copyParity.test.ts`
 
-Add under `stats`: `receipt` (title, start, minutes, night, longSession, opens, underLimit, back, extra, heal, capTop, capBottom, total, plus `'+{n} HP'`, minus `'−{n} HP'`), `chips` (shield, shieldValue, night, nightValue, opens, opensValue), `streak`, `streakValue`, `wonBack`, `wonBackMinutes`, `wonBackHours`, `wonBackNone`, `wonBackNote`, `weeks` (title, labels[4]), `outcome` (title, back, extra), `hardestDay`, `hardestDayValue`, `tipTitle`, `tipsTitle`, `tips` (heal, night, extras, longSession, opens, streak, steady). Darija text as in the spec table.
+Add under `stats`: `receipt` (title, start, minutes, night, longSession, opens, underLimit, back, extra, heal, capTop, capBottom, total, totalValue `'{hp} HP'` (added in Task 5), plus `'+{n} HP'`, minus `'−{n} HP'`), `chips` (shield, shieldValue, night, nightValue, opens, opensValue), `streak`, `streakValue`, `wonBack`, `wonBackMinutes`, `wonBackHours`, `wonBackNone`, `wonBackNote`, `weeks` (title, labels[4]), `outcome` (title, back, extra), `hardestDay`, `hardestDayValue`, `tipTitle`, `tipsTitle`, `tips` (heal, night, extras, longSession, opens, streak, steady). Darija text as in the spec table.
 
 - [x] Steps: add keys → `npx jest __tests__/core/copyParity.test.ts __tests__/core/copy.test.ts` → PASS → commit `feat(stats): copy for the stats insights in darija, French and English (D-052)` (stage only the new hunks of `ar-TN.ts`; leave the spike hunk unstaged).
 
@@ -207,16 +207,18 @@ Add under `stats`: `receipt` (title, start, minutes, night, longSession, opens, 
 - `AppUsageCard({ View, byApp }: { View: ComponentType<AppUsageViewProps> | null; byApp?: Record<string, number> })` → null when `!View` or `byApp` is defined and has no keys; otherwise a card (`testID="app-usage"`) titled `copy.home.byApp` rendering `<View dark={false} />`.
 - `DayView({ AppUsageView }: { AppUsageView: ComponentType<AppUsageViewProps> | null })`.
 
-- [ ] Steps: failing tests (card shows with a fake view, hides on `{}`, hides with null view; receipt lines and total; chips hidden at zero; one tip; Stats opens on «اليوم»; home has no `app-usage`) → implement → PASS → commit `feat(stats): per-app card, HP receipt, chips and tip on the Day view (D-052)`.
+- [x] Steps: failing tests (card shows with a fake view, hides on `{}`, hides with null view; receipt lines and total; chips hidden at zero; one tip; Stats opens on «اليوم»; home has no `app-usage`) → implement → PASS → commit `feat(stats): per-app card, HP receipt, chips and tip on the Day view (D-052)`.
 
 ### Task 6: «الكل» view
+
+Tasks 5 and 6 landed in one commit (both edit `app/(tabs)/stats.tsx`). Shared pieces: `src/ui/stats/ChipRows.tsx`, `TipCard.tsx`, `tipText.ts`. The hardest weekday is a chip next to the streak and time won back.
 
 **Files:**
 - Create: `src/ui/stats/WeekBars.tsx`, `src/ui/stats/AllView.tsx`
 - Modify: `app/(tabs)/stats.tsx`
 - Test: `__tests__/ui/statsAll.test.tsx`, `__tests__/screens/stats.test.tsx`
 
-- [ ] Steps: failing tests (each block appears with enough data and hides without; won back minutes/hours/none; bars count and labels; outcome pct; hardest weekday name; two tips) → implement → PASS → commit `feat(stats): streak, time won back, weeks, block outcome and tips on the All view (D-052)`.
+- [x] Steps: failing tests (each block appears with enough data and hides without; won back minutes/hours/none; bars count and labels; outcome pct; hardest weekday name; two tips) → implement → PASS → commit `feat(stats): streak, time won back, weeks, block outcome and tips on the All view (D-052)`.
 
 ### Task 7: Checks and docs
 

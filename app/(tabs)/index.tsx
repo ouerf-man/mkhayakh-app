@@ -6,7 +6,6 @@ import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
 import { isLowHp } from '@/src/core/heal/heal';
 import { HealCard } from '@/src/ui/heal/HealCard';
 import { fromDateKey } from '@/src/core/dates';
-import { createAppUsageView } from '@/src/platform';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
 import { HpBadge } from '@/src/ui/components/HpBadge';
@@ -16,9 +15,7 @@ import { TrendLine } from '@/src/ui/components/TrendLine';
 import { UsageBar } from '@/src/ui/components/UsageBar';
 import { homeText } from '@/src/ui/homeText';
 import { Mascot } from '@/src/ui/mascot/Mascot';
-import { colors, isNightMood, night, radius, type } from '@/src/ui/theme';
-
-const AppUsageView = createAppUsageView();
+import { colors, isNightMood, night, type } from '@/src/ui/theme';
 
 export default function Home() {
   const router = useRouter();
@@ -87,12 +84,6 @@ export default function Home() {
             <TrendLine text={t.trendLine} up={t.trendUp} dark={dark} />
             <UsageBar title={copy.home.today} line={t.usageLine} pct={t.pct} limitMark={t.limitMark}
               measuringDay={t.measuringDay} limitLabel={t.limitLabel} breakdown={breakdown} dark={dark} />
-            {AppUsageView && (
-              <View testID="app-usage" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.card, gap: 8 }}>
-                <Text style={[type.cardTitle, { color: palette.ink }]}>{copy.home.byApp}</Text>
-                <AppUsageView dark={dark} />
-              </View>
-            )}
           </>
         )}
         <HealCard log={app.healToday} low={low} dark={dark} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />

@@ -233,6 +233,7 @@ export const fr = {
       capTop: 'Maximum 100 HP',
       capBottom: 'Jamais sous 0',
       total: 'Aujourd’hui',
+      totalValue: '{hp} HP',
       plus: '+{n} HP',
       minus: '−{n} HP',
     },

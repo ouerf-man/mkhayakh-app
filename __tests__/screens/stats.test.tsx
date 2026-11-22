@@ -20,8 +20,16 @@ async function setup() {
   await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><Stats /></AppProvider>);
 }
 
+test('opens on the day tab', async () => {
+  await setup();
+  await waitFor(() => expect(screen.getByText(fill(ar.stats.receipt.title, { hp: 88 }))).toBeTruthy());
+  expect(screen.getByRole('tab', { name: ar.stats.tabs.day })).toBeSelected();
+});
+
 test('month tab: average, best day and 31 day cells', async () => {
   await setup();
+  await waitFor(() => expect(screen.getByText(ar.stats.tabs.month)).toBeTruthy());
+  await fireEvent.press(screen.getByRole('tab', { name: ar.stats.tabs.month }));
   await waitFor(() => expect(screen.getByText(ar.stats.bestDay)).toBeTruthy());
   expect(screen.getByText(fill(ar.stats.dayAndHp, { day: 12, month: ar.months[9]!, hp: 100 }))).toBeTruthy();
   expect(screen.getAllByTestId(/^cal-day-/)).toHaveLength(31);
@@ -32,7 +40,7 @@ test('all tab shows days since start', async () => {
   await waitFor(() => expect(screen.getByText(ar.stats.tabs.all)).toBeTruthy());
   await fireEvent.press(screen.getByText(ar.stats.tabs.all));
   expect(screen.getByText(ar.stats.sinceStart)).toBeTruthy();
-  expect(screen.getByText(/^28\b/)).toBeTruthy();
+  expect(screen.getByText(fill(ar.stats.daysAndHp, { days: 28, hp: 88 }))).toBeTruthy();
 });
 
 test('today tab shows measured minutes and HP including the day-one bonus', async () => {
