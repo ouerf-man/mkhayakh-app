@@ -222,6 +222,6 @@ Tasks 5 and 6 landed in one commit (both edit `app/(tabs)/stats.tsx`). Shared pi
 
 ### Task 7: Checks and docs
 
-- [ ] iOS simulator (darija, mock data): «اليوم» and «الكل», large text, narrow screen; screenshots in `docs/qa/stats-insights-checklist.md`.
-- [ ] Android emulator (RTL, small screen) only after the session using Pixel_9 agrees; otherwise note it as pending in the checklist.
-- [ ] Commit `docs(qa): stats insights checks (D-052)`.
+- [x] iOS simulator (darija, mock data): «اليوم» and «الكل», large text, narrow screen; screenshots in `docs/qa/stats-insights-checklist.md`.
+- [x] Android emulator (RTL, small screen) only after the session using Pixel_9 agrees; otherwise note it as pending in the checklist. (Pending: the emulator belongs to the Android release session today; noted in the checklist.)
+- [x] Commit `docs(qa): stats insights checks (D-052)`. The simulator check found three layout fixes, committed with it (`src/ui/stats/hpText.ts`, week bars as rows at large text, won-back note placement).

@@ -8,6 +8,7 @@ import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
 import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
 import Stats from '@/app/(tabs)/stats';
+import { isolateHp } from '@/src/ui/stats/hpText';
 
 // Every day 60 min with 30 at night → 88 HP under the limit.
 // 10-12 has 0 min → 100 HP, the one unique best day.
@@ -22,7 +23,7 @@ async function setup() {
 
 test('opens on the day tab', async () => {
   await setup();
-  await waitFor(() => expect(screen.getByText(fill(ar.stats.receipt.title, { hp: 88 }))).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(isolateHp(fill(ar.stats.receipt.title, { hp: 88 })))).toBeTruthy());
   expect(screen.getByRole('tab', { name: ar.stats.tabs.day })).toBeSelected();
 });
 
@@ -40,7 +41,7 @@ test('all tab shows days since start', async () => {
   await waitFor(() => expect(screen.getByText(ar.stats.tabs.all)).toBeTruthy());
   await fireEvent.press(screen.getByText(ar.stats.tabs.all));
   expect(screen.getByText(ar.stats.sinceStart)).toBeTruthy();
-  expect(screen.getByText(fill(ar.stats.daysAndHp, { days: 28, hp: 88 }))).toBeTruthy();
+  expect(screen.getByText(isolateHp(fill(ar.stats.daysAndHp, { days: 28, hp: 88 })))).toBeTruthy();
 });
 
 test('today tab shows measured minutes and HP including the day-one bonus', async () => {

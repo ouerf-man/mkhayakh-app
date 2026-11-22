@@ -10,6 +10,7 @@ import { colors, radius, type } from '../theme';
 import { ChipRows, type Chip } from './ChipRows';
 import { TipCard } from './TipCard';
 import { tipText } from './tipText';
+import { isolateHp } from './hpText';
 import { WeekBars } from './WeekBars';
 
 function wonBackText(won: number): string {
@@ -36,19 +37,21 @@ export function AllView({ large }: { large: boolean }) {
   const chips: Chip[] = [];
   if (streak) chips.push({ key: 'streak', icon: 'medal', label: s.streak, value: fill(s.streakValue, { current: streak.current, best: streak.best }) });
   if (won !== null) chips.push({ key: 'won', icon: 'hourglass', label: s.wonBack, value: wonBackText(won) });
-  if (hardest) chips.push({ key: 'hardest', icon: 'gym', label: s.hardestDay, value: fill(s.hardestDayValue, { day: copy.weekdaysLong[hardest.weekday]!, hp: hardest.hp }) });
+  const hardestChip: Chip[] = hardest
+    ? [{ key: 'hardest', icon: 'gym', label: s.hardestDay, value: isolateHp(fill(s.hardestDayValue, { day: copy.weekdaysLong[hardest.weekday]!, hp: hardest.hp })) }] : [];
 
   return (
     <View style={{ gap: 12 }}>
-      <Text style={type.bodyStrong}>{fill(s.daysAndHp, { days: all.days, hp: all.averageHp ?? 0 })}</Text>
+      <Text style={type.bodyStrong}>{isolateHp(fill(s.daysAndHp, { days: all.days, hp: all.averageHp ?? 0 }))}</Text>
       {chips.length > 0 && <ChipRows chips={chips} large={large} />}
       {won !== null && <Text style={[type.micro, { color: colors.ink2, paddingHorizontal: 4 }]}>{s.wonBackNote}</Text>}
+      {hardestChip.length > 0 && <ChipRows chips={hardestChip} large={large} />}
       {bars.filter((b) => b !== null).length >= 2 && (
         <View style={card}>
           <Text style={type.cardTitle}>{s.weeks.title}</Text>
-          <WeekBars bars={bars} />
+          <WeekBars bars={bars} large={large} />
           {(direction === 'up' || direction === 'down') && (
-            <TrendLine up={direction === 'up'} text={fill(direction === 'up' ? copy.home.trendUp : copy.home.trendDown, { diff: Math.abs(diff) })} />
+            <TrendLine up={direction === 'up'} text={isolateHp(fill(direction === 'up' ? copy.home.trendUp : copy.home.trendDown, { diff: Math.abs(diff) }))} />
           )}
         </View>
       )}

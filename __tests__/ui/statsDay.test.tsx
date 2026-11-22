@@ -9,6 +9,7 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
 import { AppUsageCard } from '@/src/ui/stats/AppUsageCard';
 import { DayView } from '@/src/ui/stats/DayView';
+import { isolateHp } from '@/src/ui/stats/hpText';
 
 const FakeUsage = () => <Text>fake-report</Text>;
 
@@ -43,12 +44,12 @@ describe('DayView', () => {
     // 40 min under a 60 limit: 100 − 10 + 10 = 100.
     await setup({ totalMinutes: 40 });
     expect(screen.getByText('fake-report')).toBeTruthy();
-    expect(screen.getByText(fill(ar.stats.receipt.title, { hp: 100 }))).toBeTruthy();
+    expect(screen.getByText(isolateHp(fill(ar.stats.receipt.title, { hp: 100 })))).toBeTruthy();
     expect(screen.getByText(fill(ar.stats.receipt.minutes, { n: 40 }))).toBeTruthy();
     expect(screen.getByText(formatHp(ar.stats.receipt.minus, { n: 10 }))).toBeTruthy();
     expect(screen.getByText(ar.stats.receipt.underLimit)).toBeTruthy();
     expect(screen.getByText(formatHp(ar.stats.receipt.plus, { n: 10 }))).toBeTruthy();
-    expect(screen.getByText(fill(ar.stats.receipt.totalValue, { hp: 100 }))).toBeTruthy();
+    expect(screen.getByText(isolateHp(fill(ar.stats.receipt.totalValue, { hp: 100 })))).toBeTruthy();
     expect(screen.getByText(ar.stats.tipTitle)).toBeTruthy();
     expect(screen.getByText(formatHp(ar.stats.tips.steady))).toBeTruthy();
   });
@@ -78,4 +79,11 @@ describe('DayView', () => {
     await setup({ totalMinutes: 200 });
     expect(screen.getByText(ar.stats.tips.heal)).toBeTruthy();
   });
+});
+
+test('isolateHp keeps unsigned HP runs together and leaves signed ones alone', async () => {
+  const [before, after] = ar.stats.receipt.title.split('{hp} HP');
+  expect(isolateHp(fill(ar.stats.receipt.title, { hp: 96 }))).toBe(`${before}⁦96 HP⁩${after}`);
+  expect(isolateHp('+10 HP')).toBe('+10 HP');
+  expect(isolateHp(isolateHp('96 HP'))).toBe('⁦96 HP⁩');
 });

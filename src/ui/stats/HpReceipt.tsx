@@ -3,6 +3,7 @@ import { copy } from '../../core/copy';
 import { fill, formatHp } from '../../core/copy/copy';
 import type { ReceiptLine } from '../../core/score/score';
 import { colors, radius, type } from '../theme';
+import { isolateHp } from './hpText';
 
 function label(line: ReceiptLine): string {
   const r = copy.stats.receipt;
@@ -31,7 +32,7 @@ export function HpReceipt({ lines, hp }: { lines: ReceiptLine[]; hp: number }) {
   const r = copy.stats.receipt;
   return (
     <View style={{ padding: 12, borderRadius: radius.lg, backgroundColor: colors.card, gap: 2 }}>
-      <Text style={[type.cardTitle, { marginBottom: 4 }]}>{fill(r.title, { hp })}</Text>
+      <Text style={[type.cardTitle, { marginBottom: 4 }]}>{isolateHp(fill(r.title, { hp }))}</Text>
       <Row name={r.start} value="100" color={colors.ink2} />
       {lines.map((line) => (
         <Row key={line.key} name={label(line)}
@@ -39,7 +40,7 @@ export function HpReceipt({ lines, hp }: { lines: ReceiptLine[]; hp: number }) {
           color={line.points > 0 ? colors.blue : colors.pinkDeep} />
       ))}
       <View style={{ height: 1, backgroundColor: colors.border, marginVertical: 4 }} />
-      <Row name={r.total} value={fill(r.totalValue, { hp })} strong />
+      <Row name={r.total} value={isolateHp(fill(r.totalValue, { hp }))} strong />
     </View>
   );
 }

@@ -49,7 +49,7 @@ test('four weeks of data show every block', async () => {
   expect(screen.getByText(ar.stats.outcome.title)).toBeTruthy();
   expect(screen.getByText(fill(ar.stats.outcome.back, { pct: 67 }))).toBeTruthy();
   expect(screen.getByText(ar.stats.hardestDay)).toBeTruthy();
-  expect(screen.getByText(new RegExp(`^${ar.weekdaysLong[5]} · `))).toBeTruthy();
+  expect(screen.getByText(new RegExp(`^${ar.weekdaysLong[5]} · \u2066\\d+ HP\u2069$`))).toBeTruthy();
 });
 
 test('more minutes than the measuring week says not yet', async () => {
