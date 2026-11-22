@@ -11,6 +11,7 @@ import { IosAppUsageView } from './ios/IosAppUsageView';
 import { IosUsageSource } from './ios/IosUsageSource';
 import { MockAppPicker } from './mock/MockAppPicker';
 import { MockUsageSource } from './mock/MockUsageSource';
+import { isStoreCapture } from './mock/storeCapture';
 
 type Env = ReturnType<typeof platformEnv>;
 
@@ -29,8 +30,14 @@ export function createAppPicker(env: Env = platformEnv()): ComponentType<AppPick
   throw new Error('No app picker for this platform yet.');
 }
 
-/** Per-app minutes on home. Null where the platform can't draw it (dev mock: the usage card shows its own split). */
-export function createAppUsageView(env: Env = platformEnv()): ComponentType<AppUsageViewProps> | null {
+/**
+ * Per-app minutes on home. Null where the platform can't draw it (dev mock: the usage card shows its own split).
+ * An Android store-capture fixture feeds mock usage, so it uses the mock split too (store screenshots, D-050).
+ */
+export function createAppUsageView(
+  env: Env = platformEnv(),
+  capture: string | undefined = process.env.EXPO_PUBLIC_STORE_CAPTURE,
+): ComponentType<AppUsageViewProps> | null {
   if (env.isIosDevice) return IosAppUsageView;
-  return env.isAndroid ? AndroidAppUsageView : null;
+  return env.isAndroid && !isStoreCapture(env, capture) ? AndroidAppUsageView : null;
 }

@@ -1,3 +1,8 @@
 {
-  "CFBundleDisplayName": "Mkhayakh"
+  "ios": {
+    "CFBundleDisplayName": "Mkhayakh"
+  },
+  "android": {
+    "app_name": "Mkhayakh"
+  }
 }

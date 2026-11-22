@@ -32,3 +32,10 @@ test('Android (emulator or phone, dev or release) → real Android source, picke
     expect(createAppUsageView(env)).toBe(AndroidAppUsageView);
   }
 });
+
+test('Android store-capture fixture (dev only) → no native per-app card; the mock usage card shows the split', () => {
+  const dev = { isDev: true, isIosDevice: false, isAndroid: true };
+  expect(createAppUsageView(dev, 'happy')).toBeNull();
+  expect(createAppUsageView({ ...dev, isDev: false }, 'happy')).toBe(AndroidAppUsageView);
+  expect(createAppUsageView(dev, 'not-a-mode')).toBe(AndroidAppUsageView);
+});

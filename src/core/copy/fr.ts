@@ -20,6 +20,8 @@ export const fr = {
     screenshots: ['Retrouve ton petit cerveau', 'Vois tes progrès', 'Une pause pour ton cerveau', 'Joue et récupère des HP', 'Moins de scroll, petit à petit'],
     tagline: 'Repose ton cerveau.',
     store: 'App Store',
+    // Google Play only: 6th phone screenshot, the Android block screen (D-050).
+    playBlockScreenshot: 'Une pause à ta limite',
   },
 
   heal: {

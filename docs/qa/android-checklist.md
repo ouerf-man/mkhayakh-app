@@ -27,6 +27,8 @@ Setup: `pm clear` for a fresh onboarding, language تونسي, limit set to the 
 | 19 | Arabic layout is RTL on the block screen; French/English LTR | switch language | ✗ → ✓ **Crash** on Settings → Language: `ActionSheetIOS` ("ActionSheetManager doesn't exist") on Android. **Fixed** baaa66a (Android lists the three languages in an alert). Then: Arabic block RTL (`09`, `10`), French LTR (`19-block-fr-ltr.jpg`), English LTR (`12-last-extra-en.jpg`); the plan's `rtl` follows the language |
 | 20 | Evening message at 21:00 (set emulator time zone so 21:00 is near, or check next evening) | | ✓ Real clock, no time-zone change: the guard posted the evening message (id 4210) at 21:00:00, "Mkhayakh is waiting to tell you about your day", once (`20-evening.jpg`) |
 | 21 | Battery tip hidden on the emulator (manufacturer Google) | Settings tab | ✓ `ro.product.manufacturer` = Google, no battery tip in Settings (`21-settings-no-battery-tip.jpg`) |
+| 22 | Launcher icon and status-bar glyph are مخيّخ (Task 14) | app drawer, status bar | ✓ Adaptive icon (sky + mascot with jasmine) in the drawer; the white brain glyph in the status bar (`22-launcher-icon-status-glyph.jpg`) |
+| 23 | Ongoing notification shows the brain glyph (Task 14) | pull shade | ✓ "Mkhayakh is watching" with the brain glyph in the Silent section (`23-notification-glyph.jpg`) |
 
 ## Not on the table
 

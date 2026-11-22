@@ -25,13 +25,21 @@ function seedLimitReview(repo: HistoryRepo, source: MockUsageSource, today: stri
   source.setUsage({ date: today, totalMinutes: 20, nightMinutes: 0, minutesByApp: { tiktok: 15, instagram: 5 } });
 }
 
+/** True when a marketing fixture would run: development, not a real iPhone, a known mode. */
+export function isStoreCapture(
+  env: { isDev: boolean; isIosDevice: boolean },
+  mode: string | undefined = process.env.EXPO_PUBLIC_STORE_CAPTURE,
+) {
+  return env.isDev && !env.isIosDevice && MODES.includes(mode ?? '');
+}
+
 /** Explicit simulator-only marketing fixtures. Never read/write the user's real history. */
 export function createStoreCapture(
   env: { isDev: boolean; isIosDevice: boolean },
   mode: string | undefined = process.env.EXPO_PUBLIC_STORE_CAPTURE,
   now = new Date(),
 ) {
-  if (!env.isDev || env.isIosDevice || !MODES.includes(mode ?? '')) return null;
+  if (!isStoreCapture(env, mode)) return null;
   const store = createMemoryStore();
   const source = new MockUsageSource({ scenario: 'random', auth: mode === 'denied' ? 'denied' : 'granted' });
   const today = toDateKey(now);

@@ -22,6 +22,8 @@ export const ar = {
     screenshots: ['تفقّد مخّك كل نهار', 'شوف تقدّمك', 'داوي مخّك', 'العب و رجّع شوية HP', 'نقص السكرول خطوة بخطوة'],
     tagline: 'ريّح مخّك. رجّع وقتك.',
     store: 'App Store',
+    // Google Play only: 6th phone screenshot, the Android block screen (D-050).
+    playBlockScreenshot: 'وقفة كي توصل للحدّ',
   },
 
   heal: {

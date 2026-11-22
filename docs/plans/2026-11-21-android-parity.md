@@ -2742,14 +2742,15 @@ git commit -m "docs(qa): Android emulator checklist (D-050)"
 - Create: `plugins/withAndroidSigning.js`
 - Modify: `app.json` (`android.versionCode`, plugin entry)
 - Create: `store/google-play/{ar,fr,en}/listing.md`, `store/google-play/data-safety.md`, `store/google-play/fgs-declaration.md`, `store/google-play/README.md`
-- Create: `scripts/play-screenshots.mjs`; Modify: `package.json` (script `store:play`)
+- Create: `scripts/compose-play-images.mjs` (real emulator captures framed, replaces the planned `scripts/play-screenshots.mjs`), `scripts/export-android-icons.mjs`, `store/source/captures-android/<lang>/01–06.png` + README; Modify: `package.json` (scripts `store:play`, `android:icons`)
+- Modify (added in the session, see corrections): `assets/android-icon-*.png`, `modules/usage-android/.../drawable-nodpi/mk_notify.png`, `src/platform/index.ts` + `src/platform/mock/storeCapture.ts` (`isStoreCapture`), `src/core/copy/{ar-TN,fr,en}.ts` (`marketing.playBlockScreenshot`), `site/{,fr/,en/}privacy/index.html` (Android section)
 - Modify: `scripts/check-store.mjs` (Play listing limits and screenshots)
 - Test: `__tests__/scripts/withAndroidSigning.test.ts`, `__tests__/scripts/checkStore.test.ts` (add cases)
 
 **Interfaces:**
 - Produces: release `.aab` signed with the owner's upload key when `MKHAYAKH_UPLOAD_*` Gradle properties exist (debug-signed otherwise — Play rejects those, by design).
 
-- [ ] **Step 1: Write the failing plugin test**
+- [x] **Step 1: Write the failing plugin test**
 
 ```ts
 // __tests__/scripts/withAndroidSigning.test.ts
@@ -2789,7 +2790,7 @@ test('idempotent', () => {
 
 Run: `npx jest __tests__/scripts/withAndroidSigning.test.ts` — Expected: FAIL.
 
-- [ ] **Step 2: Implement the plugin**
+- [x] **Step 2: Implement the plugin**
 
 ```js
 // plugins/withAndroidSigning.js
@@ -2828,11 +2829,11 @@ module.exports.patchBuildGradle = patchBuildGradle;
 
 Run: `npx jest __tests__/scripts/withAndroidSigning.test.ts` — Expected: PASS.
 
-- [ ] **Step 3: app.json**
+- [x] **Step 3: app.json**
 
 In `app.json`: inside `"android"`, after `"package"`, add `"versionCode": 1,`. In `"plugins"`, after `"./plugins/withExtensionBuildNumbers"`, add `"./plugins/withAndroidSigning"`. Do not touch the `ios` block.
 
-- [ ] **Step 4: Play listing files**
+- [x] **Step 4: Play listing files**
 
 Create `store/google-play/ar/listing.md`, `fr/listing.md`, `en/listing.md` with the sections `## Title` (≤ 30), `## Short description` (≤ 80), `## Full description` (≤ 4000). Source the words from `store/app-store/<lang>/listing.md` (Name → Title, Subtitle/Promotional text → Short description, Description → Full description), replacing iPhone/Screen Time wording with phone/usage access, and replacing any "math" game mention with the daily puzzle «مخاخ الحومة» (D-048). Add to each Full description one paragraph (in that language) explaining that the app needs Usage access and Display over other apps to count time and show the break screen, and that nothing leaves the phone.
 
@@ -2875,7 +2876,11 @@ Create `store/google-play/README.md` listing the owner-only steps:
 7. A personal developer account created after November 2023 must run the closed test with at least 12 testers for 14 days in a row before applying for production.
 ```
 
-- [ ] **Step 5: Play screenshots (2:1 max ratio)**
+- [x] **Step 5: Play screenshots (2:1 max ratio)**
+
+> **Corrected (controller ruling, Task 14 session):** the padded-iPhone script below was not used: Play shows Android UI. Instead, real Pixel 9 emulator captures (store-capture fixtures `happy` / `low` / `welcome`, plus the real `BlockActivity` as `06.png`) live in `store/source/captures-android/<lang>/` (1080 × 2424, provenance in its README), and `npm run store:play` (`node --experimental-strip-types scripts/compose-play-images.mjs`) frames them in the App Store style (title from `copy.marketing.screenshots` + `marketing.playBlockScreenshot`, app name, rounded capture on `store/source/backgrounds/portrait.png`) at 1080 × 2160: **18 PNGs** (6 per language). On Android a fixture now gets no native per-app card (`createAppUsageView` → null while `isStoreCapture`), so the mock usage card shows the TikTok / Instagram split as on the iOS simulator. The checker (Step 6) expects 6 Play screenshots per language.
+>
+> Also done in this task: the Android launcher icon was still the Expo template → `npm run android:icons` exports the adaptive icon (foreground = `identity/logo/app-icon.svg` without its sky, scaled 0.64 into the safe zone; background = the sky gradient; monochrome = `glyph-mono.svg`) and the branded white notification glyph (`mk_notify.png`, 96 × 96); `app.json` adaptive background `#1D5C9E`; `android.blockedPermissions` drops the unused storage permissions; the privacy pages gain an Android section (Usage access, Display over other apps, ongoing notification).
 
 ```js
 // scripts/play-screenshots.mjs
@@ -2900,7 +2905,7 @@ console.log('Play screenshots written');
 Add `"store:play": "node scripts/play-screenshots.mjs"` to `package.json` scripts, then run `npm run store:play`.
 Expected: 15 PNGs at 1080 × 2160.
 
-- [ ] **Step 6: Extend the store checker (TDD)**
+- [x] **Step 6: Extend the store checker (TDD)**
 
 In `__tests__/scripts/checkStore.test.ts`, the temp store must now also hold Play listings, or every existing test fails. Add after the `write` helper:
 
@@ -2939,7 +2944,9 @@ Then in `scripts/check-store.mjs`: add `export const PLAY_LIMITS = { Title: 30, 
 Run: `npx jest __tests__/scripts/checkStore.test.ts && npm run store:check`
 Expected: PASS and `Store listings and requested assets OK`.
 
-- [ ] **Step 7: Release build smoke (debug-signed if no key yet)**
+- [x] **Step 7: Release build smoke (debug-signed if no key yet)**
+
+> **Corrected (Task 14 session):** the first `bundleRelease` failed in `:app:lintVitalRelease` (`ExtraTranslation`): `app.json` `locales` files had a top-level `CFBundleDisplayName`, which Expo writes to Android `values-b+<lang>/strings.xml` too, while the default `values/strings.xml` lacks it. `locales/{ar,fr,en}.json` now nest it under `ios` and translate Android's `app_name` under `android` (the iOS resolution is byte-identical; checked with `getResolvedLocalesAsync`, and `ios:fingerprint` unchanged). Guard: `__tests__/scripts/appLocales.test.ts`. Run prebuild with `--clean` once so the stale `values-b+*` files go.
 
 ```bash
 npx expo prebuild --platform android --no-install && cd android && ./gradlew bundleRelease && ls -la app/build/outputs/bundle/release/
@@ -2947,7 +2954,7 @@ npx expo prebuild --platform android --no-install && cd android && ./gradlew bun
 
 Expected: `app-release.aab` exists. Do not upload it; the owner does, with the upload key.
 
-- [ ] **Step 8: Gate and commit**
+- [x] **Step 8: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint && npm run ios:fingerprint -- --check`
 
