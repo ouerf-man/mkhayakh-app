@@ -61,6 +61,8 @@ Ideas from the Brainrot / Unrot / ScreenZen review (2026-11-18). Brainrot (Smolw
 - [ ] **"Top offenders" and shield counts on home** — per-app minutes (see the `DeviceActivityReport` item above), plus a count of today's blocks vs extra taps.
 - [ ] **Name your مخيّخ** — optional, in settings; used in notifications. Brainrot users asked for it.
 - [ ] **Two more brain games** — a 3-digit code lock (logic) and a sliding tile puzzle (planning). Same +5 HP cap (D-020).
+- [ ] **Android: access-lost text per grant** — when only "Display over other apps" is revoked, home still says «can't see your screen time»; give the overlay case its own `copy.android` line (D-050 final review).
+- [ ] **Android: blocked attempts and opens** — each try to open a picked app past the limit is shown for ~2 s before the block screen and counts as an open (−0.5 HP past 10 opens). Owner to decide whether attempts under ~2 s should count (D-050 final review).
 - Widget note: Brainrot's widget is a known failure (it doesn't refresh). If we build ours, the monitor extension must write HP to the App Group and reload the WidgetKit timeline.
 - Store note: the first screenshot and subtitle say «مجّاني، بلاش حساب، بلاش اشتراك». That is our strongest edge over these apps.
 

@@ -30,6 +30,16 @@ Setup: `pm clear` for a fresh onboarding, language تونسي, limit set to the 
 | 22 | Launcher icon and status-bar glyph are مخيّخ (Task 14) | app drawer, status bar | ✓ Adaptive icon (sky + mascot with jasmine) in the drawer; the white brain glyph in the status bar (`22-launcher-icon-status-glyph.jpg`) |
 | 23 | Ongoing notification shows the brain glyph (Task 14) | pull shade | ✓ "Mkhayakh is watching" with the brain glyph in the Silent section (`23-notification-glyph.jpg`) |
 
+## iOS regression check
+
+2026-11-22, Task 15, at commit `2ae5294` (D-050 rule: no iOS regression).
+
+- `npm run ios:fingerprint -- --check` → `iOS fingerprint unchanged`.
+  Run it with no `ios/` folder: `expo config --type introspect` reads Info.plist from a generated `ios/` when one exists, so after `expo run:ios` the check reports a change (key order and the current Expo template, e.g. `arm64`, scene manifest). Moving the smoke build's `ios/` aside gave `unchanged` again.
+- `git diff --stat 544626e -- src/platform/ios targets modules/activity-report plugins/withExtensionBuildNumbers.js` → empty.
+- `npx expo run:ios` on a fresh iPhone 17 Pro simulator (iOS 26.3, dev build, mock source): language (تونسي, RTL reload) → welcome → iOS permissions screen (Screen Time / apps / notifications cards, one «نعطي الإذن» button) → picker mock («نسخة تجربة») → limit (60 min) → home (91 HP, «TikTok · 39 د / Instagram · 21 د» line, no Android per-app card) → «تمرين مخ» → «مخاخ الحومة» starter 5×5 → one tap put a dot, «رجّع» / «امسح» turned active. Same as before Android work. No red box, no warning.
+- `npm test` (518), `npm run typecheck`, `npm run lint`, `npm run store:check`: pass.
+
 ## Not on the table
 
 - **Midnight reset** (spec flow 7) was not exercised (the clock was not changed). By code reading: the first check of a new day calls `Store.resetDay` (first shield, no extra, no sent flags) and starts a fresh tracker from 00:00; `BlockActivity.onResume` closes a block from the previous day.

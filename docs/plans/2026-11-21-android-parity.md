@@ -2970,17 +2970,17 @@ git commit -m "release(android): signing plugin, Play listing, screenshots and d
 **Files:**
 - Modify: `docs/plans/2026-11-21-android-parity.md` (ticks), `docs/decisions.md` (D-050 status line), `docs/qa/launch-checklist.md` (Android section pointing at `store/google-play/README.md`), `AGENTS.md` plans row
 
-- [ ] **Step 1: Fingerprint**
+- [x] **Step 1: Fingerprint**
 
 Run: `npm run ios:fingerprint -- --check`
 Expected: `iOS fingerprint unchanged`. If it changed, `diff` the two files; any change caused by Android work is a regression to fix before going on.
 
-- [ ] **Step 2: Untouched iOS files**
+- [x] **Step 2: Untouched iOS files**
 
 Run: `git diff --stat 544626e -- src/platform/ios targets modules/activity-report plugins/withExtensionBuildNumbers.js`
 Expected: no output.
 
-- [ ] **Step 3: iOS simulator smoke**
+- [x] **Step 3: iOS simulator smoke**
 
 ```bash
 npx expo run:ios --device "iPhone 17 Pro"
@@ -2988,19 +2988,19 @@ npx expo run:ios --device "iPhone 17 Pro"
 
 On the simulator: language → welcome → permissions (iOS screen, one button) → picker mock → limit → home; open the daily puzzle and finish one move. Expected: identical to before (mock source on simulator). Note the result in `docs/qa/android-checklist.md` under a heading `## iOS regression check`.
 
-- [ ] **Step 4: Full gate**
+- [x] **Step 4: Full gate**
 
 Run: `npm test && npm run typecheck && npm run lint && npm run store:check`
 Expected: all pass.
 
-- [ ] **Step 5: Docs**
+- [x] **Step 5: Docs**
 
 - `docs/decisions.md` D-050 Status → `active; built (simulator + emulator), Play submission pending (owner)`.
 - `docs/qa/launch-checklist.md`: add `## Android (D-050)` with the unchecked owner steps from `store/google-play/README.md` and "owner approves the draft darija in `copy.android`".
 - `AGENTS.md` plans row: add `2026-11-21-android-parity.md` as current.
 - Tick every box in this plan.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs AGENTS.md
