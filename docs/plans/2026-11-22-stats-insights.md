@@ -88,9 +88,9 @@ export function hpReceipt(parts: HpPart[], hp: number): ReceiptLine[] {
   - `shieldOutcome(history: HistoryMap): { back: number; extra: number; pct: number } | null` — null when back + extra < 3.
   - `hardestWeekday(history: HistoryMap): { weekday: number; hp: number } | null` — `weekday` is `Date#getDay()`; null under 14 days; each weekday needs ≥ 2 days.
 
-- [ ] **Step 1: Failing tests** for each function: empty history, the edge where the block appears, a gap that breaks a streak, today over the limit (current 0), won back negative (returns the negative number; UI shows «مازال، كمّل»), a window with 2 days (null bar), ties in weekday (lowest weekday index wins).
-- [ ] **Step 2:** run → FAIL.
-- [ ] **Step 3: Implement**
+- [x] **Step 1: Failing tests** for each function: empty history, the edge where the block appears, a gap that breaks a streak, today over the limit (current 0), won back negative (returns the negative number; UI shows «مازال، كمّل»), a window with 2 days (null bar), ties in weekday (lowest weekday index wins).
+- [x] **Step 2:** run → FAIL.
+- [x] **Step 3: Implement**
 
 ```ts
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -147,8 +147,8 @@ export function hardestWeekday(history) {
 }
 ```
 
-- [ ] **Step 4:** run → PASS.
-- [ ] **Step 5:** commit `feat(stats): streaks, minutes won back, week bars, block outcome, hardest weekday (D-052)`.
+- [x] **Step 4:** run → PASS.
+- [x] **Step 5:** commit `feat(stats): streaks, minutes won back, week bars, block outcome, hardest weekday (D-052)`.
 
 ### Task 3: Tips
 
