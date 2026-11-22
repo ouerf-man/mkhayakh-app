@@ -160,9 +160,9 @@ export function hardestWeekday(history) {
 - Consumes: `streaks` (Task 2), `isLowHp` (`src/core/heal/heal.ts`).
 - Produces: `type TipId = 'heal' | 'night' | 'extras' | 'longSession' | 'opens' | 'streak' | 'steady'`; `tips(o: { history: HistoryMap; today: DateKey; settings: Settings; healToday: HealLog }, scope: 'day' | 'all'): TipId[]` — `day` → exactly 1 id, `all` → 1–2 ids, never `heal`.
 
-- [ ] **Step 1: Failing tests:** each rule fires alone; priority order heal > night > extras > longSession > opens > streak; `steady` only when nothing matches; `all` skips heal and caps at 2; iOS-shaped records never give `longSession`/`opens`; `extras` needs `settings.extraTapsPerDay > 0`.
-- [ ] **Step 2:** run → FAIL.
-- [ ] **Step 3: Implement**
+- [x] **Step 1: Failing tests:** each rule fires alone; priority order heal > night > extras > longSession > opens > streak; `steady` only when nothing matches; `all` skips heal and caps at 2; iOS-shaped records never give `longSession`/`opens`; `extras` needs `settings.extraTapsPerDay > 0`.
+- [x] **Step 2:** run → FAIL.
+- [x] **Step 3: Implement**
 
 ```ts
 export function tips(o, scope) {
@@ -183,8 +183,8 @@ export function tips(o, scope) {
 }
 ```
 
-- [ ] **Step 4:** run → PASS.
-- [ ] **Step 5:** commit `feat(stats): on-device tip rules (D-052)`.
+- [x] **Step 4:** run → PASS.
+- [x] **Step 5:** commit `feat(stats): on-device tip rules (D-052)`.
 
 ### Task 4: Copy in three languages
 
