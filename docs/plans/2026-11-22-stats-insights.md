@@ -194,7 +194,7 @@ export function tips(o, scope) {
 
 Add under `stats`: `receipt` (title, start, minutes, night, longSession, opens, underLimit, back, extra, heal, capTop, capBottom, total, plus `'+{n} HP'`, minus `'−{n} HP'`), `chips` (shield, shieldValue, night, nightValue, opens, opensValue), `streak`, `streakValue`, `wonBack`, `wonBackMinutes`, `wonBackHours`, `wonBackNone`, `wonBackNote`, `weeks` (title, labels[4]), `outcome` (title, back, extra), `hardestDay`, `hardestDayValue`, `tipTitle`, `tipsTitle`, `tips` (heal, night, extras, longSession, opens, streak, steady). Darija text as in the spec table.
 
-- [ ] Steps: add keys → `npx jest __tests__/core/copyParity.test.ts __tests__/core/copy.test.ts` → PASS → commit `feat(stats): copy for the stats insights in darija, French and English (D-052)` (stage only the new hunks of `ar-TN.ts`; leave the spike hunk unstaged).
+- [x] Steps: add keys → `npx jest __tests__/core/copyParity.test.ts __tests__/core/copy.test.ts` → PASS → commit `feat(stats): copy for the stats insights in darija, French and English (D-052)` (stage only the new hunks of `ar-TN.ts`; leave the spike hunk unstaged).
 
 ### Task 5: «اليوم» view and the card move
 
