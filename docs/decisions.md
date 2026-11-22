@@ -336,7 +336,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - iOS must not regress: Android code lives in an Android-only module and `src/platform/android/`; iOS files stay untouched and the iOS prebuild output is compared before and after.
 
 ## D-052 — Stats: per-app card on «اليوم», HP receipt, streaks and on-device tips
-- Date: 2026-11-22 · Status: active (owner picked option A in chat; spec review pending) · Moves: the home card of D-047
+- Date: 2026-11-22 · Status: active (owner picked option A and approved the spec in chat) · Moves: the home card of D-047
 - Decision: The per-app card «اليوم حسب التطبيق» moves from home to the stats tab's «اليوم» view, which becomes the tab that opens first. «اليوم» adds an HP receipt (the score's own parts, so the lines add up to the HP), block-screen and night chips, and one tip. «الكل» adds the streak of days under the limit (current and best), minutes won back compared with the measuring week, the last 4 weeks of HP with the change from last week, the block-screen outcome («نرجع» vs extra time), the hardest weekday, and up to two tips. Tips are fixed rules computed on the device. Design: `docs/specs/2026-11-22-stats-insights-design.md`.
 - iOS and Android equally (owner: "think ios and android please not only ios"): blocks use data both platforms store. Android-only fields (opens, longest session) add a chip, receipt lines and two tips; on iOS those simply don't render. The per-app card hides on an empty `minutesByApp` instead of checking the platform.
 - Numbering: D-051 is taken on the unmerged puzzle-difficulty branch.
+- Validation: unit, view and screen tests, typecheck and lint pass; darija simulator check with screenshots in `docs/qa/stats-insights-checklist.md`. Not checked yet: the per-app card on a real iPhone and on Android, the Android emulator layout, French/English on the simulator.
+- Merge with `claude/android-parity`: only `app/(tabs)/index.tsx` conflicts (keep this branch's removal of the card; that branch's `breakdown` line can stay).
