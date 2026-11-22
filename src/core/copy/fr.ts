@@ -76,7 +76,7 @@ export const fr = {
   },
   hood: {
     daily: 'Grille du jour #{n}',
-    starter: 'Grille d’initiation',
+    starter: 'Grille d’initiation {n}/{total}',
     extra: 'Grille bonus',
     size: '{n}×{n}',
     solvedToday: 'Grille du jour résolue',
@@ -88,7 +88,11 @@ export const fr = {
     clear: 'Effacer',
     hint: 'Aide-moi',
     tip: 'Touche une fois : un point (pas ici). Deux fois : un cerveau. Glisse le doigt pour poser plein de points.',
-    starterTip: 'Première fois ? Commence par la maison ou la ligne qui a le moins de cases, et pose un point là où aucun cerveau ne peut aller.',
+    lessonTips: [
+      'Première fois ? Commence par la maison ou la ligne qui a le moins de cases, et pose un point là où aucun cerveau ne peut aller.',
+      'Nouveau : si les cases libres d’une maison sont toutes sur une même ligne, son cerveau est sur cette ligne. Pose des points sur le reste de la ligne.',
+      'Nouveau : essaie dans ta tête. Un cerveau ici laisserait une ligne, une colonne ou une maison sans place ? Alors pas ici : pose un point.',
+    ],
     cell: 'Ligne {r}, colonne {c}, maison {h} : {state}',
     state: { empty: 'vide', dot: 'point', brain: 'cerveau' },
     conflict: 'Deux cerveaux sur la même ligne, colonne ou maison, ou qui se touchent',

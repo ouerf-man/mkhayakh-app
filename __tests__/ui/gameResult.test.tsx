@@ -21,7 +21,7 @@ test('capped result reports no more healing', async () => {
 
 const wait = fill(ar.hood.inTime, { h: 7, m: 12 });
 const hoodResult = { game: 'hood' as const, score: 118, finished: true,
-  hood: { spec: { kind: 'daily' as const, number: 3, size: 6, seed: 1 }, solve: { seconds: 118, stars: 2 as const, hints: 0 } } };
+  hood: { spec: { kind: 'daily' as const, number: 3, size: 6, grade: 'medium' as const, seed: 1 }, solve: { seconds: 118, stars: 2 as const, hints: 0 } } };
 test('puzzle result: stars, time, share and extras (D-048)', async () => {
   const onShare = jest.fn(); const onAgain = jest.fn();
   await render(<GameResultView {...props} result={hoodResult} best={null} isNewBest={false} onAgain={onAgain}

@@ -12,7 +12,7 @@ import type { GameId } from '@/src/core/types';
 import { useApp } from '@/src/state/AppProvider';
 import { FocusGame } from '@/src/ui/games/FocusGame';
 import { GameResultView } from '@/src/ui/games/GameResultView';
-import { HoodGame } from '@/src/ui/games/HoodGame';
+import { HoodGame, hoodTitle } from '@/src/ui/games/HoodGame';
 import { MemoryGame } from '@/src/ui/games/MemoryGame';
 import { OddGame } from '@/src/ui/games/OddGame';
 import { starText } from '@/src/ui/games/Stars';
@@ -23,18 +23,18 @@ const TIMED = { focus: FocusGame, memory: MemoryGame, odd: OddGame } as const;
 function shareMessage(result: GameResult): string {
   const { spec, solve } = result.hood!;
   const name = copy.games.names.hood;
-  const title = spec.kind === 'daily' ? `${name} \u2066#${spec.number}\u2069` : `${name} · ${spec.kind === 'extra' ? copy.hood.extra : copy.hood.starter}`;
+  const title = spec.kind === 'daily' ? `${name} \u2066#${spec.number}\u2069` : `${name} · ${hoodTitle(spec)}`;
   return fill(copy.hood.shareText, {
     title, size: fill(copy.hood.size, { n: spec.size }), stars: starText(solve.stars), time: formatClock(solve.seconds),
     help: solve.hints === 0 ? copy.hood.noHint : fill(copy.hood.withHints, { n: solve.hints }), link: LINKS.site,
   });
 }
 
-/** What the result's "again" button offers: today's daily puzzle, a bonus one, or nothing (D-048). */
+/** What the result's "again" button offers: the next learning puzzle (D-051), today's daily one, a bonus one, or nothing (D-048). */
 function againLabel(p: HoodProgress, today: string): string | null {
   const next = nextHood(p, today);
   if (!next) return null;
-  if (next.kind === 'daily') return fill(copy.hood.daily, { n: next.number });
+  if (next.kind !== 'extra') return hoodTitle(next);
   return fill(copy.hood.again, { n: HOOD_EXTRAS_PER_DAY - (p.day.date === today ? p.day.extras : 0) });
 }
 

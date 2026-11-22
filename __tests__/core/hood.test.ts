@@ -1,7 +1,7 @@
 import { createRng } from '@/src/core/games/rng';
 import {
-  BRAIN, DOT, EMPTY, conflicts, countSolutions, generateHood, hint, isSolved, logicSolves, nextStep, stars,
-  type Cell, type HoodPuzzle,
+  BRAIN, DOT, EMPTY, GRADES, conflicts, countSolutions, difficulty, fitsGrade, generateHood, hint, isSolved, logicSolves,
+  nextStep, stars, type Cell, type HoodGrade, type HoodPuzzle,
 } from '@/src/core/games/hood';
 
 const SIZES = [5, 6, 7, 8] as const;
@@ -49,6 +49,54 @@ describe('generateHood', () => {
       expect(countSolutions(p.size, p.houses)).toBe(1);
       expect(logicSolves(p.size, p.houses)).toBe(true);
     }
+  });
+});
+
+describe('difficulty grades (D-051)', () => {
+  test('difficulty counts the confined and blocks steps the engine needs', () => {
+    // 4×4 is too small for brains that never touch, so use a crafted 5×5: one house per row.
+    const rows = Array.from({ length: 25 }, (_, i) => Math.floor(i / 5));
+    expect(countSolutions(5, rows)).toBeGreaterThan(1);
+    expect(difficulty(5, rows)).toBeNull(); // several solutions: logic gets stuck
+    for (let seed = 1; seed <= 20; seed++) {
+      const p = generateHood(createRng(seed), 6);
+      const d = difficulty(p.size, p.houses)!;
+      expect(d.confined).toBeGreaterThanOrEqual(0);
+      expect(d.blocks).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  test('grades: easy needs neither, gentle needs confined only, medium ≤ 2 blocks, hard ≥ 1 blocks', () => {
+    expect(fitsGrade({ confined: 0, blocks: 0 }, 'easy')).toBe(true);
+    expect(fitsGrade({ confined: 1, blocks: 0 }, 'easy')).toBe(false);
+    expect(fitsGrade({ confined: 1, blocks: 0 }, 'gentle')).toBe(true);
+    expect(fitsGrade({ confined: 0, blocks: 0 }, 'gentle')).toBe(false);
+    expect(fitsGrade({ confined: 2, blocks: 1 }, 'gentle')).toBe(false);
+    expect(fitsGrade({ confined: 5, blocks: 2 }, 'medium')).toBe(true);
+    expect(fitsGrade({ confined: 0, blocks: 3 }, 'medium')).toBe(false);
+    expect(fitsGrade({ confined: 0, blocks: 0 }, 'hard')).toBe(false);
+    expect(fitsGrade({ confined: 0, blocks: 9 }, 'hard')).toBe(true);
+    expect(fitsGrade({ confined: 3, blocks: 1 }, 'oneBlock')).toBe(true);
+    expect(fitsGrade({ confined: 3, blocks: 2 }, 'oneBlock')).toBe(false);
+  });
+
+  const cases: [number, HoodGrade][] = [
+    [5, 'easy'], [5, 'gentle'], [6, 'gentle'], [6, 'oneBlock'], [6, 'medium'], [7, 'medium'], [7, 'hard'], [8, 'medium'],
+  ];
+  test.each(cases)('%i×%i %s puzzles fit their grade and stay unique and solvable', (n, grade) => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const p = generateHood(createRng(seed * 104_729 + n), n, grade);
+      expect(countSolutions(p.size, p.houses)).toBe(1);
+      expect(fitsGrade(difficulty(p.size, p.houses)!, grade)).toBe(true);
+    }
+  });
+
+  test('a grade is deterministic for a seed', () => {
+    expect(generateHood(createRng(42), 6, 'gentle')).toEqual(generateHood(createRng(42), 6, 'gentle'));
+  });
+
+  test('every grade is listed', () => {
+    expect(Object.keys(GRADES).sort()).toEqual(['easy', 'gentle', 'hard', 'medium', 'oneBlock']);
   });
 });
 

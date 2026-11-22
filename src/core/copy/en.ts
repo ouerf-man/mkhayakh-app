@@ -76,7 +76,7 @@ export const en = {
   },
   hood: {
     daily: 'Today’s puzzle #{n}',
-    starter: 'Starter puzzle',
+    starter: 'Starter puzzle {n}/{total}',
     extra: 'Bonus puzzle',
     size: '{n}×{n}',
     solvedToday: 'Today’s puzzle solved',
@@ -88,7 +88,11 @@ export const en = {
     clear: 'Clear',
     hint: 'Help me',
     tip: 'Tap once: a dot (not here). Twice: a brain. Drag your finger to drop lots of dots.',
-    starterTip: 'First time? Start with the house or row that has the fewest cells, and dot every cell where no brain can go.',
+    lessonTips: [
+      'First time? Start with the house or row that has the fewest cells, and dot every cell where no brain can go.',
+      'New: when a house’s free cells all sit in one row, its brain is in that row. Dot the rest of the row.',
+      'New: try it in your head. Would a brain here leave a row, column or house with no cell? Then not here: dot it.',
+    ],
     cell: 'Row {r}, column {c}, house {h}: {state}',
     state: { empty: 'empty', dot: 'dot', brain: 'brain' },
     conflict: 'Two brains in one row, column or house, or touching',
