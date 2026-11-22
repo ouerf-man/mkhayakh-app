@@ -16,9 +16,24 @@ export function getCopy(lang: Lang): Copy {
   return COPIES[lang];
 }
 
+let platform: 'ios' | 'android' = 'ios';
+
+/** iOS copy is the base; Android swaps the few lines that name iOS (D-050). */
+function build(lang: Lang): Copy {
+  const c = COPIES[lang];
+  if (platform !== 'android') return c;
+  return { ...c, recovery: { ...c.recovery, ...c.android.recovery }, picker: { ...c.picker, hint: c.android.pickerHint } };
+}
+
 export function setLanguage(lang: Lang): void {
   current = lang;
-  copy = COPIES[lang];
+  copy = build(lang);
+}
+
+/** Called once at boot on Android only (src/platform/language.ts). */
+export function setPlatformCopy(p: 'ios' | 'android'): void {
+  platform = p;
+  copy = build(current);
 }
 
 export function getLanguage(): Lang {

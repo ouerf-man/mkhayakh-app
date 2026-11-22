@@ -20,6 +20,8 @@ export const en = {
     screenshots: ['Meet your little brain', 'See your progress', 'Give your brain a break', 'Play and recover some HP', 'Less scrolling, step by step'],
     tagline: 'Rest your brain. Take time back.',
     store: 'App Store',
+    // Google Play only: 6th phone screenshot, the Android block screen (D-050).
+    playBlockScreenshot: 'A break at your limit',
   },
 
   heal: {
@@ -181,6 +183,28 @@ export const en = {
     mockNote: 'Test version: the apps are already picked.',
   },
 
+  android: {
+    permBody: 'To count the time and block the apps at your limit, I need two permissions from your phone’s settings:',
+    usageTitle: 'Usage access',
+    usageBody: 'On the page that opens, pick Mkhayakh and turn the permission on.',
+    overlayTitle: 'Display over other apps',
+    overlayBody: 'In the list that opens, pick Mkhayakh and turn it on. So I can show the break screen over TikTok.',
+    done: 'Done',
+    openNext: 'Open settings',
+    continue: 'Continue',
+    pickerHint: 'Pick TikTok and Instagram. You can add YouTube or Snapchat.',
+    noApps: 'No apps found. Try again.',
+    ongoingTitle: 'Mkhayakh is watching',
+    ongoingBody: 'Counting the time on the apps you picked.',
+    batteryTitle: 'Keep Mkhayakh running',
+    batteryBody: 'Your phone may close Mkhayakh in the background. In “App info” → “Battery”, choose “Unrestricted”.',
+    batteryCta: 'App info',
+    recovery: {
+      sync: 'Couldn’t update your data. Try again and check the permissions if needed.',
+      settings: 'Couldn’t open Settings. Open your phone’s settings yourself, then return to Mkhayakh.',
+      notification: 'Notifications are off on your phone. You can allow them in Settings. Tracking works without notifications.',
+    },
+  },
   onboarding: {
     welcomeBubble: 'Hey! I’m the one in your head',
     welcomeTitle: 'Hi, I’m Mkhayakh',

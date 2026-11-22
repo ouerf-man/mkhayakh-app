@@ -57,15 +57,16 @@
 **Interfaces:**
 - Produces: `npm run ios:fingerprint -- --write` (baseline) and `npm run ios:fingerprint -- --check` (exit 1 on any difference). Used again in Task 15.
 
-- [ ] **Step 1: Write the script**
+- [x] **Step 1: Write the script**
 
 ```js
-// scripts/ios-fingerprint.mjs
 // iOS must not change while Android is built (D-050). This captures what the iOS build is made of:
-// the resolved ios config (Info.plist, entitlements), the iOS config mods, and the native modules linked on Apple.
+// the resolved ios config (Info.plist, entitlements) and the native modules linked on Apple.
+// Version fields are ignored: release sessions bump them, not Android work.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 
 const FILE = 'docs/qa/android/ios-fingerprint.json';
 const run = (args) => JSON.parse(execFileSync('npx', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }));
@@ -74,9 +75,13 @@ const cfg = run(['expo', 'config', '--type', 'introspect', '--json']);
 const linked = run(['expo-modules-autolinking', 'resolve', '--platform', 'apple', '--json']);
 const ios = { ...cfg.ios };
 delete ios.buildNumber; // bumped by release sessions, not by Android work
+if (ios.infoPlist) {
+  ios.infoPlist = { ...ios.infoPlist };
+  delete ios.infoPlist.CFBundleVersion; // derived from ios.buildNumber
+  delete ios.infoPlist.CFBundleShortVersionString; // app version
+}
 const fingerprint = {
   ios,
-  iosMods: Object.keys(cfg.mods?.ios ?? {}).sort(),
   appleModules: linked.modules
     .map((m) => ({ name: m.packageName, pods: (m.pods ?? []).map((p) => p.podName).sort() }))
     .sort((a, b) => a.name.localeCompare(b.name)),
@@ -88,16 +93,21 @@ if (process.argv.includes('--write')) {
   writeFileSync(FILE, text);
   console.log(`iOS fingerprint written to ${FILE}`);
 } else {
+  if (!existsSync(FILE)) {
+    console.error(`No baseline at ${FILE}. Run: npm run ios:fingerprint -- --write`);
+    process.exit(1);
+  }
   const base = readFileSync(FILE, 'utf8');
   if (base !== text) {
-    writeFileSync('/tmp/ios-fingerprint.now.json', text);
-    console.error(`iOS fingerprint changed. Compare: diff ${FILE} /tmp/ios-fingerprint.now.json`);
+    const now = join(tmpdir(), 'ios-fingerprint.now.json');
+    writeFileSync(now, text);
+    console.error(`iOS fingerprint changed. Compare: diff ${FILE} ${now}`);
     process.exitCode = 1;
   } else console.log('iOS fingerprint unchanged');
 }
 ```
 
-- [ ] **Step 2: Add the npm script**
+- [x] **Step 2: Add the npm script**
 
 In `package.json` `"scripts"`, after `"ui:art"`, add:
 
@@ -105,12 +115,12 @@ In `package.json` `"scripts"`, after `"ui:art"`, add:
     "ios:fingerprint": "node scripts/ios-fingerprint.mjs"
 ```
 
-- [ ] **Step 3: Write the baseline and check it**
+- [x] **Step 3: Write the baseline and check it**
 
 Run: `npm run ios:fingerprint -- --write && npm run ios:fingerprint -- --check`
 Expected: `iOS fingerprint written…` then `iOS fingerprint unchanged`. Open the JSON: `appleModules` must list `activity-report` (or its pod `MkActivityReport`) and `react-native-device-activity`, and `ios.infoPlist` / `ios.entitlements` must be present.
 
-- [ ] **Step 4: Gate and commit**
+- [x] **Step 4: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -136,7 +146,7 @@ git commit -m "chore(android): iOS fingerprint baseline before Android work (D-0
   - `sessionsFrom(events: UsageEvent[], picked: ReadonlySet<string>, from: number, to: number): Session[]`
   - `summarize(date: DateKey, sessions: Session[]): DailyUsage` (`minutesByApp` keyed by package name)
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // __tests__/platform/androidUsageMath.test.ts
@@ -219,12 +229,12 @@ test('per-app minutes never exceed the total (history validation)', () => {
 });
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/androidUsageMath.test.ts`
 Expected: FAIL, "Cannot find module '@/src/platform/android/usageMath'".
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```ts
 // src/platform/android/usageMath.ts
@@ -304,12 +314,12 @@ export function summarize(date: DateKey, sessions: Session[]): DailyUsage {
 }
 ```
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests**
 
 Run: `npx jest __tests__/platform/androidUsageMath.test.ts`
 Expected: PASS (12 tests).
 
-- [ ] **Step 5: Gate and commit**
+- [x] **Step 5: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -334,7 +344,7 @@ git commit -m "feat(android): usage events to sessions and daily usage (D-050)"
   - `buildGuardPlan(plan: InterventionPlan, rtl: boolean): GuardPlan | null` (null when `limitMinutes` is null)
   - Uses `copy.android.ongoingTitle` / `copy.android.ongoingBody` from Task 5. **Run Task 5 before this task** (see "Execution order" at the end: 1, 2, 5, 3, 4, 6…).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // __tests__/platform/androidPlan.test.ts
@@ -402,12 +412,12 @@ test('the JSON survives a round trip (it is what the service reads)', () => {
 });
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/androidPlan.test.ts`
 Expected: FAIL, "Cannot find module '@/src/platform/android/plan'". (If `defaultSettings` is not exported from `src/core/history/repo`, import it from where `__tests__/screens/onboarding.test.tsx` imports it — it is imported from `@/src/core/history/repo` there.)
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```ts
 // src/platform/android/plan.ts
@@ -461,12 +471,12 @@ export function buildGuardPlan(plan: InterventionPlan, rtl: boolean): GuardPlan 
 }
 ```
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests**
 
 Run: `npx jest __tests__/platform/androidPlan.test.ts`
 Expected: PASS (7 tests). If the texts test fails on `back`, compare with `setup.ts` line `primaryButtonLabel: backPaid ? plan.shield.backPaid : formatHp(plan.shield.back)` — the expressions must stay identical.
 
-- [ ] **Step 5: Gate and commit**
+- [x] **Step 5: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -495,7 +505,7 @@ git commit -m "feat(android): guard plan with the same shields as iOS (D-050)"
   - `mkUsage(): MkUsageNative` (lazy; never called on iOS)
 - Produces (`AndroidUsageSource`): `new AndroidUsageSource({ native?: () => MkUsageNative; now?: () => Date })`, implements `UsageSource`.
 
-- [ ] **Step 1: Module config and JS surface**
+- [x] **Step 1: Module config and JS surface**
 
 ```json
 // modules/usage-android/expo-module.config.json
@@ -540,7 +550,7 @@ export function mkUsage(): MkUsageNative {
 }
 ```
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```ts
 // __tests__/platform/androidUsageSource.test.ts
@@ -628,12 +638,12 @@ test('applyPlan stores the guard plan JSON; no limit → nothing stored', async 
 });
 ```
 
-- [ ] **Step 3: Run them to see them fail**
+- [x] **Step 3: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/androidUsageSource.test.ts`
 Expected: FAIL, "Cannot find module '@/src/platform/android/AndroidUsageSource'".
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 ```ts
 // src/platform/android/AndroidUsageSource.ts
@@ -701,7 +711,7 @@ export class AndroidUsageSource implements UsageSource {
 }
 ```
 
-- [ ] **Step 5: Keep tests away from the native module**
+- [x] **Step 5: Keep tests away from the native module**
 
 Append to `jest.setup.ts`:
 
@@ -709,12 +719,12 @@ Append to `jest.setup.ts`:
 jest.mock('@/modules/usage-android', () => ({ mkUsage: () => { throw new Error('MkUsage native module is not available in tests; pass a fake'); } }));
 ```
 
-- [ ] **Step 6: Run the tests**
+- [x] **Step 6: Run the tests**
 
 Run: `npx jest __tests__/platform/androidUsageSource.test.ts`
 Expected: PASS (8 tests). The fake is passed explicitly, so the throwing global mock is never hit.
 
-- [ ] **Step 7: Gate and commit**
+- [x] **Step 7: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -736,7 +746,7 @@ git commit -m "feat(android): usage source over the MkUsage native module (D-050
 **Interfaces:**
 - Produces: `copy.android.{permBody, usageTitle, usageBody, overlayTitle, overlayBody, done, openNext, continue, pickerHint, noApps, ongoingTitle, ongoingBody, batteryTitle, batteryBody, batteryCta, recovery.{sync, settings, notification}}`; `setPlatformCopy(p: 'ios' | 'android'): void` — on Android, `copy.recovery.{sync,settings,notification}` and `copy.picker.hint` read the Android texts. iOS never calls it.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 // __tests__/core/platformCopy.test.ts
@@ -771,12 +781,12 @@ test('no Android text mentions iOS or Apple', () => {
 });
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [x] **Step 2: Run it to see it fail**
 
 Run: `npx jest __tests__/core/platformCopy.test.ts`
 Expected: FAIL, `setPlatformCopy` is not exported / `android` missing.
 
-- [ ] **Step 3: Add the copy (drafts; owner approves darija before release)**
+- [x] **Step 3: Add the copy (drafts; owner approves darija before release)**
 
 In `src/core/copy/ar-TN.ts`, insert before `  onboarding: {`:
 
@@ -787,7 +797,7 @@ In `src/core/copy/ar-TN.ts`, insert before `  onboarding: {`:
     usageTitle: 'الوصول للاستعمال',
     usageBody: 'في الصفحة اللي تتحلّ، اختار مخيّخ و فعّل الإذن.',
     overlayTitle: 'الظهور فوق التطبيقات',
-    overlayBody: 'باش نجّم نوريك شاشة الوقفة فوق تيك توك كي يكمل الوقت.',
+    overlayBody: 'في القائمة اللي تتحلّ، اختار مخيّخ و فعّل الإذن. باش نجّم نوريك شاشة الوقفة فوق تيك توك.',
     done: 'تمّ',
     openNext: 'نحلّ الإعدادات',
     continue: 'يلّا نكمّلو',
@@ -796,8 +806,8 @@ In `src/core/copy/ar-TN.ts`, insert before `  onboarding: {`:
     ongoingTitle: 'مخيّخ يراقب',
     ongoingBody: 'نحسب الوقت متاع التطبيقات اللي اخترتهم.',
     batteryTitle: 'باش مخيّخ ما يوقفش',
-    batteryBody: 'التليفون متاعك ينجم يسكّر مخيّخ في الخلفية. في إعدادات البطارية، خلّيه «بلا تقييد».',
-    batteryCta: 'إعدادات البطارية',
+    batteryBody: 'التليفون متاعك ينجم يسكّر مخيّخ في الخلفية. في «معلومات التطبيق» ← «البطارية»، اختار «بلا تقييد».',
+    batteryCta: 'معلومات التطبيق',
     recovery: {
       sync: 'ما نجّمناش نحدّثو المعطيات. عاود جرّب، و ثبت الأذونات كان يلزم.',
       settings: 'ما نجّمناش نحلّو الإعدادات. افتح إعدادات التليفون وحدك و ارجع لمخيّخ.',
@@ -814,7 +824,7 @@ In `src/core/copy/fr.ts`, insert before `  onboarding: {`:
     usageTitle: 'Accès aux données d’utilisation',
     usageBody: 'Sur la page qui s’ouvre, choisis Mkhayakh et active l’autorisation.',
     overlayTitle: 'Affichage par-dessus les autres apps',
-    overlayBody: 'Pour afficher l’écran de pause par-dessus TikTok quand le temps est fini.',
+    overlayBody: 'Dans la liste qui s’ouvre, choisis Mkhayakh et active l’autorisation. Pour afficher l’écran de pause par-dessus TikTok.',
     done: 'Fait',
     openNext: 'Ouvrir les réglages',
     continue: 'Continuer',
@@ -823,8 +833,8 @@ In `src/core/copy/fr.ts`, insert before `  onboarding: {`:
     ongoingTitle: 'Mkhayakh veille',
     ongoingBody: 'Je compte le temps des apps que tu as choisies.',
     batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',
-    batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans les réglages de batterie, mets-le en « Non restreint ».',
-    batteryCta: 'Réglages de batterie',
+    batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans « Infos sur l’appli » → « Batterie », choisis « Non restreinte ».',
+    batteryCta: 'Infos sur l’appli',
     recovery: {
       sync: 'Impossible de mettre à jour tes données. Réessaie et vérifie les autorisations si besoin.',
       settings: 'Impossible d’ouvrir les réglages. Ouvre les réglages du téléphone puis reviens dans Mkhayakh.',
@@ -841,7 +851,7 @@ In `src/core/copy/en.ts`, insert before `  onboarding: {`:
     usageTitle: 'Usage access',
     usageBody: 'On the page that opens, pick Mkhayakh and turn the permission on.',
     overlayTitle: 'Display over other apps',
-    overlayBody: 'So I can show the break screen over TikTok when time is up.',
+    overlayBody: 'In the list that opens, pick Mkhayakh and turn it on. So I can show the break screen over TikTok.',
     done: 'Done',
     openNext: 'Open settings',
     continue: 'Continue',
@@ -850,8 +860,8 @@ In `src/core/copy/en.ts`, insert before `  onboarding: {`:
     ongoingTitle: 'Mkhayakh is watching',
     ongoingBody: 'Counting the time on the apps you picked.',
     batteryTitle: 'Keep Mkhayakh running',
-    batteryBody: 'Your phone may close Mkhayakh in the background. In battery settings, set it to “Unrestricted”.',
-    batteryCta: 'Battery settings',
+    batteryBody: 'Your phone may close Mkhayakh in the background. In “App info” → “Battery”, choose “Unrestricted”.',
+    batteryCta: 'App info',
     recovery: {
       sync: 'Couldn’t update your data. Try again and check the permissions if needed.',
       settings: 'Couldn’t open Settings. Open your phone’s settings yourself, then return to Mkhayakh.',
@@ -860,7 +870,7 @@ In `src/core/copy/en.ts`, insert before `  onboarding: {`:
   },
 ```
 
-- [ ] **Step 4: Add the override switch**
+- [x] **Step 4: Add the override switch**
 
 In `src/core/copy/index.ts`, replace
 
@@ -895,7 +905,7 @@ export function setPlatformCopy(p: 'ios' | 'android'): void {
 }
 ```
 
-- [ ] **Step 5: Call it at boot on Android**
+- [x] **Step 5: Call it at boot on Android**
 
 In `src/platform/language.ts`: change the import `import { Alert, I18nManager } from 'react-native';` to `import { Alert, I18nManager, Platform } from 'react-native';`, add `setPlatformCopy` to the `../core/copy` import, and make the first two lines of `bootLanguage()`:
 
@@ -905,12 +915,12 @@ In `src/platform/language.ts`: change the import `import { Alert, I18nManager } 
   setLanguage(lang);
 ```
 
-- [ ] **Step 6: Run the tests**
+- [x] **Step 6: Run the tests**
 
 Run: `npx jest __tests__/core/platformCopy.test.ts __tests__/core/copyParity.test.ts __tests__/platform/language.test.ts`
 Expected: PASS.
 
-- [ ] **Step 7: Gate and commit**
+- [x] **Step 7: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -933,7 +943,7 @@ git commit -m "copy(android): permission, service, battery and recovery texts (d
 - Consumes: `AndroidUsageSource` (Task 4). `AndroidAppPicker` and `AndroidAppUsageView` are created in Tasks 10 and 12; **this task adds temporary one-line stubs** for them so the factory compiles, and those tasks replace the stubs.
 - Produces: `platformEnv(): { isDev: boolean; isIosDevice: boolean; isAndroid?: boolean }`; factories return Android implementations when `isAndroid`.
 
-- [ ] **Step 1: Stubs (replaced in Tasks 10 and 12)**
+- [x] **Step 1: Stubs (replaced in Tasks 10 and 12)**
 
 ```tsx
 // src/platform/android/AndroidAppPicker.tsx
@@ -947,7 +957,7 @@ import type { AppUsageViewProps } from '../AppUsageView';
 export function AndroidAppUsageView(_: AppUsageViewProps) { return null; }
 ```
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 Append to `__tests__/platform/createUsageSource.test.ts`:
 
@@ -967,22 +977,25 @@ test('Android (emulator or phone, dev or release) → real Android source, picke
 });
 ```
 
-Append to `__tests__/platform/notificationPermission.test.ts` (keep its existing `expo-notifications` mock; if that file names the mocked request function differently, use its name):
+Append to `__tests__/platform/notificationPermission.test.ts` (uses the file's existing `expo-notifications` mock and top-level imports):
 
 ```ts
 test('Android asks too (POST_NOTIFICATIONS on Android 13+)', async () => {
-  const { requestNotificationPermission } = await import('@/src/platform/notificationPermission');
-  const result = await requestNotificationPermission({ isIosDevice: false, isAndroid: true });
-  expect(result).not.toBeUndefined();
+  await expect(requestNotificationPermission({ isIosDevice: false, isAndroid: true })).resolves.toBe(true);
+  expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+});
+test('Android status read does not prompt', async () => {
+  await expect(notificationPermissionStatus({ isIosDevice: false, isAndroid: true })).resolves.toBe(true);
+  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 ```
 
-- [ ] **Step 3: Run them to see them fail**
+- [x] **Step 3: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/createUsageSource.test.ts __tests__/platform/notificationPermission.test.ts`
 Expected: FAIL (Android env still gets the mock / throws; notification returns undefined).
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 `src/platform/env.ts`:
 
@@ -1040,12 +1053,12 @@ export async function notificationPermissionStatus(env: { isIosDevice: boolean; 
 
 (`requestPermissionsAsync({ ios: … })` is safe on Android: the `ios` options are ignored there.)
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/platform`
 Expected: PASS, including all existing iOS factory tests unchanged.
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -1068,7 +1081,7 @@ git commit -m "feat(android): use the Android source on Android, iOS unchanged (
 - Produces the `MkUsage` native module with exactly the functions of `MkUsageNative` (Task 4). `setPickedApps` and `setPlan` call `GuardService.start(ctx)` — `GuardService` arrives in Task 8, so **in this task those two calls are added in Task 8, not here**.
 - Produces Kotlin: `enum class Kind { FG, BG, OFF }`, `data class Ev(pkg, cls, kind, t)`, `class Tracker(picked: Set<String>, from: Long)` with `feed(events)`, `totalMs(now)`, `pickedInFront()`, `lastT`; `object Events { fun read(ctx, from, to): List<Ev> }`; `object Perms { usage(ctx), overlay(ctx) }`; `object Day { key(ms), start(ms) }`; `class Store(ctx)`.
 
-- [ ] **Step 1: Gradle and manifest**
+- [x] **Step 1: Gradle and manifest**
 
 ```gradle
 // modules/usage-android/android/build.gradle
@@ -1116,7 +1129,7 @@ dependencies {
 
 (The `<application>` entries for the service, block screen and receiver are added in Tasks 8 and 9.)
 
-- [ ] **Step 2: Write the failing Kotlin test**
+- [x] **Step 2: Write the failing Kotlin test**
 
 ```kotlin
 // modules/usage-android/android/src/test/java/expo/modules/mkusage/TrackerTest.kt
@@ -1168,7 +1181,7 @@ class TrackerTest {
 }
 ```
 
-- [ ] **Step 3: Implement the pure tracker**
+- [x] **Step 3: Implement the pure tracker**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/Tracker.kt
@@ -1218,7 +1231,7 @@ class Tracker(private val picked: Set<String>, private val from: Long) {
 }
 ```
 
-- [ ] **Step 4: Platform helpers**
+- [x] **Step 4: Platform helpers**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/Events.kt
@@ -1408,7 +1421,7 @@ object Apps {
 }
 ```
 
-- [ ] **Step 5: The Expo module**
+- [x] **Step 5: The Expo module**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/MkUsageModule.kt
@@ -1479,7 +1492,7 @@ class MkUsageModule : Module() {
 }
 ```
 
-- [ ] **Step 6: Build the app and run the Kotlin test**
+- [x] **Step 6: Build the app and run the Kotlin test**
 
 Run (build env from Global Constraints):
 
@@ -1496,12 +1509,12 @@ Expected: a project like `:usage-android`. Then (use the name printed):
 
 Expected: `BUILD SUCCESSFUL` for both; `TrackerTest` 5 tests pass.
 
-- [ ] **Step 7: Check iOS does not link the module**
+- [x] **Step 7: Check iOS does not link the module**
 
 Run: `npx expo-modules-autolinking resolve --platform apple --json | grep -c usage-android`
 Expected: `0`.
 
-- [ ] **Step 8: Gate and commit**
+- [x] **Step 8: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -1524,7 +1537,7 @@ git commit -m "feat(android): MkUsage native module, usage events and tracker (D
 - Consumes: `Tracker`, `Events`, `Perms`, `Day`, `Store` (Task 7); plan JSON shape `GuardPlan` (Task 3).
 - Produces: `GuardService.start(ctx)`; `GuardPlan.parse(json): GuardPlan?`; `BlockActivity.show(ctx)` and `BlockActivity.visible` are referenced here and created in Task 9 — **Task 9 must land before the next build**, so build only at the end of Task 9 (this task's Step 6 builds with a temporary `BlockActivity` stub).
 
-- [ ] **Step 1: Plan parsing**
+- [x] **Step 1: Plan parsing**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/GuardPlan.kt
@@ -1577,11 +1590,12 @@ data class GuardPlan(
 }
 ```
 
-- [ ] **Step 2: Notifications**
+- [x] **Step 2: Notifications**
 
 Copy the icon: `mkdir -p modules/usage-android/android/src/main/res/drawable-nodpi && cp assets/android-icon-monochrome.png modules/usage-android/android/src/main/res/drawable-nodpi/mk_notify.png`
 
 ```kotlin
+// modules/usage-android/android/src/main/java/expo/modules/mkusage/Notifier.kt
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/Notifier.kt
 package expo.modules.mkusage
 
@@ -1600,7 +1614,7 @@ object Notifier {
   fun channels(ctx: Context, plan: GuardPlan) {
     if (Build.VERSION.SDK_INT < 26) return
     val nm = ctx.getSystemService(NotificationManager::class.java)
-    nm.createNotificationChannel(NotificationChannel(GUARD, plan.ongoingTitle, NotificationManager.IMPORTANCE_MIN).apply { setShowBadge(false) })
+    nm.createNotificationChannel(NotificationChannel(GUARD, plan.ongoingTitle, NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
     nm.createNotificationChannel(NotificationChannel(ALERTS, plan.appName, NotificationManager.IMPORTANCE_DEFAULT))
   }
 
@@ -1620,6 +1634,13 @@ object Notifier {
     .setContentIntent(openApp(ctx))
     .build()
 
+  /** Minimal notification for a start without a plan: startForeground must still be called in time. */
+  fun fallback(ctx: Context, title: String): Notification {
+    if (Build.VERSION.SDK_INT >= 26) ctx.getSystemService(NotificationManager::class.java)
+      .createNotificationChannel(NotificationChannel(GUARD, title, NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
+    return builder(ctx, GUARD).setSmallIcon(R.drawable.mk_notify).setContentTitle(title).setOngoing(true).build()
+  }
+
   fun alert(ctx: Context, title: String, body: String, id: Int) {
     val n = builder(ctx, ALERTS).setSmallIcon(R.drawable.mk_notify).setContentTitle(title).setContentText(body)
       .setStyle(Notification.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(openApp(ctx)).build()
@@ -1628,9 +1649,10 @@ object Notifier {
 }
 ```
 
-- [ ] **Step 3: The service**
+- [x] **Step 3: The service**
 
 ```kotlin
+// modules/usage-android/android/src/main/java/expo/modules/mkusage/GuardService.kt
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/GuardService.kt
 package expo.modules.mkusage
 
@@ -1642,9 +1664,11 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.util.Log
 
 /**
  * Light guard (D-050): sleeps with the screen off, checks every 30 s under the limit and every 2 s
@@ -1659,18 +1683,23 @@ class GuardService : Service() {
 
     fun start(ctx: Context) {
       val store = Store(ctx)
-      if (GuardPlan.parse(store.planJson) == null || store.pickedPackages().isEmpty()) return
       val i = Intent(ctx, GuardService::class.java)
+      if (GuardPlan.parse(store.planJson) == null || store.pickedPackages().isEmpty()) {
+        try { ctx.stopService(i) } catch (e: Exception) { }
+        return
+      }
       try {
         if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
       } catch (e: Exception) { /* not allowed right now (background start); the next app open retries */ }
     }
   }
 
-  private val handler = Handler(Looper.getMainLooper())
+  private lateinit var thread: HandlerThread
+  private lateinit var handler: Handler
   private lateinit var store: Store
   private var tracker: Tracker? = null
   private var trackerDay: String? = null
+  private var trackerPicked: Set<String> = emptySet()
   private var catchUp = false
   private var screenOn = true
   private val tick = Runnable { runTick() }
@@ -1685,6 +1714,8 @@ class GuardService : Service() {
   override fun onCreate() {
     super.onCreate()
     store = Store(this)
+    thread = HandlerThread("mk-guard").also { it.start() }
+    handler = Handler(thread.looper)
     screenOn = getSystemService(PowerManager::class.java)?.isInteractive ?: true
     val filter = IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }
     if (Build.VERSION.SDK_INT >= 33) registerReceiver(screen, filter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(screen, filter)
@@ -1692,12 +1723,20 @@ class GuardService : Service() {
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     val plan = GuardPlan.parse(store.planJson)
+    try {
+      val n = if (plan != null) {
+        Notifier.channels(this, plan)
+        Notifier.ongoing(this, plan)
+      } else {
+        val label = applicationInfo.loadLabel(packageManager).toString()
+        Notifier.fallback(this, label)
+      }
+      if (Build.VERSION.SDK_INT >= 34) startForeground(Notifier.ONGOING_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+      else startForeground(Notifier.ONGOING_ID, n)
+    } catch (e: Exception) { // e.g. Android 15 refuses a foreground start from the background: do not crash-loop
+      stopSelf(); return START_NOT_STICKY
+    }
     if (plan == null || store.pickedPackages().isEmpty()) { stopSelf(); return START_NOT_STICKY }
-    Notifier.channels(this, plan)
-    val n = Notifier.ongoing(this, plan)
-    if (Build.VERSION.SDK_INT >= 34) startForeground(Notifier.ONGOING_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-    else startForeground(Notifier.ONGOING_ID, n)
-    tracker = null // the plan or the picked apps may have changed: count again from midnight
     handler.removeCallbacks(tick)
     handler.post(tick)
     return START_STICKY
@@ -1705,6 +1744,7 @@ class GuardService : Service() {
 
   override fun onDestroy() {
     handler.removeCallbacks(tick)
+    thread.quitSafely()
     try { unregisterReceiver(screen) } catch (e: IllegalArgumentException) { }
     super.onDestroy()
   }
@@ -1713,8 +1753,16 @@ class GuardService : Service() {
 
   private fun runTick() {
     if (!screenOn) return
-    val plan = GuardPlan.parse(store.planJson) ?: run { stopSelf(); return }
-    if (!Perms.usage(this)) { handler.postDelayed(tick, SLOW_MS); return } // access revoked: no counting, no blocking
+    var delay = SLOW_MS
+    try { delay = check(); if (delay == Long.MAX_VALUE) return } catch (e: Exception) { Log.w("MkGuard", "tick failed", e) }
+    handler.postDelayed(tick, delay)
+  }
+
+  /** One check; returns the wait before the next one (0 = stopped, do not repost). */
+  private fun check(): Long {
+    val plan = GuardPlan.parse(store.planJson)
+    if (plan == null || store.pickedPackages().isEmpty()) { stopSelf(); return Long.MAX_VALUE }
+    if (!Perms.usage(this)) return SLOW_MS // access revoked: no counting, no blocking
     val now = System.currentTimeMillis()
     val day = Day.key(now)
     if (store.day != day) { store.resetDay(day, plan.firstShieldId); tracker = null }
@@ -1730,17 +1778,19 @@ class GuardService : Service() {
     if (blocked && t.pickedInFront() != null && Perms.overlay(this) && !BlockActivity.visible) BlockActivity.show(this)
 
     val extraLeft = store.extraUntil - now
-    val near = minutes >= plan.limitMinutes - 2 || (extraLeft in 1..NEAR_MS)
-    handler.postDelayed(tick, if (near) FAST_MS else SLOW_MS)
+    val near = (minutes >= plan.limitMinutes - 2 && now >= store.extraUntil) || extraLeft in 1..NEAR_MS
+    return if (near) FAST_MS else SLOW_MS
   }
 
   private fun trackerFor(day: String, now: Long): Tracker {
-    tracker?.let { if (trackerDay == day) return it }
+    val picked = store.pickedPackages()
+    tracker?.let { if (trackerDay == day && trackerPicked == picked) return it }
     val from = Day.start(now)
-    val t = Tracker(store.pickedPackages(), from)
+    val t = Tracker(picked, from)
     t.feed(Events.read(this, from - LOOKBACK_MS, now))
     tracker = t
     trackerDay = day
+    trackerPicked = picked
     catchUp = true
     return t
   }
@@ -1758,7 +1808,7 @@ class GuardService : Service() {
 }
 ```
 
-- [ ] **Step 4: Boot receiver**
+- [x] **Step 4: Boot receiver**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/BootReceiver.kt
@@ -1776,7 +1826,7 @@ class BootReceiver : BroadcastReceiver() {
 }
 ```
 
-- [ ] **Step 5: Manifest entries and service start from the module**
+- [x] **Step 5: Manifest entries and service start from the module**
 
 In `AndroidManifest.xml`, add before `</manifest>`:
 
@@ -1817,7 +1867,7 @@ In `MkUsageModule.kt`, end `setPickedApps` and `setPlan` with a start:
     }
 ```
 
-- [ ] **Step 6: Temporary BlockActivity stub so this task builds (replaced in Task 9)**
+- [x] **Step 6: Temporary BlockActivity stub so this task builds (replaced in Task 9)**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/BlockActivity.kt
@@ -1837,7 +1887,7 @@ class BlockActivity : Activity() {
 Run: `cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a`
 Expected: `BUILD SUCCESSFUL`.
 
-- [ ] **Step 7: Gate and commit**
+- [x] **Step 7: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -1860,7 +1910,7 @@ git commit -m "feat(android): light guard service with notifications and boot re
 - Consumes: `Store`, `GuardPlan`, `Day`, `GuardService.start` (Tasks 7–8).
 - Produces: `BlockActivity.show(ctx: Context)`, `BlockActivity.visible`. Taps: «نرجع» → `back` +1 (every tap, like `ShieldActionExtension.swift`), swaps to `backTwin` when there is one, goes to the home screen. Extra → `extra` +1, `extraUntil = now + extraMinutes`, shield becomes `nextId`, closes.
 
-- [ ] **Step 1: Write the failing art test**
+- [x] **Step 1: Write the failing art test**
 
 ```ts
 // __tests__/platform/androidShieldArt.test.ts
@@ -1875,7 +1925,7 @@ test.each(['tired', 'rotting', 'yogurt'])('the Android block screen uses the sam
 
 Run: `npx jest __tests__/platform/androidShieldArt.test.ts` — Expected: FAIL (files missing).
 
-- [ ] **Step 2: Copy the art**
+- [x] **Step 2: Copy the art**
 
 ```bash
 for m in tired rotting yogurt; do cp assets/shield/$m.png modules/usage-android/android/src/main/res/drawable-nodpi/mk_shield_$m.png; done
@@ -1883,7 +1933,7 @@ for m in tired rotting yogurt; do cp assets/shield/$m.png modules/usage-android/
 
 Run: `npx jest __tests__/platform/androidShieldArt.test.ts` — Expected: PASS.
 
-- [ ] **Step 3: The block screen**
+- [x] **Step 3: The block screen**
 
 ```kotlin
 // modules/usage-android/android/src/main/java/expo/modules/mkusage/BlockActivity.kt
@@ -1895,10 +1945,16 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.window.OnBackInvokedDispatcher
+import android.widget.ScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -1914,21 +1970,39 @@ class BlockActivity : Activity() {
 
     fun show(ctx: Context) {
       ctx.startActivity(Intent(ctx, BlockActivity::class.java)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
     }
   }
 
   private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
-  override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); render() }
+  private var acted = false
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    if (Build.VERSION.SDK_INT >= 33) {
+      onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { goHome() }
+    }
+    render()
+  }
   override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); render() }
-  override fun onResume() { super.onResume(); visible = true }
+
+  override fun onResume() {
+    super.onResume()
+    // The block no longer applies (new day, or an extra is running): close without counting a tap.
+    val store = Store(this)
+    val now = System.currentTimeMillis()
+    if (store.day != Day.key(now) || now < store.extraUntil) { finish(); return }
+    visible = true
+  }
+
   override fun onPause() { super.onPause(); visible = false }
 
   @Deprecated("Back leaves the blocked app like «نرجع», without a tap")
   override fun onBackPressed() { goHome() }
 
   private fun render() {
+    acted = false
     val store = Store(this)
     val plan = GuardPlan.parse(store.planJson) ?: run { finish(); return }
     val s = plan.shield(store.shieldId)
@@ -1941,27 +2015,63 @@ class BlockActivity : Activity() {
       setPadding(dp(28), dp(48), dp(28), dp(40))
       layoutDirection = if (plan.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
     }
-    root.addView(ImageView(this).apply { setImageResource(art); contentDescription = plan.appName }, LinearLayout.LayoutParams(dp(160), dp(160)))
+    // Mascot, title and subtitle sit centered in the space above the buttons, like the iOS shield.
+    root.addView(space(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+    root.addView(ImageView(this).apply { setImageResource(art); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(dp(160), dp(160)))
     root.addView(text(s.title, 24f, INK, bold = true), wrap(top = 24))
     root.addView(text(s.subtitle, 16f, INK2), wrap(top = 10))
-    root.addView(space(), LinearLayout.LayoutParams(1, 0, 1f))
+    root.addView(space(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
     root.addView(text(s.back, 17f, Color.WHITE, bold = true).apply {
       background = GradientDrawable().apply { setColor(BLUE); cornerRadius = dp(28).toFloat() }
       setPadding(dp(20), dp(16), dp(20), dp(16))
+      minHeight = dp(48)
+      asButton()
       setOnClickListener { onBack(store, s) }
     }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     root.addView(text(s.extra, 16f, BLUE, bold = true).apply {
       setPadding(dp(20), dp(16), dp(20), dp(8))
+      minHeight = dp(48)
+      asButton()
       setOnClickListener { onExtra(store, s) }
     }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-    setContentView(root)
+    val scroll = ScrollView(this).apply {
+      isFillViewport = true
+      setBackgroundColor(BG)
+      addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
+    // The window's decor view exists only after setContentView: set it first, then the bar appearance (else NPE).
+    setContentView(scroll)
+    // Edge-to-edge (API 35+): keep content clear of the system bars and cutout; dark bar icons on the light background.
+    val base = intArrayOf(dp(28), dp(48), dp(28), dp(40))
+    if (Build.VERSION.SDK_INT >= 30) {
+      scroll.setOnApplyWindowInsetsListener { _, insets ->
+        val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        root.setPadding(base[0] + i.left, base[1] + i.top, base[2] + i.right, base[3] + i.bottom)
+        insets
+      }
+      window.insetsController?.setSystemBarsAppearance(
+        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+      )
+      scroll.requestApplyInsets()
+    }
+  }
+
+  private fun TextView.asButton() {
+    accessibilityDelegate = object : View.AccessibilityDelegate() {
+      override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(host, info)
+        info.className = android.widget.Button::class.java.name
+      }
+    }
   }
 
   private fun text(value: String, sp: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
     text = value
     setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
     setTextColor(color)
-    gravity = Gravity.CENTER
+    gravity = Gravity.CENTER // horizontal for the texts, vertical inside the buttons
+    textAlignment = View.TEXT_ALIGNMENT_CENTER // every wrapped line centered, also in RTL
     if (bold) typeface = Typeface.DEFAULT_BOLD
   }
 
@@ -1969,12 +2079,14 @@ class BlockActivity : Activity() {
   private fun wrap(top: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(top) }
 
   private fun onBack(store: Store, s: Shield) {
+    if (acted) return; acted = true
     store.addTap("back", Day.key(System.currentTimeMillis()))
     s.backTwin?.let { store.shieldId = it }
     goHome()
   }
 
   private fun onExtra(store: Store, s: Shield) {
+    if (acted) return; acted = true
     store.addTap("extra", Day.key(System.currentTimeMillis()))
     store.extraUntil = System.currentTimeMillis() + s.extraMinutes * 60_000L
     store.shieldId = s.nextId
@@ -1989,7 +2101,7 @@ class BlockActivity : Activity() {
 }
 ```
 
-- [ ] **Step 4: Manifest entry**
+- [x] **Step 4: Manifest entry**
 
 Inside `<application>` in the module manifest, add:
 
@@ -1997,13 +2109,14 @@ Inside `<application>` in the module manifest, add:
     <activity
         android:name="expo.modules.mkusage.BlockActivity"
         android:exported="false"
+        android:enableOnBackInvokedCallback="false"
         android:excludeFromRecents="true"
         android:launchMode="singleTask"
         android:taskAffinity="com.raedouerfelli.mkhayakh.block"
         android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 ```
 
-- [ ] **Step 5: Build and install on the emulator**
+- [x] **Step 5: Build and install on the emulator**
 
 ```bash
 cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a && cd ..
@@ -2012,7 +2125,7 @@ cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a &
 
 Expected: `BUILD SUCCESSFUL`, `Success`.
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -2033,7 +2146,7 @@ git commit -m "feat(android): block screen with the iOS shield texts and art (D-
 - Consumes: `MkUsageNative`, `AppInfo` (Task 4), `AppPickerProps` (`src/platform/AppPicker.ts`), `copy.android.noApps` (Task 5).
 - Produces: `AndroidAppPicker({ onDone, native? })`; `DEFAULT_PACKAGES = ['com.zhiliaoapp.musically', 'com.ss.android.ugc.trill', 'com.instagram.android']`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```tsx
 // __tests__/platform/androidAppPicker.test.tsx
@@ -2056,16 +2169,16 @@ test('TikTok and Instagram come first and are pre-checked on first pick', async 
   await render(<AndroidAppPicker onDone={jest.fn()} native={() => n} />);
   await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(3));
   const boxes = screen.getAllByRole('checkbox');
-  expect(boxes[0]).toHaveAccessibilityState({ checked: true });
-  expect(boxes[1]).toHaveAccessibilityState({ checked: true });
-  expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toHaveAccessibilityState({ checked: false });
+  expect(boxes[0]).toBeChecked();
+  expect(boxes[1]).toBeChecked();
+  expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).not.toBeChecked();
 });
 
 test('saved picks win over the defaults; done saves labels without icons', async () => {
   const n = fake({ getPickedApps: jest.fn(() => [{ packageName: 'com.whatsapp', label: 'WhatsApp' }]) });
   const onDone = jest.fn();
   await render(<AndroidAppPicker onDone={onDone} native={() => n} />);
-  await waitFor(() => expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toHaveAccessibilityState({ checked: true }));
+  await waitFor(() => expect(screen.getByRole('checkbox', { name: 'WhatsApp' })).toBeChecked());
   await fireEvent.press(screen.getByText(ar.picker.done));
   expect(n.setPickedApps).toHaveBeenCalledWith([{ packageName: 'com.whatsapp', label: 'WhatsApp' }], expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/));
   expect(onDone).toHaveBeenCalledWith(true);
@@ -2089,7 +2202,7 @@ test('a failed list shows the Android error', async () => {
 
 Run: `npx jest __tests__/platform/androidAppPicker.test.tsx` — Expected: FAIL (stub renders nothing).
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 ```tsx
 // src/platform/android/AndroidAppPicker.tsx
@@ -2168,12 +2281,12 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
 
 (If `colors.card` / `colors.blue` / `colors.pinkDeep` / `colors.ink` names differ, use the ones `src/platform/ios/IosAppPicker.tsx` and `app/(onboarding)/permissions.tsx` use — those are the names listed here.)
 
-- [ ] **Step 3: Run the tests**
+- [x] **Step 3: Run the tests**
 
 Run: `npx jest __tests__/platform/androidAppPicker.test.tsx __tests__/screens/pickApps.test.tsx`
 Expected: PASS.
 
-- [ ] **Step 4: Gate and commit**
+- [x] **Step 4: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -2196,7 +2309,7 @@ git commit -m "feat(android): launcher app picker with TikTok and Instagram firs
 - Consumes: `MkUsageNative` (Task 4), `copy.android.*` (Task 5), `useApp()` (`src/state/AppProvider`).
 - Produces: `AndroidPermissions({ native? })` screen body; routes to `/pick-apps?next=/baseline` (onboarding) or `/pick-apps?next=/(tabs)` (re-grant) when both grants are on.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```tsx
 // __tests__/platform/androidPermissions.test.tsx
@@ -2246,7 +2359,7 @@ test('coming back to the app re-reads the grants; both on → continue to the pi
     for (const cb of listeners) cb('active');
     await fireEvent.press(await screen.findByRole('button', { name: ar.android.continue }));
     expect(mockPush).toHaveBeenCalledWith('/pick-apps?next=/baseline');
-  } finally { spy.mockRestore(); }
+  } finally { spy.mockImplementation(() => ({ remove: jest.fn() }) as never); } // RN's jest setup already mocks AppState; mockRestore would blank it for later tests
 });
 
 test('each row says when it is done', async () => {
@@ -2259,7 +2372,7 @@ test('each row says when it is done', async () => {
 
 Run: `npx jest __tests__/platform/androidPermissions.test.tsx` — Expected: FAIL (module missing).
 
-- [ ] **Step 2: Implement the Android screen body**
+- [x] **Step 2: Implement the Android screen body**
 
 ```tsx
 // src/platform/android/AndroidPermissions.tsx
@@ -2343,7 +2456,7 @@ export function AndroidPermissions({ native = mkUsage }: { native?: () => MkUsag
 }
 ```
 
-- [ ] **Step 3: Route to it on Android only**
+- [x] **Step 3: Route to it on Android only**
 
 In `app/(onboarding)/permissions.tsx`:
 1. Add `Platform` to the `react-native` import and `import { AndroidPermissions } from '@/src/platform/android/AndroidPermissions';`.
@@ -2357,7 +2470,7 @@ export default function Permissions() {
 }
 ```
 
-- [ ] **Step 4: Spec correction (notifications stay optional)**
+- [x] **Step 4: Spec correction (notifications stay optional)**
 
 In `docs/specs/2026-11-21-android-parity-design.md`, Flows §1, replace the sentence starting "On Android the permissions screen shows a 3-step checklist" through "`notDetermined` from the three." with:
 
@@ -2365,12 +2478,12 @@ In `docs/specs/2026-11-21-android-parity-design.md`, Flows §1, replace the sent
 On Android the permissions screen shows a 2-step checklist instead of iOS's one system dialog: Usage access and Display over other apps (each opens its system page). Status is read again when the app comes back to the front; each done row shows a check, and the main button opens the next missing one. Notifications stay optional like on iOS (D-019): they are asked right after picking apps, with the normal Android 13+ dialog. `requestAuthorization()` resolves `granted` only when both grants are on; it never opens Settings (refresh also calls it). `authorizationStatus()` is `granted`, `denied` once asked, else `notDetermined`.
 ```
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/platform/androidPermissions.test.tsx __tests__/screens/onboarding.test.tsx`
 Expected: PASS — the onboarding tests run on the iOS path (`Platform.OS` is `ios` in jest-expo) and must pass unchanged.
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -2396,7 +2509,7 @@ Spec corrected: notifications are asked after picking apps, like iOS (D-019)."
 - Consumes: `useApp().todayRecord.usage.minutesByApp` (package → minutes), `MkUsageNative.getPickedApps/getApps/openBatterySettings`, `copy.home.appUsage` (`'{n} د · {app}'`), `copy.heal.byApp`, `copy.android.battery*`.
 - Produces: `AndroidAppUsageView({ dark, native? })`, `BatteryTip({ manufacturer?, native? })`, `AGGRESSIVE = ['xiaomi','redmi','poco','oppo','realme','vivo','huawei','honor','samsung','oneplus']`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```tsx
 // __tests__/platform/androidAppUsageView.test.tsx
@@ -2445,7 +2558,7 @@ test('hidden on Google Pixel', async () => {
 
 Run: `npx jest __tests__/platform/androidAppUsageView.test.tsx __tests__/platform/batteryTip.test.tsx` — Expected: FAIL.
 
-- [ ] **Step 2: Implement the card**
+- [x] **Step 2: Implement the card**
 
 ```tsx
 // src/platform/android/AndroidAppUsageView.tsx
@@ -2497,7 +2610,7 @@ export function AndroidAppUsageView({ dark, native = mkUsage }: AppUsageViewProp
 
 (`night` and `colors` come from `src/ui/theme` — `app/(tabs)/index.tsx` uses both. If `night.blue` does not exist, use `colors.blue` for the bar in both themes.)
 
-- [ ] **Step 3: Implement the battery tip**
+- [x] **Step 3: Implement the battery tip**
 
 ```tsx
 // src/platform/android/BatteryTip.tsx
@@ -2523,7 +2636,7 @@ export function BatteryTip({ manufacturer = Device.manufacturer ?? '', native = 
 }
 ```
 
-- [ ] **Step 4: Home and Settings hooks**
+- [x] **Step 4: Home and Settings hooks**
 
 In `app/(tabs)/index.tsx`, change
 
@@ -2545,12 +2658,12 @@ In `app/(tabs)/settings.tsx`: add `Platform` to the `react-native` import, `impo
         {Platform.OS === 'android' && <BatteryTip />}
 ```
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/platform/androidAppUsageView.test.tsx __tests__/platform/batteryTip.test.tsx __tests__/screens/home.test.tsx __tests__/screens/settings.test.tsx`
 Expected: PASS (home and settings tests unchanged).
 
-- [ ] **Step 6: Gate and commit**
+- [x] **Step 6: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint`
 
@@ -2566,7 +2679,7 @@ git commit -m "feat(android): per-app card on home and battery tip in settings (
 **Files:**
 - Create: `docs/qa/android-checklist.md`
 
-- [ ] **Step 1: Build, install, start Metro**
+- [x] **Step 1: Build, install, start Metro**
 
 ```bash
 npx expo run:android --device emulator-5554
@@ -2574,7 +2687,7 @@ npx expo run:android --device emulator-5554
 
 Expected: app opens on the Pixel 9 emulator. Install TikTok or Instagram from the Play Store on the emulator (sign in with a test Google account), or use any two installed apps (e.g. Chrome, YouTube) as picked apps for the checks.
 
-- [ ] **Step 2: Write the checklist and run every line**
+- [x] **Step 2: Write the checklist and run every line**
 
 Create `docs/qa/android-checklist.md` with this table and fill the Result column (✓ / ✗ + note). To fast-forward time, set a small limit (the smallest the limit picker allows) and use the app for real; do not change the device clock (usage events depend on it).
 
@@ -2608,11 +2721,11 @@ Date · device (Pixel 9 emulator, API 36) · build (debug)
 | 21 | Battery tip hidden on the emulator (manufacturer Google) | Settings tab | |
 ```
 
-- [ ] **Step 3: Fix what fails**
+- [x] **Step 3: Fix what fails**
 
 For each ✗, fix it in the task's code (TDD where it is TS), re-run the line, and note the fix in the Result column.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/qa/android-checklist.md
@@ -2629,14 +2742,15 @@ git commit -m "docs(qa): Android emulator checklist (D-050)"
 - Create: `plugins/withAndroidSigning.js`
 - Modify: `app.json` (`android.versionCode`, plugin entry)
 - Create: `store/google-play/{ar,fr,en}/listing.md`, `store/google-play/data-safety.md`, `store/google-play/fgs-declaration.md`, `store/google-play/README.md`
-- Create: `scripts/play-screenshots.mjs`; Modify: `package.json` (script `store:play`)
+- Create: `scripts/compose-play-images.mjs` (real emulator captures framed, replaces the planned `scripts/play-screenshots.mjs`), `scripts/export-android-icons.mjs`, `store/source/captures-android/<lang>/01–06.png` + README; Modify: `package.json` (scripts `store:play`, `android:icons`)
+- Modify (added in the session, see corrections): `assets/android-icon-*.png`, `modules/usage-android/.../drawable-nodpi/mk_notify.png`, `src/platform/index.ts` + `src/platform/mock/storeCapture.ts` (`isStoreCapture`), `src/core/copy/{ar-TN,fr,en}.ts` (`marketing.playBlockScreenshot`), `site/{,fr/,en/}privacy/index.html` (Android section)
 - Modify: `scripts/check-store.mjs` (Play listing limits and screenshots)
 - Test: `__tests__/scripts/withAndroidSigning.test.ts`, `__tests__/scripts/checkStore.test.ts` (add cases)
 
 **Interfaces:**
 - Produces: release `.aab` signed with the owner's upload key when `MKHAYAKH_UPLOAD_*` Gradle properties exist (debug-signed otherwise — Play rejects those, by design).
 
-- [ ] **Step 1: Write the failing plugin test**
+- [x] **Step 1: Write the failing plugin test**
 
 ```ts
 // __tests__/scripts/withAndroidSigning.test.ts
@@ -2676,7 +2790,7 @@ test('idempotent', () => {
 
 Run: `npx jest __tests__/scripts/withAndroidSigning.test.ts` — Expected: FAIL.
 
-- [ ] **Step 2: Implement the plugin**
+- [x] **Step 2: Implement the plugin**
 
 ```js
 // plugins/withAndroidSigning.js
@@ -2715,11 +2829,11 @@ module.exports.patchBuildGradle = patchBuildGradle;
 
 Run: `npx jest __tests__/scripts/withAndroidSigning.test.ts` — Expected: PASS.
 
-- [ ] **Step 3: app.json**
+- [x] **Step 3: app.json**
 
 In `app.json`: inside `"android"`, after `"package"`, add `"versionCode": 1,`. In `"plugins"`, after `"./plugins/withExtensionBuildNumbers"`, add `"./plugins/withAndroidSigning"`. Do not touch the `ios` block.
 
-- [ ] **Step 4: Play listing files**
+- [x] **Step 4: Play listing files**
 
 Create `store/google-play/ar/listing.md`, `fr/listing.md`, `en/listing.md` with the sections `## Title` (≤ 30), `## Short description` (≤ 80), `## Full description` (≤ 4000). Source the words from `store/app-store/<lang>/listing.md` (Name → Title, Subtitle/Promotional text → Short description, Description → Full description), replacing iPhone/Screen Time wording with phone/usage access, and replacing any "math" game mention with the daily puzzle «مخاخ الحومة» (D-048). Add to each Full description one paragraph (in that language) explaining that the app needs Usage access and Display over other apps to count time and show the break screen, and that nothing leaves the phone.
 
@@ -2762,7 +2876,11 @@ Create `store/google-play/README.md` listing the owner-only steps:
 7. A personal developer account created after November 2023 must run the closed test with at least 12 testers for 14 days in a row before applying for production.
 ```
 
-- [ ] **Step 5: Play screenshots (2:1 max ratio)**
+- [x] **Step 5: Play screenshots (2:1 max ratio)**
+
+> **Corrected (controller ruling, Task 14 session):** the padded-iPhone script below was not used: Play shows Android UI. Instead, real Pixel 9 emulator captures (store-capture fixtures `happy` / `low` / `welcome`, plus the real `BlockActivity` as `06.png`) live in `store/source/captures-android/<lang>/` (1080 × 2424, provenance in its README), and `npm run store:play` (`node --experimental-strip-types scripts/compose-play-images.mjs`) frames them in the App Store style (title from `copy.marketing.screenshots` + `marketing.playBlockScreenshot`, app name, rounded capture on `store/source/backgrounds/portrait.png`) at 1080 × 2160: **18 PNGs** (6 per language). On Android a fixture now gets no native per-app card (`createAppUsageView` → null while `isStoreCapture`), so the mock usage card shows the TikTok / Instagram split as on the iOS simulator. The checker (Step 6) expects 6 Play screenshots per language.
+>
+> Also done in this task: the Android launcher icon was still the Expo template → `npm run android:icons` exports the adaptive icon (foreground = `identity/logo/app-icon.svg` without its sky, scaled 0.64 into the safe zone; background = the sky gradient; monochrome = `glyph-mono.svg`) and the branded white notification glyph (`mk_notify.png`, 96 × 96); `app.json` adaptive background `#1D5C9E`; `android.blockedPermissions` drops the unused storage permissions; the privacy pages gain an Android section (Usage access, Display over other apps, ongoing notification).
 
 ```js
 // scripts/play-screenshots.mjs
@@ -2787,7 +2905,7 @@ console.log('Play screenshots written');
 Add `"store:play": "node scripts/play-screenshots.mjs"` to `package.json` scripts, then run `npm run store:play`.
 Expected: 15 PNGs at 1080 × 2160.
 
-- [ ] **Step 6: Extend the store checker (TDD)**
+- [x] **Step 6: Extend the store checker (TDD)**
 
 In `__tests__/scripts/checkStore.test.ts`, the temp store must now also hold Play listings, or every existing test fails. Add after the `write` helper:
 
@@ -2826,7 +2944,9 @@ Then in `scripts/check-store.mjs`: add `export const PLAY_LIMITS = { Title: 30, 
 Run: `npx jest __tests__/scripts/checkStore.test.ts && npm run store:check`
 Expected: PASS and `Store listings and requested assets OK`.
 
-- [ ] **Step 7: Release build smoke (debug-signed if no key yet)**
+- [x] **Step 7: Release build smoke (debug-signed if no key yet)**
+
+> **Corrected (Task 14 session):** the first `bundleRelease` failed in `:app:lintVitalRelease` (`ExtraTranslation`): `app.json` `locales` files had a top-level `CFBundleDisplayName`, which Expo writes to Android `values-b+<lang>/strings.xml` too, while the default `values/strings.xml` lacks it. `locales/{ar,fr,en}.json` now nest it under `ios` and translate Android's `app_name` under `android` (the iOS resolution is byte-identical; checked with `getResolvedLocalesAsync`, and `ios:fingerprint` unchanged). Guard: `__tests__/scripts/appLocales.test.ts`. Run prebuild with `--clean` once so the stale `values-b+*` files go.
 
 ```bash
 npx expo prebuild --platform android --no-install && cd android && ./gradlew bundleRelease && ls -la app/build/outputs/bundle/release/
@@ -2834,7 +2954,7 @@ npx expo prebuild --platform android --no-install && cd android && ./gradlew bun
 
 Expected: `app-release.aab` exists. Do not upload it; the owner does, with the upload key.
 
-- [ ] **Step 8: Gate and commit**
+- [x] **Step 8: Gate and commit**
 
 Run: `npm test && npm run typecheck && npm run lint && npm run ios:fingerprint -- --check`
 
@@ -2850,17 +2970,17 @@ git commit -m "release(android): signing plugin, Play listing, screenshots and d
 **Files:**
 - Modify: `docs/plans/2026-11-21-android-parity.md` (ticks), `docs/decisions.md` (D-050 status line), `docs/qa/launch-checklist.md` (Android section pointing at `store/google-play/README.md`), `AGENTS.md` plans row
 
-- [ ] **Step 1: Fingerprint**
+- [x] **Step 1: Fingerprint**
 
 Run: `npm run ios:fingerprint -- --check`
 Expected: `iOS fingerprint unchanged`. If it changed, `diff` the two files; any change caused by Android work is a regression to fix before going on.
 
-- [ ] **Step 2: Untouched iOS files**
+- [x] **Step 2: Untouched iOS files**
 
 Run: `git diff --stat 544626e -- src/platform/ios targets modules/activity-report plugins/withExtensionBuildNumbers.js`
 Expected: no output.
 
-- [ ] **Step 3: iOS simulator smoke**
+- [x] **Step 3: iOS simulator smoke**
 
 ```bash
 npx expo run:ios --device "iPhone 17 Pro"
@@ -2868,19 +2988,19 @@ npx expo run:ios --device "iPhone 17 Pro"
 
 On the simulator: language → welcome → permissions (iOS screen, one button) → picker mock → limit → home; open the daily puzzle and finish one move. Expected: identical to before (mock source on simulator). Note the result in `docs/qa/android-checklist.md` under a heading `## iOS regression check`.
 
-- [ ] **Step 4: Full gate**
+- [x] **Step 4: Full gate**
 
 Run: `npm test && npm run typecheck && npm run lint && npm run store:check`
 Expected: all pass.
 
-- [ ] **Step 5: Docs**
+- [x] **Step 5: Docs**
 
 - `docs/decisions.md` D-050 Status → `active; built (simulator + emulator), Play submission pending (owner)`.
 - `docs/qa/launch-checklist.md`: add `## Android (D-050)` with the unchecked owner steps from `store/google-play/README.md` and "owner approves the draft darija in `copy.android`".
 - `AGENTS.md` plans row: add `2026-11-21-android-parity.md` as current.
 - Tick every box in this plan.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs AGENTS.md

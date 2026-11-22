@@ -330,7 +330,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Context: first Android dev build on the emulator (Pixel 9, API 36). Android still runs on the dev mock usage source only; the `UsageStatsManager` module stays in the roadmap (D-002, D-004).
 
 ## D-050 — Android ships with iOS parity, blocking through a light foreground service
-- Date: 2026-11-21 · Status: active (owner approved the design in chat) · Supersedes: the roadmap line "First Android release: tracking + notifications only"
+- Date: 2026-11-21 · Status: active; built (simulator + emulator), Play submission pending (owner) · Supersedes: the roadmap line "First Android release: tracking + notifications only"
 - Decision: The first Android release does what iOS does: real tracking, HP, the 50/80/100 % and evening notifications, and the block screen at the limit with «نرجع» and extra time (D-038, D-043, D-046). Blocking uses a foreground service (`specialUse`) that reads usage events and opens our own native block screen (needs Usage access + Display over other apps + Notifications). No Accessibility service. The service sleeps with the screen off and checks every 30 s, every 2 s near or past the limit. Design: `docs/specs/2026-11-21-android-parity-design.md`.
 - Why: the owner wants parity, the safest Play review and a light load on the phone. Accessibility is the main rejection risk; 15-minute checks would block late.
 - iOS must not regress: Android code lives in an Android-only module and `src/platform/android/`; iOS files stay untouched and the iOS prebuild output is compared before and after.

@@ -8,15 +8,15 @@ function allowed(result: NotificationPermissionsStatus): boolean {
 }
 
 /** Separate from Family Controls (D-019). Undefined means skipped/unavailable, not an OS denial. */
-export async function requestNotificationPermission(env: { isIosDevice: boolean } = platformEnv()): Promise<boolean | undefined> {
-  if (!env.isIosDevice) return;
+export async function requestNotificationPermission(env: { isIosDevice: boolean; isAndroid?: boolean } = platformEnv()): Promise<boolean | undefined> {
+  if (!env.isIosDevice && !env.isAndroid) return;
   try {
     return allowed(await requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } }));
   } catch { return; } // Tracking and onboarding remain available.
 }
 
 /** Read-only check on Settings entry/foreground; never prompts in the background. */
-export async function notificationPermissionStatus(env: { isIosDevice: boolean } = platformEnv()): Promise<boolean | undefined> {
-  if (!env.isIosDevice) return;
+export async function notificationPermissionStatus(env: { isIosDevice: boolean; isAndroid?: boolean } = platformEnv()): Promise<boolean | undefined> {
+  if (!env.isIosDevice && !env.isAndroid) return;
   try { return allowed(await getPermissionsAsync()); } catch { return; }
 }

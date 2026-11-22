@@ -1,6 +1,6 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Text, useWindowDimensions, View } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill, pickBubbles, pickVariant } from '@/src/core/copy/copy';
 import { isLowHp } from '@/src/core/heal/heal';
@@ -47,7 +47,7 @@ export default function Home() {
     </View>
   );
   const byApp = app.todayRecord?.usage.minutesByApp;
-  const breakdown = byApp
+  const breakdown = byApp && Platform.OS !== 'android'
     ? [fill(copy.home.appUsage, { n: byApp.tiktok ?? 0, app: copy.home.appTiktok }), fill(copy.home.appUsage, { n: byApp.instagram ?? 0, app: copy.home.appInstagram })]
     : undefined;
   const showScore = !!app.todayRecord;

@@ -1,8 +1,8 @@
 import { reloadAppAsync } from 'expo';
 import { getLocales } from 'expo-localization';
-import { Alert, I18nManager } from 'react-native';
+import { Alert, I18nManager, Platform } from 'react-native';
 import { createMMKV } from 'react-native-mmkv';
-import { copy, getLanguage, isRtl, LANGS, langFromLocale, setLanguage, type Lang } from '../core/copy';
+import { copy, getLanguage, isRtl, LANGS, langFromLocale, setLanguage, setPlatformCopy, type Lang } from '../core/copy';
 
 const KEY = 'language';
 // Set just before a direction reload, cleared on the next boot, so a reload that
@@ -37,6 +37,7 @@ async function reload(reason: string, previous = getLanguage()): Promise<boolean
 /** Runs before anything renders: picks the language and makes sure the layout direction matches it. */
 export function bootLanguage(): Lang {
   const lang = savedLanguage() ?? deviceLanguage();
+  if (Platform.OS === 'android') setPlatformCopy('android');
   setLanguage(lang);
   I18nManager.allowRTL(true);
   let justReloaded = true;

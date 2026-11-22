@@ -67,4 +67,20 @@ Prepared 2026-11-06. Simulator prep is not a Screen Time device sign-off, entitl
 ## 7. After approval
 
 - [ ] **Publish the Ba9chich home-page section (D-045)** once Apple approves 1.0: owner chose 2026-11-20 to wait so App Review never sees a tip link mid-review. Push the committed `site/` change (commit 145c277) to GitHub Pages, then check `https://ba9chich.com/RaedOuerfelli` opens from all three home pages.
-- [ ] With owner approval, enable the App Store button on all three public home pages with the **actual** listing URL, verify it and publish the change. Use `store/social/` for launch posts/stories only when availability claims are true. Android assets in `store/google-play/` are preparation only; Android tracking is not implemented.
+- [ ] With owner approval, enable the App Store button on all three public home pages with the **actual** listing URL, verify it and publish the change. Use `store/social/` for launch posts/stories only when availability claims are true. Android: see section 8.
+
+## 8. Android (D-050)
+
+Built and emulator-checked on branch `claude/android-parity` (`docs/qa/android-checklist.md`, iOS regression check included). Full steps and commands: `store/google-play/README.md`. Obtain owner approval before any upload or submission.
+
+- [ ] Owner approves the draft darija in `copy.android` (`src/core/copy/ar-TN.ts`), `marketing.playBlockScreenshot` and `store/google-play/ar/listing.md`.
+- [ ] Owner approves and publishes the site: the privacy pages (`site/{,fr/,en/}privacy/`) now have an Android section (darija draft); Play reviewers compare the policy with the permissions, so publish before submitting.
+- [ ] Create the upload key (`keytool …`, README step 1); keep it outside the repo and back it up.
+- [ ] Put the four `MKHAYAKH_UPLOAD_*` lines in `~/.gradle/gradle.properties` (README step 2), never in the repo.
+- [ ] Build `app-release.aab` (`npx expo prebuild --platform android --clean`, then `./gradlew bundleRelease`; raise `android.versionCode` in `app.json` for every new upload) and check the signer is the upload key, not `CN=Android Debug` (README step 3).
+- [ ] Play Console: create the app (default language Arabic, free), keep Play App Signing, upload the `.aab` to Closed testing (README step 4).
+- [ ] Store listing: ar/fr/en texts, `icon-512.png`, `feature-graphic-1024x500.png`, screenshots `01–06` (README step 5).
+- [ ] App content: privacy policy, ads = no, app access, content rating, target audience 13+, data safety from `data-safety.md`, foreground service declaration from `fgs-declaration.md` + recorded video (README step 6).
+- [ ] During the closed test, check on one Xiaomi / Redmi / POCO phone (MIUI / HyperOS): the block screen appears at the limit over TikTok, and the guard notification returns after a reboot. MIUI's "Display pop-up windows while running in the background" and "Autostart" switches are off by default and may silently stop both. If they do, extend the battery tip in Settings (`BatteryTip.tsx`, `copy.android.battery*`, already shown on xiaomi/redmi/poco) to name the two switches (new darija for owner approval) before production.
+- [ ] Closed test: at least 12 testers opted in for 14 days in a row, then apply for production (README step 7).
+- [ ] Production review questions, then roll out (README step 8).

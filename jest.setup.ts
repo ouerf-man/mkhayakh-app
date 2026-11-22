@@ -11,3 +11,5 @@ jest.mock('react-native-device-activity', () => ({ DeviceActivitySelectionView: 
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadAsync: jest.fn(), localUri: '', uri: '' })) } }));
 
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(), notificationAsync: jest.fn(), selectionAsync: jest.fn(), ImpactFeedbackStyle: { Light: 'light' }, NotificationFeedbackType: { Error: 'error', Success: 'success' } }));
+
+jest.mock('@/modules/usage-android', () => ({ mkUsage: () => { throw new Error('MkUsage native module is not available in tests; pass a fake'); } }));

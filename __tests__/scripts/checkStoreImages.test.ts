@@ -15,6 +15,7 @@ beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'mkhayakh-images-'));
   for (const lang of ['ar', 'fr', 'en']) {
     for (let n = 1; n <= 5; n++) writePngHeader(`app-store/${lang}/screenshots/0${n}.png`, 1320, 2868);
+    for (let n = 1; n <= 6; n++) writePngHeader(`google-play/${lang}/screenshots/0${n}.png`, 1080, 2160);
     writePngHeader(`social/post-1080x1350-${lang}.png`, 1080, 1350);
     writePngHeader(`social/story-1080x1920-${lang}.png`, 1080, 1920);
     writePngHeader(`web/og-image-1200x630-${lang}.png`, 1200, 630);
@@ -36,4 +37,13 @@ test('rejects wrong dimensions and alpha screenshots', () => {
 test('rejects malformed non-PNG bytes', () => {
   writeFileSync(join(root, 'google-play/feature-graphic-1024x500.png'), 'not a png');
   expect(run().stdout).toMatch(/feature-graphic.*PNG/);
+});
+test('requires six 1080 × 2160 RGB Play screenshots per language', () => {
+  rmSync(join(root, 'google-play/en/screenshots/06.png'));
+  writePngHeader('google-play/ar/screenshots/02.png', 1320, 2868);
+  writePngHeader('google-play/fr/screenshots/03.png', 1080, 2160, 6);
+  const out = run().stdout;
+  expect(out).toMatch(/google-play\/en\/screenshots\/06.png.*missing/);
+  expect(out).toMatch(/google-play\/ar\/screenshots\/02.png.*1080 × 2160/);
+  expect(out).toMatch(/google-play\/fr\/screenshots\/03.png.*RGB/);
 });

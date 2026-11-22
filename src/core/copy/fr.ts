@@ -20,6 +20,8 @@ export const fr = {
     screenshots: ['Retrouve ton petit cerveau', 'Vois tes progrès', 'Une pause pour ton cerveau', 'Joue et récupère des HP', 'Moins de scroll, petit à petit'],
     tagline: 'Repose ton cerveau.',
     store: 'App Store',
+    // Google Play only: 6th phone screenshot, the Android block screen (D-050).
+    playBlockScreenshot: 'Une pause à ta limite',
   },
 
   heal: {
@@ -181,6 +183,28 @@ export const fr = {
     mockNote: 'Version test : les apps sont déjà choisies.',
   },
 
+  android: {
+    permBody: 'Pour compter le temps et bloquer les apps à la limite, j’ai besoin de deux autorisations dans les réglages du téléphone :',
+    usageTitle: 'Accès aux données d’utilisation',
+    usageBody: 'Sur la page qui s’ouvre, choisis Mkhayakh et active l’autorisation.',
+    overlayTitle: 'Affichage par-dessus les autres apps',
+    overlayBody: 'Dans la liste qui s’ouvre, choisis Mkhayakh et active l’autorisation. Pour afficher l’écran de pause par-dessus TikTok.',
+    done: 'Fait',
+    openNext: 'Ouvrir les réglages',
+    continue: 'Continuer',
+    pickerHint: 'Choisis TikTok et Instagram. Tu peux ajouter YouTube ou Snapchat.',
+    noApps: 'Aucune app trouvée. Réessaie.',
+    ongoingTitle: 'Mkhayakh veille',
+    ongoingBody: 'Je compte le temps des apps que tu as choisies.',
+    batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',
+    batteryBody: 'Ton téléphone peut fermer Mkhayakh en arrière-plan. Dans « Infos sur l’appli » → « Batterie », choisis « Non restreinte ».',
+    batteryCta: 'Infos sur l’appli',
+    recovery: {
+      sync: 'Impossible de mettre à jour tes données. Réessaie et vérifie les autorisations si besoin.',
+      settings: 'Impossible d’ouvrir les réglages. Ouvre les réglages du téléphone puis reviens dans Mkhayakh.',
+      notification: 'Les notifications sont désactivées sur le téléphone. Tu peux les autoriser dans les réglages. Le suivi fonctionne sans notifications.',
+    },
+  },
   onboarding: {
     welcomeBubble: 'Salut ! C’est moi dans ta tête',
     welcomeTitle: 'Salut, moi c’est Mkhayakh',

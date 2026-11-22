@@ -23,12 +23,17 @@
     },
     "android": {
       "package": "com.raedouerfelli.mkhayakh",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1D5C9E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -69,7 +74,8 @@
       ],
       "expo-asset",
       "expo-notifications",
-      "./plugins/withExtensionBuildNumbers"
+      "./plugins/withExtensionBuildNumbers",
+      "./plugins/withAndroidSigning"
     ],
     "locales": {
       "ar": "./locales/ar.json",
