@@ -32,7 +32,7 @@ test('month tab: average, best day and 31 day cells', async () => {
   await waitFor(() => expect(screen.getByText(ar.stats.tabs.month)).toBeTruthy());
   await fireEvent.press(screen.getByRole('tab', { name: ar.stats.tabs.month }));
   await waitFor(() => expect(screen.getByText(ar.stats.bestDay)).toBeTruthy());
-  expect(screen.getByText(fill(ar.stats.dayAndHp, { day: 12, month: ar.months[9]!, hp: 100 }))).toBeTruthy();
+  expect(screen.getByText(isolateHp(fill(ar.stats.dayAndHp, { day: 12, month: ar.months[9]!, hp: 100 })))).toBeTruthy();
   expect(screen.getAllByTestId(/^cal-day-/)).toHaveLength(31);
 });
 

@@ -81,9 +81,9 @@ describe('DayView', () => {
   });
 });
 
-test('isolateHp keeps unsigned HP runs together and leaves signed ones alone', async () => {
+test('isolateHp keeps unsigned HP runs together on one line and leaves signed ones alone', async () => {
   const [before, after] = ar.stats.receipt.title.split('{hp} HP');
-  expect(isolateHp(fill(ar.stats.receipt.title, { hp: 96 }))).toBe(`${before}⁦96 HP⁩${after}`);
+  expect(isolateHp(fill(ar.stats.receipt.title, { hp: 96 }))).toBe(`${before}⁦96\u00A0HP⁩${after}`);
   expect(isolateHp('+10 HP')).toBe('+10 HP');
-  expect(isolateHp(isolateHp('96 HP'))).toBe('⁦96 HP⁩');
+  expect(isolateHp(isolateHp('96 HP'))).toBe('⁦96\u00A0HP⁩');
 });

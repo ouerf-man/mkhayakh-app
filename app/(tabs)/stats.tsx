@@ -16,6 +16,7 @@ import { TrendLine } from '@/src/ui/components/TrendLine';
 import { Mascot } from '@/src/ui/mascot/Mascot';
 import { AllView } from '@/src/ui/stats/AllView';
 import { DayView } from '@/src/ui/stats/DayView';
+import { isolateHp } from '@/src/ui/stats/hpText';
 import { colors, radius, type } from '@/src/ui/theme';
 
 type Tab = 'day' | 'month' | 'all';
@@ -76,9 +77,9 @@ export default function Stats() {
             </View>
             <View style={{ flexDirection: large ? 'column' : 'row', gap: 8 }}>
               <StickerChip icon="medal" label={copy.stats.bestDay}
-                value={best ? fill(copy.stats.dayAndHp, { day: fromDateKey(best.date).getDate(), month: monthName, hp: best.hp }) : copy.stats.noData} />
+                value={best ? isolateHp(fill(copy.stats.dayAndHp, { day: fromDateKey(best.date).getDate(), month: monthName, hp: best.hp })) : copy.stats.noData} />
               <StickerChip icon="mechmoum" label={copy.stats.sinceStart}
-                value={fill(copy.stats.daysAndHp, { days: all.days, hp: all.averageHp ?? 0 })} />
+                value={isolateHp(fill(copy.stats.daysAndHp, { days: all.days, hp: all.averageHp ?? 0 }))} />
             </View>
           </>
         )}

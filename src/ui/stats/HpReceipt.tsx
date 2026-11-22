@@ -35,7 +35,7 @@ export function HpReceipt({ lines, hp }: { lines: ReceiptLine[]; hp: number }) {
       <Text style={[type.cardTitle, { marginBottom: 4 }]}>{isolateHp(fill(r.title, { hp }))}</Text>
       <Row name={r.start} value="100" color={colors.ink2} />
       {lines.map((line) => (
-        <Row key={line.key} name={label(line)}
+        <Row key={line.key} name={isolateHp(label(line))}
           value={formatHp(line.points > 0 ? r.plus : r.minus, { n: Math.abs(line.points) })}
           color={line.points > 0 ? colors.blue : colors.pinkDeep} />
       ))}
