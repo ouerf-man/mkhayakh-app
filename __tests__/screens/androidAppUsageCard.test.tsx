@@ -1,17 +1,17 @@
 import { render, screen, waitFor } from '@testing-library/react-native';
-import { Platform } from 'react-native';
+import { Platform, Text } from 'react-native';
+import { fill } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
 import { createMemoryStore } from '@/src/core/history/store';
 import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
 import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { AppProvider } from '@/src/state/AppProvider';
+import { AppUsageCard } from '@/src/ui/stats/AppUsageCard';
 import Home from '@/app/(tabs)/index';
 
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }), Redirect: () => null }));
-jest.mock('@/src/platform', () => ({
-  ...jest.requireActual('@/src/platform'),
-  createAppUsageView: () => function Card() { const { Text: T } = jest.requireActual('react-native'); return <T>card</T>; },
-}));
+
+const FakeUsage = () => <Text>fake-report</Text>;
 
 async function renderHome(minutesByApp?: Record<string, number>) {
   const store = createMemoryStore();
@@ -25,20 +25,27 @@ async function renderHome(minutesByApp?: Record<string, number>) {
 const original = Platform.OS;
 afterEach(() => { Platform.OS = original; });
 
-test('Android without per-app minutes shows no per-app card', async () => {
+test('Android home shows no TikTok/Instagram breakdown (per-app minutes live in Stats, D-052)', async () => {
   Platform.OS = 'android';
-  await renderHome();
+  await renderHome({ TikTok: 10 });
+  expect(screen.queryByText(fill(ar.home.appUsage, { n: 0, app: ar.home.appTiktok }))).toBeNull();
   expect(screen.queryByText(ar.home.byApp)).toBeNull();
 });
 
-test('Android with per-app minutes shows the card', async () => {
+test('Android per-app card hides when the day has no per-app minutes', async () => {
   Platform.OS = 'android';
-  await renderHome({ 'com.zhiliaoapp.musically': 10 });
+  await render(<AppUsageCard View={FakeUsage} />);
+  expect(screen.queryByTestId('app-usage')).toBeNull();
+});
+
+test('Android per-app card shows with per-app minutes', async () => {
+  Platform.OS = 'android';
+  await render(<AppUsageCard View={FakeUsage} byApp={{ TikTok: 10 }} />);
   expect(screen.getByText(ar.home.byApp)).toBeTruthy();
 });
 
-test('iOS shows the card whenever the report view exists', async () => {
+test('iOS per-app card shows whenever the report view exists', async () => {
   Platform.OS = 'ios';
-  await renderHome();
-  expect(screen.getByText(ar.home.byApp)).toBeTruthy();
+  await render(<AppUsageCard View={FakeUsage} />);
+  expect(screen.getByText('fake-report')).toBeTruthy();
 });
