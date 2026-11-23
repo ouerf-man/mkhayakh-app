@@ -1,5 +1,5 @@
 ## Name
-Mkhayakh: Beat Brain Rot
+Mkhayakh
 
 ## Subtitle
 Less scrolling. More you.

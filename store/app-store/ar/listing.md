@@ -1,5 +1,5 @@
 ## Name
-Mkhayakh: داوي مخّك
+Mkhayakh
 
 ## Subtitle
 نقّص السكرول، رجّع وقتك

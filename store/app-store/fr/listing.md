@@ -1,5 +1,5 @@
 ## Name
-Mkhayakh : soigne ton cerveau
+Mkhayakh
 
 ## Subtitle
 Moins de scroll, plus de toi

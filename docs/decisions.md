@@ -280,7 +280,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Emoji: «عاوني نتفرهد، داويني 🥺» rendered as a missing-glyph box on iOS with the brand fonts (2026-11-19 simulator check), so 1.0 ships the line without the emoji. Adding emoji to app text needs a rendering fix first (see the Later backlog).
 
 ## D-042 — Latin «Mkhayakh» in every App Store name
-- Date: 2026-11-19 · Status: active; home-screen label superseded by D-053 · Supersedes: the App Store title in D-009
+- Date: 2026-11-19 · Status: superseded (home-screen label by D-053, store names by D-054) · Supersedes: the App Store title in D-009
 - Decision: Tunisians will search the store for «Mkhayakh» in Latin letters, so the Arabic listing's name is now «Mkhayakh: داوي مخّك» (was «مخيّخ: داوي مخّك»), like the French and English names. «مخيخ» (Arabic spelling without the shadda) is added to the Arabic keywords so Arabic-script searches still find the app. The mascot, the app text and the home-screen icon label stay «مخيّخ».
 
 ## D-043 — One paid «نرجع» per block; extra time never runs out
@@ -347,3 +347,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Date: 2026-11-23 · Status: active (owner chose in chat after App Review rejected 1.0 (5)) · Supersedes: «the home-screen icon label stays مخيّخ» in D-042
 - Decision: (1) Guideline 2.3.8: Apple found the Arabic home-screen name «مخيّخ» too different from the store name «Mkhayakh: داوي مخّك». The label under the icon is now «Mkhayakh» in Arabic, French and English (`locales/*.json`, iOS and Android), matching every store name. Store names stay as D-042 says; the app's own text and the mascot keep «مخيّخ». (2) Guideline 5.1.1(iv): a button that leads to Apple's Screen Time prompt must not say «give permission». The onboarding button and the «access lost» button now say «نكمّلو» / «Continue» / «Continuer». Rule for later screens: any button right before a system permission prompt uses a neutral «continue» word.
 - Shipped as: the App Store version moves from 1.0.0 to 1.0.1 and build 1.0.1 (8) goes to App Review with everything merged so far (owner chose this over a 1.0.0-only fix).
+
+## D-054 — App Store name is «Mkhayakh» alone in every language
+- Date: 2026-11-24 · Status: active (owner chose in chat before resubmitting 1.0.1 (8)) · Supersedes: the store names in D-042
+- Decision: Apple's 2.3.8 note listed the store names «مخيّخ: داوي مخّك» and «Mkhayakh: داوي مخّك»: App Store Connect still had «مخيّخ: داوي مخّك» in the English and French listings (the names in `store/app-store/en|fr/listing.md` had never been entered). With the home-screen label now «Mkhayakh» (D-053), any store name in Arabic letters would fail 2.3.8 again, so the name is «Mkhayakh» alone in Arabic, English and French. The subtitle carries the tagline. «مخيخ» stays in the Arabic keywords (D-042). Google Play names are not changed by this decision.
