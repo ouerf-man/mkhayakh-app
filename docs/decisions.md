@@ -280,7 +280,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Emoji: «عاوني نتفرهد، داويني 🥺» rendered as a missing-glyph box on iOS with the brand fonts (2026-11-19 simulator check), so 1.0 ships the line without the emoji. Adding emoji to app text needs a rendering fix first (see the Later backlog).
 
 ## D-042 — Latin «Mkhayakh» in every App Store name
-- Date: 2026-11-19 · Status: active · Supersedes: the App Store title in D-009
+- Date: 2026-11-19 · Status: active; home-screen label superseded by D-053 · Supersedes: the App Store title in D-009
 - Decision: Tunisians will search the store for «Mkhayakh» in Latin letters, so the Arabic listing's name is now «Mkhayakh: داوي مخّك» (was «مخيّخ: داوي مخّك»), like the French and English names. «مخيخ» (Arabic spelling without the shadda) is added to the Arabic keywords so Arabic-script searches still find the app. The mascot, the app text and the home-screen icon label stay «مخيّخ».
 
 ## D-043 — One paid «نرجع» per block; extra time never runs out
@@ -342,3 +342,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Numbering: D-051 is taken on the unmerged puzzle-difficulty branch.
 - Validation: unit, view and screen tests, typecheck and lint pass; darija simulator check with screenshots in `docs/qa/stats-insights-checklist.md`. Not checked yet: the per-app card on a real iPhone and on Android, the Android emulator layout, French/English on the simulator.
 - Merge with `claude/android-parity`: only `app/(tabs)/index.tsx` conflicts (keep this branch's removal of the card; that branch's `breakdown` line can stay).
+
+## D-053 — Home-screen name «Mkhayakh» in every language; permission buttons say «نكمّلو» / Continue
+- Date: 2026-11-23 · Status: active (owner chose in chat after App Review rejected 1.0 (5)) · Supersedes: «the home-screen icon label stays مخيّخ» in D-042
+- Decision: (1) Guideline 2.3.8: Apple found the Arabic home-screen name «مخيّخ» too different from the store name «Mkhayakh: داوي مخّك». The label under the icon is now «Mkhayakh» in Arabic, French and English (`locales/*.json`, iOS and Android), matching every store name. Store names stay as D-042 says; the app's own text and the mascot keep «مخيّخ». (2) Guideline 5.1.1(iv): a button that leads to Apple's Screen Time prompt must not say «give permission». The onboarding button and the «access lost» button now say «نكمّلو» / «Continue» / «Continuer». Rule for later screens: any button right before a system permission prompt uses a neutral «continue» word.
+- Shipped as: the App Store version moves from 1.0.0 to 1.0.1 and build 1.0.1 (8) goes to App Review with everything merged so far (owner chose this over a 1.0.0-only fix).
