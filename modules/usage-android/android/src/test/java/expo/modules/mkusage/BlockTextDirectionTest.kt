@@ -6,10 +6,10 @@ import org.junit.Test
 
 class BlockTextDirectionTest {
   @Test fun rtlPlanForcesRtlEvenWhenATextStartsWithALatinWord() {
-    assertEquals(View.TEXT_DIRECTION_RTL, BlockActivity.textDirectionFor(true))
+    assertEquals(View.TEXT_DIRECTION_RTL, blockTextDirection(true))
   }
 
   @Test fun ltrPlanKeepsFirstStrong() {
-    assertEquals(View.TEXT_DIRECTION_FIRST_STRONG, BlockActivity.textDirectionFor(false))
+    assertEquals(View.TEXT_DIRECTION_FIRST_STRONG, blockTextDirection(false))
   }
 }
