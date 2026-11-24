@@ -10,6 +10,7 @@ import { Sticker } from '@/src/ui/art';
 import { CloseButton } from '@/src/ui/components/CloseButton';
 import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { GamePreview } from '@/src/ui/games/GamePreview';
+import { hoodTitle } from '@/src/ui/games/HoodGame';
 import { Stars } from '@/src/ui/games/Stars';
 import { colors, radius, type } from '@/src/ui/theme';
 
@@ -26,7 +27,7 @@ export default function HealPicker() {
   const hoodStatus = hoodSolved
     ? (extrasLeft > 1 ? fill(copy.hood.extrasMany, { n: extrasLeft }) : extrasLeft === 1 ? copy.hood.extrasOne
       : fill(copy.hood.comeBack, { t: fill(copy.hood.inTime, untilMidnight(new Date())) }))
-    : hoodNext?.kind === 'starter' ? `${copy.hood.starter} · ${fill(copy.hood.size, { n: hoodNext.size })}`
+    : hoodNext?.kind === 'starter' ? `${hoodTitle(hoodNext)} · ${fill(copy.hood.size, { n: hoodNext.size })}`
       : fill(copy.hood.size, { n: hoodNext?.size ?? 6 });
   const hoodBadge = !hoodSolved && hoodNext?.kind === 'daily' ? fill(copy.hood.daily, { n: hoodNext.number }) : null;
 

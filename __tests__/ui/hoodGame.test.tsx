@@ -11,8 +11,8 @@ import { HoodGame } from '@/src/ui/games/HoodGame';
 beforeEach(() => { jest.useFakeTimers(); jest.clearAllMocks(); });
 afterEach(() => jest.useRealTimers());
 
-const spec: HoodSpec = { kind: 'daily', number: 3, size: 5, seed: 1234 };
-const puzzle = generateHood(createRng(spec.seed), spec.size);
+const spec: HoodSpec = { kind: 'daily', number: 3, size: 5, grade: 'easy', seed: 1234 };
+const puzzle = generateHood(createRng(spec.seed), spec.size, spec.grade);
 const n = spec.size;
 const label = (i: number, state: 'empty' | 'dot' | 'brain') =>
   fill(ar.hood.cell, { r: Math.floor(i / n) + 1, c: (i % n) + 1, h: puzzle.houses[i]! + 1, state: ar.hood.state[state] });
@@ -35,6 +35,18 @@ test('tap cycles empty → dot → brain → empty, and undo goes back', async (
   await fireEvent.press(screen.getByLabelText(label(0, 'dot')));
   await fireEvent.press(screen.getByLabelText(label(0, 'brain')));
   expect(screen.getByLabelText(label(0, 'empty'))).toBeTruthy();
+});
+
+test('the board is the puzzle of the spec\'s grade (D-051)', async () => {
+  await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+  for (let i = 0; i < n * n; i++) expect(screen.getByLabelText(label(i, 'empty'))).toBeTruthy();
+});
+
+test('a learning puzzle shows its number and the tip for its new step (D-051)', async () => {
+  const lesson: HoodSpec = { kind: 'starter', number: 0, size: 5, grade: 'gentle', seed: 77, lesson: 2 };
+  await render(<HoodGame spec={lesson} showTip onEnd={jest.fn()} />);
+  expect(screen.getByText(`${fill(ar.hood.starter, { n: 2, total: 3 })} · ${fill(ar.hood.size, { n: 5 })}`)).toBeTruthy();
+  expect(screen.getByText(`${ar.hood.tip}\n${ar.hood.lessonTips[1]}`)).toBeTruthy();
 });
 
 test('two brains in a row show the conflict note and an error haptic', async () => {

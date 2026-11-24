@@ -22,13 +22,13 @@ jest.mock('@/src/ui/games/HoodGame', () => {
 });
 beforeEach(() => { mockEnd = null; mockSpec = null; });
 
-test('first play is the starter; solving it heals, saves progress and can be shared', async () => {
+test('first play is learning puzzle 1; solving it heals, saves progress, can be shared and leads to puzzle 2', async () => {
   const store = createMemoryStore();
   new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
   const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
   await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 10, 23, 10)}><GameRoute /></AppProvider>);
   await waitFor(() => expect(mockEnd).not.toBeNull());
-  expect(mockSpec).toMatchObject({ kind: 'starter', size: 5 });
+  expect(mockSpec).toMatchObject({ kind: 'starter', lesson: 1, size: 5, grade: 'easy' });
   const solve = { seconds: 50, stars: 3 as const, hints: 0 };
   await act(async () => { mockEnd!({ game: 'hood', score: 50, finished: true, hood: { spec: mockSpec as never, solve } }); });
   await waitFor(() => expect(screen.getByText(formatHp('+5 HP'))).toBeTruthy());
@@ -36,7 +36,20 @@ test('first play is the starter; solving it heals, saves progress and can be sha
   expect(new HistoryRepo(store).getHeal('2026-11-23')).toEqual({ games: 1, breaks: 0 });
   await fireEvent.press(screen.getByText(ar.hood.share));
   expect(share).toHaveBeenCalledWith({ message: expect.stringContaining('★★★') });
-  // "again" now offers today's numbered daily puzzle
+  // "again" now offers the next learning puzzle (D-051)
+  await fireEvent.press(screen.getByText(fill(ar.hood.starter, { n: 2, total: 3 })));
+  await waitFor(() => expect(mockSpec).toMatchObject({ kind: 'starter', lesson: 2, size: 5, grade: 'gentle' }));
+});
+
+test('after the last learning puzzle, "again" offers today\'s numbered daily puzzle', async () => {
+  const store = createMemoryStore();
+  const repo = new HistoryRepo(store);
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  repo.putHood({ day: { date: '2026-11-23', daily: null, extras: 0 }, solved: 2 });
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 10, 23, 10)}><GameRoute /></AppProvider>);
+  await waitFor(() => expect(mockSpec).toMatchObject({ kind: 'starter', lesson: 3, size: 6, grade: 'oneBlock' }));
+  const solve = { seconds: 80, stars: 2 as const, hints: 0 };
+  await act(async () => { mockEnd!({ game: 'hood', score: 80, finished: true, hood: { spec: mockSpec as never, solve } }); });
   await fireEvent.press(screen.getByText(fill(ar.hood.daily, { n: 3 })));
-  await waitFor(() => expect(mockSpec).toMatchObject({ kind: 'daily', number: 3, size: 5 }));
+  await waitFor(() => expect(mockSpec).toMatchObject({ kind: 'daily', number: 3, size: 5, grade: 'easy' }));
 });
