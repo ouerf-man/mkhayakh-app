@@ -30,6 +30,12 @@ class BlockActivity : Activity() {
     private val INK2 = Color.rgb(107, 90, 98)
     private val BLUE = Color.rgb(29, 92, 158)
 
+    /**
+     * Darija texts can start with a Latin word («Brain rot» …): first-strong detection would then lay the whole
+     * paragraph out left-to-right and scramble the words. An RTL plan forces RTL; otherwise keep first-strong.
+     */
+    fun textDirectionFor(rtl: Boolean) = if (rtl) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_FIRST_STRONG
+
     fun show(ctx: Context) {
       ctx.startActivity(Intent(ctx, BlockActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
@@ -76,6 +82,7 @@ class BlockActivity : Activity() {
       setBackgroundColor(BG)
       setPadding(dp(28), dp(48), dp(28), dp(40))
       layoutDirection = if (plan.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+      textDirection = textDirectionFor(plan.rtl) // inherited by every TextView below
     }
     // Mascot, title and subtitle sit centered in the space above the buttons, like the iOS shield.
     root.addView(space(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
