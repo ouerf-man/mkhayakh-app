@@ -11,3 +11,5 @@ Play Console → App content → Foreground service permissions → `FOREGROUND_
 **User impact if the system stops it:** the limit is not enforced until the app or the service restarts (boot receiver, app launch); no data is lost.
 
 **Video (owner records):** 30–60 s screen recording on a phone, uploaded unlisted to YouTube: open Mkhayakh → picked apps and limit → the ongoing notification in the shade → open TikTok → limit reached → break screen with «نرجع» and «5 دقايق أخرين». A 5-minute limit makes it short.
+
+**Video (done 2026-11-24):** https://www.youtube.com/watch?v=ztcuZkfOdRw — unlisted on the «werfelli raed» channel, recorded on the Pixel_9 emulator (57 s). Declaration saved in Play Console with the use case text above.
