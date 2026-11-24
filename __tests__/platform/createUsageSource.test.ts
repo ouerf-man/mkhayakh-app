@@ -6,6 +6,7 @@ import { IosAppPicker } from '@/src/platform/ios/IosAppPicker';
 import { IosUsageSource } from '@/src/platform/ios/IosUsageSource';
 import { MockAppPicker } from '@/src/platform/mock/MockAppPicker';
 import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
+import { CaptureAppUsageView } from '@/src/platform/mock/CaptureAppUsageView';
 
 jest.mock('react-native-device-activity', () => ({ DeviceActivitySelectionView: () => null }));
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn() } }));
@@ -33,9 +34,9 @@ test('Android (emulator or phone, dev or release) → real Android source, picke
   }
 });
 
-test('Android store-capture fixture (dev only) → no native per-app card; the mock usage card shows the split', () => {
+test('Android store-capture fixture (dev only) → the Android per-app rows fed by the fixture minutes', () => {
   const dev = { isDev: true, isIosDevice: false, isAndroid: true };
-  expect(createAppUsageView(dev, 'happy')).toBeNull();
+  expect(createAppUsageView(dev, 'happy')).toBe(CaptureAppUsageView);
   expect(createAppUsageView({ ...dev, isDev: false }, 'happy')).toBe(AndroidAppUsageView);
   expect(createAppUsageView(dev, 'not-a-mode')).toBe(AndroidAppUsageView);
 });
