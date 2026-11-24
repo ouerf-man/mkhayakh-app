@@ -1,5 +1,5 @@
 // Google Play phone screenshots (D-050): real Android emulator captures framed in the App Store
-// style (title, app name, rounded capture on the brand background) at 1080 × 2160, Play's 2:1 limit.
+// style (title, app name, rounded capture on the brand background) at 1080 × 1920, the 9:16 ratio Play Console asks for.
 // Captures: store/source/captures-android/<lang>/0N.png (1080 × 2424, Pixel 9 emulator, see README there).
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -9,7 +9,7 @@ import { fr } from '../src/core/copy/fr.ts';
 import { en } from '../src/core/copy/en.ts';
 import { encodeRgbPng } from './export-brand-assets.mjs';
 
-const W = 1080, H = 2160, CW = 1080, CH = 2424;
+const W = 1080, H = 1920, CW = 1080, CH = 2424;
 const fonts = [
   'node_modules/@expo-google-fonts/baloo-bhaijaan-2/800ExtraBold/BalooBhaijaan2_800ExtraBold.ttf',
   'node_modules/@expo-google-fonts/ibm-plex-sans-arabic/400Regular/IBMPlexSansArabic_400Regular.ttf',
@@ -44,4 +44,4 @@ for (const [lang, dictionary] of Object.entries({ ar, fr, en })) {
     count++;
   }
 }
-console.log(`${count} Google Play screenshots exported (1080 × 2160).`);
+console.log(`${count} Google Play screenshots exported (1080 × 1920).`);

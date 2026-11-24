@@ -5,7 +5,7 @@ Everything in this folder is ready except what needs your accounts and keys. Dar
 | File | Use |
 |---|---|
 | `ar/`, `fr/`, `en/listing.md` | Title (≤ 30), short description (≤ 80), full description (≤ 4000) |
-| `<lang>/screenshots/01–06.png` | Phone screenshots, 1080 × 2160, real Android emulator captures (`npm run store:play`) |
+| `<lang>/screenshots/01–06.png` | Phone screenshots, 1080 × 1920 (9:16), real Android emulator captures (`npm run store:play`) |
 | `icon-512.png` | Hi-res icon (`npm run store:logo`) |
 | `feature-graphic-1024x500.png` | Feature graphic (`npm run store:images`) |
 | `data-safety.md` | Data safety answers and the sensitive permissions |

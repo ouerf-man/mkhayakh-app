@@ -37,7 +37,7 @@ export async function checkStoreImages(directory = 'store') {
   for (const lang of ['ar', 'fr', 'en']) {
     for (let n = 1; n <= 5; n++) expected.push([`app-store/${lang}/screenshots/0${n}.png`, 1320, 2868, true]);
     // Play phone screenshots: at most 2:1, real Android captures (store/google-play/README.md).
-    for (let n = 1; n <= 6; n++) expected.push([`google-play/${lang}/screenshots/0${n}.png`, 1080, 2160, true]);
+    for (let n = 1; n <= 6; n++) expected.push([`google-play/${lang}/screenshots/0${n}.png`, 1080, 1920, true]);
     expected.push([`social/post-1080x1350-${lang}.png`, 1080, 1350], [`social/story-1080x1920-${lang}.png`, 1080, 1920], [`web/og-image-1200x630-${lang}.png`, 1200, 630]);
   }
   expected.push(['google-play/feature-graphic-1024x500.png', 1024, 500]);
