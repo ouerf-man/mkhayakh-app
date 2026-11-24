@@ -4,7 +4,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import { BRAIN, DOT, EMPTY, conflicts as findConflicts, generateHood, hint as findHint, isSolved, stars, type Cell } from '../../core/games/hood';
-import type { HoodSpec } from '../../core/games/hoodDaily';
+import { HOOD_LESSONS, type HoodSpec } from '../../core/games/hoodDaily';
 import { createRng } from '../../core/games/rng';
 import type { GameResult } from '../../core/games/rules';
 import { tapBad, tapGood, tapSoft, tapWin } from '../haptics';
@@ -28,14 +28,20 @@ function ToolButton({ label, onPress, disabled, large, accent = false }: { label
 
 export function hoodTitle(spec: HoodSpec): string {
   return spec.kind === 'daily' ? fill(copy.hood.daily, { n: spec.number })
-    : spec.kind === 'extra' ? copy.hood.extra : copy.hood.starter;
+    : spec.kind === 'extra' ? copy.hood.extra : fill(copy.hood.starter, { n: spec.lesson ?? 1, total: HOOD_LESSONS.length });
+}
+
+/** The tip card: how to tap, plus the new step a learning puzzle teaches (D-051). */
+function tipText(spec: HoodSpec): string {
+  const lesson = spec.kind === 'starter' ? copy.hood.lessonTips[(spec.lesson ?? 1) - 1] : undefined;
+  return lesson ? `${copy.hood.tip}\n${lesson}` : copy.hood.tip;
 }
 
 /** «مخاخ الحومة» (D-048): no countdown; finishing means solving. Quitting reports `finished: false`. */
 export function HoodGame({ spec, showTip, onEnd }: { spec: HoodSpec; showTip: boolean; onEnd(r: GameResult): void }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const reduced = useReducedMotion();
-  const puzzle = useMemo(() => generateHood(createRng(spec.seed), spec.size), [spec.seed, spec.size]);
+  const puzzle = useMemo(() => generateHood(createRng(spec.seed), spec.size, spec.grade), [spec.seed, spec.size, spec.grade]);
   const [board, setBoardState] = useState<Cell[]>(() => Array(spec.size * spec.size).fill(EMPTY));
   // Drags fire faster than renders: handlers read and write the latest board through this ref.
   const boardRef = useRef(board);
@@ -122,7 +128,7 @@ export function HoodGame({ spec, showTip, onEnd }: { spec: HoodSpec; showTip: bo
 
   const card = note ? { text: note.text, color: note.mark.tone === 'wrong' ? colors.pinkDeep : colors.ink, border: note.mark.tone === 'wrong' ? colors.pinkDeep : colors.sun }
     : conflicts.size > 0 ? { text: copy.hood.conflict, color: colors.pinkDeep, border: colors.pinkDeep }
-      : showTip ? { text: spec.kind === 'starter' ? `${copy.hood.tip}\n${copy.hood.starterTip}` : copy.hood.tip, color: colors.ink2, border: colors.border }
+      : showTip ? { text: tipText(spec), color: colors.ink2, border: colors.border }
         : null;
 
   return (

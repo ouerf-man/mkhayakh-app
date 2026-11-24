@@ -207,26 +207,80 @@ export function nextStep(n: number, houses: number[], brain: boolean[], out: boo
   return null;
 }
 
-/** True when the engine alone (no guessing) finds the whole solution. */
-export function logicSolves(n: number, houses: number[]): boolean {
+/** What a puzzle's logic needs: how many `confined` and `blocks` steps the engine takes (D-051). */
+export interface HoodDifficulty { confined: number; blocks: number }
+
+/**
+ * How hard a puzzle is, by the steps the engine needs (it always tries the easiest step first),
+ * or null when logic alone cannot finish it.
+ */
+export function difficulty(n: number, houses: number[]): HoodDifficulty | null {
   const brain = Array(n * n).fill(false), out = Array(n * n).fill(false);
+  const d: HoodDifficulty = { confined: 0, blocks: 0 };
   for (;;) {
     const step = nextStep(n, houses, brain, out);
-    if (!step) return brain.filter(Boolean).length === n;
+    if (!step) return brain.filter(Boolean).length === n ? d : null;
+    if (step.reason === 'blocks') d.blocks++;
+    else if (step.reason.startsWith('confined')) d.confined++;
     for (const c of step.cells) (step.kind === 'place' ? brain : out)[c] = true;
   }
 }
 
-/** A puzzle with exactly one solution that logic alone can find (spec §3). */
-export function generateHood(rng: Rng, n: number): HoodPuzzle {
-  for (;;) {
+/** True when the engine alone (no guessing) finds the whole solution. */
+export function logicSolves(n: number, houses: number[]): boolean {
+  return difficulty(n, houses) !== null;
+}
+
+/**
+ * Difficulty grades (D-051). `easy`: only "one spot left" (`last`) after the obvious rule-outs;
+ * `gentle`: also `confined`, never `blocks`; `medium`: at most 2 `blocks`; `hard`: at least 1 `blocks`;
+ * `oneBlock`: exactly one `blocks` step (the learning puzzle that teaches it).
+ */
+export type HoodGrade = 'easy' | 'gentle' | 'medium' | 'hard' | 'oneBlock';
+type Range = readonly [min: number, max: number];
+export const GRADES: Record<HoodGrade, { confined: Range; blocks: Range }> = {
+  easy: { confined: [0, 0], blocks: [0, 0] },
+  gentle: { confined: [1, Infinity], blocks: [0, 0] },
+  medium: { confined: [0, Infinity], blocks: [0, 2] },
+  hard: { confined: [0, Infinity], blocks: [1, Infinity] },
+  oneBlock: { confined: [0, Infinity], blocks: [1, 1] },
+};
+
+/** How far a difficulty is outside a grade; 0 means it fits. */
+function miss(d: HoodDifficulty, grade: HoodGrade): number {
+  const g = GRADES[grade];
+  const off = (v: number, [lo, hi]: Range) => (v < lo ? lo - v : v > hi ? v - hi : 0);
+  // A `blocks` step is the hard one, so missing on it counts more.
+  return off(d.confined, g.confined) + 3 * off(d.blocks, g.blocks);
+}
+
+export function fitsGrade(d: HoodDifficulty, grade: HoodGrade): boolean {
+  return miss(d, grade) === 0;
+}
+
+/** Puzzles tried for a grade before taking the closest one, so a phone never waits long. */
+const GRADE_TRIES = 400;
+
+/**
+ * A puzzle with exactly one solution that logic alone can find (spec §3), of the given grade (D-051).
+ * Without a grade any such puzzle is fine. If no puzzle fits within `GRADE_TRIES`, the closest one is used.
+ */
+export function generateHood(rng: Rng, n: number, grade?: HoodGrade): HoodPuzzle {
+  let best: { puzzle: HoodPuzzle; miss: number } | null = null;
+  for (let tries = 0; ; ) {
     const solution = randomSolution(rng, n);
     const fixed = new Set(solution.map((c, r) => r * n + c));
     const houses = growHouses(rng, n, solution);
     for (let step = 0; step < 80; step++) {
       const found = solutions(n, houses);
       if (found.length === 1) {
-        if (logicSolves(n, houses)) return { size: n, houses, solution };
+        const d = difficulty(n, houses);
+        if (!d) break;
+        const puzzle = { size: n, houses, solution };
+        const m = grade ? miss(d, grade) : 0;
+        if (m === 0) return puzzle;
+        if (!best || m < best.miss) best = { puzzle, miss: m };
+        if (++tries >= GRADE_TRIES) return best.puzzle;
         break;
       }
       // Break the other solution: move one of its cells into a neighbouring house.

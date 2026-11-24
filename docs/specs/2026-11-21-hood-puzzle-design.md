@@ -1,6 +1,6 @@
 # «مخاخ الحومة» — daily logic puzzle (replaces quick math)
 
-- Date: 2026-11-21 · Status: approved by the owner in chat (game, name, all four v1 extras) · Decision: D-048
+- Date: 2026-11-21 · Status: approved by the owner in chat (game, name, all four v1 extras) · Decision: D-048, difficulty curve D-051 (2026-11-22)
 - Mockup: `design/mockups/puzzle/mockup.png` (source `index.html`)
 
 ## 1. Why
@@ -36,15 +36,20 @@ design, not a copy of LinkedIn's games, names or look.
   3. `confined` — all candidates of a house lie in one row (or column): the rest of that row (column) is ruled out;
      all candidates of a row (column) lie in one house: the rest of that house is ruled out.
   4. `blocks` — a candidate whose brain would leave some unfinished row, column or house with no candidate is ruled out.
+- Grades (D-051): `difficulty()` counts the `confined` and `blocks` steps the engine needs. easy = neither; gentle =
+  at least one `confined`, no `blocks`; medium = at most 2 `blocks`; hard = at least 1 `blocks`; oneBlock = exactly 1.
+  `generateHood(rng, n, grade)` tries up to 400 puzzles for the grade, then takes the closest one.
 - Daily: everyone gets the same puzzle on the same date (seed from the date key), numbered from 2026-11-21 = #1.
-  Size follows a weekly saw-tooth: Mon 5×5, Tue 6×6, Wed 6×6, Thu 7×7, Fri 6×6 (relief day), Sat 7×7, Sun 8×8.
-- First puzzle ever: a fixed 5×5 starter with a short "how to play" card.
-- Extras: after the daily one, 2 extra puzzles a day (6×6, seeded from the date and extra number). After them:
+  Size and grade follow the week: Mon 5×5 easy, Tue 6×6 gentle, Wed 6×6 medium, Thu 7×7 medium, Fri 6×6 gentle
+  (relief day), Sat 7×7 hard, Sun 8×8 medium.
+- First plays ever (D-051): three fixed learning puzzles «لغز التعلّم 1/3–3/3» (5×5 easy, 5×5 gentle, 6×6 oneBlock),
+  each with the "how to play" card plus one line for its new step. Then the daily puzzle.
+- Extras: after the daily one, 2 extra puzzles a day (6×6 medium, seeded from the date and extra number). After them:
   «ارجع غدوة» with a countdown to the next daily puzzle. Quitting does not use up an extra.
 
 ## 4. Candy Crush lessons, adapted to مخيّخ
 
-Short sessions (1–3 min), easy first puzzle, saw-tooth difficulty, juicy feedback, a hint when stuck, stars, a natural
+Short sessions (1–3 min), easy learning puzzles, a weekly difficulty ramp, juicy feedback, a hint when stuck, stars, a natural
 stop that makes tomorrow matter, and a social share. Left out on purpose: paid lives, endless levels, nag notifications.
 
 - Hint («عاوني»): first points out a wrong brain or a dot on a solution cell (pink ring); otherwise shows the next logic
@@ -74,7 +79,7 @@ stop that makes tomorrow matter, and a social share. Left out on purpose: paid l
 - Game: GameFrame header (quit ×, name + number, clock chip), the rule line, the board, a tip card (first plays) or
   hint card, then «رجّع» · «امسح» · «عاوني».
 - Result: same scene as other games; stars, «مخاخ الحومة #N · 1:58 · بلا مساعدة», chips «وقتك» and «ارتحت اليوم»,
-  buttons «ابعثها لصاحبك», then «نرجع للدار» beside the next puzzle today: «لغز اليوم #N» after the starter,
+  buttons «ابعثها لصاحبك», then «نرجع للدار» beside the next puzzle today: the next «لغز التعلّم», «لغز اليوم #N» after the last one,
   «لغز آخر (باقي N)» after the daily one, or «ارجع غدوة» with the time left when none are left.
 
 ## 7. Removed
