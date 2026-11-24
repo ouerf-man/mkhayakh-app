@@ -21,6 +21,12 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 
+/**
+ * Darija texts can start with a Latin word («Brain rot» …): first-strong detection would then lay the whole
+ * paragraph out left-to-right and scramble the words. An RTL plan forces RTL; otherwise keep first-strong.
+ */
+internal fun blockTextDirection(rtl: Boolean) = if (rtl) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_FIRST_STRONG
+
 /** Our shield (D-050): same texts, art and buttons as the iOS shield, drawn from the stored plan. Colors: identity/colors.md. */
 class BlockActivity : Activity() {
   companion object {
@@ -76,6 +82,7 @@ class BlockActivity : Activity() {
       setBackgroundColor(BG)
       setPadding(dp(28), dp(48), dp(28), dp(40))
       layoutDirection = if (plan.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+      textDirection = blockTextDirection(plan.rtl) // inherited by every TextView below
     }
     // Mascot, title and subtitle sit centered in the space above the buttons, like the iOS shield.
     root.addView(space(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))

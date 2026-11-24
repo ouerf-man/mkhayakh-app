@@ -9,6 +9,7 @@ import { AndroidUsageSource } from './android/AndroidUsageSource';
 import { IosAppPicker } from './ios/IosAppPicker';
 import { IosAppUsageView } from './ios/IosAppUsageView';
 import { IosUsageSource } from './ios/IosUsageSource';
+import { CaptureAppUsageView } from './mock/CaptureAppUsageView';
 import { MockAppPicker } from './mock/MockAppPicker';
 import { MockUsageSource } from './mock/MockUsageSource';
 import { isStoreCapture } from './mock/storeCapture';
@@ -31,13 +32,14 @@ export function createAppPicker(env: Env = platformEnv()): ComponentType<AppPick
 }
 
 /**
- * Per-app minutes on home. Null where the platform can't draw it (dev mock: the usage card shows its own split).
- * An Android store-capture fixture feeds mock usage, so it uses the mock split too (store screenshots, D-050).
+ * Per-app minutes (Stats «today», D-052). Null where the platform can't draw it (dev mock).
+ * An Android store-capture fixture feeds mock usage, so its rows read the fixture minutes (Play screenshots, D-050).
  */
 export function createAppUsageView(
   env: Env = platformEnv(),
   capture: string | undefined = process.env.EXPO_PUBLIC_STORE_CAPTURE,
 ): ComponentType<AppUsageViewProps> | null {
   if (env.isIosDevice) return IosAppUsageView;
-  return env.isAndroid && !isStoreCapture(env, capture) ? AndroidAppUsageView : null;
+  if (!env.isAndroid) return null;
+  return isStoreCapture(env, capture) ? CaptureAppUsageView : AndroidAppUsageView;
 }
