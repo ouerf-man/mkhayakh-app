@@ -362,3 +362,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 ## D-054 — App Store name is «Mkhayakh» alone in every language
 - Date: 2026-11-24 · Status: active (owner chose in chat before resubmitting 1.0.1 (8)) · Supersedes: the store names in D-042
 - Decision: Apple's 2.3.8 note listed the store names «مخيّخ: داوي مخّك» and «Mkhayakh: داوي مخّك»: App Store Connect still had «مخيّخ: داوي مخّك» in the English and French listings (the names in `store/app-store/en|fr/listing.md` had never been entered). With the home-screen label now «Mkhayakh» (D-053), any store name in Arabic letters would fail 2.3.8 again, so the name is «Mkhayakh» alone in Arabic, English and French. The subtitle carries the tagline. «مخيخ» stays in the Arabic keywords (D-042). Google Play names are not changed by this decision.
+
+## D-055 — The app is «Mkhayakh» everywhere; no Arabic app name
+- Date: 2026-11-24 · Status: active (owner in chat: "app will be Mkhayakh everywhere, no arabic name") · Supersedes: the Google Play part of D-054 («Google Play names are not changed») and the Play titles in `store/google-play/*/listing.md`
+- Decision: the app's name is «Mkhayakh» in every language and every place a name is shown: Google Play titles (ar, fr, en) are «Mkhayakh» alone (the short description carries the tagline), `copy.appName` is «Mkhayakh» in darija too (store/social/Open Graph images, feature graphic, iOS and Android notification titles, mascot accessibility label), the ongoing Android notification and its channel say «Mkhayakh يراقب», and the site's page titles, header, eyebrow and footer use «Mkhayakh».
+- Not changed (owner chose "names only"): the mascot keeps its name «مخيّخ» inside darija sentences (app text, puzzle pieces, listing and site prose); «مخيخ» stays a store keyword (D-042).
+- Images: `npm run store:images` and `npm run store:play` re-exported with the current D-044 icon (the feature graphic still had the pre-D-044 icon).

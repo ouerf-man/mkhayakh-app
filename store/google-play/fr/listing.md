@@ -1,5 +1,5 @@
 ## Title
-Mkhayakh : soigne ton cerveau
+Mkhayakh
 
 ## Short description
 Ton cerveau mérite une pause : moins de scroll, pas à pas. Sans compte ni pub.

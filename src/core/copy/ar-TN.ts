@@ -146,7 +146,7 @@ export const ar = {
     '«Brain rot» هي كلمة العام 2024 عند Oxford: تدهور المخّ من كثرة المحتوى التافه.',
   ],
 
-  appName: 'مخيّخ',
+  appName: 'Mkhayakh',
   moods: { happy: 'مخّ فرحان', ok: 'لاباس', tired: 'تاعب', rotting: 'يتعفّن', yogurt: 'ولّى ياغورت' } satisfies Record<Mood, string>,
   // (no `as const` on this object: the nested `satisfies` checks are the type guard)
   bubble: {
@@ -206,7 +206,7 @@ export const ar = {
     continue: 'يلّا نكمّلو',
     pickerHint: 'اختار تيك توك و إنستغرام. تنجم تزيد يوتيوب ولا سناب.',
     noApps: 'ما لقيناش تطبيقات. عاود جرّب.',
-    ongoingTitle: 'مخيّخ يراقب',
+    ongoingTitle: 'Mkhayakh يراقب',
     ongoingBody: 'نحسب الوقت متاع التطبيقات اللي اخترتهم.',
     batteryTitle: 'باش مخيّخ ما يوقفش',
     batteryBody: 'التليفون متاعك ينجم يسكّر مخيّخ في الخلفية. في «معلومات التطبيق» ← «البطارية»، اختار «بلا تقييد».',
@@ -307,7 +307,7 @@ export const ar = {
     weekdays: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
   },
   settings: {
-    trackingGroup: 'مخيّخ يراقب',
+    trackingGroup: 'Mkhayakh يراقب',
     voiceGroup: 'مخيّخ يحكي',
     title: 'الإعدادات',
     apps: 'التطبيقات اللي نراقبوها',
@@ -369,7 +369,7 @@ export const ar = {
   messages: {
     at50: {
       praise: ['نص الحدّ و انت ماشي مليح. كمّل هكّا', 'نص الطريق، و مخّك مازال يضحك', 'باهي برشا، باقيلك نص الوقت'],
-      neutral: ['وصلت لنص الحدّ متاعك', 'نص الوقت تعدّى. ردّ بالك', 'نص الحدّ، مخيّخ يراقب'],
+      neutral: ['وصلت لنص الحدّ متاعك', 'نص الوقت تعدّى. ردّ بالك', 'نص الحدّ، Mkhayakh يراقب'],
       roast: ['نص الحدّ و مازال النهار طويل', 'نص الوقت مشى في الريلز', 'مخيّخ بدا يحسب معاك'],
     },
     at80: {

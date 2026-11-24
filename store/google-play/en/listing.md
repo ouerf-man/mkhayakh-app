@@ -1,5 +1,5 @@
 ## Title
-Mkhayakh: Beat Brain Rot
+Mkhayakh
 
 ## Short description
 Your brain deserves a break. Cut scrolling bit by bit. No account, no ads.
