@@ -345,12 +345,13 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Why: good logic-puzzle apps teach one technique at a time and grade puzzles by the techniques needed, not grid size, then ramp through the week (Monday easiest, Saturday hardest, a bigger but medium Sunday). The new grading also makes the hint card's step names match what each day asks for.
 - Validation: unit tests pin the learning puzzles (none → confined → exactly one `blocks`) and every daily of the first eight weeks to its grade, with Mondays easy; UI tests cover the lesson title, tip and the next-puzzle button. `npm test`, typecheck and lint pass. Not checked yet: generation time on a real phone (Node: 2–16 ms on average, Sunday 8×8 worst case 116 ms), and the three new tip lines read by the owner on the simulator.
 - Note: puzzles for already-played dates change with this release (TestFlight only).
+- Shipped as: merged 2026-11-24 after 1.0.1 (8) went to App Review without it; owner chose to ship it in the next update instead of pulling the review.
 
 ## D-052 — Stats: per-app card on «اليوم», HP receipt, streaks and on-device tips
 - Date: 2026-11-22 · Status: active (owner picked option A and approved the spec in chat) · Moves: the home card of D-047
 - Decision: The per-app card «اليوم حسب التطبيق» moves from home to the stats tab's «اليوم» view, which becomes the tab that opens first. «اليوم» adds an HP receipt (the score's own parts, so the lines add up to the HP), block-screen and night chips, and one tip. «الكل» adds the streak of days under the limit (current and best), minutes won back compared with the measuring week, the last 4 weeks of HP with the change from last week, the block-screen outcome («نرجع» vs extra time), the hardest weekday, and up to two tips. Tips are fixed rules computed on the device. Design: `docs/specs/2026-11-22-stats-insights-design.md`.
 - iOS and Android equally (owner: "think ios and android please not only ios"): blocks use data both platforms store. Android-only fields (opens, longest session) add a chip, receipt lines and two tips; on iOS those simply don't render. The per-app card hides on an empty `minutesByApp` instead of checking the platform.
-- Numbering: D-051 was taken on the puzzle-difficulty branch (merged later).
+- Numbering: D-051 is the puzzle-difficulty decision (merged 2026-11-24).
 - Validation: unit, view and screen tests, typecheck and lint pass; darija simulator check with screenshots in `docs/qa/stats-insights-checklist.md`. Not checked yet: the per-app card on a real iPhone and on Android, the Android emulator layout, French/English on the simulator.
 - Merge with `claude/android-parity`: only `app/(tabs)/index.tsx` conflicts (keep this branch's removal of the card; that branch's `breakdown` line can stay).
 
