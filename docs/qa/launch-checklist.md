@@ -17,7 +17,7 @@ Prepared 2026-11-06. Simulator prep is not a Screen Time device sign-off, entitl
 ## 3. Real iPhone gates and remaining accessibility audit
 
 - [ ] iPhone iOS 16.4+ (D-056), Developer Mode enabled, TikTok and Instagram installed, correct paid-team signing. Complete the wave 2 plan’s **Task 1 step 5**, **Task 2 spike**, **Task 3 step 4**, **Task 8 step 5b**, **Task 9** and **Task 10** in order. Record phone/OS/build/dates and results in `docs/qa/wave-2-spike.md` and `docs/qa/wave-2-device-checklist.md`; leave the old plan boxes open until actually run.
-- [x] **iOS 16/17 check (D-056): not needed.** Owner, 2026-11-25: small change, no device test for older iOS.
+- [ ] **iOS 16/17 check (D-056):** on an iPhone running iOS 16.4–16.7 (e.g. iPhone 8/X) or 17.x: onboarding, Screen Time permission, app picker, 5-minute thresholds, shields and «5 دقايق زادة», per-app report on home. Record phone/OS/results in `docs/qa/wave-2-spike.md`.
 - [ ] Compare the same chosen apps against iOS Settings → Screen Time over 1–2 days including midnight: 5-minute threshold accuracy, night totals, background/killed-app counting, catch-up after absence, low-power mode, limit changes and next-day reset. Preserve the exact plan’s monitor/event/shield names.
 - [ ] Verify real authorization denial, revocation and re-grant; empty and cancelled picker; saved selection when reopening; repick/change apps without losing today’s valid counters; actual App Group read/write failure handling.
 - [ ] Deny/revoke notification access independently, allow it again from iOS Settings, and confirm the app’s switch, local threshold/evening delivery and blocking behavior. Check darija/French/English shield and notification copy on device, including language changes while monitors persist.
