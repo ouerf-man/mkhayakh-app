@@ -9,16 +9,16 @@ Avoid paid "12 testers" services: Google checks real engagement and asks about t
 1. Open [groups.google.com](https://groups.google.com) with the same Google account as Play Console → **Create group**.
 2. Name `Mkhayakh testers`, email `mkhayakh-testers@googlegroups.com` (or the closest free name), description "Android testers for Mkhayakh".
 3. Privacy settings: **Who can search for group:** anyone on the web. **Who can join group:** anyone can join. **Who can view conversations / post:** group managers only (testers don't need to talk in it).
-4. Create, then send the group email to Claude.
+4. Create, then send the group email to Claude. **Done 2026-11-25:** `mkhayakh-testers@googlegroups.com`.
 
 ## 2. Play Console (Claude)
 
 1. Test and release → Closed testing → Alpha → **Testers** tab → Google Groups → add the group email → Save.
-2. Copy the **opt-in link** ("Join on Android" / web link) from the same tab. It only works once the first closed-test release is approved by Google.
+2. **Done 2026-11-25** (group + feedback email `contact@ouerfelli-raed.com` sent for review). Opt-in link (web): https://play.google.com/apps/testing/com.raedouerfelli.mkhayakh. Copy the **opt-in link** ("Join on Android" / web link) from the same tab. It only works once the first closed-test release is approved by Google.
 
 ## 3. What testers do
 
-1. Join the group: `https://groups.google.com/g/<group-name>` → **Join group**.
+1. Join the group: https://groups.google.com/g/mkhayakh-testers → **Join group**.
 2. Open the opt-in link → **Become a tester**.
 3. Install Mkhayakh from the Play link on that page (same Google account as the group).
 4. Keep it installed for 14 days and open it now and then. Feedback by Instagram DM.
@@ -33,8 +33,8 @@ Story text (short, over a screenshot or the story image `store/social/story-1080
 DM reply to everyone who answers:
 
 > يعيشك! 🙏 زوز خطوات:
-> 1. ادخل للمجموعة: <group link> و انزل على «Join group»
-> 2. حلّ الرابط هذا بنفس حساب Google: <opt-in link> و انزل على «Become a tester»، و من بعد نزّل Mkhayakh من Play.
+> 1. ادخل للمجموعة: https://groups.google.com/g/mkhayakh-testers و انزل على «Join group»
+> 2. حلّ الرابط هذا بنفس حساب Google: https://play.google.com/apps/testing/com.raedouerfelli.mkhayakh و انزل على «Become a tester»، و من بعد نزّل Mkhayakh من Play.
 > خلّيه في تليفونك 14 نهار و حلّو مرّة مرّة. و كان عندك ملاحظة ابعثهالي هوني.
 
 French (for French-speaking followers):
