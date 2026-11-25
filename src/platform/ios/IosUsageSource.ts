@@ -88,6 +88,9 @@ export class IosUsageSource implements UsageSource {
     for (const a of setup.actions) RNDA.configureActions(a as unknown as ActionConfig);
 
     if (restart) {
+      // A new app list must not leave old apps blocked (D-058). If today is already over the limit,
+      // the replayed l100 event blocks the new list again.
+      RNDA.resetBlocks('mk.restart');
       RNDA.stopMonitoring(setup.activities.map((a) => a.name));
       for (const a of setup.activities) await RNDA.startMonitoring(a.name, a.schedule, a.events);
       RNDA.userDefaultsSet(RESTART_KEY, setup.restartKey);

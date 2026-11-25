@@ -17,6 +17,7 @@ jest.mock('react-native-device-activity', () => {
     configureActions: jest.fn(),
     startMonitoring: jest.fn(async () => {}),
     stopMonitoring: jest.fn(),
+    resetBlocks: jest.fn(),
     getAppGroupFileDirectory: jest.fn(() => ''),
     copyFile: jest.fn(),
     __store: store,
@@ -128,4 +129,20 @@ test('a monitor restart mutes catch-up 50/80% alerts for 2 minutes and keeps tha
   await s.applyPlan(plan(60));
   expect(m.startMonitoring).not.toHaveBeenCalled();
   expect(l50().neverTriggerBefore).toEqual(quiet);
+});
+
+test('a new app list or limit clears old blocks before monitors restart, so a removed app is never left blocked', async () => {
+  const s = src();
+  await s.applyPlan(plan(60));
+  expect(m.resetBlocks).toHaveBeenCalledTimes(1);
+  expect(m.resetBlocks!.mock.invocationCallOrder[0]).toBeLessThan(m.startMonitoring!.mock.invocationCallOrder[0]!);
+
+  jest.clearAllMocks();
+  await s.applyPlan(plan(60));
+  expect(m.resetBlocks).not.toHaveBeenCalled();
+
+  m.getFamilyActivitySelectionId!.mockReturnValue('OTHER');
+  await s.applyPlan(plan(60));
+  expect(m.resetBlocks).toHaveBeenCalledTimes(1);
+  m.getFamilyActivitySelectionId!.mockReturnValue('TOKEN');
 });

@@ -83,9 +83,9 @@ test('limit actions: notify at 50/80, notify + block with shield s3 at 100', () 
   expect(at100[1]).toEqual({ type: 'blockSelection', familyActivitySelectionId: 'tracked', shieldId: 's3' });
 });
 
-test('midnight unblocks; evening notifies', () => {
+test('midnight clears every block, also apps no longer in the list; evening notifies', () => {
   const s = build();
-  expect(actionsFor(s, 'mkday', 'intervalDidStart')).toEqual([{ type: 'unblockSelection', familyActivitySelectionId: 'tracked' }]);
+  expect(actionsFor(s, 'mkday', 'intervalDidStart')).toEqual([{ type: 'resetBlocks' }]);
   expect(actionsFor(s, 'mkeve', 'intervalDidStart')[0]).toMatchObject({ type: 'sendNotification' });
 });
 
@@ -106,7 +106,7 @@ test('4 shields s3→s0, each with a paid-back twin; extra button re-blocks with
   expect(s3.actions.secondary).toEqual({
     behavior: 'defer',
     actions: [
-      { type: 'unblockSelection', familyActivitySelectionId: 'tracked' },
+      { type: 'resetBlocks' },
       { type: 'mkExtraStart', nextShieldId: 's2', delayMs: 15 * 60_000 },
     ],
   });
@@ -121,7 +121,7 @@ test('the last shield keeps a dearer extra that re-blocks with itself, so apps n
   expect(s0.actions.secondary).toEqual({
     behavior: 'defer',
     actions: [
-      { type: 'unblockSelection', familyActivitySelectionId: 'tracked' },
+      { type: 'resetBlocks' },
       { type: 'mkExtraStart', nextShieldId: 's0', delayMs: 5 * 60_000 },
     ],
   });

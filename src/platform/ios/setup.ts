@@ -24,7 +24,7 @@ export interface ActivitySpec { name: string; schedule: { intervalStart: DC; int
 export type ActionSpecItem =
   | { type: 'sendNotification'; payload: { title: string; body: string }; neverTriggerBefore?: Date }
   | { type: 'blockSelection'; familyActivitySelectionId: string; shieldId: string }
-  | { type: 'unblockSelection'; familyActivitySelectionId: string }
+  | { type: 'resetBlocks' }
   | { type: 'startMonitoring'; activityName: string; deviceActivityEvents: EventSpec[]; intervalStartDelayMs: number; intervalEndDelayMs: number }
   | { type: 'mkExtraStart'; nextShieldId: string; delayMs: number }
   | { type: 'mkExtraReblock'; slot: number; familyActivitySelectionId: string };
@@ -47,6 +47,10 @@ const C = {
   bg: { red: 251, green: 246, blue: 238 }, ink: { red: 36, green: 22, blue: 29 }, ink2: { red: 107, green: 90, blue: 98 },
   blue: { red: 29, green: 92, blue: 158 }, white: { red: 255, green: 255, blue: 255 },
 };
+
+// Unblock clears the whole saved block list, not only the apps in today's list: an app removed from
+// the list after a block would otherwise stay blocked for good (D-058).
+const UNBLOCK: ActionSpecItem = { type: 'resetBlocks' };
 
 const dc = (m: number): DC => ({ hour: Math.floor(m / 60), minute: m % 60 });
 
@@ -90,7 +94,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
 
   const dayEvents = steps('m', DAY_MAX, selection);
   const actions: ActionSpec[] = [
-    { activityName: ACT.day, callbackName: 'intervalDidStart', actions: [{ type: 'unblockSelection', familyActivitySelectionId: SELECTION_ID }] },
+    { activityName: ACT.day, callbackName: 'intervalDidStart', actions: [UNBLOCK] },
     { activityName: ACT.evening, callbackName: 'intervalDidStart', actions: notify(plan.messages.evening, 'evening') },
   ];
 
@@ -131,7 +135,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
         // Only one «نرجع» per block pays; after it the block swaps to its twin without «+2 HP».
         primary: backPaid ? { behavior: 'close' } : { behavior: 'close', actions: [block(left, true)] },
         secondary: { behavior: 'defer', actions: [
-          { type: 'unblockSelection', familyActivitySelectionId: SELECTION_ID },
+          UNBLOCK,
           { type: 'mkExtraStart', nextShieldId: shieldId(Math.max(0, left - 1)), delayMs: minutesAt(left) * 60_000 },
         ] },
       },
