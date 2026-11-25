@@ -390,4 +390,4 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Problem: the library keeps a saved block list. `blockSelection` adds the chosen apps to it; `unblockSelection` removes only the apps in the current list. An app that was blocked and then removed from the list stayed in the saved block list for good: midnight and «دقايق أخرين» only unblocked the current list. Deleting Mkhayakh was the only way out (iOS drops its shields).
 - Decision: Mkhayakh only ever blocks its one list, so every unblock (midnight, «دقايق أخرين») uses the `resetBlocks` action, which clears the whole saved block list. A new app list (or limit) also clears it before the monitors restart; if today is already over the limit, the replayed `l100` event blocks the new list again.
 - Users already stuck get out on their next «دقايق أخرين» tap or at midnight once they have the update; opening the app alone does not clear it.
-- Shipped as: iOS 1.0.2 (11) if the owner pulls build 10 from review again, else the next build.
+- Shipped as: iOS 1.0.2 (11), replacing 1.0.2 (10) in App Review (owner: "send build 11").
