@@ -6,6 +6,7 @@ const getAppGroupFromExpoConfig = require("react-native-device-activity/config-p
 /** @type {import('@kingstinct/expo-apple-targets/build/config-plugin').ConfigFunction} */
 module.exports = (config) => ({
   type: "app-intent",
+  deploymentTarget: "16.4", // same as the app (D-056)
   name: "ActivityReport",
   bundleIdentifier: ".ActivityReport",
   frameworks: ["DeviceActivity", "FamilyControls", "SwiftUI"],

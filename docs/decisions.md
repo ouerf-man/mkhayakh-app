@@ -111,7 +111,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision:
   1. Use `react-native-device-activity` v0.6.x for the 3 iOS extensions; its Swift is copied once into `targets/` and owned by us.
   2. A small Swift patch (`MkCounters.swift`) writes per-day minutes, night minutes and shield taps to the App Group, because the library only keeps the last time each event fired.
-  3. iOS 18.0 minimum (the library's extension default; covers iPhone XS/XR and newer).
+  3. iOS 18.0 minimum (the library's extension default; covers iPhone XS/XR and newer). Superseded by D-056 (iOS 16.4).
   4. App picking moves to an in-app screen (`app/pick-apps.tsx`); `UsageSource.pickApps()` becomes `hasPickedApps()`.
   5. `createUsageSource()` returns `IosUsageSource` on a real iPhone (dev and release), the mock only in the simulator in dev builds. Supersedes the "release throws" part of D-016.
   6. On iOS, home shows total minutes only (no per-app split: the library has no report extension). Superseded by D-047 (own report extension).
@@ -369,3 +369,10 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: the app's name is «Mkhayakh» in every language and every place a name is shown: Google Play titles (ar, fr, en) are «Mkhayakh» alone (the short description carries the tagline), `copy.appName` is «Mkhayakh» in darija too (store/social/Open Graph images, feature graphic, iOS and Android notification titles, mascot accessibility label), the ongoing Android notification and its channel say «Mkhayakh يراقب», and the site's page titles, header, eyebrow and footer use «Mkhayakh».
 - Not changed (owner chose "names only"): the mascot keeps its name «مخيّخ» inside darija sentences (app text, puzzle pieces, listing and site prose); «مخيخ» stays a store keyword (D-042).
 - Images: `npm run store:images` and `npm run store:play` re-exported with the current D-044 icon (the feature graphic still had the pre-D-044 icon).
+
+## D-056 — iOS 16.4 minimum (was 18.0)
+- Date: 2026-11-25 · Status: active (owner in chat after launch: people in Tunisia on Instagram said they don't have iOS 18) · Supersedes: D-017 item 3
+- Decision: the app and all 4 extensions (ActivityMonitorExtension, ShieldConfiguration, ShieldAction, ActivityReport) target iOS 16.4.
+- Why: 18.0 was only the default of the extension tool (`@kingstinct/expo-apple-targets`), not a need of our code. The real floor is Expo SDK 58 (`ExpoModulesCore` needs 16.4; React Native needs 15.1). Screen Time for one's own device (`FamilyControls` `.individual`, `DeviceActivity`, `ManagedSettings`, report extension) exists since iOS 16. Our Swift has no iOS 17/18-only call without an `#available` check (the only one, 17.4 in `Shared.swift`, is guarded). 16.4 adds iPhone 8 / 8 Plus / X (max iOS 16.7) and anyone who has not updated to 18.
+- How: `expo-build-properties` `ios.deploymentTarget` = 16.4 (app.json); `deploymentTarget: "16.4"` in each `targets/*/expo-target.config.js`; `MkActivityReport.podspec` platform 16.4; `plugins/withExtensionBuildNumbers.js` also copies the app's deployment target into every extension, because expo-apple-targets hardcodes 17.0 for the ExtensionKit report target.
+- Risk: Screen Time on iOS 16/17 has known Apple bugs (thresholds firing late or twice, report extension blank on some 16.x builds). Not checked on a real iOS 16/17 iPhone yet; see `docs/qa/launch-checklist.md`.

@@ -5,7 +5,7 @@ Pod::Spec.new do |s|
   s.author         = 'Mkhayakh'
   s.homepage       = 'https://github.com/ouerf-man'
   s.license        = { :type => 'MIT' }
-  s.platforms      = { :ios => '18.0' }
+  s.platforms      = { :ios => '16.4' }
   s.source         = { git: '' }
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
