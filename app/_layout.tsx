@@ -6,6 +6,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useMemo } from 'react';
 import { createUsageSource } from '@/src/platform';
+import { createAppHooks } from '@/src/platform/appHooks';
 import { platformEnv } from '@/src/platform/env';
 import { createStoreCapture } from '@/src/platform/mock/storeCapture';
 import { createMmkvStore } from '@/src/platform/mmkvStore';
@@ -20,10 +21,13 @@ export default function RootLayout() {
     IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold,
   });
   useEffect(() => { if (loaded) SplashScreen.hideAsync(); }, [loaded]);
-  const { source, store } = useMemo(() => createStoreCapture(platformEnv()) ?? { source: createUsageSource(), store: createMmkvStore() }, []);
+  const { source, store, hooks } = useMemo(() => {
+    const capture = createStoreCapture(platformEnv());
+    return capture ? { ...capture, hooks: undefined } : { source: createUsageSource(), store: createMmkvStore(), hooks: createAppHooks() };
+  }, []);
   if (!loaded) return null;
   return (
-    <AppProvider source={source} store={store}>
+    <AppProvider source={source} store={store} hooks={hooks}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="heal" options={{
           presentation: 'formSheet', sheetAllowedDetents: [0.76, 1], sheetGrabberVisible: true,

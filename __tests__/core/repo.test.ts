@@ -137,3 +137,23 @@ test.each([[undefined, 60, true], [undefined, null, false], ['yes', 60, false], 
     expect(new HistoryRepo(store).getSettings()).toMatchObject({ limitMinutes, limitReviewDone: expected });
   },
 );
+
+describe('first opens (D-059)', () => {
+  test('keeps one entry per day, the first, up to 14 days', () => {
+    const repo = new HistoryRepo(createMemoryStore());
+    repo.recordOpen(new Date('2026-11-01T08:00:00'));
+    repo.recordOpen(new Date('2026-11-01T20:00:00'));
+    expect(repo.getFirstOpens().map((d) => d.getHours())).toEqual([8]);
+    for (let i = 2; i <= 20; i++) repo.recordOpen(new Date(`2026-11-${String(i).padStart(2, '0')}T09:00:00`));
+    const opens = repo.getFirstOpens();
+    expect(opens).toHaveLength(14);
+    expect(opens[13]!.getDate()).toBe(20);
+  });
+  test('broken values read as no opens', () => {
+    const kv = createMemoryStore();
+    kv.set('nudge.opens', '{bad');
+    expect(new HistoryRepo(kv).getFirstOpens()).toEqual([]);
+    kv.set('nudge.opens', JSON.stringify([1, 'x', null]));
+    expect(new HistoryRepo(kv).getFirstOpens()).toHaveLength(1);
+  });
+});
