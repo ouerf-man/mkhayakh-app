@@ -115,6 +115,7 @@ class GuardService : Service() {
     val minutes = (t.totalMs(now) / 60_000L).toInt()
 
     thresholds(plan, day, minutes)
+    BrainWidget.update(this, minutes) // no-op unless what the widget shows changed (D-060)
     catchUp = false
     if (Day.hour(now) in 21..22 && store.markSent("evening")) plan.pick(plan.eveningTexts, day, "evening")?.let { Notifier.alert(this, plan.appName, it, 4210) }
 

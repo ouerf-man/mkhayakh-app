@@ -22,6 +22,8 @@ export interface MkUsageNative {
   /** Stores the GuardPlan JSON and (re)starts the guard service. */
   setPlan(json: string): void;
   getTaps(date: string): { back: number; extra: number };
+  /** Stores the brain widget JSON (D-060) and redraws the widget. */
+  setWidget(json: string): void;
 }
 
 let native: MkUsageNative | null = null;

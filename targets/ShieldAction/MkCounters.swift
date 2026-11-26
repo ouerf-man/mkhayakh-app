@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
 
 /// Mkhayakh per-day counters in the shared App Group. Read by src/platform/ios/readUsage.ts.
 enum MkCounters {
@@ -60,7 +63,10 @@ enum MkCounters {
     let midnight = Calendar.current.startOfDay(for: now)
     switch activity {
     case "mkday":
-      if let m = minutes(event, prefix: "m") { recordGuarded("mk.min", m, windowStart: midnight, now: now) }
+      if let m = minutes(event, prefix: "m") {
+        recordGuarded("mk.min", m, windowStart: midnight, now: now)
+        reloadWidgetIfMoodChanged(now: now)
+      }
     case "mknighta":
       let eleven = Calendar.current.date(bySettingHour: 23, minute: 0, second: 0, of: now) ?? midnight
       if let m = minutes(event, prefix: "n") { recordGuarded("mk.nighta", m, windowStart: eleven, now: now) }
@@ -68,5 +74,50 @@ enum MkCounters {
       if let m = minutes(event, prefix: "n") { recordGuarded("mk.nightb", m, windowStart: midnight, now: now) }
     default: break
     }
+  }
+
+  // MARK: Brain widget (docs/specs/2026-11-26-nudges-and-brain-widget-design.md)
+
+  /// Mood band for `minutes` from the app's `mk.widget` table (0 happy, 1 ok, 2 tired, 3 rotting,
+  /// 4 yogurt); nil when the table has no rows for `date`. Rows are [trackedMinutes, hp] sorted by
+  /// minutes; the HP is the one of the last row at or below `minutes`.
+  static func widgetBand(json: String?, date: String, minutes: Int) -> Int? {
+    guard let data = json?.data(using: .utf8),
+          let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+          let days = root["days"] as? [String: Any],
+          let rows = days[date] as? [[Any]], !rows.isEmpty else { return nil }
+    var hp = 100
+    for row in rows {
+      guard row.count >= 2, let m = (row[0] as? NSNumber)?.intValue, let h = (row[1] as? NSNumber)?.intValue else { continue }
+      if m > minutes { break }
+      hp = h
+    }
+    return band(hp: hp)
+  }
+
+  static func band(hp: Int) -> Int {
+    if hp >= 80 { return 0 }
+    if hp >= 60 { return 1 }
+    if hp >= 40 { return 2 }
+    if hp >= 20 { return 3 }
+    return 4
+  }
+
+  /// Asks WidgetKit to redraw the brain widget only when today's mood band changes (a few times a
+  /// day at most, inside the reload budget). No table from the app: the widget shows its "open the
+  /// app" state, which minutes don't change, so nothing is reloaded.
+  static func reloadWidgetIfMoodChanged(now: Date = Date()) {
+    guard let store = userDefaults else { return }
+    let date = formatter.string(from: now)
+    guard let next = widgetBand(json: store.string(forKey: "mk.widget"), date: date,
+                                minutes: store.integer(forKey: key("mk.min", now))) else { return }
+    let bandKey = "mk.widget.band.\(date)"
+    if store.object(forKey: bandKey) as? Int == next { return }
+    store.set(next, forKey: bandKey)
+    #if canImport(WidgetKit)
+    if #available(iOS 14.0, macOS 11.0, *) {
+      WidgetCenter.shared.reloadTimelines(ofKind: "BrainWidget")
+    }
+    #endif
   }
 }

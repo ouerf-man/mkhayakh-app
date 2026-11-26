@@ -1,0 +1,23 @@
+import * as RNDA from 'react-native-device-activity';
+import { mkUsage } from '../../modules/usage-android';
+import type { WidgetPayload } from '../core/widget/table';
+
+export interface BrainSurface { publish(payload: WidgetPayload): void }
+
+/** Hands the widget its HP table (D-060): iOS App Group key `mk.widget`, Android module storage. */
+export function createBrainSurface(env: { isIosDevice: boolean; isAndroid?: boolean }): BrainSurface {
+  return {
+    publish(payload) {
+      try {
+        const json = JSON.stringify(payload);
+        if (env.isIosDevice) {
+          RNDA.userDefaultsSet('mk.widget', json);
+          // Lazy: the module also registers a native view that only exists on iOS.
+          // eslint-disable-next-line @typescript-eslint/no-require-imports
+          (require('../../modules/activity-report') as typeof import('../../modules/activity-report')).reloadWidgets();
+        }
+        else if (env.isAndroid) mkUsage().setWidget(json);
+      } catch { /* the widget is optional */ }
+    },
+  };
+}

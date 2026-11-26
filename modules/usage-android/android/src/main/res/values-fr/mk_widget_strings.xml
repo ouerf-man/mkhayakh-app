@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="mk_widget_name">Mkhayakh</string>
+  <string name="mk_widget_description">L’état de ton cerveau aujourd’hui : ses HP et le temps qu’il te reste.</string>
+</resources>
