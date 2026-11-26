@@ -198,6 +198,7 @@ export const fr = {
     continue: 'Continuer',
     pickerHint: 'Choisis TikTok et Instagram. Tu peux ajouter YouTube ou Snapchat.',
     noApps: 'Aucune app trouvée. Réessaie.',
+    loadingApps: 'Chargement de tes apps…',
     ongoingTitle: 'Mkhayakh veille',
     ongoingBody: 'Je compte le temps des apps que tu as choisies.',
     batteryTitle: 'Pour que Mkhayakh ne s’arrête pas',

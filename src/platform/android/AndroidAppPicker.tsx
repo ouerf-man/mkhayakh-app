@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { mkUsage, type AppInfo, type MkUsageNative } from '../../../modules/usage-android';
 import { copy } from '../../core/copy';
 import { toDateKey } from '../../core/dates';
@@ -34,6 +34,9 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
   });
   const chosen = useMemo(() => (apps ?? []).filter((a) => picked.has(a.packageName)), [apps, picked]);
 
+  // Building every launcher icon takes a few seconds on phones with many apps: show it, and keep «done» off until then.
+  const loading = apps === null && error === null;
+
   const done = () => {
     if (chosen.length === 0) { onDone(false); return; }
     try {
@@ -47,6 +50,13 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
       {error && <Text style={[type.body, { color: colors.pinkDeep }]}>{error}</Text>}
       {/* Plain rows: the screen already scrolls, and a FlatList inside a ScrollView warns and renders every row anyway. */}
       <View style={{ flex: 1, borderRadius: radius.lg, backgroundColor: colors.card, overflow: 'hidden' }}>
+        {loading && (
+          <View accessibilityRole="progressbar" accessibilityLabel={copy.android.loadingApps}
+            style={{ alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 40 }}>
+            <ActivityIndicator size="large" color={colors.blue} />
+            <Text style={[type.body, { color: colors.ink2, textAlign: 'center' }]}>{copy.android.loadingApps}</Text>
+          </View>
+        )}
         {(apps ?? []).map((item) => {
           const on = picked.has(item.packageName);
           return (
@@ -63,7 +73,7 @@ export function AndroidAppPicker({ onDone, native = mkUsage }: AppPickerProps & 
           );
         })}
       </View>
-      <Button label={copy.picker.done} onPress={done} />
+      <Button label={copy.picker.done} onPress={done} disabled={loading} />
     </View>
   );
 }

@@ -60,3 +60,26 @@ test('inside the screen ScrollView the list is plain rows, not a nested Virtuali
   };
   expect(count(screen.toJSON())).toBe(1); // only the outer ScrollView
 });
+
+test('while the app list loads: a loader, and done stays disabled', async () => {
+  let resolve: (list: AppInfo[]) => void = () => {};
+  const n = fake({ listLauncherApps: jest.fn(() => new Promise<AppInfo[]>((r) => { resolve = r; })) });
+  const onDone = jest.fn();
+  await render(<AndroidAppPicker onDone={onDone} native={() => n} />);
+  expect(screen.getByText(ar.android.loadingApps)).toBeTruthy();
+  expect(screen.getByRole('button', { name: ar.picker.done })).toBeDisabled();
+  await fireEvent.press(screen.getByText(ar.picker.done));
+  expect(onDone).not.toHaveBeenCalled();
+
+  resolve(apps);
+  await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(3));
+  expect(screen.queryByText(ar.android.loadingApps)).toBeNull();
+  expect(screen.getByRole('button', { name: ar.picker.done })).toBeEnabled();
+});
+
+test('a failed list hides the loader', async () => {
+  const n = fake({ listLauncherApps: jest.fn(async () => { throw new Error('x'); }) });
+  await render(<AndroidAppPicker onDone={jest.fn()} native={() => n} />);
+  await waitFor(() => expect(screen.getByText(ar.android.noApps)).toBeTruthy());
+  expect(screen.queryByText(ar.android.loadingApps)).toBeNull();
+});

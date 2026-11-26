@@ -198,6 +198,7 @@ export const en = {
     continue: 'Continue',
     pickerHint: 'Pick TikTok and Instagram. You can add YouTube or Snapchat.',
     noApps: 'No apps found. Try again.',
+    loadingApps: 'Loading your apps…',
     ongoingTitle: 'Mkhayakh is watching',
     ongoingBody: 'Counting the time on the apps you picked.',
     batteryTitle: 'Keep Mkhayakh running',

@@ -206,6 +206,7 @@ export const ar = {
     continue: 'يلّا نكمّلو',
     pickerHint: 'اختار تيك توك و إنستغرام. تنجم تزيد يوتيوب ولا سناب.',
     noApps: 'ما لقيناش تطبيقات. عاود جرّب.',
+    loadingApps: 'نحضّرو في قائمة التطبيقات…',
     ongoingTitle: 'Mkhayakh يراقب',
     ongoingBody: 'نحسب الوقت متاع التطبيقات اللي اخترتهم.',
     batteryTitle: 'باش مخيّخ ما يوقفش',
