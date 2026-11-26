@@ -6,7 +6,7 @@ import { copy } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
 import { formatClock, HOOD_EXTRAS_PER_DAY, nextHood, untilMidnight, type HoodProgress, type HoodSpec } from '@/src/core/games/hoodDaily';
 import { earnsHeal, GAME_IDS, type GameResult } from '@/src/core/games/rules';
-import { healState } from '@/src/core/heal/heal';
+import { healState, isFullHp } from '@/src/core/heal/heal';
 import { LINKS } from '@/src/core/links';
 import type { GameId } from '@/src/core/types';
 import { useApp } from '@/src/state/AppProvider';
@@ -46,7 +46,7 @@ export default function GameRoute() {
   const [seed, setSeed] = useState(() => Date.now() % 2147483647);
   // The puzzle is fixed when the screen opens, so a save mid-game never swaps it.
   const [spec, setSpec] = useState<HoodSpec | null>(() => (game === 'hood' ? nextHood(app.hood, app.today) : null));
-  const [end, setEnd] = useState<{ result: GameResult; gained: number; capped: boolean; isNewBest: boolean; hood?: HoodProgress } | null>(null);
+  const [end, setEnd] = useState<{ result: GameResult; gained: number; capped: boolean; full: boolean; isNewBest: boolean; hood?: HoodProgress } | null>(null);
 
   useEffect(() => { if (game === 'hood' && !spec && !end) router.back(); }, [game, spec, end, router]);
 
@@ -58,9 +58,11 @@ export default function GameRoute() {
     // Save the solve before healing: healing refreshes app state from storage.
     const hood = result.hood ? app.saveHood(result.hood.spec, result.hood.solve) : undefined;
     const capped = healState(app.healToday).gamesLeft === 0;
-    const gained = earnsHeal(result) && !capped ? await app.heal('game') : 0;
+    // At 100 HP the game still counts (best score, puzzle stars) but heals nothing (D-061).
+    const full = isFullHp(app.todayRecord?.hp);
+    const gained = earnsHeal(result) && !capped && !full ? await app.heal('game') : 0;
     const isNewBest = result.hood ? false : app.saveBest(game, result.score);
-    setEnd({ result, gained, capped, isNewBest, hood });
+    setEnd({ result, gained, capped, full, isNewBest, hood });
   };
 
   const again = () => {
@@ -77,7 +79,7 @@ export default function GameRoute() {
       <Stack.Screen options={{ gestureEnabled: false }} />
       {end ? (
         <GameResultView
-          result={end.result} gained={end.gained} capped={end.capped}
+          result={end.result} gained={end.gained} capped={end.capped} full={end.full}
           best={game === 'hood' ? null : app.best[game]} isNewBest={end.isNewBest} healedToday={healState(app.healToday).pointsToday}
           onHome={() => router.dismissTo('/(tabs)')}
           onAgain={again}

@@ -40,3 +40,10 @@ test('puzzle result with no extras left says come back tomorrow', async () => {
   expect(screen.getByText(fill(ar.hood.comeBack, { t: wait }))).toBeTruthy();
   expect(screen.queryByText(fill(ar.hood.again, { n: 0 }))).toBeNull();
 });
+
+test('at 100 HP the result says the brain is full, never +HP (D-061)', async () => {
+  await render(<GameResultView {...props} gained={0} full />);
+  expect(screen.getByText(ar.heal.full)).toBeTruthy();
+  expect(screen.queryByText(ar.games.result.healedTitle)).toBeNull();
+  expect(screen.queryByText(formatHp(ar.games.result.plus, { n: 5 }))).toBeNull();
+});

@@ -6,7 +6,7 @@ import { defaultSettings, HistoryRepo } from '../core/history/repo';
 import type { KeyValueStore } from '../core/history/store';
 import { emptyHoodProgress, recordHood, type HoodProgress, type HoodSolve, type HoodSpec } from '../core/games/hoodDaily';
 import { GAME_IDS } from '../core/games/rules';
-import { emptyHeal, grantHeal } from '../core/heal/heal';
+import { emptyHeal, grantHeal, isFullHp } from '../core/heal/heal';
 import { answerLimitReview, overrideLimit } from '../core/limit/limit';
 import { moodFor } from '../core/score/score';
 import { completeOnboarding, syncHistory } from '../core/sync';
@@ -163,6 +163,8 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
   const heal = useCallback(async (kind: 'game' | 'break') => {
     const today = toDateKey(nowRef.current());
     try {
+      // At 100 HP nothing is granted or banked for later (D-061).
+      if (isFullHp(repo.get(today)?.hp)) return 0;
       const { log, points } = grantHeal(repo.getHeal(today), kind);
       if (points > 0) repo.putHeal(today, log);
       await refresh(); return points;

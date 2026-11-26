@@ -49,3 +49,17 @@ test('a duplicate finish callback cannot award healing twice', async () => {
   });
   expect(new HistoryRepo(store).getHeal('2026-10-28').games).toBe(1);
 });
+
+test('at 100 HP a good game grants nothing and says the brain is full (D-061)', async () => {
+  const store = createMemoryStore();
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  const source = new MockUsageSource();
+  source.setUsage({ date: '2026-10-28', totalMinutes: 0, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><GameRoute /></AppProvider>);
+  await waitFor(() => expect(mockEnd).not.toBeNull());
+  await act(async () => { mockEnd!({ game: 'focus', score: 14, finished: true }); });
+  await waitFor(() => expect(screen.getByText(ar.heal.full)).toBeTruthy());
+  expect(screen.queryByText(formatHp('+5 HP'))).toBeNull();
+  expect(screen.queryByText(ar.games.result.healedTitle)).toBeNull();
+  expect(new HistoryRepo(store).getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
+});

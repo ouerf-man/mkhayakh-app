@@ -26,6 +26,11 @@ export function grantHeal(log: HealLog, kind: 'game' | 'break'): { log: HealLog;
   return { log: next, points: healPoints(next) - healPoints(log) };
 }
 
+/** At 100 HP there is nothing to heal: no grant, no slot used (D-061). A day with no record yet is not full. */
+export function isFullHp(hp: number | null | undefined): boolean {
+  return hp != null && hp >= 100;
+}
+
 export function isLowHp(hp: number, log: HealLog): boolean {
   return hp < HEAL.lowHp && !healState(log).done;
 }

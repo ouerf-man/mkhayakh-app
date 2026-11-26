@@ -218,3 +218,17 @@ test('completing the legacy picker keeps the original week and resolves the pend
   expect(api.settings).toMatchObject({ limitMinutes: 90, pendingLimit: { minutes: 40, from: '2026-10-29' }, limitSetOn: '2026-10-29', limitReviewDone: true });
   expect(source.lastPlan?.limitMinutes).toBe(90);
 });
+
+test('at 100 HP heal grants nothing and uses no slot (D-061)', async () => {
+  const source = new MockUsageSource();
+  source.setUsage({ date: '2026-10-28', totalMinutes: 40, nightMinutes: 0 });
+  const store = createMemoryStore();
+  await render(<AppProvider source={source} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  await act(() => api.finishOnboarding(60));
+  expect(api.todayRecord?.hp).toBe(100);
+  let gained = -1;
+  await act(async () => { gained = await api.heal('break'); });
+  expect(gained).toBe(0);
+  expect(new HistoryRepo(store).getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
+});

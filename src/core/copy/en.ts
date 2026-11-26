@@ -34,6 +34,7 @@ export const en = {
     play: 'Brain game',
     rest: 'Break',
     done: 'Your brain healed today, well done',
+    full: 'Your brain is full, you can’t add more',
     ask: ['Help me get back to myself… heal me', 'My brain is tired, play a game with me?', 'A short break and I’ll feel better'],
   },
   games: {
@@ -127,6 +128,7 @@ export const en = {
     swap: 'Another idea',
     ready: 'Go!',
     done: 'Done it (+3 HP)',
+    doneFull: 'Done it',
     thanks: 'Nice one!',
     capped: 'Breaks done for today',
     tips: ['Drink a glass of water', 'Go for a 5-minute walk', 'Read two pages', 'Call someone in your family to check on them, or a friend', 'Stretch and move your neck', 'Look at something far away for 20 seconds'],

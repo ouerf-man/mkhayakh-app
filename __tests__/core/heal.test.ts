@@ -1,4 +1,4 @@
-import { emptyHeal, grantHeal, healPoints, healState, isLowHp } from '@/src/core/heal/heal';
+import { emptyHeal, grantHeal, healPoints, healState, isFullHp, isLowHp } from '@/src/core/heal/heal';
 
 describe('healPoints', () => {
   test('none', () => expect(healPoints(undefined)).toBe(0));
@@ -25,4 +25,16 @@ describe('isLowHp', () => {
   test('below 60 and not done', () => expect(isLowHp(59, emptyHeal())).toBe(true));
   test('60 is not low', () => expect(isLowHp(60, emptyHeal())).toBe(false));
   test('done healing → not highlighted', () => expect(isLowHp(20, { games: 3, breaks: 0 })).toBe(false));
+});
+
+describe('isFullHp (D-061)', () => {
+  test('only 100 HP is full', () => {
+    expect(isFullHp(100)).toBe(true);
+    expect(isFullHp(99)).toBe(false);
+    expect(isFullHp(0)).toBe(false);
+  });
+  test('no record for today yet is not full, so healing is not blocked', () => {
+    expect(isFullHp(null)).toBe(false);
+    expect(isFullHp(undefined)).toBe(false);
+  });
 });

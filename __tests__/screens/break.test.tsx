@@ -57,3 +57,19 @@ test('a third break shows the cap without awarding more HP', async () => {
   expect(screen.getByText(ar.breaks.capped)).toBeTruthy();
   expect(repo.getHeal('2026-10-28')).toEqual({ games: 0, breaks: 2 });
 });
+
+test('at 100 HP the button promises no HP and a break grants nothing (D-061)', async () => {
+  jest.useFakeTimers();
+  const store = createMemoryStore();
+  const repo = new HistoryRepo(store);
+  repo.saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  const source = new MockUsageSource();
+  source.setUsage({ date: '2026-10-28', totalMinutes: 0, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 10)}><BreakScreen /></AppProvider>);
+  await waitFor(() => expect(screen.getByText(ar.breaks.doneFull)).toBeTruthy());
+  expect(screen.queryByText(formatHp(ar.breaks.done))).toBeNull();
+  await act(() => { jest.advanceTimersByTime(10_500); });
+  await act(async () => { await fireEvent.press(screen.getByText(ar.breaks.doneFull)); });
+  await waitFor(() => expect(screen.getByText(ar.heal.full)).toBeTruthy());
+  expect(repo.getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
+});

@@ -60,6 +60,7 @@ hp = clamp(round(clamp(previous formula before its rounding, 0, 100) + healPoint
 - `grantHeal(log: HealLog, kind: 'game' | 'break'): { log: HealLog; points: number }` — applies the per-kind and total caps; `points` is the real HP increase: usually 5 or 3, less when the daily cap trims it (e.g. 2 breaks + 2 games = 15, so the 2nd game gives 4), 0 when nothing is left.
 - `healState(log): { pointsToday: number; gamesLeft: number; breaksLeft: number; done: boolean }` — `done` when `pointsToday === 15` or no game/break can still earn.
 - `isLowHp(hp, log) = hp < 60 && !healState(log).done`.
+- `isFullHp(hp) = hp !== null && hp >= 100` (D-061): at 100 HP `heal()` grants nothing (no slot used); the game result shows `heal.full` instead of «+5 HP», and the break button drops «(+3 HP)» (`breaks.doneFull`).
 
 ## 6. The 4 games (pure generators in `src/core/games/`, UI in `src/ui/games/`)
 

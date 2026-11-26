@@ -34,6 +34,7 @@ export const fr = {
     play: 'Jeu cérébral',
     rest: 'Pause',
     done: 'Ton cerveau a récupéré aujourd’hui, bravo',
+    full: 'Ton cerveau est au max, tu ne peux plus rien ajouter',
     ask: ['Aide-moi à revenir à moi… soigne-moi', 'J’ai le cerveau fatigué, on fait un jeu ?', 'Une petite pause et ça ira mieux'],
   },
   games: {
@@ -127,6 +128,7 @@ export const fr = {
     swap: 'Autre idée',
     ready: 'C’est parti !',
     done: 'C’est fait (+3 HP)',
+    doneFull: 'C’est fait',
     thanks: 'Bien joué !',
     capped: 'Pauses terminées pour aujourd’hui',
     tips: ['Bois un verre d’eau', 'Sors marcher 5 minutes', 'Lis deux pages', 'Appelle quelqu’un de ta famille pour prendre des nouvelles, ou un ami', 'Étire-toi et bouge ta nuque', 'Regarde quelque chose de loin pendant 20 secondes'],

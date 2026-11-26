@@ -16,14 +16,15 @@ import { Stars } from './Stars';
 /** For «مخاخ الحومة» (D-048): the label of the next puzzle today (null = none left) and the time until tomorrow's. */
 export interface HoodResultExtras { againLabel: string | null; nextIn: string; onShare(): void }
 
-export function GameResultView({ result, gained, capped, best, isNewBest, healedToday, onHome, onAgain, hood }: {
-  result: GameResult; gained: number; capped: boolean; best: number | null; isNewBest: boolean; healedToday: number; onHome(): void; onAgain(): void;
+/** `full`: today's HP was already 100, so nothing could be added (D-061). */
+export function GameResultView({ result, gained, capped, full = false, best, isNewBest, healedToday, onHome, onAgain, hood }: {
+  result: GameResult; gained: number; capped: boolean; full?: boolean; best: number | null; isNewBest: boolean; healedToday: number; onHome(): void; onAgain(): void;
   hood?: HoodResultExtras;
 }) {
   const { fontScale, width } = useWindowDimensions();
   const large = fontScale > 1.3 || width < 360;
   const r = copy.games.result;
-  const mood = gained > 0 ? 'happy' : 'ok';
+  const mood = gained > 0 || full ? 'happy' : 'ok';
   const puzzle = result.hood;
   const line = puzzle
     ? `${hoodTitle(puzzle.spec)} · ${fill(r.line.hood, { n: formatClock(puzzle.solve.seconds) })} · ${puzzle.solve.hints === 0 ? copy.hood.noHint : fill(copy.hood.withHints, { n: puzzle.solve.hints })}`
@@ -31,7 +32,7 @@ export function GameResultView({ result, gained, capped, best, isNewBest, healed
   const footer = (
     <View style={{ alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 }}>
       {gained > 0 ? <HpSticker hp={gained} signed />
-        : <Text style={[type.bodyStrong, { textAlign: 'center', padding: 6 }]}>{capped ? r.capped : fill(r.belowMin, { n: HEAL_THRESHOLD[result.game] })}</Text>}
+        : <Text style={[type.bodyStrong, { textAlign: 'center', padding: 6 }]}>{full ? copy.heal.full : capped ? r.capped : fill(r.belowMin, { n: HEAL_THRESHOLD[result.game] })}</Text>}
       <View style={{ paddingHorizontal: 9, paddingVertical: 3, backgroundColor: colors.card, borderRadius: radius.sm }}>
         <Text style={[type.label, { textAlign: 'center' }]}>{line}</Text>
       </View>
