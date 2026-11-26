@@ -74,6 +74,12 @@ export async function exportBrandAssets(outDir = 'store') {
   await write('logo/favicon/favicon.ico', ico(small));
   await write('logo/favicon/apple-touch-icon-180.png', render(icon, 180).asPng());
   await write('google-play/icon-512.png', render(icon, 512).asPng());
+  // D-060 opt-in mood icon (iOS alternate icons): same export path as the main store icon.
+  for (const mood of ['tired', 'rotting']) {
+    const moodIcon = await readFile(new URL(`../identity/logo/app-icon-${mood}.svg`, import.meta.url));
+    await write(`logo/svg/app-icon-${mood}.svg`, moodIcon);
+    await write(`logo/app-icon-${mood}-1024-store.png`, encodeRgbPng(render(moodIcon, 1024, '#1D5C9E')));
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
