@@ -1,8 +1,21 @@
+import { isRtl, getLanguage, copy } from '../core/copy';
+import { addDays } from '../core/dates';
+import { moodIconFor, widgetPayload } from '../core/widget/table';
 import type { AppHooks } from '../state/AppProvider';
+import { applyMoodIcon } from './appIcon';
+import { createBrainSurface } from './brainSurface';
+import { platformEnv } from './env';
 import { createNudgeScheduler } from './nudgeScheduler';
 
-/** Platform work done after each refresh: reminders (D-059). The widget and mood icon join here (D-060). */
-export function createAppHooks(): AppHooks {
-  const nudges = createNudgeScheduler();
-  return { scheduleNudges: (list) => nudges.schedule(list) };
+/** Platform work after each refresh: reminders (D-059), the brain widget and the opt-in mood icon (D-060). */
+export function createAppHooks(env = platformEnv()): AppHooks {
+  const nudges = createNudgeScheduler(env);
+  const widget = createBrainSurface(env);
+  return {
+    scheduleNudges: (list) => nudges.schedule(list),
+    async afterRefresh({ today, settings, history, heal }) {
+      widget.publish(widgetPayload({ today, settings, todayRecord: history[today] ?? null, heal, text: { hp: copy.hp, ...copy.widget }, rtl: isRtl(getLanguage()) }));
+      if (env.isIosDevice) await applyMoodIcon(settings.moodIcon ? moodIconFor(history[addDays(today, -1)]?.hp) : null);
+    },
+  };
 }

@@ -14,14 +14,14 @@ Rules: AGENTS.md. One commit per task. `npm test`, `npm run typecheck`, `npm run
 
 ## Phase B — brain widget
 
-- [ ] **B1 Widget table.** `src/core/widget/table.ts` `widgetTable(...)` → `{ date, rows: [minutes, hp][] }` for today and tomorrow from `computeHp`; `BrainSurface` interface in `src/platform` (iOS: App Group key `mk.widget`; Android: module `setWidget`; mock: no-op). Commit `feat(widget): HP table for the widget (D-060)`.
-- [ ] **B2 iOS widget.** `targets/BrainWidget` (WidgetKit: small home, lock-screen circular + rectangular), mood art PNGs, reads `mk.widget` + `mk.min.<date>`; `MkCounters` reloads timelines when the mood band changes. Commit `feat(ios): brain widget (D-060)`.
-- [ ] **B3 Android widget.** `AppWidgetProvider` + layout in `modules/usage-android`, updated by `GuardService` on band change and midnight. Commit `feat(android): brain widget (D-060)`.
+- [x] **B1 Widget table.** `src/core/widget/table.ts` `widgetTable(...)` → `{ date, rows: [minutes, hp][] }` for today and tomorrow from `computeHp`; `BrainSurface` interface in `src/platform` (iOS: App Group key `mk.widget`; Android: module `setWidget`; mock: no-op). Commit `feat(widget): HP table for the widget (D-060)`.
+- [x] **B2 iOS widget.** `targets/BrainWidget` (WidgetKit: small home, lock-screen circular + rectangular), mood art PNGs, reads `mk.widget` + `mk.min.<date>`; `MkCounters` reloads timelines when the mood band changes. Commit `feat(ios): brain widget (D-060)`.
+- [x] **B3 Android widget.** `AppWidgetProvider` + layout in `modules/usage-android`, updated by `GuardService` on band change and midnight. Commit `feat(android): brain widget (D-060)`.
 
 ## Phase C — mood icon (iOS)
 
-- [ ] **C1 Art.** `identity/logo/app-icon-tired.svg`, `app-icon-rotting.svg` from the D-044 master (same composition, face and colour only); export PNGs (`npm run store:logo`). Owner approves the art. Commit `feat(identity): tired and rotting app icon masters (D-060)`.
-- [ ] **C2 Switch.** Alternate icons in the iOS build, `Settings.moodIcon` (default false) row, switch once a day on foreground to yesterday's final mood band. Commit `feat(ios): opt-in mood app icon (D-060)`.
+- [x] **C1 Art.** (committed; owner approval of the art still pending) `identity/logo/app-icon-tired.svg`, `app-icon-rotting.svg` from the D-044 master (same composition, face and colour only); export PNGs (`npm run store:logo`). Owner approves the art. Commit `feat(identity): tired and rotting app icon masters (D-060)`.
+- [x] **C2 Switch.** (`expo-alternate-app-icons`, iOS half only via `plugins/withMoodIcons.js`; `moodIconFor` in `src/core/widget/table.ts`) Alternate icons in the iOS build, `Settings.moodIcon` (default false) row, switch once a day on foreground to yesterday's final mood band. Commit `feat(ios): opt-in mood app icon (D-060)`.
 
 ## Checks
 
