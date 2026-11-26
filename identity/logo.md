@@ -11,8 +11,13 @@
 - The happy مخيّخ (same shape and face as in the app), centered on a sky gradient that ends in Sidi Bou blue (`#6FB3F2` → `#1D5C9E`), with a small white jasmine (mechmoum) tucked on its top-right lobe (D-044).
 - The icon version is softly shaded: a pink radial gradient, one white shine on the top-left lobe, a slightly bolder outline and face, and a soft drop shadow.
 - The mascot spans about 78% of the icon width, including its outline, close to the size of other apps' marks but never touching the edges.
-- Always the happy mood. The icon never shows rot moods.
+- The main icon is always the happy mood. Rot moods appear only in the opt-in mood icons below (D-060).
 - Must stay readable at 29 pt (Settings) and 40 pt (Spotlight): check the face is still visible; if not, the small sizes drop the sparkle and blush.
+
+## Mood icons (opt-in, iOS, D-060) — owner approval pending
+- `logo/app-icon-tired.svg`: edited copy of the master (same brain, size and position). Tired mood fill and outline (`#E8C0B0` / `#A86A5A`) as a soft gradient, droopy half-closed eyes with bags, flat mouth, a sweat drop, dimmer sky (`#9DB4CC` → `#3A587C`), a cream jasmine tilted down.
+- `logo/app-icon-rotting.svg`: rotting mood fill and outline (`#BCC78C` / `#6E7A3A`), the in-app spiral eyes and wavy mouth, rot spots, a dusk-to-night sky (`#7B6F8E` → `#2A3050`), a wilted hanging jasmine, two stink lines and a small fly. Funny, never gross (imagery.md).
+- Exported with `npm run store:logo` to `store/logo/app-icon-tired-1024-store.png` and `store/logo/app-icon-rotting-1024-store.png` (RGB, like the main store icon), plus copies in `store/logo/svg/`.
 
 ## Wordmark
 - Before release, convert the wordmark text to outlined paths in a vector editor so it doesn't depend on the font being installed.
