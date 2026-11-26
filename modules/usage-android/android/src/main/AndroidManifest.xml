@@ -29,6 +29,17 @@
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
       </intent-filter>
     </receiver>
+    <receiver
+        android:name="expo.modules.mkusage.BrainWidget"
+        android:exported="false"
+        android:label="@string/mk_widget_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/mk_brain_widget_info" />
+    </receiver>
     <activity
         android:name="expo.modules.mkusage.BlockActivity"
         android:exported="false"

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2×2 brain widget (BrainWidget.kt). Centered, so it reads the same in RTL and LTR. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mk_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/mk_widget_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+  <ImageView
+      android:id="@+id/mk_widget_mascot"
+      android:layout_width="64dp"
+      android:layout_height="64dp"
+      android:importantForAccessibility="no"
+      android:scaleType="fitCenter"
+      android:src="@drawable/mk_widget_happy" />
+
+  <LinearLayout
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:baselineAligned="true"
+      android:layoutDirection="ltr"
+      android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/mk_widget_hp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:text="100"
+        android:textColor="#1D5C9E"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/mk_widget_hp_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
+        android:includeFontPadding="false"
+        android:text="HP"
+        android:textColor="#6B5A62"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <TextView
+      android:id="@+id/mk_widget_line"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="2dp"
+      android:ellipsize="end"
+      android:gravity="center"
+      android:maxLines="1"
+      android:textColor="#24161D"
+      android:textSize="13sp"
+      android:visibility="gone" />
+</LinearLayout>

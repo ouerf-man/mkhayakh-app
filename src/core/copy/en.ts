@@ -313,6 +313,7 @@ export const en = {
     streakRisk: ['80% and {n} days under your limit. Don’t break the streak!', '{n} days in a row… don’t lose them now', 'Almost there. Keep your {n} days'],
     over: ['{n} minutes past your limit. Mkhayakh is melting', 'You went {n} minutes over your limit. Close it now', '{n} minutes too many… Mkhayakh can’t take it'],
   },
+  widget: { left: '{n} min left', over: 'Over the limit', empty: 'Open Mkhayakh' },
   settings: {
     trackingGroup: 'Tracking',
     voiceGroup: 'Mkhayakh’s voice',

@@ -13,7 +13,7 @@ test.each([[undefined, null], [100, null], [60, null], [59, 'Tired'], [40, 'Tire
 const day = (date: string, hp: number): DayRecord => ({ usage: { date, totalMinutes: 0, nightMinutes: 0 }, taps: { back: 0, extra: 0 }, limitMinutes: 60, hp });
 const run = (moodIcon: boolean, isIosDevice = true) => createAppHooks({ isIosDevice, isAndroid: !isIosDevice, isDev: false } as never).afterRefresh!({
   today: '2026-11-26', settings: { ...defaultSettings(), limitMinutes: 60, moodIcon },
-  history: { '2026-11-25': day('2026-11-25', 30), '2026-11-26': day('2026-11-26', 90) },
+  history: { '2026-11-25': day('2026-11-25', 30), '2026-11-26': day('2026-11-26', 90) }, heal: { games: 0, breaks: 0 },
 });
 
 beforeEach(() => jest.clearAllMocks());

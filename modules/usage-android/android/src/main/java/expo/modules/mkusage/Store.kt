@@ -20,6 +20,22 @@ class Store(ctx: Context) {
     get() = p.getString("plan", null)
     set(v) { p.edit().putString("plan", v).apply() }
 
+  /** Brain widget table from the app (`setWidget`, same JSON as the iOS `mk.widget` key). */
+  var widgetJson: String?
+    get() = p.getString("w.json", null)
+    set(v) { p.edit().putString("w.json", v).apply() }
+
+  /** Last tracked minutes GuardService passed to BrainWidget.update today (0 on a new day). */
+  fun widgetMinutes(day: String): Int = if (p.getString("w.minDay", null) == day) p.getInt("w.min", 0) else 0
+  fun setWidgetMinutes(day: String, minutes: Int) {
+    if (p.getString("w.minDay", null) == day && p.getInt("w.min", -1) == minutes) return
+    p.edit().putString("w.minDay", day).putInt("w.min", minutes).apply()
+  }
+
+  /** What the widget last drew today (mood band, HP, line), so identical redraws are skipped. */
+  fun widgetShown(day: String): String? = if (p.getString("w.shownDay", null) == day) p.getString("w.shown", null) else null
+  fun setWidgetShown(day: String, key: String) { p.edit().putString("w.shownDay", day).putString("w.shown", key).apply() }
+
   fun picked(): List<Pair<String, String>> {
     val arr = JSONArray(p.getString("picked", "[]"))
     return (0 until arr.length()).map { arr.getJSONObject(it).let { o -> o.getString("packageName") to o.optString("label") } }

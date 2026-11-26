@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brain widget background: jasmine cream (identity/colors.md `bg`). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+  <solid android:color="#FBF6EE" />
+  <corners android:radius="20dp" />
+</shape>

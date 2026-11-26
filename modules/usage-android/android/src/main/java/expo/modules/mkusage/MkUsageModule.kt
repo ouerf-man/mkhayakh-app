@@ -63,6 +63,10 @@ class MkUsageModule : Module() {
       Store(ctx).planJson = json
       GuardService.start(ctx)
     }
+    Function("setWidget") { json: String ->
+      Store(ctx).widgetJson = json
+      BrainWidget.refresh(ctx)
+    }
     Function("getTaps") { date: String ->
       val (back, extra) = Store(ctx).taps(date)
       mapOf("back" to back, "extra" to extra)

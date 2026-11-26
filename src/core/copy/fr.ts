@@ -313,6 +313,7 @@ export const fr = {
     streakRisk: ['80 % et {n} jours sous la limite. Ne casse pas la série !', '{n} jours d’affilée… ne les perds pas maintenant', 'Encore un peu. Garde tes {n} jours'],
     over: ['{n} minutes au-delà de la limite. Mkhayakh fond', 'Tu as dépassé la limite de {n} minutes. Ferme maintenant', '{n} minutes de trop… Mkhayakh n’en peut plus'],
   },
+  widget: { left: 'Encore {n} min', over: 'Limite dépassée', empty: 'Ouvre Mkhayakh' },
   settings: {
     trackingGroup: 'Suivi',
     voiceGroup: 'La voix de Mkhayakh',

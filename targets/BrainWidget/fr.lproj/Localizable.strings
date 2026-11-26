@@ -1,0 +1,3 @@
+/* Widget gallery (brain widget). */
+"widget.name" = "Mkhayakh";
+"widget.description" = "L’état de ton cerveau aujourd’hui : ses HP et le temps qu’il te reste.";

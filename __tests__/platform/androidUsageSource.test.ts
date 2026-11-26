@@ -24,6 +24,7 @@ function fake(over: Partial<MkUsageNative> = {}): MkUsageNative & { plans: strin
     queryEvents: (from, to) => events.filter((e) => e.t >= from && e.t < to),
     setPlan: (json) => { plans.push(json); },
     getTaps: () => ({ back: 1, extra: 2 }),
+    setWidget: jest.fn(),
     ...over,
   };
 }

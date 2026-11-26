@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Darija: owner review pending (D-025). -->
+<resources>
+  <string name="mk_widget_name">مخيّخ</string>
+  <string name="mk_widget_description">شوف حالة مخّك اليوم: الـHP وقدّاش باقيلك.</string>
+</resources>

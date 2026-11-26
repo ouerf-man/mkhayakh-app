@@ -51,10 +51,10 @@ const readBest = (repo: HistoryRepo): Record<GameId, number | null> =>
 
 const Ctx = createContext<(AppStateShape & AppActions) | null>(null);
 
-/** Platform hooks run after each refresh (D-059 reminders, D-060 mood icon). All optional. */
+/** Platform hooks run after each refresh (D-059 reminders, D-060 widget and mood icon). All optional. */
 export interface AppHooks {
   scheduleNudges?(list: readonly Nudge[]): Promise<void>;
-  afterRefresh?(o: { today: DateKey; settings: Settings; history: HistoryMap }): Promise<void>;
+  afterRefresh?(o: { today: DateKey; settings: Settings; history: HistoryMap; heal: HealLog }): Promise<void>;
 }
 
 export function AppProvider({ source, store, now = () => new Date(), hooks, children }: {
@@ -121,7 +121,7 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
       if (!isCurrent()) return;
       const clock = nowRef.current();
       await hooks?.scheduleNudges?.(planNudges({ now: clock, opens: repo.recordOpen(clock), on: settings.notificationsOn && settings.nudgesOn, copy: copy.nudges }));
-      await hooks?.afterRefresh?.({ today, settings, history });
+      await hooks?.afterRefresh?.({ today, settings, history, heal: repo.getHeal(today) });
       if (!isCurrent()) return;
       setState({ healToday: repo.getHeal(today), best: readBest(repo), hood: repo.getHood(today), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
         syncError: false, today, settings, history, todayRecord, limitSuggestion, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
