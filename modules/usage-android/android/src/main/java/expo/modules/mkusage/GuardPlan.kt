@@ -14,6 +14,9 @@ data class GuardPlan(
   val rtl: Boolean, val appName: String, val limitMinutes: Int, val at50: Int, val at80: Int,
   val at50Texts: List<String>, val at80Texts: List<String>, val at100Texts: List<String>, val eveningTexts: List<String>,
   val firstShieldId: String, val shields: Map<String, Shield>, val ongoingTitle: String, val ongoingBody: String,
+  // D-059 (absent in older plans): low-HP puzzle nudge and over-limit alerts.
+  val lowHp: Int? = null, val puzzleTexts: List<String> = emptyList(),
+  val over30Texts: List<String> = emptyList(), val over60Texts: List<String> = emptyList(),
 ) {
   fun shield(id: String?): Shield = shields[id] ?: shields.getValue(firstShieldId)
 
@@ -23,6 +26,7 @@ data class GuardPlan(
 
   companion object {
     private fun strings(a: JSONArray) = (0 until a.length()).map { a.getString(it) }
+    private fun optStrings(o: JSONObject, key: String) = o.optJSONArray(key)?.let { strings(it) } ?: emptyList()
 
     fun parse(json: String?): GuardPlan? = try {
       val o = JSONObject(json ?: return null)
@@ -41,6 +45,8 @@ data class GuardPlan(
           o.getBoolean("rtl"), o.getString("appName"), o.getInt("limitMinutes"), o.getInt("at50"), o.getInt("at80"),
           strings(m.getJSONArray("at50")), strings(m.getJSONArray("at80")), strings(m.getJSONArray("at100")), strings(m.getJSONArray("evening")),
           o.getString("firstShieldId"), shields, ongoing.getString("title"), ongoing.getString("body"),
+          if (o.isNull("lowHp") || !o.has("lowHp")) null else o.getInt("lowHp"),
+          optStrings(m, "puzzle"), optStrings(m, "over30"), optStrings(m, "over60"),
         )
       }
     } catch (e: Exception) { null }

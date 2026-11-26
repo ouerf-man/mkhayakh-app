@@ -141,11 +141,16 @@ class GuardService : Service() {
 
   /** After a fresh count, 50 % and 80 % already passed stay silent; 100 % still speaks (iOS quietUntil). */
   private fun thresholds(plan: GuardPlan, day: String, minutes: Int) {
-    val slots = listOf(Triple("at50", plan.at50, plan.at50Texts), Triple("at80", plan.at80, plan.at80Texts), Triple("at100", plan.limitMinutes, plan.at100Texts))
+    val slots = listOfNotNull(
+      Triple("at50", plan.at50, plan.at50Texts), Triple("at80", plan.at80, plan.at80Texts), Triple("at100", plan.limitMinutes, plan.at100Texts),
+      // D-059: low-HP puzzle nudge and over-limit alerts (iOS puts them on the 5-minute events).
+      plan.lowHp?.let { Triple("puzzle", it, plan.puzzleTexts) },
+      Triple("over30", plan.limitMinutes + 30, plan.over30Texts), Triple("over60", plan.limitMinutes + 60, plan.over60Texts),
+    )
     for ((slot, at, texts) in slots) {
-      if (minutes < at || !store.markSent(slot)) continue
+      if (texts.isEmpty() || minutes < at || !store.markSent(slot)) continue
       if (catchUp && slot != "at100") continue
-      val id = when (slot) { "at50" -> 4202; "at80" -> 4203; else -> 4204 }
+      val id = when (slot) { "at50" -> 4202; "at80" -> 4203; "at100" -> 4204; "puzzle" -> 4205; "over30" -> 4206; else -> 4207 }
       plan.pick(texts, day, slot)?.let { Notifier.alert(this, plan.appName, it, id) }
     }
   }

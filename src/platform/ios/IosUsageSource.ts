@@ -2,7 +2,7 @@ import * as RNDA from 'react-native-device-activity';
 import { toDateKey } from '../../core/dates';
 import type { AuthStatus, DailyUsage, DateKey, InterventionPlan, ShieldTaps, UsageSource } from '../../core/types';
 import { readDailyUsage, readShieldTaps } from './readUsage';
-import { buildMonitoringSetup, SELECTION_ID } from './setup';
+import { ACT, buildMonitoringSetup, SELECTION_ID } from './setup';
 import { installShieldIcons } from './shieldIcons';
 
 type ShieldActions = Parameters<typeof RNDA.updateShieldWithId>[1];
@@ -85,6 +85,8 @@ export class IosUsageSource implements UsageSource {
     const setup = buildMonitoringSetup({ plan, selection, today, quietUntil });
     // Our extension copies (targets/) also run the mkExtra* actions (D-046), which the library types don't list.
     for (const s of setup.shields) RNDA.updateShieldWithId(s.config, s.actions as unknown as ShieldActions, s.id);
+    // The D-059 alerts sit on `m` events whose minute changes from plan to plan: drop the old ones first.
+    RNDA.userDefaultsClearWithPrefix(`actions_for_${ACT.day}_eventDidReachThreshold_m`);
     for (const a of setup.actions) RNDA.configureActions(a as unknown as ActionConfig);
 
     if (restart) {
