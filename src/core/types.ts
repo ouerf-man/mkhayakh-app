@@ -56,7 +56,13 @@ export type Tone = 'praise' | 'neutral' | 'roast';
 export interface InterventionPlan {
   limitMinutes: number | null;
   extraTapsPerDay: number;
-  messages: { at50: string[]; at80: string[]; at100: string[]; evening: string[] };
+  messages: {
+    at50: string[]; at80: string[]; at100: string[]; evening: string[];
+    /** Low-HP puzzle nudge and over-limit alerts (D-059); absent = none. */
+    puzzle?: string[]; over30?: string[]; over60?: string[];
+  };
+  /** Tracked minutes where HP drops below 40 today (D-059); null/absent = no puzzle nudge. */
+  lowHpMinutes?: number | null;
   shield: { title: string; subtitle: string; fact: string; back: string; backPaid: string; extra: string; extraLate: string; noExtra: string };
   quietHours: { start: string; end: string };
   notificationsOn: boolean;

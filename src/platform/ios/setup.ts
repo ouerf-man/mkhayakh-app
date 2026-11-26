@@ -117,6 +117,22 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
     }
   }
 
+  // D-059 alerts ride on the 5-minute `m` events, so a new minute only needs new actions, never a monitor restart
+  // (which would reset Apple's counting). IosUsageSource clears the `m` actions of earlier plans.
+  const onMinute = new Map<number, ActionSpecItem[]>();
+  const at = (m: number | null | undefined, items: ActionSpecItem[]) => {
+    if (m === null || m === undefined || m % STEP !== 0 || m < STEP || m > DAY_MAX || !items.length) return;
+    onMinute.set(m, [...(onMinute.get(m) ?? []), ...items]);
+  };
+  at(plan.lowHpMinutes, notify(plan.messages.puzzle ?? [], 'puzzle', quietUntil));
+  if (limit !== null) {
+    at(limit + 30, notify(plan.messages.over30 ?? [], 'over30', quietUntil));
+    at(limit + 60, notify(plan.messages.over60 ?? [], 'over60', quietUntil));
+  }
+  for (const [m, items] of [...onMinute].sort((a, b) => a[0] - b[0])) {
+    actions.push({ activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: `m${m}`, actions: items });
+  }
+
   // Extra length (D-046): shield s{left} offers the day's paid extra number total − left + 1; s0 offers the dearer 5 minutes.
   const minutesAt = (left: number) => (left > 0 ? extraMinutes(limit ?? DEFAULT_LIMIT, total - left + 1) : LATE_EXTRA_MINUTES);
   const shields: ShieldSpec[] = [];

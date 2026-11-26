@@ -12,7 +12,8 @@ test.each(['ar', 'fr', 'en'] as const)('%s shields and notifications use the sel
   expect(Object.values(c.shield.title).flat()).toContain(plan.shield.title);
   expect(c.facts.map((fact) => fill(c.shield.factLine, { fact }))).toContain(setup.shields[0]!.config.subtitle);
   expect(setup.shields[0]!.config.primaryButtonLabel).toBe(formatHp(c.shield.back));
-  const messages = [...plan.messages.at50, ...plan.messages.at80, ...plan.messages.at100, ...plan.messages.evening];
+  const messages = [...plan.messages.at50, ...plan.messages.at80, ...plan.messages.at100, ...plan.messages.evening,
+    ...plan.messages.puzzle ?? [], ...plan.messages.over30 ?? [], ...plan.messages.over60 ?? []];
   for (const action of setup.actions.flatMap(entry => entry.actions)) {
     if (action.type === 'sendNotification') {
       expect(action.payload.title).toBe(c.appName); expect(messages).toContain(action.payload.body);

@@ -51,7 +51,7 @@ test('extra minutes follow D-046: shrinking with use, the last one is 5', () => 
 
 test('notifications off → no message texts, blocking still on', () => {
   const g = buildGuardPlan(planFor(30, false), false)!;
-  expect(g.messages).toEqual({ at50: [], at80: [], at100: [], evening: [] });
+  expect(g.messages).toEqual({ at50: [], at80: [], at100: [], evening: [], puzzle: [], over30: [], over60: [] });
   expect(g.shields.length).toBeGreaterThan(0);
 });
 
@@ -60,4 +60,13 @@ test('the JSON survives a round trip (it is what the service reads)', () => {
   expect(JSON.parse(JSON.stringify(g))).toEqual(g);
   expect(g.v).toBe(1);
   expect(g.ongoing.title.length).toBeGreaterThan(0);
+});
+
+test('carries the low-HP minute and the D-059 lines', () => {
+  const p = buildInterventionPlan({ settings: { ...defaultSettings(), limitMinutes: 45 }, trend: { direction: 'flat', diff: 0 }, today: '2026-11-26', lowHpMinutes: 230 });
+  const g = buildGuardPlan(p, true)!;
+  expect(g.lowHp).toBe(230);
+  expect(g.messages.puzzle.length).toBeGreaterThan(0);
+  expect(g.messages.over30.every((s) => s.includes('30'))).toBe(true);
+  expect(buildGuardPlan({ ...p, lowHpMinutes: undefined }, true)!.lowHp).toBeNull();
 });

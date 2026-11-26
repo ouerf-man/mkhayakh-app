@@ -15,6 +15,7 @@ jest.mock('react-native-device-activity', () => {
     userDefaultsSet: jest.fn((k: string, v: unknown) => { store[k] = v; }),
     updateShieldWithId: jest.fn(),
     configureActions: jest.fn(),
+    userDefaultsClearWithPrefix: jest.fn(),
     startMonitoring: jest.fn(async () => {}),
     stopMonitoring: jest.fn(),
     resetBlocks: jest.fn(),
@@ -145,4 +146,13 @@ test('a new app list or limit clears old blocks before monitors restart, so a re
   await s.applyPlan(plan(60));
   expect(m.resetBlocks).toHaveBeenCalledTimes(1);
   m.getFamilyActivitySelectionId!.mockReturnValue('TOKEN');
+});
+
+test('old minute alerts are cleared before the new plan is configured (D-059)', async () => {
+  m.userDefaultsClearWithPrefix!.mockClear(); m.configureActions!.mockClear();
+  await new IosUsageSource({ sleep: async () => {} }).applyPlan({ ...plan(60), lowHpMinutes: 200, messages: { ...plan(60).messages, puzzle: ['p'] } });
+  expect(m.userDefaultsClearWithPrefix).toHaveBeenCalledWith('actions_for_mkday_eventDidReachThreshold_m');
+  const clearAt = m.userDefaultsClearWithPrefix!.mock.invocationCallOrder[0]!;
+  expect(m.configureActions!.mock.invocationCallOrder.every((o) => o > clearAt)).toBe(true);
+  expect(m.configureActions!.mock.calls.some(([a]) => a.eventName === 'm200')).toBe(true);
 });

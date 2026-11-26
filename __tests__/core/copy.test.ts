@@ -114,3 +114,20 @@ describe('block-screen facts (D-022)', () => {
     expect(b.shield.fact).toBe(a.shield.fact);
   });
 });
+
+describe('D-059 plan lines', () => {
+  const settings = { ...defaultSettings(), limitMinutes: 60 };
+  test('a streak of 3+ turns the 80 % alert into a streak line', () => {
+    const p = buildInterventionPlan({ settings, trend: { direction: 'flat', diff: 0 }, today: '2026-10-28', streak: 4 });
+    expect(p.messages.at80).toEqual(ar.nudges.streakRisk.map((s) => s.replace('{n}', '4')));
+    expect(buildInterventionPlan({ settings, trend: { direction: 'flat', diff: 0 }, today: '2026-10-28', streak: 2 }).messages.at80)
+      .toEqual([...ar.messages.at80.roast]);
+  });
+  test('puzzle, over-limit lines and the low-HP minute', () => {
+    const p = buildInterventionPlan({ settings, trend: { direction: 'up', diff: 3 }, today: '2026-10-28', lowHpMinutes: 245 });
+    expect(p.lowHpMinutes).toBe(245);
+    expect(p.messages.puzzle).toEqual([...ar.nudges.puzzle.praise]);
+    expect(p.messages.over30!.every((s) => s.includes('30'))).toBe(true);
+    expect(p.messages.over60!.every((s) => s.includes('60'))).toBe(true);
+  });
+});

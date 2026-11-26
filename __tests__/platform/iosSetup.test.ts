@@ -203,3 +203,30 @@ test('the first back tap of a block swaps to its twin, which no longer promises 
     expect(paid.actions.secondary).toEqual(fresh.actions.secondary);
   }
 });
+
+describe('D-059 alerts on minute events', () => {
+  const p = plan({ limitMinutes: 60, lowHpMinutes: 245, messages: { ...plan().messages, puzzle: ['P'], over30: ['O30'], over60: ['O60'] } });
+  const body = (s: ReturnType<typeof build>, ev: string) =>
+    actionsFor(s, 'mkday', 'eventDidReachThreshold', ev).map((a) => (a.type === 'sendNotification' ? a.payload.body : a.type));
+
+  test('puzzle at the low-HP minute, over-limit alerts at limit + 30 and + 60', () => {
+    const s = build(p);
+    expect(body(s, 'm245')).toEqual(['P']);
+    expect(body(s, 'm90')).toEqual(['O30']);
+    expect(body(s, 'm120')).toEqual(['O60']);
+  });
+
+  test('two alerts on one minute are merged, not overwritten', () => {
+    expect(body(build({ ...p, lowHpMinutes: 90 }), 'm90')).toEqual(['P', 'O30']);
+  });
+
+  test('no puzzle without a low-HP minute; nothing with notifications off', () => {
+    expect(body(build({ ...p, lowHpMinutes: null }), 'm245')).toEqual([]);
+    const off = build({ ...p, notificationsOn: false });
+    expect(off.actions.filter((a) => a.eventName?.startsWith('m'))).toEqual([]);
+  });
+
+  test('the monitors do not restart for a new low-HP minute', () => {
+    expect(build(p).restartKey).toBe(build({ ...p, lowHpMinutes: 100 }).restartKey);
+  });
+});
