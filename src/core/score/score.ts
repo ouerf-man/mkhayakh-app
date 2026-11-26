@@ -31,19 +31,37 @@ export function hpParts(usage: DailyUsage, taps: ShieldTaps, limitMinutes: numbe
   return parts;
 }
 
+const clampHp = (n: number) => Math.min(100, Math.max(0, n));
+const sumPoints = (xs: { points: number }[]) => xs.reduce((a, x) => a + x.points, 0);
+const scrollBase = (parts: HpPart[]) => 100 + sumPoints(parts.filter((p) => p.key !== 'heal'));
+
+/**
+ * The scrolling parts are clamped to 0–100 first, then healing is added and clamped again,
+ * so a game or break always shows even after a very heavy day (D-061).
+ */
 export function computeHp(usage: DailyUsage, taps: ShieldTaps, limitMinutes: number | null, heal?: HealLog, freeExtras = 3): number {
-  const raw = 100 + hpParts(usage, taps, limitMinutes, heal, freeExtras).reduce((a, p) => a + p.points, 0);
-  return Math.min(100, Math.max(0, Math.round(raw)));
+  const parts = hpParts(usage, taps, limitMinutes, heal, freeExtras);
+  return clampHp(Math.round(clampHp(scrollBase(parts)) + healPoints(heal)));
 }
 
-/** Whole-number lines for the stats receipt that always add up to `hp − 100`: a cap line, or the minutes line absorbs rounding. */
+/**
+ * Whole-number lines for the stats receipt that always add up to `hp − 100`.
+ * Under 0 the floor line comes before the heal line (healing counts from 0, D-061);
+ * otherwise a top cap line ends the list, or the minutes line absorbs rounding.
+ */
 export function hpReceipt(parts: HpPart[], hp: number): ReceiptLine[] {
   const lines: ReceiptLine[] = parts.filter((p) => p.points !== 0).map((p) => ({ ...p, points: Math.round(p.points) }));
-  const raw = 100 + parts.reduce((a, p) => a + p.points, 0);
-  const gap = hp - 100 - lines.reduce((a, l) => a + l.points, 0);
+  const base = scrollBase(parts);
+  if (base < 0) {
+    const scroll = lines.filter((l) => l.key !== 'heal');
+    const heal = lines.filter((l) => l.key === 'heal');
+    const floor = -(100 + sumPoints(scroll));
+    return [...scroll, ...(floor !== 0 ? [{ key: 'capBottom' as const, points: floor }] : []), ...heal];
+  }
+  const raw = clampHp(base) + sumPoints(parts.filter((p) => p.key === 'heal'));
+  const gap = hp - 100 - sumPoints(lines);
   if (gap === 0) return lines;
   if (raw > 100) return [...lines, { key: 'capTop', points: gap }];
-  if (raw < 0) return [...lines, { key: 'capBottom', points: gap }];
   const fix = lines.find((l) => l.key === 'minutes') ?? lines[lines.length - 1];
   if (fix) fix.points += gap;
   return lines;

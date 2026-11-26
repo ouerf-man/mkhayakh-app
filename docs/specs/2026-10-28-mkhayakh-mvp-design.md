@@ -123,6 +123,8 @@ hp -= 5 × min(taps.extra, extraTapsPerDay) + 10 × max(0, taps.extra − extraT
 hp = clamp(round(hp), 0, 100)
 ```
 
+Healing (D-020, D-061) is added after this clamp and clamped again: `hp = clamp(round(clamp(hp, 0, 100) + healPoints(heal)), 0, 100)`, so a game still shows on a day that went far below 0. See `docs/specs/2026-11-03-healing-design.md` §4.
+
 - Today's HP is live: recomputed from the latest usage every time the app opens or comes to the foreground.
 - Missing optional fields are skipped, never treated as 0 opens.
 

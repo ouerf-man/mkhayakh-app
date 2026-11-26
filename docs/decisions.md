@@ -391,3 +391,12 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: Mkhayakh only ever blocks its one list, so every unblock (midnight, «دقايق أخرين») uses the `resetBlocks` action, which clears the whole saved block list. A new app list (or limit) also clears it before the monitors restart; if today is already over the limit, the replayed `l100` event blocks the new list again.
 - Users already stuck get out on their next «دقايق أخرين» tap or at midnight once they have the update; opening the app alone does not clear it.
 - Shipped as: iOS 1.0.2 (11), replacing 1.0.2 (10) in App Review (owner: "send build 11").
+
+## D-061 — Healing counts from 0, and nothing is granted at 100 HP
+- Date: 2026-11-26 · Status: active (owner approved in chat 2026-11-26: games did nothing on a heavy day, and at 100 HP the app still said «+5 HP»)
+- Supersedes: the order in the healing spec §4 / D-020 consequence (`hp = clamp(round(previous formula + healPoints(heal)), 0, 100)`). D-020's +15/day cap and the rest of D-020/D-021 stay.
+- Problem: healing was added to the raw score before the clamp. After 600 tracked minutes the raw score is −50, so even the full +15 left HP at 0: past ~400 min a game or break showed nothing.
+- Decision: the scrolling parts are clamped to 0–100 first, then healing is added, then clamped again: `hp = clamp(round(clamp(100 + scrolling parts, 0, 100) + healPoints(heal)), 0, 100)`. At the top nothing changes. At the bottom a game now shows +5; the full +15 gives 15 HP, still mood `yogurt` (< 20), so HP keeps its meaning.
+- Accepted side effect: scrolling after healing from 0 can't take the heal back that day (the floor stays under the healing).
+- Stats receipt: when the scrolling parts go under 0, the floor line «ما ينزلش تحت 0» comes before the heal line, so the lines still add up to the HP.
+

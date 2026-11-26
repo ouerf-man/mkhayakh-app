@@ -68,3 +68,8 @@ test('healing adds up to +15 and still clamps', () => {
   expect(computeHp(usage({ totalMinutes: 400 }), noTaps, null, { games: 3, breaks: 2 })).toBe(15);
   expect(computeHp(usage({ totalMinutes: 0 }), noTaps, null, { games: 3, breaks: 0 })).toBe(100);
 });
+
+test('healing counts from 0 when scrolling took HP far below 0 (D-061)', () => {
+  expect(computeHp(usage({ totalMinutes: 600 }), noTaps, null, { games: 1, breaks: 0 })).toBe(5);
+  expect(computeHp(usage({ totalMinutes: 600 }), noTaps, null, { games: 3, breaks: 2 })).toBe(15);
+});

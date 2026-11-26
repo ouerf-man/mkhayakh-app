@@ -29,12 +29,14 @@ describe('hpParts', () => {
     expect(part(hpParts(usage(), taps(0, 4), 60, undefined, 2), 'extra')!.points).toBe(-30);
   });
 
-  test('computeHp is the clamped, rounded sum of the parts', () => {
+  test('computeHp clamps the scrolling parts, then adds healing and clamps again (D-061)', () => {
     const heals: (HealLog | undefined)[] = [undefined, { games: 3, breaks: 2 }];
     for (const total of [0, 13, 45, 61, 200, 500]) for (const night of [0, 7]) for (const t of [taps(), taps(2, 1), taps(5, 5)]) for (const heal of heals) {
       const u = usage({ totalMinutes: total, nightMinutes: Math.min(night, total), opens: total > 100 ? 33 : undefined });
-      const raw = 100 + sum(hpParts(u, t, 60, heal, 3));
-      expect(computeHp(u, t, 60, heal, 3)).toBe(Math.min(100, Math.max(0, Math.round(raw))));
+      const parts = hpParts(u, t, 60, heal, 3);
+      const healed = sum(parts.filter((p) => p.key === 'heal'));
+      const base = Math.min(100, Math.max(0, 100 + sum(parts) - healed));
+      expect(computeHp(u, t, 60, heal, 3)).toBe(Math.min(100, Math.max(0, Math.round(base + healed))));
     }
   });
 });
@@ -71,5 +73,21 @@ describe('hpReceipt', () => {
     expect(hp).toBe(0);
     expect(lines[lines.length - 1]!.key).toBe('capBottom');
     expect(100 + sum(lines)).toBe(0);
+  });
+
+  test('when scrolling goes under 0, the floor line comes before the heal line (D-061)', () => {
+    const { hp, lines } = receipt(usage({ totalMinutes: 600 }), taps(), 60, { games: 1, breaks: 0 });
+    expect(hp).toBe(5);
+    expect(lines.map((l) => l.key)).toEqual(['minutes', 'capBottom', 'heal']);
+    expect(lines).toEqual([{ key: 'minutes', points: -150, count: 600 }, { key: 'capBottom', points: 50 }, { key: 'heal', points: 5 }]);
+    expect(100 + sum(lines)).toBe(hp);
+  });
+
+  test('the floor line before healing absorbs rounding too', () => {
+    const { hp, lines } = receipt(usage({ totalMinutes: 450, nightMinutes: 31 }), taps(0, 2), 60, { games: 3, breaks: 2 });
+    expect(hp).toBe(15);
+    expect(lines.slice(-2).map((l) => l.key)).toEqual(['capBottom', 'heal']);
+    expect(100 + sum(lines)).toBe(hp);
+    expect(lines.every((l) => Number.isInteger(l.points))).toBe(true);
   });
 });

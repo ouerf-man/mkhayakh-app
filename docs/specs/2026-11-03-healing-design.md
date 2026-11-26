@@ -50,7 +50,7 @@ export interface DayRecord {
 
 ```
 healPoints(heal) = min(15, 5 × min(heal.games, 3) + 3 × min(heal.breaks, 2))
-hp = clamp(round(previous formula + healPoints(heal)), 0, 100)
+hp = clamp(round(clamp(previous formula before its rounding, 0, 100) + healPoints(heal)), 0, 100)   // D-061: heal counts from 0, not from below it
 ```
 
 `computeHp(usage, taps, limitMinutes, heal?)` — `heal` optional so existing callers and tests keep working.
