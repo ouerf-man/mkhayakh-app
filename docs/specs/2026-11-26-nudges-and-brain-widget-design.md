@@ -36,7 +36,7 @@ What we do **not** take: endless pings, fake urgency at night, paid streak repai
 | id | Fires when | Time | Deep link | Mechanism |
 |---|---|---|---|---|
 | `checkin` | The app was not opened today | Usual first-open time (median of the last 7 first opens, clamped to the window; 19:00 until we have 3 days) | home | Local notification scheduled by the app |
-| `puzzle` | HP drops below 40 (mood «rotting») and today's puzzle is not solved | When the tracked minutes reach the HP-40 point | `/games/hood` | iOS: a `lowhp` threshold event on `mkday`, placed by the app at the minute where HP would cross 40; removed when the puzzle is solved. Android: `GuardService` reads the same minutes→HP table as the widget |
+| `puzzle` | HP drops below 40 (mood «rotting»), today's puzzle is not solved and games can still heal | When the tracked minutes reach the HP-40 point | app | iOS: a notification action on the existing 5-minute event `m<minutes>` (actions change without restarting the monitors); old `m` actions are cleared on every plan. Android: a `puzzle` slot in `GuardService` |
 | `comeback` | Day 2 and 3 without an open | Same as `checkin` | home | Replaces `checkin` on those days, stronger voice |
 | `lastCall` | Day 4 without an open | Same as `checkin` | home | Then no more nudges until the next open |
 | `streakRisk` | The 80 % alert fires and the streak is ≥ 3 | When `l80` fires | home | Variant of the existing `at80` text, chosen when the monitors are configured (the streak count is known then) |
@@ -44,7 +44,7 @@ What we do **not** take: endless pings, fake urgency at night, paid streak repai
 
 The evening notification (`mkeve`, 21:00, D-017 item 7) **stays as it is** (owner, 2026-11-26).
 
-`puzzle` placement: when the app configures the monitors (every open, every heal, every limit or tap change), it finds the smallest tracked-minutes step on the `mkday` ladder where today's HP (with today's taps and heals so far) would be below 40, and puts the `lowhp` event there. If HP is already below 40 when the app opens, no event is placed: the mascot already asks for help on home (D-020).
+`puzzle` placement: when the app configures the monitors (every open, every heal, every puzzle solve), `lowHpMinute` finds the smallest 5-minute step where today's HP (with today's taps and heals so far) would be below 40, and the notification goes on that step's `m` event. If HP is already below 40 when the app opens, no event is placed: the mascot already asks for help on home (D-020).
 
 ### Text with numbers
 
@@ -111,6 +111,12 @@ The HP formula lives in TypeScript (`src/core/score`). The widget must not have 
 | A | Nudge planner + scheduler, settings row, copy, `lowhp` event, `over30`/`over60` events, `streakRisk` variant | Unit tests for `planNudges` and the HP-40 placement; simulator: schedule list after open, puzzle solved removes `lowhp`; real iPhone + Android phone: nudges arrive inside the window, `puzzle` fires in TikTok at HP < 40 |
 | B | Brain widget, iOS (home + lock screen) and Android | Real iPhone: widget changes mood while TikTok is open, reload count stays low; Android emulator + phone |
 | C | On-device template picking, alternate app icon (iOS) | Unit tests for the sampler; real iPhone: icon change and its alert |
+
+## Built (2026-11-26, branch `claude/nudges-widget-icon`)
+
+- Reminders: `src/core/nudges/`, `src/platform/nudgeScheduler.ts`, hooks in `src/platform/appHooks.ts` run after each `AppProvider` refresh.
+- Widget: lock-screen widgets show the HP number and gauge only (images render poorly there). The widget gallery name and description live in native strings files (`targets/BrainWidget/*.lproj`, Android `values*/mk_brain_widget` strings) because the widget can't read the JS copy. iOS reloads on a band change and after each app refresh, so the number can lag inside a band; Android redraws when the shown HP or line changes.
+- Mood icon: `expo-alternate-app-icons` through `plugins/withMoodIcons.js` (iOS half only).
 
 ## Owner answers (2026-11-26)
 
