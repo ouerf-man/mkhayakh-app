@@ -1,12 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import { buildInterventionPlan } from '../core/copy/plan';
-import { toDateKey } from '../core/dates';
+import { addDays, toDateKey } from '../core/dates';
 import { defaultSettings, HistoryRepo } from '../core/history/repo';
 import type { KeyValueStore } from '../core/history/store';
 import { emptyHoodProgress, recordHood, type HoodProgress, type HoodSolve, type HoodSpec } from '../core/games/hoodDaily';
 import { GAME_IDS } from '../core/games/rules';
-import { emptyHeal, grantHeal, isFullHp } from '../core/heal/heal';
+import { copy } from '../core/copy';
+import { emptyHeal, grantHeal, healState, isFullHp } from '../core/heal/heal';
+import { streaks } from '../core/insights/insights';
+import { lowHpMinute } from '../core/nudges/lowHp';
+import { planNudges, type Nudge } from '../core/nudges/plan';
 import { answerLimitReview, overrideLimit } from '../core/limit/limit';
 import { moodFor } from '../core/score/score';
 import { completeOnboarding, syncHistory } from '../core/sync';
@@ -47,9 +51,10 @@ const readBest = (repo: HistoryRepo): Record<GameId, number | null> =>
 
 const Ctx = createContext<(AppStateShape & AppActions) | null>(null);
 
-/** Platform work run after each refresh (D-060 mood icon). Optional. */
+/** Platform hooks run after each refresh (D-059 reminders, D-060 mood icon). All optional. */
 export interface AppHooks {
-  afterRefresh?(o: { today: DateKey; settings: Settings; history: HistoryMap }): Promise<void>;
+  scheduleNudges?(list: readonly Nudge[]): Promise<void>;
+  afterRefresh?(o: { today: DateKey; settings: Settings; history: HistoryMap; heal: HealLog; mood: Mood }): Promise<void>;
 }
 
 export function AppProvider({ source, store, now = () => new Date(), hooks, children }: {
@@ -104,9 +109,19 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
       if (!isCurrent()) return;
       const todayRecord = history[today] ?? null; const tr = computeTrend(history, today);
       stored = settings;
-      if (settings.limitMinutes !== null) await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today }));
+      const heal = repo.getHeal(today); const hoodNow = repo.getHood(today);
+      if (settings.limitMinutes !== null) {
+        const puzzleOpen = !(hoodNow.day.date === today && hoodNow.day.daily) && healState(heal).gamesLeft > 0;
+        const lowHpMinutes = todayRecord && puzzleOpen && settings.notificationsOn
+          ? lowHpMinute({ usage: todayRecord.usage, taps: todayRecord.taps, limitMinutes: todayRecord.limitMinutes, heal, freeExtras: settings.extraTapsPerDay })
+          : null;
+        const streak = streaks(history, addDays(today, -1))?.current ?? 0;
+        await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today, streak, lowHpMinutes }));
+      }
       if (!isCurrent()) return;
-      await hooks?.afterRefresh?.({ today, settings, history });
+      const clock = nowRef.current();
+      await hooks?.scheduleNudges?.(planNudges({ now: clock, opens: repo.recordOpen(clock), on: settings.notificationsOn && settings.nudgesOn, copy: copy.nudges }));
+      await hooks?.afterRefresh?.({ today, settings, history, heal, mood: moodFor(todayRecord?.hp ?? 100) });
       if (!isCurrent()) return;
       setState({ healToday: repo.getHeal(today), best: readBest(repo), hood: repo.getHood(today), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
         syncError: false, today, settings, history, todayRecord, limitSuggestion, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
@@ -192,9 +207,10 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
       const next = recordHood(repo.getHood(today), today, spec, solve);
       repo.putHood(next);
       setState((s) => ({ ...s, hood: next }));
+      void refresh(); // drops the low-HP puzzle alert (D-059)
       return next;
     } catch { reportFailure(); return recordHood(emptyHoodProgress(today), today, spec, solve); }
-  }, [repo, reportFailure]);
+  }, [repo, refresh, reportFailure]);
 
   const value = useMemo(
     () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, source }),

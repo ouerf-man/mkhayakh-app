@@ -9,6 +9,8 @@ const HEAL_PREFIX = 'heal.';
 const BEST_PREFIX = 'best.';
 const HOOD_DAY_KEY = 'hood.day';
 const HOOD_SOLVED_KEY = 'hood.solved';
+const OPENS_KEY = 'nudge.opens';
+const MAX_OPENS = 14;
 
 
 const DAY_PREFIX = 'day.';
@@ -112,6 +114,23 @@ export class HistoryRepo {
   putHood(p: HoodProgress): void {
     this.kv.set(HOOD_DAY_KEY, JSON.stringify(p.day));
     this.kv.set(HOOD_SOLVED_KEY, String(p.solved));
+  }
+
+  /** First app open of each recent day (D-059 reminder hour), oldest first. Broken entries are dropped. */
+  getFirstOpens(): Date[] {
+    const list = parse(this.kv.getString(OPENS_KEY));
+    if (!Array.isArray(list)) return [];
+    return list.filter((v): v is number => typeof v === 'number' && Number.isFinite(v)).map((t) => new Date(t)).slice(-MAX_OPENS);
+  }
+
+  /** Records `now` if it is the first open of its local day; returns the updated list. */
+  recordOpen(now: Date): Date[] {
+    const opens = this.getFirstOpens();
+    const last = opens[opens.length - 1];
+    if (last && last.toDateString() === now.toDateString()) return opens;
+    const next = [...opens.filter((d) => d.getTime() < now.getTime()), now].slice(-MAX_OPENS);
+    this.kv.set(OPENS_KEY, JSON.stringify(next.map((d) => d.getTime())));
+    return next;
   }
 
   /** Saves the score if it beats the record; returns true for a new record. */
