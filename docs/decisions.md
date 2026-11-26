@@ -391,3 +391,15 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: Mkhayakh only ever blocks its one list, so every unblock (midnight, «دقايق أخرين») uses the `resetBlocks` action, which clears the whole saved block list. A new app list (or limit) also clears it before the monitors restart; if today is already over the limit, the replayed `l100` event blocks the new list again.
 - Users already stuck get out on their next «دقايق أخرين» tap or at midnight once they have the update; opening the app alone does not clear it.
 - Shipped as: iOS 1.0.2 (11), replacing 1.0.2 (10) in App Review (owner: "send build 11").
+
+## D-059 — Duolingo-style nudges
+- Date: 2026-11-26 · Status: active (owner answered the spec's questions in chat) · Supersedes: «no nag notifications» in D-048, for one low-HP puzzle nudge a day. D-017 item 7 (evening notification) is kept.
+- Decision: local notifications scheduled by the app on every open: `checkin` at the user's usual first-open hour when the app was not opened today; `puzzle` when HP drops below 40 while today's puzzle is unsolved (a `lowhp` threshold event placed by the app; fires inside a tracked app); the 21:00 evening notification stays; a `comeback` ladder on days 2–3 and one `lastCall` on day 4, then silence. At most 2 nudges a day, only between 09:00 and 22:00 (quiet hours for nudges only; the limit alerts stay as D-017 item 8 says). New `streakRisk` variant of the 80 % alert and `over30`/`over60` alerts after extra time. Later: on-device template picking (Thompson sampling, nothing leaves the phone).
+- Why: Duolingo's reminders work through habit timing, streak loss aversion, a mascot voice and back-off. Each nudge pulls the user into Mkhayakh for under a minute (check the brain, play the puzzle), never into a feed.
+- Design: `docs/specs/2026-11-26-nudges-and-brain-widget-design.md`.
+
+## D-060 — Rotting brain widget and opt-in mood icon
+- Date: 2026-11-26 · Status: active (owner: "a way to change icon on the outside when the brain rots"; the changing icon is "worth it")
+- Decision: a home-screen and lock-screen widget (iOS WidgetKit target `targets/BrainWidget`, Android app widget) that shows مخيّخ in today's mood with HP. The app writes a minutes→HP/mood lookup table so the widget never copies the score; the monitor extension (iOS) and `GuardService` (Android) reload it only when the mood band changes. Opt-in alternate app icon on iOS only (happy / tired / rotting, new art from `identity/logo/` masters), changed at most once a day when the app opens.
+- Why not a background icon change: iOS allows `setAlternateIconName` only while the app is open and always shows a system alert; Android's `activity-alias` swap kills the app process (our blocking service) and some launchers drop the icon. The widget is what can rot on the outside.
+- Design: `docs/specs/2026-11-26-nudges-and-brain-widget-design.md`.

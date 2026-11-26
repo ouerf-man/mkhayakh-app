@@ -29,7 +29,10 @@ Ordered by rough priority. Move an item into a spec before building it.
 
 - [ ] **Android version** — in progress: full iOS parity with blocking (D-050, spec `docs/specs/2026-11-21-android-parity-design.md`).
 - [ ] **Android fake call** — full-screen overlay where مخيّخ "calls" you while scrolling. Needs `SYSTEM_ALERT_WINDOW` or a user-granted full-screen intent (Android 14+). iOS can't do this.
-- [ ] **Home-screen widget** — mascot + HP. Needs a WidgetKit (Swift) extension on iOS.
+- [ ] **Home-screen widget** — mascot + HP, home and lock screen, plus an opt-in mood icon on iOS. Approved in D-060, spec `docs/specs/2026-11-26-nudges-and-brain-widget-design.md`.
+- [ ] **Duolingo-style nudges** — daily brain check, low-HP puzzle reminder, comeback ladder with back-off. Approved in D-059, same spec.
+- [ ] **Streak freeze** — earned by a solved puzzle (D-059 spec, Later).
+- [ ] **Lock-screen Live Activity** — while a tracked app is open past 80 % (D-059 spec, Later).
 - [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing.
 - [ ] **Darija voice clips** — recorded by a Tunisian voice actor; used as notification sounds (≤30 s on iOS) and on the shield.
 - [x] **Brain gym** — four short offline games with thresholds, records and capped healing (D-021, D-024).
