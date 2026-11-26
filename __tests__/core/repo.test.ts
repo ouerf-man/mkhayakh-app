@@ -30,6 +30,14 @@ describe('HistoryRepo', () => {
     kv.set('settings', JSON.stringify({ roastOn: false }));
     expect(new HistoryRepo(kv).getSettings()).toEqual({ ...defaultSettings(), roastOn: false });
   });
+  test('reminders on and mood icon off by default; both persist (D-059, D-060)', () => {
+    const kv = createMemoryStore();
+    expect(defaultSettings()).toMatchObject({ nudgesOn: true, moodIcon: false });
+    kv.set('settings', JSON.stringify({ nudgesOn: false, moodIcon: true }));
+    expect(new HistoryRepo(kv).getSettings()).toMatchObject({ nudgesOn: false, moodIcon: true });
+    kv.set('settings', JSON.stringify({ nudgesOn: 'no', moodIcon: 1 }));
+    expect(new HistoryRepo(kv).getSettings()).toMatchObject({ nudgesOn: true, moodIcon: false });
+  });
 });
 
 describe('heal and best scores', () => {

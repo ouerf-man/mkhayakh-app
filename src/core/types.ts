@@ -39,6 +39,8 @@ export interface Settings {
   quietHours: { start: string; end: string };
   notificationsOn: boolean;
   roastOn: boolean;
+  /** Daily check-in / comeback / last-call reminders (D-059). */
+  nudgesOn: boolean;
   /** iOS app icon follows yesterday's mood (D-060), opt-in. */
   moodIcon: boolean;
 }

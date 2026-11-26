@@ -301,6 +301,18 @@ export const fr = {
     noData: 'Pas encore de données',
     weekdays: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
   },
+  nudges: {
+    checkin: ['Pas vu de la journée. Viens voir si Mkhayakh est encore en vie', 'Mkhayakh t’attend, une minute suffit pour voir comment il va', 'Coucou ! Viens voir tes HP du jour'],
+    comeback: ['{days} jours sans nouvelles de Mkhayakh. Ça va ?', 'Mkhayakh est seul depuis {days} jours… passe le voir', '{days} jours d’absence. Ton cerveau t’attend'],
+    lastCall: ['Ces rappels ne marchent pas, j’arrête. Mkhayakh reste là, en train de tourner au yaourt', 'D’accord, je ne te dérange plus. Quand tu veux revenir, Mkhayakh t’attend', 'Dernier message : Mkhayakh t’attend quand tu veux'],
+    puzzle: {
+      praise: ['Mkhayakh est un peu fatigué. Le puzzle du jour le soigne, deux minutes', 'Belle journée, mais ton cerveau aimerait un petit puzzle', 'Le puzzle « Cerveaux du quartier » t’attend, Mkhayakh va respirer'],
+      neutral: ['Ton cerveau est passé sous 40 HP. Viens résoudre le puzzle du jour', 'Mkhayakh demande de l’aide : un petit puzzle et il respire', 'Tes HP chutent. Le puzzle du jour t’en rend un peu'],
+      roast: ['Ton cerveau fond dans le scroll. Ferme et sauve-le avec un puzzle', 'Mkhayakh va tourner au yaourt. Un puzzle et il respire', 'Sors des reels, viens faire un puzzle avant qu’il soit trop tard'],
+    },
+    streakRisk: ['80 % et {n} jours sous la limite. Ne casse pas la série !', '{n} jours d’affilée… ne les perds pas maintenant', 'Encore un peu. Garde tes {n} jours'],
+    over: ['{n} minutes au-delà de la limite. Mkhayakh fond', 'Tu as dépassé la limite de {n} minutes. Ferme maintenant', '{n} minutes de trop… Mkhayakh n’en peut plus'],
+  },
   settings: {
     trackingGroup: 'Suivi',
     voiceGroup: 'La voix de Mkhayakh',
@@ -320,6 +332,8 @@ export const fr = {
     notifications: 'Notifications',
     roast: 'Les piques de Mkhayakh',
     roastBody: 'Il se moque de toi quand tu abuses',
+    nudges: 'Rappels de Mkhayakh',
+    nudgesBody: 'Te rappelle de voir ton cerveau chaque jour',
     moodIcon: 'L’icône suit ton cerveau',
     moodIconBody: 'iOS affiche un message à chaque changement',
     privacy: 'Tout reste sur ton téléphone. Pas de compte, pas de serveur.',

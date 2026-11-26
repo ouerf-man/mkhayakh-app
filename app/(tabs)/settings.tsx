@@ -147,6 +147,10 @@ export default function SettingsScreen() {
             <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.notifications} value={s.notificationsOn}
               trackColor={{ true: colors.blue }} onValueChange={(value) => void changeNotifications(value)} />
           </Row>
+          <Row title={copy.settings.nudges} sub={copy.settings.nudgesBody}>
+            <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.nudges} value={s.notificationsOn && s.nudgesOn}
+              disabled={!s.notificationsOn} trackColor={{ true: colors.blue }} onValueChange={(value) => void app.updateSettings({ nudgesOn: value })} />
+          </Row>
           <Row title={copy.settings.roast} sub={copy.settings.roastBody} last={Platform.OS !== 'ios'}>
             <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.roast} value={s.roastOn}
               trackColor={{ true: colors.blue }} onValueChange={(value) => void app.updateSettings({ roastOn: value })} />
