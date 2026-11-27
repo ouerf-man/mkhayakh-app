@@ -166,3 +166,16 @@ describe('first opens (D-059)', () => {
     expect(new HistoryRepo(kv).getFirstOpens()).toHaveLength(1);
   });
 });
+
+test('shareHideMinutes defaults to false and round-trips', () => {
+  const repo = new HistoryRepo(createMemoryStore());
+  expect(repo.getSettings().shareHideMinutes).toBe(false);
+  repo.saveSettings({ ...defaultSettings(), shareHideMinutes: true });
+  expect(repo.getSettings().shareHideMinutes).toBe(true);
+});
+
+test('a broken shareHideMinutes falls back to false', () => {
+  const store = createMemoryStore();
+  store.set('settings', JSON.stringify({ ...defaultSettings(), shareHideMinutes: 'yes' }));
+  expect(new HistoryRepo(store).getSettings().shareHideMinutes).toBe(false);
+});

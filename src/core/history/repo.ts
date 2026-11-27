@@ -32,6 +32,7 @@ export function defaultSettings(): Settings {
     nudgesOn: true,
     moodIcon: false,
     liveOn: true,
+    shareHideMinutes: false,
   };
 }
 
@@ -84,6 +85,7 @@ export class HistoryRepo {
       nudgesOn: typeof value.nudgesOn === 'boolean' ? value.nudgesOn : defaults.nudgesOn,
       moodIcon: typeof value.moodIcon === 'boolean' ? value.moodIcon : defaults.moodIcon,
       liveOn: typeof value.liveOn === 'boolean' ? value.liveOn : defaults.liveOn,
+      shareHideMinutes: typeof value.shareHideMinutes === 'boolean' ? value.shareHideMinutes : defaults.shareHideMinutes,
       quietHours: quiet && time(quiet.start) && time(quiet.end) ? { start: quiet.start, end: quiet.end } : defaults.quietHours,
     };
   }
