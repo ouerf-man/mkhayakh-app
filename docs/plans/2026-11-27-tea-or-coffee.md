@@ -279,7 +279,7 @@ git commit -m "refactor(puzzles): shared daily-puzzle schedule, hood moved onto 
 - Consumes: `randInt`, `Rng` from `./rng`; `HoodGrade` type from `./hood`.
 - Produces: `EMPTY = 0`, `TEA = 1`, `COFFEE = 2`, `type Drink`, `type Cell`, `interface TeaMark { a: number; b: number; same: boolean }` (`b` is `a + 1` = right neighbour, or `a + size` = cell below), `interface TeaPuzzle { size; givens: Cell[]; marks: TeaMark[]; solution: Drink[] }`, `type TeaStepReason = 'pair' | 'mark' | 'last' | 'half' | 'blocks'`, `interface TeaStep { cells; value: Drink; reason; unit; because }`, `type TeaHint = { kind: 'wrong'; cell } | { kind: 'step'; step: TeaStep }`, `TeaGrade`, `TEA_GRADES`, `TEA_PAR_SECONDS`, `lines(n)`, `linePatterns(n)`, `solutions(n, givens, marks, limit?, rng?)`, `nextStep(n, marks, known)`, `difficulty(p)`, `fitsGrade(d, grade)`, `generateTea(rng, n, grade?)`, `startBoard(p)`, `conflicts(p, board)`, `isSolved(p, board)`, `hint(p, board)`, `teaStars(size, seconds, hints)`.
 
-- [ ] **Step 1: Write the failing test** `__tests__/core/tea.test.ts`
+- [x] **Step 1: Write the failing test** `__tests__/core/tea.test.ts`
 
 ```ts
 import { createRng } from '@/src/core/games/rng';
@@ -408,9 +408,9 @@ test('stars: hints → 1; no hint → 2; no hint within par → 3', () => {
 ```
 
 
-- [ ] **Step 2: Run it, expect FAIL** — `npx jest __tests__/core/tea.test.ts` → "Cannot find module '@/src/core/games/tea'".
+- [x] **Step 2: Run it, expect FAIL** — `npx jest __tests__/core/tea.test.ts` → "Cannot find module '@/src/core/games/tea'".
 
-- [ ] **Step 3: Create `src/core/games/tea.ts`**
+- [x] **Step 3: Create `src/core/games/tea.ts`**
 
 ```ts
 // tea.ts — «تاي ولا قهوة» (D-067): tea or coffee in every cell; never 3 alike side by side in a line;
@@ -703,11 +703,11 @@ export function teaStars(size: number, seconds: number, hints: number): 1 | 2 | 
 }
 ```
 
-- [ ] **Step 4: Run** `npx jest __tests__/core/tea.test.ts` → PASS. If `6×6 hard` misses on some seed, raise nothing in the test: check the generator first (the prototype hit hard on 200/200 seeds with the 3-blocks floor taking ~1.2 tries on average).
+- [x] **Step 4: Run** `npx jest __tests__/core/tea.test.ts` → PASS. If `6×6 hard` misses on some seed, raise nothing in the test: check the generator first (the prototype hit hard on 200/200 seeds with the 3-blocks floor taking ~1.2 tries on average).
 
-- [ ] **Step 5: Run everything** — `npm test && npm run typecheck && npm run lint` → PASS.
+- [x] **Step 5: Run everything** — `npm test && npm run typecheck && npm run lint` → PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/core/games/tea.ts __tests__/core/tea.test.ts docs/plans/2026-11-27-tea-or-coffee.md
