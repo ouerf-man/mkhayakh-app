@@ -997,7 +997,7 @@ Note: `src/core/copy/ar-TN.ts` may hold another session's uncommitted edits. Bef
 - Consumes: `TeaPuzzle`, `Cell`, `EMPTY`, `TEA`, `COFFEE`, `lines` (Task 2); `copy.tea` (Task 4).
 - Produces: `TeaGlass({ size })`, `Fenjen({ size })`; `interface TeaBoardMark { cells: number[]; unit: number[]; because: number[]; tone: 'step' | 'wrong' }`; `TeaBoard({ puzzle, board, conflicts, mark, celebrate, onTap })`. Cells are `Pressable`s with `accessibilityLabel` = `fill(copy.tea.cell, { r, c, state })`, then `` · ${copy.tea.locked}`` for givens, then one `` · ${fill(copy.tea.mark.same|diff, { r, c })}`` per mark touching the cell (naming the other cell). Ring testIDs: `tea-reason` (blue), `tea-result` (sun), `tea-wrong` (pink).
 
-- [ ] **Step 1: Write the failing test** `__tests__/ui/teaBoard.test.tsx`
+- [x] **Step 1: Write the failing test** `__tests__/ui/teaBoard.test.tsx`
 
 ```tsx
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -1035,9 +1035,9 @@ test('hint rings: blue for why, yellow for the answer, pink for a wrong cell', a
 });
 ```
 
-- [ ] **Step 2: Run, expect FAIL** — "Cannot find module '@/src/ui/games/TeaBoard'".
+- [x] **Step 2: Run, expect FAIL** — "Cannot find module '@/src/ui/games/TeaBoard'".
 
-- [ ] **Step 3: Create `src/ui/games/TeaIcons.tsx`** (art from the approved mockup; illustration colours only, no green)
+- [x] **Step 3: Create `src/ui/games/TeaIcons.tsx`** (art from the approved mockup; illustration colours only, no green)
 
 ```tsx
 import Svg, { Ellipse, Path } from 'react-native-svg';
@@ -1077,7 +1077,7 @@ export function Fenjen({ size }: { size: number }) {
 }
 ```
 
-- [ ] **Step 4: Create `src/ui/games/TeaBoard.tsx`**
+- [x] **Step 4: Create `src/ui/games/TeaBoard.tsx`**
 
 ```tsx
 import { useEffect, useMemo } from 'react';
@@ -1180,9 +1180,9 @@ export function TeaBoard({ puzzle, board, conflicts, mark, celebrate, onTap }: {
 
 Check names before running: `grep -n "terrace\|fonts\b" src/ui/theme/index.ts` (or wherever `../theme` resolves). `terrace.petal` and `fonts.bodySemi` are already used by `HoodBoard.tsx` / `HoodGame.tsx`, so they exist.
 
-- [ ] **Step 5: Run** `npx jest __tests__/ui/teaBoard.test.tsx` → PASS; then `npm test && npm run typecheck && npm run lint` → PASS.
+- [x] **Step 5: Run** `npx jest __tests__/ui/teaBoard.test.tsx` → PASS; then `npm test && npm run typecheck && npm run lint` → PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/ui/games/TeaIcons.tsx src/ui/games/TeaBoard.tsx __tests__/ui/teaBoard.test.tsx docs/plans/2026-11-27-tea-or-coffee.md
