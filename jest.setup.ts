@@ -13,3 +13,7 @@ jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadA
 jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(), notificationAsync: jest.fn(), selectionAsync: jest.fn(), ImpactFeedbackStyle: { Light: 'light' }, NotificationFeedbackType: { Error: 'error', Success: 'success' } }));
 
 jest.mock('@/modules/usage-android', () => ({ mkUsage: () => { throw new Error('MkUsage native module is not available in tests; pass a fake'); } }));
+
+jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn(async () => '/tmp/capture.png') }));
+
+jest.mock('react-native-share', () => ({ __esModule: true, default: { shareSingle: jest.fn(), open: jest.fn(), isPackageInstalled: jest.fn(async () => ({ isInstalled: false })) }, Social: { InstagramStories: 'instagramstories' } }));
