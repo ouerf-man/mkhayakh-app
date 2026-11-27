@@ -1,4 +1,4 @@
-# «نهارك» story share — QA checklist (D-062)
+# «نهارك» story share — QA checklist (D-068)
 
 Date: 2026-11-27. Plan: `docs/plans/2026-11-27-story-share.md` Task 8. Screenshots in
 `docs/qa/story-share/`. Simulator: iPhone 17 Pro, iOS 26.3, dev client. Emulator: Pixel 9 AVD.

@@ -1,4 +1,4 @@
-// share-day.tsx — «نهارك»: preview today's story, open Instagram Stories or the share sheet (D-062).
+// share-day.tsx — «نهارك»: preview today's story, open Instagram Stories or the share sheet (D-068).
 import { Asset } from 'expo-asset';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type RefObject } from 'react';

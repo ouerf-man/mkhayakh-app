@@ -1,4 +1,4 @@
-// card.ts — what the «نهارك» story says (D-062, spec §2.3). Pure: no React, no platform.
+// card.ts — what the «نهارك» story says (D-068, spec §2.3). Pure: no React, no platform.
 import type { Copy } from '../copy';
 import { fill, pickVariant } from '../copy/copy';
 import { moodFor } from '../score/score';

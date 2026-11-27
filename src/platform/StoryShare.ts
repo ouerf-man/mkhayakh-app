@@ -1,4 +1,4 @@
-// StoryShare.ts — opens Instagram Stories or the share sheet with the «نهارك» pictures (D-062, spec §4.1).
+// StoryShare.ts — opens Instagram Stories or the share sheet with the «نهارك» pictures (D-068, spec §4.1).
 // Holds the interface and the app's singleton (one file: `storyShare.ts` would collide with this name on macOS).
 import Constants from 'expo-constants';
 import { NativeStoryShare } from './share/NativeStoryShare';

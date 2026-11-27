@@ -30,8 +30,8 @@ Ordered by rough priority. Move an item into a spec before building it.
 - [ ] **Android version** — in progress: full iOS parity with blocking (D-050, spec `docs/specs/2026-11-21-android-parity-design.md`).
 - [ ] **Android fake call** — full-screen overlay where مخيّخ "calls" you while scrolling. Needs `SYSTEM_ALERT_WINDOW` or a user-granted full-screen intent (Android 14+). iOS can't do this.
 - [ ] **Home-screen widget** — mascot + HP. Needs a WidgetKit (Swift) extension on iOS. Built (D-060), with the camera bar (D-064, Dynamic Island / Live Update) on `claude/brain-widget-island-b2985a`; waits for a real-phone test and a release.
-- [x] **Daily story share «نهارك»** — today's brain as an Instagram story (sticker over the terrace scene), opened from home (evening card from 21:00) and stats «اليوم». Built in D-062 (spec `docs/specs/2026-11-27-story-share-design.md`); device spike with the owner's Meta App ID still open.
-- [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing. (Later, after D-062; same pipeline.)
+- [x] **Daily story share «نهارك»** — today's brain as an Instagram story (sticker over the terrace scene), opened from home (evening card from 21:00) and stats «اليوم». Built in D-068 (spec `docs/specs/2026-11-27-story-share-design.md`); device spike with the owner's Meta App ID still open.
+- [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing. (Later, after D-068; same pipeline.)
 - [ ] **Darija voice clips** — recorded by a Tunisian voice actor; used as notification sounds (≤30 s on iOS) and on the shield.
 - [x] **Brain gym** — four short offline games with thresholds, records and capped healing (D-021, D-024).
 - [ ] **Reading lessons + quiz by interest** — parked by the owner (2026-10-29): every lesson and quiz needs fact-checking and darija review, too costly for now. Would need an onboarding "what do you study/work on" step and bundled offline content (no network, D-001).

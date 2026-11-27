@@ -1,4 +1,4 @@
-// StoryBackground.tsx — the 9:16 story frame: mood scene + optional sticker in the lower half (D-062).
+// StoryBackground.tsx — the 9:16 story frame: mood scene + optional sticker in the lower half (D-068).
 import type { ReactNode } from 'react';
 import { Image, View } from 'react-native';
 import type { StoryCard } from '../../core/share/card';

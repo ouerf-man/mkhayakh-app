@@ -1,4 +1,4 @@
-// StorySticker.tsx — the movable card of the «نهارك» story (D-062, spec §2.3). Transparent around the card.
+// StorySticker.tsx — the movable card of the «نهارك» story (D-068, spec §2.3). Transparent around the card.
 import { Image, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import type { StoryCard, StoryChip } from '../../core/share/card';

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Expo SDK 58, React Native 0.88, expo-router, TypeScript, Jest + @testing-library/react-native, `react-native-view-shot`, `react-native-share` 12.3.1.
 
-**Spec:** `docs/specs/2026-11-27-story-share-design.md` (D-062). Mockup: `design/mockups/story/index.html`. Research: `docs/research.md` § "Instagram story sharing".
+**Spec:** `docs/specs/2026-11-27-story-share-design.md` (D-068). Mockup: `design/mockups/story/index.html`. Research: `docs/research.md` § "Instagram story sharing".
 
 ## Global Constraints
 
@@ -95,7 +95,7 @@ Expected: FAIL (`shareHideMinutes` is `undefined`; typecheck error on the spread
 `src/core/types.ts`, inside `Settings` after `roastOn: boolean;`:
 
 ```ts
-  /** «خبّي الدقايق» on the «نهارك» story (D-062). */
+  /** «خبّي الدقايق» on the «نهارك» story (D-068). */
   shareHideMinutes: boolean;
 ```
 
@@ -229,7 +229,7 @@ Expected: PASS. If a test asserts the evening list length, update that expectati
 ```bash
 git add src/core/types.ts src/core/history/repo.ts __tests__/core/repo.test.ts
 git add -p src/core/copy/ar-TN.ts src/core/copy/fr.ts src/core/copy/en.ts
-git commit -m "feat(share): story copy in three languages and the hide-minutes setting (D-062)"
+git commit -m "feat(share): story copy in three languages and the hide-minutes setting (D-068)"
 ```
 
 ---
@@ -326,7 +326,7 @@ Expected: FAIL, cannot find module `@/src/core/share/card`.
 `src/core/share/card.ts`:
 
 ```ts
-// card.ts — what the «نهارك» story says (D-062, spec §2.3). Pure: no React, no platform.
+// card.ts — what the «نهارك» story says (D-068, spec §2.3). Pure: no React, no platform.
 import type { Copy } from '../copy';
 import { fill, pickVariant } from '../copy/copy';
 import { moodFor } from '../score/score';
@@ -374,7 +374,7 @@ Expected: PASS. If `pickVariant` happens to give the same line for all five date
 
 ```bash
 git add src/core/share/card.ts __tests__/core/shareCard.test.ts
-git commit -m "feat(share): buildStoryCard picks scene, line and chips for the story (D-062)"
+git commit -m "feat(share): buildStoryCard picks scene, line and chips for the story (D-068)"
 ```
 
 ---
@@ -431,7 +431,7 @@ Expected: FAIL, module not found.
 `src/ui/share/scenes.ts` (colors from `src/ui/theme` `colors`: daySky, duskSky, nightSky, terrace tones — sample the actual top sky and bottom terrace of each new PNG with `sips`/a color picker and use those if they differ):
 
 ```ts
-// scenes.ts — story backgrounds per mood (D-062). top/bottom = Instagram's colors while the image loads.
+// scenes.ts — story backgrounds per mood (D-068). top/bottom = Instagram's colors while the image loads.
 import type { SceneName } from '../../core/share/card';
 
 export const SCENES: Record<SceneName, { image: number; top: string; bottom: string }> = {
@@ -449,7 +449,7 @@ Expected: PASS.
 
 ```bash
 git add assets/share design/mockups/story/prompt-scenes.md src/ui/share/scenes.ts __tests__/ui/shareScenes.test.ts
-git commit -m "feat(share): 9:16 Sidi Bou scenes for the story background (D-062)"
+git commit -m "feat(share): 9:16 Sidi Bou scenes for the story background (D-068)"
 ```
 
 ---
@@ -559,7 +559,7 @@ Expected: FAIL, modules not found.
 `src/platform/StoryShare.ts`:
 
 ```ts
-// StoryShare.ts — opens Instagram Stories or the share sheet with the «نهارك» pictures (D-062, spec §4.1).
+// StoryShare.ts — opens Instagram Stories or the share sheet with the «نهارك» pictures (D-068, spec §4.1).
 export interface StoryShare {
   canShareToInstagram(): Promise<boolean>;
   /** Resolves false when the user backs out. Paths may be plain paths or file:// URIs. */
@@ -657,7 +657,7 @@ Expected: PASS. Also run `npx expo prebuild --no-install --clean` into a temp co
 
 ```bash
 git add package.json package-lock.json app.json jest.setup.ts src/platform/StoryShare.ts src/platform/share __tests__/platform/storyShare.test.ts
-git commit -m "feat(share): StoryShare interface on react-native-share with Instagram Stories and share sheet (D-062)"
+git commit -m "feat(share): StoryShare interface on react-native-share with Instagram Stories and share sheet (D-068)"
 ```
 
 ---
@@ -769,7 +769,7 @@ export function StoryStars({ stars, size = 12 }: { stars: 1 | 2 | 3; size?: numb
 `src/ui/share/StorySticker.tsx` (values from `design/mockups/story/index.html`, drawn at 1/3 scale there; here in points at 264 wide):
 
 ```tsx
-// StorySticker.tsx — the movable card of the «نهارك» story (D-062, spec §2.3). Transparent around the card.
+// StorySticker.tsx — the movable card of the «نهارك» story (D-068, spec §2.3). Transparent around the card.
 import { Image, Text, View } from 'react-native';
 import type { StoryCard, StoryChip } from '../../core/share/card';
 import { Mascot } from '../mascot/Mascot';
@@ -831,7 +831,7 @@ If `store/logo/png/app-icon-128.png` cannot be `require`d from outside `assets/`
 `src/ui/share/StoryBackground.tsx`:
 
 ```tsx
-// StoryBackground.tsx — the 9:16 story frame: mood scene + optional sticker in the lower half (D-062).
+// StoryBackground.tsx — the 9:16 story frame: mood scene + optional sticker in the lower half (D-068).
 import type { ReactNode } from 'react';
 import { ImageBackground, View } from 'react-native';
 import type { StoryCard } from '../../core/share/card';
@@ -860,7 +860,7 @@ Visual check: temporarily render `<StoryBackground card={...}><StorySticker .../
 
 ```bash
 git add src/ui/mascot/Mascot.tsx src/ui/share/StoryStars.tsx src/ui/share/StorySticker.tsx src/ui/share/StoryBackground.tsx __tests__/ui/storyCard.test.tsx __tests__/ui/mascot.test.tsx
-git commit -m "feat(share): story sticker and background views from the approved mockup (D-062)"
+git commit -m "feat(share): story sticker and background views from the approved mockup (D-068)"
 ```
 
 ---
@@ -967,7 +967,7 @@ Expected: FAIL, cannot find `@/app/share-day`.
 `app/share-day.tsx`:
 
 ```tsx
-// share-day.tsx — «نهارك»: preview today's story, open Instagram Stories or the share sheet (D-062).
+// share-day.tsx — «نهارك»: preview today's story, open Instagram Stories or the share sheet (D-068).
 import { Asset } from 'expo-asset';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -1112,7 +1112,7 @@ Expected: PASS.
 ```bash
 git add app/share-day.tsx src/state/AppProvider.tsx __tests__/screens/shareDay.test.tsx
 git add -p app/_layout.tsx
-git commit -m "feat(share): «نهارك» screen with Instagram Stories, share sheet and hide-minutes (D-062)"
+git commit -m "feat(share): «نهارك» screen with Instagram Stories, share sheet and hide-minutes (D-068)"
 ```
 
 ---
@@ -1203,7 +1203,7 @@ Expected: PASS.
 
 ```bash
 git add 'app/(tabs)/index.tsx' src/ui/stats/DayView.tsx __tests__/screens/home.test.tsx __tests__/ui/statsDay.test.tsx docs/specs/2026-11-27-story-share-design.md
-git commit -m "feat(share): share button on home and stats, evening «نهارك» card from 21:00 (D-062)
+git commit -m "feat(share): share button on home and stats, evening «نهارك» card from 21:00 (D-068)
 
 Spec corrected: the 21:00 notification can't carry a route from the iOS
 extension, so home shows the evening card instead (§2.1, §4.4)."
@@ -1215,7 +1215,7 @@ extension, so home shows the evening card instead (§2.1, §4.4)."
 
 **Files:**
 - Create: `docs/qa/story-share-checklist.md`
-- Modify: `docs/decisions.md` (D-062 "Validation" line), this plan (tick boxes)
+- Modify: `docs/decisions.md` (D-068 "Validation" line), this plan (tick boxes)
 
 - [x] **Step 1: Simulator check (iOS, darija)** (save to Photos: «Save Image» needed a Photos usage string, added; see checklist)
 
@@ -1243,7 +1243,7 @@ Put the App ID in `app.json` `extra.metaAppId`. On a real iPhone with Instagram 
 
 - [x] **Step 6: Write the checklist and validation line**
 
-`docs/qa/story-share-checklist.md`: one table row per check above with result and screenshot path. Append to D-062 in `docs/decisions.md`:
+`docs/qa/story-share-checklist.md`: one table row per check above with result and screenshot path. Append to D-068 in `docs/decisions.md`:
 
 ```
 - Validation: unit, view and screen tests, typecheck and lint pass; iOS simulator check in darija, French and English and Android emulator check with screenshots in `docs/qa/story-share-checklist.md`. Not checked yet: <list what the device spike did not cover>.
@@ -1254,5 +1254,5 @@ Put the App ID in `app.json` `extra.metaAppId`. On a real iPhone with Instagram 
 ```bash
 git add docs/qa/story-share-checklist.md docs/qa/story-share docs/plans/2026-11-27-story-share.md
 git add -p docs/decisions.md src/core/copy/ar-TN.ts app.json
-git commit -m "docs(qa): «نهارك» story share checks and darija review (D-062)"
+git commit -m "docs(qa): «نهارك» story share checks and darija review (D-068)"
 ```

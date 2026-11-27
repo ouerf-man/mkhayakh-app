@@ -1,4 +1,4 @@
-// scenes.ts — story backgrounds per mood (D-062). top/bottom = Instagram's colors while the image loads.
+// scenes.ts — story backgrounds per mood (D-068). top/bottom = Instagram's colors while the image loads.
 import type { SceneName } from '../../core/share/card';
 
 export const SCENES: Record<SceneName, { image: number; top: string; bottom: string }> = {

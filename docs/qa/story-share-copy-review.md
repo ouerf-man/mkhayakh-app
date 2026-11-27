@@ -1,4 +1,4 @@
-# «نهارك» story share — darija copy review (D-062)
+# «نهارك» story share — darija copy review (D-068)
 
 Date: 2026-11-27. Every new user-facing line of the story share feature (Task 1 of
 `docs/plans/2026-11-27-story-share.md`), generated from `src/core/copy/{ar-TN,fr,en}.ts`.

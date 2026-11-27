@@ -1,6 +1,6 @@
 # «نهارك» — share today's brain to an Instagram story
 
-- Date: 2026-11-27 · Decision: D-062 · Status: approved by the owner in chat
+- Date: 2026-11-27 · Decision: D-068 · Status: approved by the owner in chat
 - Mockup: `design/mockups/story/index.html` (draft v2, approved). Critique: `.impeccable/critique/`.
 - Research: `docs/research.md` § "Instagram story sharing (research, 2026-11-27)".
 
