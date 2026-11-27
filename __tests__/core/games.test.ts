@@ -2,7 +2,9 @@ import { createRng, randInt } from '@/src/core/games/rng';
 import { earnsHeal, GAME_IDS, HEAL_THRESHOLD } from '@/src/core/games/rules';
 import { FOCUS_COLORS, focusRound } from '@/src/core/games/focus';
 import { checkInput, memorySequence, stepsForRound } from '@/src/core/games/memory';
-import { oddRound } from '@/src/core/games/odd';
+import { ODD_MIN_DELTA_E, ODD_MIN_LIGHTNESS_GAP, ODD_MIN_TILT_DEG, ODD_MIXED_FROM, ODD_TILT_DEG, ODD_VARIANTS, oddRound } from '@/src/core/games/odd';
+import { deltaE, lightnessGap } from '@/src/core/games/colorGap';
+import { colors, moodColors } from '@/src/ui/theme';
 
 describe('rng', () => {
   test('same seed → same numbers, in [0,1)', () => {
@@ -59,15 +61,34 @@ describe('memory', () => {
 });
 
 describe('odd', () => {
-  test('grid grows after 5 finds; variants get subtler', () => {
+  test('grid grows after 5 finds; cues change by level, then mix', () => {
     const rng = createRng(5);
     expect(oddRound(rng, 0)).toMatchObject({ size: 16, variant: 'eyes' });
     expect(oddRound(rng, 4)).toMatchObject({ size: 16, variant: 'sparkle' });
-    expect(oddRound(rng, 5)).toMatchObject({ size: 25 });
-    expect(oddRound(rng, 7).variant).toBe('shade');
+    expect(oddRound(rng, 5)).toMatchObject({ size: 25, variant: 'frown' });
+    expect(oddRound(rng, 7)).toMatchObject({ size: 25, variant: 'tilt' });
+    const mixed = new Set(Array.from({ length: 200 }, () => oddRound(rng, ODD_MIXED_FROM).variant));
+    expect(mixed).toEqual(new Set(ODD_VARIANTS));
   });
   test('odd index inside the grid', () => {
     const rng = createRng(11);
     for (let f = 0; f < 30; f++) { const r = oddRound(rng, f); expect(r.oddIndex).toBeLessThan(r.size); }
+  });
+  test('the shade cue stays far above the visible floor (D-066)', () => {
+    expect(lightnessGap(colors.oddPink, moodColors.happy.fill)).toBeGreaterThanOrEqual(ODD_MIN_LIGHTNESS_GAP);
+    expect(deltaE(colors.oddPink, moodColors.happy.fill)).toBeGreaterThanOrEqual(ODD_MIN_DELTA_E);
+    // the old #EFA0BC was ΔE ≈ 2: invisible on a phone
+    expect(deltaE('#EFA0BC', moodColors.happy.fill)).toBeLessThan(ODD_MIN_DELTA_E);
+    expect(ODD_TILT_DEG).toBeGreaterThanOrEqual(ODD_MIN_TILT_DEG);
+  });
+  test('every level, every seed: a known cue, never below the floor', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const rng = createRng(seed);
+      for (let f = 0; f <= 100; f++) {
+        const r = oddRound(rng, f);
+        expect(ODD_VARIANTS).toContain(r.variant);
+        expect(r.size).toBeLessThanOrEqual(25);
+      }
+    }
   });
 });
