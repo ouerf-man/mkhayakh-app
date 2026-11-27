@@ -66,8 +66,19 @@ test('hide minutes removes the chip and is remembered', async () => {
   expect(new HistoryRepo(store).getSettings().shareHideMinutes).toBe(true);
 });
 
+test('capture failing twice shows the retry message', async () => {
+  const { captureRef } = jest.requireMock('react-native-view-shot') as { captureRef: jest.Mock };
+  captureRef.mockRejectedValueOnce(new Error('x')).mockRejectedValueOnce(new Error('x'));
+  await setup();
+  await waitFor(() => expect(screen.getByText(ar.share.send)).toBeTruthy());
+  await act(async () => { await fireEvent.press(screen.getByText(ar.share.send)); });
+  await waitFor(() => expect(screen.getByText(ar.share.captureFailed)).toBeTruthy());
+  expect(mockShare.calls).toEqual([]);
+});
+
 test('unknown usage shows no card and no share buttons', async () => {
   await setup({ auth: 'denied' });
+  await waitFor(() => expect(screen.getByText(ar.share.title)).toBeTruthy());
   await waitFor(() => expect(screen.queryByText(ar.share.send)).toBeNull());
   expect(screen.queryByText(ar.share.toStory)).toBeNull();
 });
