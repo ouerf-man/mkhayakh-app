@@ -1,6 +1,6 @@
 # مخيّخ in the camera bar — design
 
-- Date: 2026-11-27 · Status: **draft, waiting for the owner's OK**
+- Date: 2026-11-27 · Status: **approved by the owner in chat (2026-11-27), D-064**
 - Builds on: D-001 (no backend), D-004 (`UsageSource`, platform code behind interfaces), D-050 (Android guard service and its ongoing notification), D-056 (iOS 16.4 minimum), D-060 (brain widget and its minutes→HP table), D-025 (darija words).
 - Facts checked on 2026-11-27 against Apple's ActivityKit docs and HIG «Live Activities», Apple forum threads 761577 and 735382, Android's «Live Updates» guide, and the androidx core release notes. Sources at the end.
 
@@ -118,6 +118,14 @@ The notification is re-posted only when what it shows changes: the mood band, th
 3. **Switch on by default** (proposed), or off?
 4. **New Android monochrome mood icons**: OK to draw them? Otherwise the chip uses the current `mk_notify` icon for every mood.
 5. **Widget + camera bar in the same release** (proposed: 1.0.4, after a real-phone test), or the widget alone first?
+
+## Owner answers (2026-11-27)
+
+1. iOS start: from 80 % of the limit until midnight.
+2. Android chip: from 80 % of the limit.
+3. Switch on by default.
+4. Draw the five monochrome Android mood icons; the owner approves the art before release.
+5. Release: not answered yet. Until then the widget and the camera bar wait for a real-phone test (D-063).
 
 ## Sources
 
