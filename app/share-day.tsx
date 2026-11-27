@@ -2,7 +2,7 @@
 import { Asset } from 'expo-asset';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type RefObject } from 'react';
-import { Switch, Text, View } from 'react-native';
+import { PixelRatio, Platform, Switch, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { copy, getLanguage, isRtl } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
@@ -49,10 +49,13 @@ export default function ShareDay() {
     }, copy);
   }, [r, app.today, app.history, app.hood, app.settings.shareHideMinutes, app.settings.roastOn]);
 
+  // width/height are output pixels. view-shot on iOS reads them as points and multiplies by the
+  // screen scale (a 1080 request gave a 3240×5760, 20 MB PNG), so divide there; Android uses pixels.
   const capture = async (ref: RefObject<ViewHandle | null>, width: number, height?: number): Promise<string | null> => {
+    const unit = Platform.OS === 'ios' ? PixelRatio.get() : 1;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        return await captureRef(ref, { format: 'png', result: 'tmpfile', width, ...(height ? { height } : {}) });
+        return await captureRef(ref, { format: 'png', result: 'tmpfile', width: width / unit, ...(height ? { height: height / unit } : {}) });
       } catch { await new Promise((res) => setTimeout(res, 300)); }
     }
     return null;
@@ -99,8 +102,10 @@ export default function ShareDay() {
       {card && (
         <View style={{ gap: 16, paddingHorizontal: 20, paddingTop: 12 }}>
           <View accessible accessibilityLabel={fill(copy.share.previewA11y, { mood: card.moodName, hp: card.hp, line: card.line })}
-            style={{ alignSelf: 'center', width: STORY_SIZE.width * PREVIEW_SCALE, height: STORY_SIZE.height * PREVIEW_SCALE, borderRadius: 18, overflow: 'hidden', backgroundColor: colors.bg }}>
-            <View style={{ transform: [{ scale: PREVIEW_SCALE }], transformOrigin: 'top left' }}>
+            testID="story-preview"
+            style={{ alignSelf: 'center', width: STORY_SIZE.width * PREVIEW_SCALE, height: STORY_SIZE.height * PREVIEW_SCALE, borderRadius: 18, overflow: 'hidden', backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
+            {/* Centered and scaled around its center: a 'top left' origin shifts the story in RTL. */}
+            <View testID="story-preview-scale" style={{ width: STORY_SIZE.width, height: STORY_SIZE.height, transform: [{ scale: PREVIEW_SCALE }] }}>
               <StoryBackground card={card}><StorySticker card={card} rtl={rtl} /></StoryBackground>
             </View>
           </View>

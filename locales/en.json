@@ -1,6 +1,7 @@
 {
   "ios": {
-    "CFBundleDisplayName": "Mkhayakh"
+    "CFBundleDisplayName": "Mkhayakh",
+    "NSPhotoLibraryAddUsageDescription": "Mkhayakh saves the picture of your day to your photos."
   },
   "android": {
     "app_name": "Mkhayakh"

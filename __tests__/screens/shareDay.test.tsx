@@ -82,3 +82,29 @@ test('unknown usage shows no card and no share buttons', async () => {
   await waitFor(() => expect(screen.queryByText(ar.share.send)).toBeNull());
   expect(screen.queryByText(ar.share.toStory)).toBeNull();
 });
+
+test('preview scales the story around its center, so RTL layout cannot shift it', async () => {
+  await setup();
+  const frame = await screen.findByTestId('story-preview');
+  expect(frame.props.style).toMatchObject({ alignItems: 'center', justifyContent: 'center' });
+  const scaled = screen.getByTestId('story-preview-scale');
+  expect(scaled.props.style.transformOrigin).toBeUndefined();
+  expect(scaled.props.style.transform).toEqual([{ scale: 0.62 }]);
+});
+
+test('iOS capture sizes are in points, so the picture comes out 1080 px wide whatever the screen scale', async () => {
+  const { PixelRatio, Platform } = jest.requireActual('react-native') as typeof import('react-native');
+  expect(Platform.OS).toBe('ios');
+  const ratio = jest.spyOn(PixelRatio, 'get').mockReturnValue(3);
+  const { captureRef } = jest.requireMock('react-native-view-shot') as { captureRef: jest.Mock };
+  captureRef.mockClear();
+  await setup();
+  fireEvent.press(await screen.findByText(ar.share.send));
+  await waitFor(() => expect(mockShare.calls.length).toBe(1));
+  expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 360, height: 640 });
+  captureRef.mockClear();
+  fireEvent.press(screen.getByText(ar.share.toStory));
+  await waitFor(() => expect(mockShare.calls.length).toBe(2));
+  expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 264 });
+  ratio.mockRestore();
+});

@@ -24,7 +24,8 @@
         ],
         "BGTaskSchedulerPermittedIdentifiers": [
           "com.raedouerfelli.mkhayakh.live"
-        ]
+        ],
+        "NSPhotoLibraryAddUsageDescription": "مخيّخ يسجّل صورة نهارك في الصور متاعك."
       },
       "appleTeamId": "V97T4V7LTZ"
     },
