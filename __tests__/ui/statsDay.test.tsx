@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { fill, formatHp } from '@/src/core/copy/copy';
 import { ar } from '@/src/core/copy/ar-TN';
@@ -10,6 +10,9 @@ import { AppProvider } from '@/src/state/AppProvider';
 import { AppUsageCard } from '@/src/ui/stats/AppUsageCard';
 import { DayView } from '@/src/ui/stats/DayView';
 import { isolateHp } from '@/src/ui/stats/hpText';
+
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 
 const FakeUsage = () => <Text>fake-report</Text>;
 
@@ -40,6 +43,12 @@ describe('AppUsageCard', () => {
 });
 
 describe('DayView', () => {
+  test('share button opens the share screen', async () => {
+    await setup({ totalMinutes: 40 });
+    await fireEvent.press(screen.getByText(ar.share.homeButton));
+    expect(mockPush).toHaveBeenCalledWith('/share-day');
+  });
+
   test('per-app card, HP receipt and a tip', async () => {
     // 40 min under a 60 limit: 100 − 10 + 10 = 100.
     await setup({ totalMinutes: 40 });

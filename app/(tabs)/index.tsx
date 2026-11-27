@@ -8,6 +8,7 @@ import { HealCard } from '@/src/ui/heal/HealCard';
 import { fromDateKey } from '@/src/core/dates';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
+import { Card } from '@/src/ui/components/Card';
 import { HpBadge } from '@/src/ui/components/HpBadge';
 import { Scene, sheetStyle } from '@/src/ui/components/Scene';
 import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
@@ -51,6 +52,7 @@ export default function Home() {
     ? [fill(copy.home.appUsage, { n: byApp.tiktok ?? 0, app: copy.home.appTiktok }), fill(copy.home.appUsage, { n: byApp.instagram ?? 0, app: copy.home.appInstagram })]
     : undefined;
   const showScore = !!app.todayRecord;
+  const evening = app.now().getHours() >= 21;
   const showScene = showScore || suggestion !== null;
   const dark = showScore && isNightMood(app.mood);
   const palette = dark ? night : colors;
@@ -87,6 +89,14 @@ export default function Home() {
           </>
         )}
         <HealCard log={app.healToday} low={low} dark={dark} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />
+        {showScore && evening && (
+          <Card style={{ gap: 8 }}>
+            <Text style={type.title}>{copy.share.eveningTitle}</Text>
+            <Text style={[type.body, { color: colors.ink2 }]}>{copy.share.eveningBody}</Text>
+            <Button label={copy.share.homeButton} onPress={() => router.push('/share-day')} />
+          </Card>
+        )}
+        {showScore && !evening && <Button label={copy.share.homeButton} variant="ghost" size="compact" onPress={() => router.push('/share-day')} />}
       </View>
     </Screen>
   );

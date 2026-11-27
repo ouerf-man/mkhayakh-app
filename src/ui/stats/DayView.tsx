@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
@@ -7,6 +8,7 @@ import { tips } from '../../core/insights/tips';
 import { hpParts, hpReceipt } from '../../core/score/score';
 import type { AppUsageViewProps } from '../../platform/AppUsageView';
 import { useApp } from '../../state/AppProvider';
+import { Button } from '../components/Button';
 import { type } from '../theme';
 import { AppUsageCard } from './AppUsageCard';
 import { ChipRows, type Chip } from './ChipRows';
@@ -16,6 +18,7 @@ import { tipText } from './tipText';
 
 /** The «اليوم» stats view (D-052): minutes, per-app card, HP receipt, chips and one tip. */
 export function DayView({ AppUsageView, large }: { AppUsageView: ComponentType<AppUsageViewProps> | null; large: boolean }) {
+  const router = useRouter();
   const app = useApp();
   const r = app.todayRecord;
   if (!r) return null;
@@ -31,6 +34,7 @@ export function DayView({ AppUsageView, large }: { AppUsageView: ComponentType<A
 
   return (
     <View style={{ gap: 12 }}>
+      <Button label={copy.share.homeButton} variant="ghost" size="compact" onPress={() => router.push('/share-day')} />
       <Text style={type.body}>{fill(copy.stats.todayMinutes, { used: usage.totalMinutes })}</Text>
       <AppUsageCard View={AppUsageView} byApp={usage.minutesByApp} />
       <HpReceipt lines={lines} hp={r.hp} />
