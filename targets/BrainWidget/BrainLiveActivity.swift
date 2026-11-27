@@ -26,6 +26,7 @@ struct BrainLiveActivity: Widget {
         }
         DynamicIslandExpandedRegion(.bottom) {
           LiveDetails(state: state, stale: stale, dark: true)
+            .padding(.horizontal, 8) // keep the first and last characters clear of the island's rounded corners
         }
       } compactLeading: {
         LiveFace(mood: state.mood, size: 24, stale: stale)
@@ -63,12 +64,14 @@ struct LiveHp: View {
   let stale: Bool
   let size: CGFloat
   var color: Color = .white
+  /// Over the limit: light pink on the black island, deep pink on the light Lock Screen.
+  var overColor: Color = Palette.pink
 
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 2) {
       Text(stale ? "–" : String(state.hp))
         .font(.system(size: size, weight: .heavy, design: .rounded))
-        .foregroundColor(stale ? .gray : state.over ? Palette.pink : color)
+        .foregroundColor(stale ? .gray : state.over ? overColor : color)
       Text(state.hpLabel)
         .font(.system(size: size * 0.5, weight: .bold, design: .rounded))
         .foregroundColor(.gray)
@@ -95,10 +98,15 @@ struct LiveDetails: View {
           .lineLimit(1)
           .minimumScaleFactor(0.7)
         Spacer(minLength: 4)
-        (Text(state.updatedLabel + " ") + Text(state.updatedAt, style: .time))
-          .font(.system(size: 11, weight: .medium))
-          .foregroundColor(dark ? .gray : Palette.ink2)
-          .lineLimit(1)
+        HStack(spacing: 3) {
+          Text(state.updatedLabel)
+          // The time stays one left-to-right run («6:32 PM»), even inside an Arabic line.
+          Text(state.updatedAt, style: .time)
+            .environment(\.layoutDirection, .leftToRight)
+        }
+        .font(.system(size: 11, weight: .medium))
+        .foregroundColor(dark ? .gray : Palette.ink2)
+        .lineLimit(1)
       }
     }
     .environment(\.layoutDirection, state.rtl ? .rightToLeft : .leftToRight)
@@ -114,7 +122,7 @@ struct LiveLockView: View {
     HStack(spacing: 12) {
       LiveFace(mood: state.mood, size: 56, stale: stale)
       VStack(alignment: .leading, spacing: 6) {
-        LiveHp(state: state, stale: stale, size: 28, color: Palette.blue)
+        LiveHp(state: state, stale: stale, size: 28, color: Palette.blue, overColor: Palette.pinkDeep)
         LiveDetails(state: state, stale: stale, dark: false)
       }
     }

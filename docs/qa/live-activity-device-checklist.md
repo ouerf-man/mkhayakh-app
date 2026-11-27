@@ -11,9 +11,11 @@ What was checked on the Mac:
 - The widget target and the app-side Live Activity Swift were typechecked with `swiftc` for iOS 16.4 (simulator SDK). The Expo module files were not checked, because ExpoModulesCore is needed.
 - The Android API names were checked against the android-37 platform jar.
 
-Not run yet: `expo prebuild`, Xcode, Gradle, `LiveNoteTest.kt`. The disk was under 15 GB free and two release builds were running. Do these first:
-- [ ] `npx expo prebuild --clean`. The `BrainWidget` target holds both the widget and `BrainLiveActivity`. Check the app's Info.plist has `NSSupportsLiveActivities`, `UIBackgroundModes` = `fetch`, and `BGTaskSchedulerPermittedIdentifiers` = `com.raedouerfelli.mkhayakh.live`. Check `MkLiveAppDelegate` is in `ExpoModulesProvider.swift`.
-- [ ] The iOS build compiles: the app, `BrainWidget` (WidgetKit + ActivityKit), and the `MkActivityReport` pod.
+Simulator (2026-11-27, iPhone 17 Pro sim, iOS 26.3, dev build, mock usage 55 min / 30 min limit): prebuild and the Debug build succeed. The Live Activity starts on open and shows in the Dynamic Island (compact: face + «85 HP» in pink, over the limit), expanded (HP bar, «فات الحدّ», «تحدّث 6:35 PM») and on the Lock Screen (with iOS's own «Allow Live Activities?» prompt). Screenshots in `docs/qa/live-activity-screenshots/`. Fixed on the way: the time read backwards in the Arabic line, the first digit was cut by the island corner, and the over-limit HP was too light on the Lock Screen. Not seen in the simulator: the stale look, background refresh, the home-screen widget.
+
+Not run yet: Gradle, `LiveNoteTest.kt`. The disk was under 15 GB free and two release builds were running. Do these first:
+- [x] `npx expo prebuild --clean` (simulator, 2026-11-27). The `BrainWidget` target holds both the widget and `BrainLiveActivity`. Check the app's Info.plist has `NSSupportsLiveActivities`, `UIBackgroundModes` = `fetch`, and `BGTaskSchedulerPermittedIdentifiers` = `com.raedouerfelli.mkhayakh.live`. Check `MkLiveAppDelegate` is in `ExpoModulesProvider.swift`.
+- [x] The iOS build compiles (Debug, simulator, 2026-11-27): the app, `BrainWidget` (WidgetKit + ActivityKit), and the `MkActivityReport` pod.
 - [ ] `cd android && ./gradlew :usage-android:testDebugUnitTest` (runs `LiveNoteTest`) and the release build compile.
 - [ ] The Android manifest has `POST_PROMOTED_NOTIFICATIONS` and `LiveDismissReceiver`, and no new launcher entries.
 
