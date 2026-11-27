@@ -313,6 +313,7 @@ export const en = {
     streakRisk: ['80% and {n} days under your limit. Don’t break the streak!', '{n} days in a row… don’t lose them now', 'Almost there. Keep your {n} days'],
     over: ['{n} minutes past your limit. Mkhayakh is melting', 'You went {n} minutes over your limit. Close it now', '{n} minutes too many… Mkhayakh can’t take it'],
   },
+  live: { title: 'Mkhayakh: {hp} HP', stale: 'Open to update', updated: 'Updated', chipLeft: '{n}m', chipOver: '+{n}m' },
   widget: { left: '{n} min left', over: 'Over the limit', empty: 'Open Mkhayakh' },
   settings: {
     trackingGroup: 'Tracking',
@@ -337,6 +338,9 @@ export const en = {
     nudgesBody: 'Reminds you to check on your brain every day',
     moodIcon: 'Icon follows your brain',
     moodIconBody: 'iOS shows a message each time it changes',
+    live: 'Mkhayakh by the camera',
+    liveBodyIos: 'Shows in the Dynamic Island and on the Lock Screen when you get close to your limit',
+    liveBodyAndroid: 'Shows in the status bar and notification when you get close to your limit',
     privacy: 'Everything stays on your phone. No account, no server.',
     disclaimer: 'HP is an estimate for fun and motivation, not a medical measure.',
     about: 'Mkhayakh and you',

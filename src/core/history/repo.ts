@@ -31,6 +31,7 @@ export function defaultSettings(): Settings {
     roastOn: true,
     nudgesOn: true,
     moodIcon: false,
+    liveOn: true,
   };
 }
 
@@ -82,6 +83,7 @@ export class HistoryRepo {
       roastOn: typeof value.roastOn === 'boolean' ? value.roastOn : defaults.roastOn,
       nudgesOn: typeof value.nudgesOn === 'boolean' ? value.nudgesOn : defaults.nudgesOn,
       moodIcon: typeof value.moodIcon === 'boolean' ? value.moodIcon : defaults.moodIcon,
+      liveOn: typeof value.liveOn === 'boolean' ? value.liveOn : defaults.liveOn,
       quietHours: quiet && time(quiet.start) && time(quiet.end) ? { start: quiet.start, end: quiet.end } : defaults.quietHours,
     };
   }

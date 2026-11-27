@@ -1,10 +1,13 @@
 import { addDays } from '../dates';
 import { computeHp } from '../score/score';
+import { livePayload, type LivePayload, type LiveText } from '../live/live';
 import type { DateKey, DayRecord, HealLog, Settings } from '../types';
 
 export interface WidgetText { hp: string; left: string; over: string; empty: string }
 export interface WidgetPayload {
   v: 1; days: Record<DateKey, [number, number][]>; text: WidgetText; limit: number | null; rtl: boolean; url: string;
+  /** Camera bar (D-064): iOS Live Activity and Android Live Update read the same table. */
+  live: LivePayload;
 }
 
 const STEP = 5;
@@ -24,9 +27,9 @@ function rows(record: Pick<DayRecord, 'usage' | 'taps' | 'limitMinutes'>, heal: 
  * today and tomorrow, so the widget never copies the score. Native code reads today's minutes itself.
  */
 export function widgetPayload(o: {
-  today: DateKey; settings: Settings; todayRecord: DayRecord | null; heal?: HealLog; text: WidgetText; rtl: boolean;
+  today: DateKey; settings: Settings; todayRecord: DayRecord | null; heal?: HealLog; text: WidgetText; liveText: LiveText; rtl: boolean;
 }): WidgetPayload {
-  const { today, settings, todayRecord, heal, text, rtl } = o;
+  const { today, settings, todayRecord, heal, text, liveText, rtl } = o;
   const tomorrow = addDays(today, 1);
   const tomorrowLimit = settings.pendingLimit?.from === tomorrow ? settings.pendingLimit.minutes : settings.limitMinutes;
   const blank = (date: DateKey, limitMinutes: number | null) =>
@@ -38,6 +41,7 @@ export function widgetPayload(o: {
       [tomorrow]: rows(blank(tomorrow, tomorrowLimit), undefined, settings.extraTapsPerDay),
     },
     text, limit: settings.limitMinutes, rtl, url: 'mkhayakh://',
+    live: livePayload({ on: settings.liveOn, limitMinutes: settings.limitMinutes, text: liveText }),
   };
 }
 

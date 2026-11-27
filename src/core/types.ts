@@ -43,6 +43,8 @@ export interface Settings {
   nudgesOn: boolean;
   /** iOS app icon follows yesterday's mood (D-060), opt-in. */
   moodIcon: boolean;
+  /** مخيّخ next to the camera from 80 % of the limit: iOS Live Activity, Android Live Update (D-064). On by default. */
+  liveOn: boolean;
 }
 
 export type TrendDirection = 'up' | 'down' | 'flat' | 'none';
