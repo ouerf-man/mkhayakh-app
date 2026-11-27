@@ -39,6 +39,8 @@ export interface Settings {
   quietHours: { start: string; end: string };
   notificationsOn: boolean;
   roastOn: boolean;
+  /** «خبّي الدقايق» on the «نهارك» story (D-062). */
+  shareHideMinutes: boolean;
 }
 
 export type TrendDirection = 'up' | 'down' | 'flat' | 'none';

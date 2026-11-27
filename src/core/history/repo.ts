@@ -27,6 +27,7 @@ export function defaultSettings(): Settings {
     quietHours: { start: '23:00', end: '07:00' },
     notificationsOn: true,
     roastOn: true,
+    shareHideMinutes: false,
   };
 }
 
@@ -76,6 +77,7 @@ export class HistoryRepo {
       extraTapsPerDay: countIn(value.extraTapsPerDay, 0, 3) ? value.extraTapsPerDay : defaults.extraTapsPerDay,
       notificationsOn: typeof value.notificationsOn === 'boolean' ? value.notificationsOn : defaults.notificationsOn,
       roastOn: typeof value.roastOn === 'boolean' ? value.roastOn : defaults.roastOn,
+      shareHideMinutes: typeof value.shareHideMinutes === 'boolean' ? value.shareHideMinutes : defaults.shareHideMinutes,
       quietHours: quiet && time(quiet.start) && time(quiet.end) ? { start: quiet.start, end: quiet.end } : defaults.quietHours,
     };
   }
