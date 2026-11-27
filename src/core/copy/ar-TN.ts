@@ -332,7 +332,7 @@ export const ar = {
     hideMinutes: 'خبّي الدقايق',
     homeButton: 'شارك نهارك',
     eveningTitle: 'نهارك حاضر',
-    eveningBody: 'مخيّخ حضّرلك ستوري. انزل و حطّها.',
+    eveningBody: 'مخيّخ حضّرلك ستوري. انزل على الزرّ و حطّها في الستوري.',
     ask: 'و إنتي، قدّاش HP متاعك اليوم؟',
     minutes: '{n} دقيقة سكرول',
     streak: '{n} أيّام تحت الحدّ',

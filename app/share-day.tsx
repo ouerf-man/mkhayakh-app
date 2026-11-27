@@ -34,6 +34,7 @@ export default function ShareDay() {
   const [instagram, setInstagram] = useState(false);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false); // state lags a render behind, so a fast second tap needs a ref
   const [stickerHeight, setStickerHeight] = useState(0);
 
   useEffect(() => { void share.canShareToInstagram().then(setInstagram); }, [share]);
@@ -63,26 +64,27 @@ export default function ShareDay() {
   };
 
   const toStory = async () => {
-    if (!card || busy) return;
-    setBusy(true); setFailed(false);
+    if (!card || busyRef.current) return;
+    busyRef.current = true; setBusy(true); setFailed(false);
     try {
       // Height too: view-shot on Android ignores `width` alone, so the sticker came out at screen density.
       const sticker = await capture(stickerRef, STICKER_WIDTH * 3, stickerHeight ? stickerHeight * 3 : undefined);
       const scene = Asset.fromModule(SCENES[card.scene].image);
       await scene.downloadAsync();
       if (!sticker || !scene.localUri) { setFailed(true); return; }
-      await share.shareToInstagramStory({ backgroundUri: scene.localUri, stickerUri: sticker, topColor: SCENES[card.scene].top, bottomColor: SCENES[card.scene].bottom });
-    } catch { setFailed(true); } finally { setBusy(false); }
+      const ok = await share.shareToInstagramStory({ backgroundUri: scene.localUri, stickerUri: sticker, topColor: SCENES[card.scene].top, bottomColor: SCENES[card.scene].bottom });
+      if (!ok) setFailed(true);
+    } catch { setFailed(true); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const send = async () => {
-    if (!card || busy) return;
-    setBusy(true); setFailed(false);
+    if (!card || busyRef.current) return;
+    busyRef.current = true; setBusy(true); setFailed(false);
     try {
       const flat = await capture(flatRef, 1080, 1920);
       if (!flat) { setFailed(true); return; }
       await share.shareImage({ uri: flat, message: fill(copy.share.shareText, { link: LINKS.site }) });
-    } catch { setFailed(true); } finally { setBusy(false); }
+    } catch { setFailed(true); } finally { busyRef.current = false; setBusy(false); }
   };
 
   const title = app.now().getHours() >= EVENING_HOUR ? copy.share.title : copy.share.titleEarly;
@@ -90,7 +92,7 @@ export default function ShareDay() {
   return (
     <View style={{ flex: 1 }}>
       {card && (
-        <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: -(STORY_SIZE.width + 100) }}>
+        <View testID="capture-wrapper" pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, left: -(STORY_SIZE.width + 100) }}>
           {/* Full-size capture views, laid out off to the side (view-shot needs them mounted and laid out, outside the scroll view). */}
           <View ref={flatRef} collapsable={false}><StoryBackground card={card}><StorySticker card={card} rtl={rtl} /></StoryBackground></View>
           <View ref={stickerRef} testID="sticker-capture" collapsable={false} style={{ alignSelf: 'flex-start' }}

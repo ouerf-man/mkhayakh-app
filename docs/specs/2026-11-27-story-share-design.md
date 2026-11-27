@@ -19,8 +19,8 @@ story (Meta does not honour it for apps like ours), any count of shares (no anal
 ## 2. What the user sees
 
 ### 2.1 Entry points
-1. **21:00 evening notification** (D-017 item 7). Its lines gain a share hint. Tapping it opens the app; from 21:00 to midnight home shows a «نهارك حاضر» card with the share button at the top. (A direct route from the notification needs a payload the iOS extension action does not carry; see the device spike.)
-2. **Home**: a small share button next to the HP (icon + «شارك نهارك»).
+1. **21:00 evening notification** (D-017 item 7). Its lines gain a share hint. Tapping it opens the app; from 21:00 to midnight home shows a «نهارك حاضر» card with the share button, below the healing card. (A direct route from the notification needs a payload the iOS extension action does not carry; see the device spike.)
+2. **Home**: during the day a small ghost share button («شارك نهارك») sits below the home content; from 21:00 the evening card above replaces it.
 3. **Stats «اليوم»** (D-052): the same button at the top of the HP receipt.
 
 All three open the same screen at any time of day. The card always shows today's numbers as they

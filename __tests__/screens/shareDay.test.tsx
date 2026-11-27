@@ -16,7 +16,7 @@ jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadA
 const minutesChip = fill(ar.share.minutes, { n: 18 });
 
 async function setup(o: { minutes?: number; auth?: 'granted' | 'denied'; hour?: number; instagram?: boolean } = {}) {
-  mockShare.calls = []; mockShare.instagram = o.instagram ?? true;
+  mockShare.calls = []; mockShare.storyResult = true; mockShare.instagram = o.instagram ?? true;
   const store = createMemoryStore();
   new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-11-01', baselineEndsOn: '2026-11-08', limitMinutes: 60, limitSetOn: '2026-11-08' });
   const source = new MockUsageSource(o.auth ? { auth: o.auth } : {});
@@ -121,7 +121,8 @@ test('Android capture sizes are pixels: story 1080×1920, sticker 3× its laid-o
     fireEvent.press(await screen.findByText(ar.share.send));
     await waitFor(() => expect(mockShare.calls.length).toBe(1));
     expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 1080, height: 1920 });
-    await act(async () => { await fireEvent(screen.getByTestId('sticker-capture'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 264, height: 363 } } }); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // let the busy guard release
+    await act(async () => { await fireEvent(screen.getByTestId('sticker-capture', { hidden: true }), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 264, height: 363 } } }); });
     captureRef.mockClear();
     fireEvent.press(screen.getByText(ar.share.toStory));
     await waitFor(() => expect(mockShare.calls.length).toBe(2));
@@ -130,4 +131,27 @@ test('Android capture sizes are pixels: story 1080×1920, sticker 3× its laid-o
     Platform.OS = os;
     ratio.mockRestore();
   }
+});
+
+test('the off-screen capture views are hidden from screen readers', async () => {
+  await setup();
+  const wrapper = await screen.findByTestId('capture-wrapper', { hidden: true });
+  expect(wrapper.props.accessibilityElementsHidden).toBe(true);
+  expect(wrapper.props.importantForAccessibility).toBe('no-hide-descendants');
+});
+
+test('Instagram refusing the story shows the retry message', async () => {
+  await setup();
+  mockShare.storyResult = false;
+  fireEvent.press(await screen.findByText(ar.share.toStory));
+  await waitFor(() => expect(screen.getByText(ar.share.captureFailed)).toBeTruthy());
+});
+
+test('a quick double tap starts one share only', async () => {
+  await setup();
+  const btn = await screen.findByText(ar.share.send);
+  await act(async () => { fireEvent.press(btn); fireEvent.press(btn); });
+  await waitFor(() => expect(mockShare.calls.length).toBe(1));
+  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+  expect(mockShare.calls.length).toBe(1);
 });

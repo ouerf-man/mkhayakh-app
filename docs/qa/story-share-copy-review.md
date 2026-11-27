@@ -25,7 +25,7 @@ are the new fourth line of each 21:00 notification tone.
 | `share.hideMinutes` | خبّي الدقايق | Cacher les minutes | Hide minutes |  |
 | `share.homeButton` | شارك نهارك | Partager ta journée | Share your day |  |
 | `share.eveningTitle` | نهارك حاضر | Ta journée est prête | Your day is ready |  |
-| `share.eveningBody` | مخيّخ حضّرلك ستوري. انزل و حطّها. | Mkhayakh t’a préparé une story. Touche pour la poster. | Mkhayakh made you a story. Tap to post it. |  |
+| `share.eveningBody` | مخيّخ حضّرلك ستوري. انزل على الزرّ و حطّها في الستوري. | Mkhayakh t’a préparé une story. Touche pour la poster. | Mkhayakh made you a story. Tap to post it. |  |
 | `share.ask` | و إنتي، قدّاش HP متاعك اليوم؟ | Et toi, combien de HP aujourd’hui ? | And you, how much HP today? |  |
 | `share.minutes` | {n} دقيقة سكرول | {n} min de scroll | {n} min of scrolling |  |
 | `share.streak` | {n} أيّام تحت الحدّ | {n} jours sous la limite | {n} days under the limit |  |
