@@ -320,6 +320,8 @@ export const en = {
     notifications: 'Notifications',
     roast: 'Mkhayakh’s roasts',
     roastBody: 'Teases you when you overdo it',
+    moodIcon: 'Icon follows your brain',
+    moodIconBody: 'iOS shows a message each time it changes',
     privacy: 'Everything stays on your phone. No account, no server.',
     disclaimer: 'HP is an estimate for fun and motivation, not a medical measure.',
     about: 'Mkhayakh and you',

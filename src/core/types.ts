@@ -39,6 +39,8 @@ export interface Settings {
   quietHours: { start: string; end: string };
   notificationsOn: boolean;
   roastOn: boolean;
+  /** iOS app icon follows yesterday's mood (D-060), opt-in. */
+  moodIcon: boolean;
 }
 
 export type TrendDirection = 'up' | 'down' | 'flat' | 'none';

@@ -320,6 +320,8 @@ export const fr = {
     notifications: 'Notifications',
     roast: 'Les piques de Mkhayakh',
     roastBody: 'Il se moque de toi quand tu abuses',
+    moodIcon: 'L’icône suit ton cerveau',
+    moodIconBody: 'iOS affiche un message à chaque changement',
     privacy: 'Tout reste sur ton téléphone. Pas de compte, pas de serveur.',
     disclaimer: 'Les HP sont une estimation pour rire et te motiver, pas une mesure médicale.',
     about: 'Mkhayakh et toi',

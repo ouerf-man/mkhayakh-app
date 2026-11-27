@@ -147,10 +147,16 @@ export default function SettingsScreen() {
             <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.notifications} value={s.notificationsOn}
               trackColor={{ true: colors.blue }} onValueChange={(value) => void changeNotifications(value)} />
           </Row>
-          <Row title={copy.settings.roast} sub={copy.settings.roastBody} last>
+          <Row title={copy.settings.roast} sub={copy.settings.roastBody} last={Platform.OS !== 'ios'}>
             <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.roast} value={s.roastOn}
               trackColor={{ true: colors.blue }} onValueChange={(value) => void app.updateSettings({ roastOn: value })} />
           </Row>
+          {Platform.OS === 'ios' && (
+            <Row title={copy.settings.moodIcon} sub={copy.settings.moodIconBody} last>
+              <Switch style={{ alignSelf: 'flex-start' }} hitSlop={8} accessibilityLabel={copy.settings.moodIcon} value={s.moodIcon}
+                trackColor={{ true: colors.blue }} onValueChange={(value) => void app.updateSettings({ moodIcon: value })} />
+            </Row>
+          )}
         </Group>
         <Group title={copy.settings.about} footer={fill(copy.settings.version, { v: Constants.expoConfig?.version ?? '' })}>
           <LinkRow title={copy.settings.feedback} sub={copy.settings.feedbackSub} onPress={() => void openExternalLink(LINKS.feedback)} />

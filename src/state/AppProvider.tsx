@@ -47,8 +47,13 @@ const readBest = (repo: HistoryRepo): Record<GameId, number | null> =>
 
 const Ctx = createContext<(AppStateShape & AppActions) | null>(null);
 
-export function AppProvider({ source, store, now = () => new Date(), children }: {
-  source: UsageSource; store: KeyValueStore; now?: () => Date; children: ReactNode;
+/** Platform work run after each refresh (D-060 mood icon). Optional. */
+export interface AppHooks {
+  afterRefresh?(o: { today: DateKey; settings: Settings; history: HistoryMap }): Promise<void>;
+}
+
+export function AppProvider({ source, store, now = () => new Date(), hooks, children }: {
+  source: UsageSource; store: KeyValueStore; now?: () => Date; hooks?: AppHooks; children: ReactNode;
 }) {
   const repo = useMemo(() => new HistoryRepo(store), [store]);
   const [state, setState] = useState<AppStateShape>(() => {
@@ -101,13 +106,15 @@ export function AppProvider({ source, store, now = () => new Date(), children }:
       stored = settings;
       if (settings.limitMinutes !== null) await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today }));
       if (!isCurrent()) return;
+      await hooks?.afterRefresh?.({ today, settings, history });
+      if (!isCurrent()) return;
       setState({ healToday: repo.getHeal(today), best: readBest(repo), hood: repo.getHood(today), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
         syncError: false, today, settings, history, todayRecord, limitSuggestion, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
     } catch {
       if (isCurrent()) setState(s => ({ ...s, status: 'ready', today, syncError: true, limitSuggestion: null,
         ...(stored ? { settings: stored, onboarded: stored.onboardedAt !== null } : {}), todayRecord: s.today === today ? s.todayRecord : null, healToday: healToday ?? (s.today === today ? s.healToday : emptyHeal()) }));
     }
-  }, [repo, source]);
+  }, [repo, source, hooks]);
 
   const cancelRefresh = useCallback(() => { refreshId.current++; }, []);
   useEffect(() => {

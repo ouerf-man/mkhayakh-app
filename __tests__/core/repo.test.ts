@@ -129,3 +129,12 @@ test.each([[undefined, 60, true], [undefined, null, false], ['yes', 60, false], 
     expect(new HistoryRepo(store).getSettings()).toMatchObject({ limitMinutes, limitReviewDone: expected });
   },
 );
+
+test('mood icon is off by default and persists (D-060)', () => {
+  const kv = createMemoryStore();
+  expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(false);
+  kv.set('settings', JSON.stringify({ moodIcon: true }));
+  expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(true);
+  kv.set('settings', JSON.stringify({ moodIcon: 1 }));
+  expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(false);
+});
