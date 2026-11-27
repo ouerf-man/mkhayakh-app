@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.source         = { git: '' }
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
-  s.frameworks     = 'DeviceActivity', 'FamilyControls', 'SwiftUI'
+  s.frameworks     = 'DeviceActivity', 'FamilyControls', 'SwiftUI', 'ActivityKit', 'BackgroundTasks', 'WidgetKit'
   s.source_files   = '**/*.swift'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'SWIFT_COMPILATION_MODE' => 'wholemodule' }
 end

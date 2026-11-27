@@ -63,7 +63,7 @@
     "widget:art": "node scripts/export-widget-art.mjs",
     "ui:art": "node scripts/export-ui-art.mjs",
     "ios:fingerprint": "node scripts/ios-fingerprint.mjs",
-    "test:swift": "swiftc -o \"${TMPDIR:-/tmp}/mkcounters-guard\" targets/ActivityMonitorExtension/MkCounters.swift scripts/swift-tests/mkcounters-guard/main.swift && \"${TMPDIR:-/tmp}/mkcounters-guard\" && cmp -s targets/ActivityMonitorExtension/MkCounters.swift targets/ShieldAction/MkCounters.swift"
+    "test:swift": "swiftc -o \"${TMPDIR:-/tmp}/mkcounters-guard\" targets/ActivityMonitorExtension/MkCounters.swift scripts/swift-tests/mkcounters-guard/main.swift && \"${TMPDIR:-/tmp}/mkcounters-guard\" && cmp -s targets/ActivityMonitorExtension/MkCounters.swift targets/ShieldAction/MkCounters.swift && swiftc -o \"${TMPDIR:-/tmp}/mk-live-logic\" modules/activity-report/ios/MkBrainLive.swift modules/activity-report/ios/MkLiveLogic.swift scripts/swift-tests/live-logic/main.swift && \"${TMPDIR:-/tmp}/mk-live-logic\" && cmp -s modules/activity-report/ios/MkBrainLive.swift targets/BrainWidget/MkBrainLive.swift"
   },
   "private": true
 }

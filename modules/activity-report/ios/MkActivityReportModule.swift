@@ -10,6 +10,12 @@ public class MkActivityReportModule: Module {
       WidgetCenter.shared.reloadTimelines(ofKind: "BrainWidget")
     }
 
+    // Camera bar (D-064): start, update or end مخيّخ's Live Activity from the table just written.
+    // Called from JS only while the app is open, so a start is allowed.
+    AsyncFunction("syncLive") {
+      await MkLiveActivity.sync(canStart: true)
+    }
+
     View(ActivityReportView.self) {
       // Base64 JSON FamilyActivitySelection, as stored by react-native-device-activity.
       Prop("familyActivitySelection") { (view: ActivityReportView, value: String?) in

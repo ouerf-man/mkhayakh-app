@@ -17,6 +17,7 @@ const { renderToStaticMarkup } = require('react-dom/server');
 
 const moods = ['happy', 'ok', 'tired', 'rotting', 'yogurt'];
 const iosPoints = 72; // image size in the systemSmall widget
+const islandPoints = 32; // Live Activity face (D-064): never larger than the Dynamic Island presentation
 const androidPx = 288; // drawable-nodpi, enough for a 2×2 cell on xxxhdpi
 const iosAssets = join(root, 'targets/BrainWidget/Assets.xcassets');
 const androidRes = join(root, 'modules/usage-android/android/src/main/res/drawable-nodpi');
@@ -72,15 +73,20 @@ for (const mood of moods) {
   const markup = renderToStaticMarkup(React.createElement(Mascot, { mood, size: 128, accessibilityLabel: mood }));
   const svg = markup.match(/<svg[\s\S]*<\/svg>/)?.[0];
   if (!svg) throw new Error(`no <svg> for ${mood}`);
-  const set = join(iosAssets, `mood-${mood}.imageset`);
-  mkdirSync(set, { recursive: true });
-  const images = [];
-  for (const scale of [1, 2, 3]) {
-    const filename = `mood-${mood}@${scale}x.png`;
-    writeFileSync(join(set, filename), png(svg, iosPoints * scale));
-    images.push({ filename, idiom: 'universal', scale: `${scale}x` });
-  }
-  writeFileSync(join(set, 'Contents.json'), `${JSON.stringify({ images, info: { author: 'xcode', version: 1 } }, null, 2)}\n`);
+  const imageSet = (name, points) => {
+    const set = join(iosAssets, `${name}.imageset`);
+    mkdirSync(set, { recursive: true });
+    const images = [];
+    for (const scale of [1, 2, 3]) {
+      const filename = `${name}@${scale}x.png`;
+      writeFileSync(join(set, filename), png(svg, points * scale));
+      images.push({ filename, idiom: 'universal', scale: `${scale}x` });
+    }
+    writeFileSync(join(set, 'Contents.json'), `${JSON.stringify({ images, info: { author: 'xcode', version: 1 } }, null, 2)}\n`);
+    return set;
+  };
+  const set = imageSet(`mood-${mood}`, iosPoints);
+  imageSet(`island-${mood}`, islandPoints);
   const drawable = join(androidRes, `mk_widget_${mood}.png`);
   writeFileSync(drawable, png(svg, androidPx));
   console.log(`${mood}: ${set.replace(root, '')} + ${drawable.replace(root, '')}`);

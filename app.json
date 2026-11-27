@@ -17,7 +17,14 @@
           "fr",
           "en"
         ],
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSupportsLiveActivities": true,
+        "UIBackgroundModes": [
+          "fetch"
+        ],
+        "BGTaskSchedulerPermittedIdentifiers": [
+          "com.raedouerfelli.mkhayakh.live"
+        ]
       },
       "appleTeamId": "V97T4V7LTZ"
     },

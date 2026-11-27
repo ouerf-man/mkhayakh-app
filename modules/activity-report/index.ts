@@ -14,3 +14,8 @@ export const ActivityReportView = requireNativeView<ActivityReportViewProps>('Mk
 export function reloadWidgets(): void {
   requireOptionalNativeModule<{ reloadWidgets(): void }>('MkActivityReport')?.reloadWidgets();
 }
+
+/** Starts, updates or ends مخيّخ's Live Activity from the `mk.widget` table (D-064). App in the foreground only. */
+export async function syncLive(): Promise<void> {
+  await requireOptionalNativeModule<{ syncLive(): Promise<void> }>('MkActivityReport')?.syncLive();
+}

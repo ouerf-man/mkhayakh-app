@@ -9,12 +9,15 @@ import WidgetKit
 private let appGroup = "group.com.raedouerfelli.mkhayakh"
 private let kind = "BrainWidget" // MkCounters.reloadWidgetIfMoodChanged reloads this kind
 
-private enum Palette {
+enum Palette {
   static let cream = Color(red: 0xFB / 255, green: 0xF6 / 255, blue: 0xEE / 255) // bg
   static let blue = Color(red: 0x1D / 255, green: 0x5C / 255, blue: 0x9E / 255) // Sidi Bou blue
   static let ink = Color(red: 0x24 / 255, green: 0x16 / 255, blue: 0x1D / 255)
   static let ink2 = Color(red: 0x6B / 255, green: 0x5A / 255, blue: 0x62 / 255)
   static let pinkDeep = Color(red: 0xB8 / 255, green: 0x38 / 255, blue: 0x6E / 255) // "over" line
+  // Dark theme values (src/ui/theme), for the black Dynamic Island.
+  static let blueLight = Color(red: 0x8D / 255, green: 0xB8 / 255, blue: 0xEE / 255)
+  static let pink = Color(red: 0xF4 / 255, green: 0xA6 / 255, blue: 0xC1 / 255)
 }
 
 enum BrainMood: String {
@@ -206,6 +209,13 @@ private extension View {
 // MARK: Widget
 
 @main
+struct BrainWidgets: WidgetBundle {
+  var body: some Widget {
+    BrainWidget()
+    BrainLiveActivity() // camera bar, D-064 (BrainLiveActivity.swift)
+  }
+}
+
 struct BrainWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: BrainProvider()) { entry in
