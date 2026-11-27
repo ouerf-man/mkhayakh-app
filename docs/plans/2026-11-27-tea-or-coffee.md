@@ -728,7 +728,7 @@ git commit -m "feat(tea): seeded unique puzzles with a logic engine, grades and 
 - Consumes: `PuzzleSchedule`, `nextPuzzle`, `recordPuzzle`, `emptyPuzzleProgress`, `dayGrade`, `daySize` (Task 1); `generateTea`, `difficulty`, `fitsGrade` (Task 2).
 - Produces: `TEA: PuzzleSchedule`, `TEA_EPOCH`, `TEA_EXTRAS_PER_DAY`, `TEA_LESSONS`, `nextTea(p, date)`, `recordTea(p, date, spec, solve)`; `HistoryRepo.getTea(today)` / `putTea(p)`; `useApp().tea: PuzzleProgress` and `useApp().saveTea(spec, solve): PuzzleProgress`.
 
-- [ ] **Step 1: Write the failing test** `__tests__/core/teaDaily.test.ts`
+- [x] **Step 1: Write the failing test** `__tests__/core/teaDaily.test.ts`
 
 ```ts
 import { addDays } from '@/src/core/dates';
@@ -775,9 +775,9 @@ test('the first eight weeks of daily puzzles fit their grade', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect FAIL** — "Cannot find module '@/src/core/games/teaDaily'".
+- [x] **Step 2: Run, expect FAIL** — "Cannot find module '@/src/core/games/teaDaily'".
 
-- [ ] **Step 3: Create `src/core/games/teaDaily.ts`**
+- [x] **Step 3: Create `src/core/games/teaDaily.ts`**
 
 ```ts
 // teaDaily.ts — which «تاي ولا قهوة» puzzle to play today (D-067). Logic: puzzleDaily.ts.
@@ -807,7 +807,7 @@ export const nextTea = (p: PuzzleProgress, date: DateKey) => nextPuzzle(TEA, p, 
 export const recordTea = (p: PuzzleProgress, date: DateKey, spec: PuzzleSpec, solve: PuzzleSolve) => recordPuzzle(TEA, p, date, spec, solve);
 ```
 
-- [ ] **Step 4: Repo.** In `src/core/history/repo.ts` add `import { TEA } from '../games/teaDaily';` and, under `putHood`:
+- [x] **Step 4: Repo.** In `src/core/history/repo.ts` add `import { TEA } from '../games/teaDaily';` and, under `putHood`:
 
 ```ts
   getTea(today: DateKey): PuzzleProgress { return this.getPuzzle(TEA, today); }
@@ -829,7 +829,7 @@ test('tea progress is stored apart from hood and survives a round trip (D-067)',
 
 (`createMemoryStore` and `HistoryRepo` are already imported at the top of `repo.test.ts`; if not, import them from `@/src/core/history/store` and `@/src/core/history/repo`.)
 
-- [ ] **Step 5: AppProvider.** In `src/state/AppProvider.tsx`:
+- [x] **Step 5: AppProvider.** In `src/state/AppProvider.tsx`:
   - imports: add `import { emptyPuzzleProgress, type PuzzleProgress, type PuzzleSolve, type PuzzleSpec } from '../core/games/puzzleDaily';` and `import { recordTea } from '../core/games/teaDaily';`
   - `AppStateShape`: after `hood: HoodProgress;` add `tea: PuzzleProgress;`
   - `AppActions`: after `saveHood(...)` add `saveTea(spec: PuzzleSpec, solve: PuzzleSolve): PuzzleProgress;`
@@ -866,9 +866,9 @@ test('saveTea stores tea progress apart from hood (D-067)', async () => {
 
 If the file has no `renderApp` helper, copy how its existing `saveHood` test renders and reads the context and use the same pattern.
 
-- [ ] **Step 6: Run everything** — `npm test && npm run typecheck && npm run lint` → PASS.
+- [x] **Step 6: Run everything** — `npm test && npm run typecheck && npm run lint` → PASS.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/core/games/teaDaily.ts src/core/history/repo.ts src/state/AppProvider.tsx __tests__/core/teaDaily.test.ts __tests__/core/repo.test.ts __tests__/state/AppProvider.test.tsx docs/plans/2026-11-27-tea-or-coffee.md

@@ -1,6 +1,7 @@
 import { addDays, daysBetween } from '../dates';
 import { MAX_LIMIT, MIN_LIMIT } from '../limit/limit';
 import { countIn, dateKey, object, parse, safeHeal, validDay } from './validation';
+import { TEA } from '../games/teaDaily';
 import { HOOD, type HoodProgress } from '../games/hoodDaily';
 import { parsePuzzleDay, type PuzzleProgress, type PuzzleSchedule } from '../games/puzzleDaily';
 import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Settings } from '../types';
@@ -120,6 +121,8 @@ export class HistoryRepo {
 
   getHood(today: DateKey): HoodProgress { return this.getPuzzle(HOOD, today); }
   putHood(p: HoodProgress): void { this.putPuzzle(HOOD, p); }
+  getTea(today: DateKey): PuzzleProgress { return this.getPuzzle(TEA, today); }
+  putTea(p: PuzzleProgress): void { this.putPuzzle(TEA, p); }
 
   /** First app open of each recent day (D-059 reminder hour), oldest first. Broken entries are dropped. */
   getFirstOpens(): Date[] {
