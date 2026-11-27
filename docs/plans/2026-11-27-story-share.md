@@ -391,7 +391,7 @@ git commit -m "feat(share): buildStoryCard picks scene, line and chips for the s
 - Consumes: `SceneName` (Task 2).
 - Produces: `export const SCENES: Record<SceneName, { image: number; top: string; bottom: string }>` (`image` is a `require()` id).
 
-- [ ] **Step 1: Make the four 9:16 scenes with Codex**
+- [x] **Step 1: Make the four 9:16 scenes with Codex**
 
 Codex is bundled in ChatGPT.app (not on PATH; see owner memory). Sources: `design/mockups/v3/art/scene-{day,tired,night,yogurt}.png` (1024×1536). Prompt to save in `design/mockups/story/prompt-scenes.md` and give Codex once per scene:
 
@@ -405,7 +405,7 @@ for s in day tired night yogurt; do sips -z 1920 1080 assets/share/scene-$s.png 
 
 Expected: every file 1080×1920. Show the four to the owner and wait for approval before committing (spec §7 step 3).
 
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 `__tests__/ui/shareScenes.test.ts`:
 
@@ -421,12 +421,12 @@ test('every scene has an image and two hex colors', () => {
 });
 ```
 
-- [ ] **Step 3: Run it to see it fail**
+- [x] **Step 3: Run it to see it fail**
 
 Run: `npx jest __tests__/ui/shareScenes.test.ts`
 Expected: FAIL, module not found.
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 `src/ui/share/scenes.ts` (colors from `src/ui/theme` `colors`: daySky, duskSky, nightSky, terrace tones — sample the actual top sky and bottom terrace of each new PNG with `sips`/a color picker and use those if they differ):
 
@@ -442,7 +442,7 @@ export const SCENES: Record<SceneName, { image: number; top: string; bottom: str
 };
 ```
 
-- [ ] **Step 5: Run the tests and commit**
+- [x] **Step 5: Run the tests and commit**
 
 Run: `npx jest __tests__/ui/shareScenes.test.ts && npm run typecheck && npm run lint`
 Expected: PASS.
