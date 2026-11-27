@@ -260,7 +260,7 @@ export function sceneFor(mood: Mood): SceneName;
 export function buildStoryCard(input: StoryInput, c: Copy): StoryCard;
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `__tests__/core/shareCard.test.ts`:
 
@@ -316,12 +316,12 @@ test('works in English', () => {
 });
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [x] **Step 2: Run it to see it fail**
 
 Run: `npx jest __tests__/core/shareCard.test.ts`
 Expected: FAIL, cannot find module `@/src/core/share/card`.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 `src/core/share/card.ts`:
 
@@ -365,12 +365,12 @@ export function buildStoryCard(input: StoryInput, c: Copy): StoryCard {
 
 (Check the `Copy` export path: `src/core/copy/index.ts` exports `type Copy = typeof ar`. If `en`/`fr` are typed as `Copy`, passing them works.)
 
-- [ ] **Step 4: Run the tests**
+- [x] **Step 4: Run the tests**
 
 Run: `npx jest __tests__/core/shareCard.test.ts && npm run typecheck`
 Expected: PASS. If `pickVariant` happens to give the same line for all five dates, use more dates in the test, not a different seed format.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/core/share/card.ts __tests__/core/shareCard.test.ts
