@@ -1217,23 +1217,23 @@ extension, so home shows the evening card instead (§2.1, §4.4)."
 - Create: `docs/qa/story-share-checklist.md`
 - Modify: `docs/decisions.md` (D-062 "Validation" line), this plan (tick boxes)
 
-- [ ] **Step 1: Simulator check (iOS, darija)**
+- [x] **Step 1: Simulator check (iOS, darija)** (save to Photos: «Save Image» needed a Photos usage string, added; see checklist)
 
 Build the dev client and open «نهارك» for each mood (use the dev mock source in `app/dev/` to set minutes: 10 → happy, 120 → ok-ish, 200 → tired, 280 → rotting, 400 → yogurt). For each: screenshot the screen, press «ابعثها», save the picture to Photos from the share sheet, and open it: 1080×1920, fonts are Baloo/Plex (not a fallback), Arabic joins correctly, nothing clipped, mascot sits on the card edge. Save screenshots in `docs/qa/story-share/`.
 
-- [ ] **Step 2: French and English**
+- [x] **Step 2: French and English**
 
 Switch language in settings, repeat for one good and one bad mood; the sticker reads left-to-right.
 
-- [ ] **Step 3: Android emulator**
+- [x] **Step 3: Android emulator** (capture views not blank; no on-screen fallback needed)
 
 Same as step 1 for two moods. Confirm the off-screen capture views are not blank on Android (the known view-shot risk). If blank, move them on-screen under the preview with `opacity: 0.01` and re-check.
 
-- [ ] **Step 4: Darija review page**
+- [x] **Step 4: Darija review page** (controller ruling: a table in `docs/qa/story-share-copy-review.md`, not a published page; owner review pending)
 
 Publish a copy review page (as in D-025 / D-041) with every new darija line from Task 1: `share.*`, the 20 mood lines, the 4 gentle lines and the 3 evening hints. Owner approves or edits; apply edits in all three languages' structure (darija text only changes in `ar-TN.ts`).
 
-- [ ] **Step 5: Device spike (needs the owner's Meta App ID)**
+- [ ] **Step 5: Device spike (needs the owner's Meta App ID)** — pending, owner (recorded in the checklist)
 
 Put the App ID in `app.json` `extra.metaAppId`. On a real iPhone with Instagram and on an Android phone with Instagram:
 - «حطّها في الستوري» opens the story editor with the scene behind and the sticker movable.
@@ -1241,7 +1241,7 @@ Put the App ID in `app.json` `extra.metaAppId`. On a real iPhone with Instagram 
 - iOS 16.4 device or simulator: no crash (react-native-share #1506 was about base64 backgrounds; we pass files).
 - Does tapping the 21:00 notification offer any way to route to `/share-day`? Note the finding; do not build it here.
 
-- [ ] **Step 6: Write the checklist and validation line**
+- [x] **Step 6: Write the checklist and validation line**
 
 `docs/qa/story-share-checklist.md`: one table row per check above with result and screenshot path. Append to D-062 in `docs/decisions.md`:
 
@@ -1249,7 +1249,7 @@ Put the App ID in `app.json` `extra.metaAppId`. On a real iPhone with Instagram 
 - Validation: unit, view and screen tests, typecheck and lint pass; iOS simulator check in darija, French and English and Android emulator check with screenshots in `docs/qa/story-share-checklist.md`. Not checked yet: <list what the device spike did not cover>.
 ```
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit** (two commits: `fix(share): …` for the code found in the checks, then this docs commit)
 
 ```bash
 git add docs/qa/story-share-checklist.md docs/qa/story-share docs/plans/2026-11-27-story-share.md

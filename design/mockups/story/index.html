@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story card draft v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FBF6EE; --ink:#24161D; --ink2:#6B5A62; --border:#E9DFD3; --blue:#1D5C9E; --blueSoft:#DCE8F6; --sun:#F2B33D; }
+  body { margin:0; background:#d9d4cc; font-family:'IBM Plex Sans Arabic',sans-serif; color:var(--ink); }
+  .row { display:flex; flex-wrap:wrap; gap:24px; padding:24px; direction:ltr; }
+  /* One story = 1080x1920 shown at 1/3 (360x640). Background = Sidi Bou scene for the mood. */
+  .story { width:360px; height:640px; border-radius:18px; position:relative; overflow:hidden; background-size:cover; background-position:center; display:flex; align-items:flex-end; justify-content:center; padding-bottom:150px; box-sizing:border-box; }
+  .ig { position:absolute; top:10px; left:12px; right:12px; height:3px; background:rgba(255,255,255,.55); border-radius:2px; }
+  /* Sticker: mascot breaks out of the card top. */
+  .sticker { direction:rtl; width:264px; position:relative; padding-top:92px; }
+  .mascot { position:absolute; top:0; left:50%; transform:translateX(-50%); width:168px; height:168px; z-index:1; }
+  .card { background:var(--bg); border-radius:28px; padding:84px 18px 12px; text-align:center; box-shadow:0 10px 24px rgba(20,24,48,.28); }
+  .head { display:flex; align-items:baseline; justify-content:center; gap:10px; }
+  .mood { font:800 22px/28px 'Baloo Bhaijaan 2'; }
+  .hp { font:800 22px/28px 'Baloo Bhaijaan 2'; color:var(--ink); background:var(--hpbg); border-radius:12px; padding:0 10px; }
+  .line { font:600 18px/28px 'IBM Plex Sans Arabic'; margin:6px 0 12px; text-wrap:balance; }
+  .chips { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; font:500 12px/16px 'IBM Plex Sans Arabic'; }
+  .chips span { border-radius:10px; padding:4px 9px; display:inline-flex; align-items:center; gap:4px; }
+  .chips svg { width:11px; height:11px; }
+  .ask { font:600 13px/20px 'IBM Plex Sans Arabic'; color:var(--blue); margin-top:10px; }
+  .foot { display:flex; align-items:center; justify-content:center; gap:8px; border-top:1px solid var(--border); margin-top:10px; padding-top:9px; }
+  .foot img { width:26px; height:26px; border-radius:7px; }
+  .foot .wm { font:800 16px/18px 'Baloo Bhaijaan 2'; color:var(--blue); direction:ltr; }
+  .foot .st { font:500 11px/14px 'IBM Plex Sans Arabic'; color:var(--ink2); }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script>
+const ART='../v3/art/';
+const M=[
+{k:'happy',scene:'scene-day',hp:92,fill:'#F4A6C1',st:'#B34A72',name:'مخّ فرحان',line:'اليوم أنا اللي غلبت السكرول',min:18,streak:6,stars:3},
+{k:'ok',scene:'scene-day',hp:68,fill:'#F2BDCB',st:'#B85E7C',name:'لاباس',line:'مخّي باقي يخدم، الحمد لله',min:41,streak:2,stars:2},
+{k:'tired',scene:'scene-tired',hp:47,fill:'#E8C0B0',st:'#A86A5A',name:'تاعب',line:'الريلز كلاو من مخّي شويّة',min:74,streak:0,stars:1},
+{k:'rotting',scene:'scene-night',hp:28,fill:'#BCC78C',st:'#6E7A3A',name:'يتعفّن',line:'مخّي يتعفّن، و الذبّان بدا يدور',min:126,streak:0,stars:0},
+{k:'yogurt',scene:'scene-yogurt',hp:9,fill:'#A6B373',st:'#5E6A2E',name:'ولّى ياغورت',line:'حطّوني في الفريجيدار خير',min:213,streak:0,stars:0}];
+const L=[[-28,-10,22],[0,-22,24],[28,-10,22],[-20,14,22],[20,14,22]];
+const DY={happy:0,ok:0,tired:3,rotting:5};
+function face(k){const i='#24161D',r='#33380F';
+if(k==='happy')return `<path d="M-38 -18q8 -4 12 4M30 -22q6 4 2 10" stroke="#B34A72" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-16 4q6 -8 12 0M4 4q6 -8 12 0M-10 14q10 11 20 0" stroke="${i}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-22" cy="13" r="4" fill="#E86A97"/><circle cx="22" cy="13" r="4" fill="#E86A97"/><path d="M44 -42l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM-50 -30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F2B33D"/>`;
+if(k==='ok')return `<circle cx="-10" cy="3" r="4" fill="${i}"/><circle cx="10" cy="3" r="4" fill="${i}"/><path d="M-8 15q8 4 16 0" stroke="${i}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+if(k==='tired')return `<path d="M-17 4h12M5 4h12" stroke="${i}" stroke-width="3" stroke-linecap="round"/><path d="M-16 9q5 3 10 0M6 9q5 3 10 0" stroke="#A86A5A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-9 18q4.5 -4 9 0q4.5 4 9 0" stroke="${i}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 -34q6 9 0 13q-6 -4 0 -13z" fill="#6FB6E8"/>`;
+if(k==='rotting')return `<circle cx="-24" cy="-14" r="5" fill="#8E9A55"/><circle cx="26" cy="20" r="4" fill="#8E9A55"/><circle cx="14" cy="-28" r="3" fill="#8E9A55"/><path d="M-11 4m-6 0a6 6 0 1 1 6 6a3.5 3.5 0 1 1 -3 -4M11 4m-6 0a6 6 0 1 1 6 6a3.5 3.5 0 1 1 -3 -4" stroke="${r}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-10 22l5 -4 5 4 5 -4 5 4" stroke="${r}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-48" cy="-36" r="2.5" fill="${r}"/><circle cx="46" cy="-40" r="2.5" fill="${r}"/><path d="M-52 -40l-4 -3M50 -44l4 -3" stroke="${r}" stroke-width="1.5" stroke-linecap="round"/>`;
+return `<path d="M-17 2l9 9M-8 2l-9 9M8 2l9 9M17 2l-9 9" stroke="#2C320C" stroke-width="3" stroke-linecap="round"/><path d="M-9 22q9 -6 18 0" stroke="#2C320C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 21q3 10 8 2" fill="#E86A97" stroke="#2C320C" stroke-width="1.5"/>`;}
+function brain(m){if(m.k==='yogurt')return `<ellipse cx="0" cy="54" rx="54" ry="10" fill="${m.fill}"/><path d="M-46 0C-50 -34 -22 -40 0 -38C22 -40 50 -34 46 0C44 20 40 34 32 48q-4 8 -8 0q-4 -14 -10 -6q-6 14 -12 4q-4 -10 -10 0q-6 10 -10 -2q-4 -12 -8 -2q-4 6 -6 -4C-40 30 -44 18 -46 0z" fill="${m.fill}" stroke="${m.st}" stroke-width="4" stroke-linejoin="round"/><path d="M0 -36C-6 -24 6 -18 0 -8" stroke="${m.st}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+const d=DY[m.k],c=L.map(([x,y,r])=>`<circle cx="${x}" cy="${y+d}" r="${r}"/>`).join('');
+return `<g stroke="${m.st}" stroke-width="5" fill="${m.fill}">${c}</g><g fill="${m.fill}">${c}<circle cx="0" cy="${6+d}" r="24"/></g><path d="M0 ${-44+d}C-6 ${-30+d} 6 ${-22+d} 0 ${-12+d}" stroke="${m.st}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;}
+const STAR=(on)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#1D5C9E':'none'}" stroke="#1D5C9E" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const row=document.getElementById('row');
+M.forEach(m=>{
+const stars=m.stars?[0,1,2].map(i=>STAR(i<m.stars)).join(''):'';
+row.insertAdjacentHTML('beforeend',`<div class="story" style="background-image:url(${ART}${m.scene}.png)" data-mood="${m.k}"><div class="ig"></div>
+<div class="sticker">
+<svg class="mascot" viewBox="-62 -62 124 128" aria-hidden="true">${brain(m)}${face(m.k)}</svg>
+<div class="card" style="--hpbg:${m.fill}">
+<div class="head"><span class="mood" style="color:${m.st}">${m.name}</span><span class="hp">${m.hp} HP</span></div>
+<div class="line">«${m.line}»</div>
+<div class="chips">
+<span style="background:${m.fill}">${m.min} دقيقة سكرول</span>
+${m.streak?`<span style="background:var(--sun)">${m.streak} أيّام تحت الحدّ</span>`:''}
+${stars?`<span style="background:var(--blueSoft);color:var(--blue)">مخاخ الحومة #42 ${stars}</span>`:''}
+</div>
+<div class="ask">و إنتي، قدّاش HP متاعك اليوم؟</div>
+<div class="foot"><img src="../../../store/logo/png/app-icon-128.png" alt=""><span class="wm">Mkhayakh</span><span class="st">· في App Store و Play</span></div>
+</div></div></div>`);});
+</script>
+</body>
+</html>
