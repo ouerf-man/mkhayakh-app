@@ -99,8 +99,8 @@ function Yogurt() {
   );
 }
 
-export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityHint }: {
-  mood: Mood; size: number; onPress?: () => void; accessibilityLabel: string; accessibilityHint?: string;
+export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityHint, still }: {
+  mood: Mood; size: number; onPress?: () => void; accessibilityLabel: string; accessibilityHint?: string; still?: boolean;
 }) {
   const reduced = useReducedMotion();
   const [blink, setBlink] = useState(false);
@@ -108,12 +108,12 @@ export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityH
   const press = useSharedValue(1);
 
   useEffect(() => {
-    if (reduced) { breath.value = 1; return; }
+    if (still || reduced) { breath.value = 1; return; }
     breath.value = withRepeat(withTiming(1.03, { duration: 1600, easing: Easing.inOut(Easing.quad) }), -1, true);
-  }, [reduced, breath]);
+  }, [still, reduced, breath]);
 
   useEffect(() => {
-    if (reduced || (mood !== 'happy' && mood !== 'ok')) return;
+    if (still || reduced || (mood !== 'happy' && mood !== 'ok')) return;
     let open: ReturnType<typeof setTimeout>;
     let close: ReturnType<typeof setTimeout>;
     const queueBlink = () => {
@@ -124,7 +124,7 @@ export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityH
     };
     queueBlink();
     return () => { clearTimeout(open); clearTimeout(close); };
-  }, [mood, reduced]);
+  }, [mood, still, reduced]);
 
   const style = useAnimatedStyle(() => ({ transform: [{ scale: breath.value * press.value }] }));
 
@@ -137,7 +137,7 @@ export function Mascot({ mood, size, onPress, accessibilityLabel, accessibilityH
     <Animated.View style={[{ width: size, height: size }, style]} testID={`mascot-${mood}`}>
       <Svg width={size} height={size} viewBox="-64 -60 128 128">
         {mood === 'yogurt' ? <Yogurt /> : <Brain mood={mood} />}
-        <Face mood={mood} blink={!reduced && blink} />
+        <Face mood={mood} blink={!still && !reduced && blink} />
       </Svg>
     </Animated.View>
   );
