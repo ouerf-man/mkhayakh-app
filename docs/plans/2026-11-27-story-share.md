@@ -1128,7 +1128,7 @@ git commit -m "feat(share): «نهارك» screen with Instagram Stories, share 
 **Interfaces:**
 - Consumes: route `/share-day` and `app.now()` (Task 6), `copy.share.homeButton`, `copy.share.eveningTitle`, `copy.share.eveningBody`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Add to `__tests__/screens/home.test.tsx` (it already mocks `expo-router` with `push: jest.fn()`; change that mock to a shared `const mockPush = jest.fn();` and `useRouter: () => ({ push: mockPush })`):
 
@@ -1156,12 +1156,12 @@ test('no evening card before 21:00 and no share button with unknown usage', asyn
 
 Add to `__tests__/ui/statsDay.test.tsx` a test that renders `DayView` with a day record (follow the file's existing setup) and asserts `screen.getByText(ar.share.homeButton)` exists and pressing it calls `push('/share-day')`.
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/screens/home.test.tsx __tests__/ui/statsDay.test.tsx`
 Expected: FAIL, share texts not found.
 
-- [ ] **Step 3: Implement home**
+- [x] **Step 3: Implement home**
 
 In `app/(tabs)/index.tsx`, `showScore` already means usage is known. Use the provider clock added in Task 6: `const evening = app.now().getHours() >= 21;`. Then, right below the `Scene` block:
 
@@ -1178,7 +1178,7 @@ In `app/(tabs)/index.tsx`, `showScore` already means usage is known. Use the pro
 
 Use the `Card` component from `src/ui/components/Card.tsx` with its real props (read it first). Keep the healing card above the share card when HP is low: if the home screen orders cards, put the evening card after the healing card.
 
-- [ ] **Step 4: Implement stats**
+- [x] **Step 4: Implement stats**
 
 In `src/ui/stats/DayView.tsx`, import `useRouter` from `expo-router` and `Button`, and add as the first child of the returned `View`:
 
@@ -1188,18 +1188,18 @@ In `src/ui/stats/DayView.tsx`, import `useRouter` from `expo-router` and `Button
 
 (`DayView` already returns `null` when `todayRecord` is missing, so unknown usage has no button.)
 
-- [ ] **Step 5: Correct the spec**
+- [x] **Step 5: Correct the spec**
 
 In `docs/specs/2026-11-27-story-share-design.md`:
 - §2.1 item 1 → "**21:00 evening notification** (D-017 item 7). Its lines gain a share hint. Tapping it opens the app; from 21:00 to midnight home shows a «نهارك حاضر» card with the share button at the top. (A direct route from the notification needs a payload the iOS extension action does not carry; see the device spike.)"
 - §4.4 → "The notification text stays static (D-017 item 7). Home shows the evening card from 21:00 until midnight (`app.now()`). A direct `/share-day` route from the notification is checked in the device spike and added only if both platforms support it."
 
-- [ ] **Step 6: Run everything**
+- [x] **Step 6: Run everything**
 
 Run: `npm test && npm run typecheck && npm run lint`
 Expected: PASS.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add 'app/(tabs)/index.tsx' src/ui/stats/DayView.tsx __tests__/screens/home.test.tsx __tests__/ui/statsDay.test.tsx docs/specs/2026-11-27-story-share-design.md
