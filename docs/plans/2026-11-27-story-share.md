@@ -680,7 +680,7 @@ export function StorySticker(props: { card: StoryCard; rtl: boolean }): JSX.Elem
 export function StoryBackground(props: { card: StoryCard; children?: ReactNode }): JSX.Element;
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `__tests__/ui/storyCard.test.tsx`:
 
@@ -731,16 +731,16 @@ test('still mascot renders without the breathing animation', async () => {
 });
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/ui/storyCard.test.tsx __tests__/ui/mascot.test.tsx`
 Expected: FAIL (modules missing; `still` is not a prop).
 
-- [ ] **Step 3: Add `still` to `Mascot`**
+- [x] **Step 3: Add `still` to `Mascot`**
 
 In `src/ui/mascot/Mascot.tsx`, add `still?: boolean` to the props type and treat it like reduced motion: in the breathing `useEffect`, change the guard to `if (still || reduced || (mood !== 'happy' && mood !== 'ok')) return;` and add `still` to its dependency list; pass `blink={!still && !reduced && blink}` to `Face`. Nothing else changes.
 
-- [ ] **Step 4: Implement the stars**
+- [x] **Step 4: Implement the stars**
 
 `src/ui/share/StoryStars.tsx`:
 
@@ -764,7 +764,7 @@ export function StoryStars({ stars, size = 12 }: { stars: 1 | 2 | 3; size?: numb
 }
 ```
 
-- [ ] **Step 5: Implement the sticker**
+- [x] **Step 5: Implement the sticker**
 
 `src/ui/share/StorySticker.tsx` (values from `design/mockups/story/index.html`, drawn at 1/3 scale there; here in points at 264 wide):
 
@@ -826,7 +826,7 @@ export function StorySticker({ card, rtl }: { card: StoryCard; rtl: boolean }) {
 
 If `store/logo/png/app-icon-128.png` cannot be `require`d from outside `assets/` with Metro, copy it to `assets/share/app-icon.png` and require that.
 
-- [ ] **Step 6: Implement the background**
+- [x] **Step 6: Implement the background**
 
 `src/ui/share/StoryBackground.tsx`:
 
@@ -851,7 +851,7 @@ export function StoryBackground({ card, children }: { card: StoryCard; children?
 }
 ```
 
-- [ ] **Step 7: Run the tests, look at it, commit**
+- [x] **Step 7: Run the tests, look at it, commit** (simulator look deferred to Task 8 by controller ruling)
 
 Run: `npx jest __tests__/ui/storyCard.test.tsx __tests__/ui/mascot.test.tsx && npm run typecheck && npm run lint`
 Expected: PASS.
