@@ -302,13 +302,13 @@ export const fr = {
     weekdays: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
   },
   nudges: {
-    checkin: ['Pas vu de la journée. Viens voir si Mkhayakh est encore en vie', 'Mkhayakh t’attend, une minute suffit pour voir comment il va', 'Coucou ! Viens voir tes HP du jour'],
+    checkin: ['Pas vu de la journée. Viens voir si Mkhayakh est encore en vie', 'Mkhayakh t’attend, viens voir comment il va, une minute', 'Coucou ! Viens voir tes HP du jour'],
     comeback: ['{days} jours sans nouvelles de Mkhayakh. Ça va ?', 'Mkhayakh est seul depuis {days} jours… passe le voir', '{days} jours d’absence. Ton cerveau t’attend'],
-    lastCall: ['Ces rappels ne marchent pas, j’arrête. Mkhayakh reste là, en train de tourner au yaourt', 'D’accord, je ne te dérange plus. Quand tu veux revenir, Mkhayakh t’attend', 'Dernier message : Mkhayakh t’attend quand tu veux'],
+    lastCall: ['On dirait que les rappels ne marchent pas, je ne te parle plus. Mkhayakh est là, en train de tourner au yaourt', 'D’accord, je ne te dérange plus. Quand tu veux revenir, Mkhayakh t’attend', 'Dernier message : Mkhayakh t’attend quand tu veux'],
     puzzle: {
       praise: ['Mkhayakh est un peu fatigué. Le puzzle du jour le soigne, deux minutes', 'Belle journée, mais ton cerveau aimerait un petit puzzle', 'Le puzzle « Cerveaux du quartier » t’attend, Mkhayakh va respirer'],
       neutral: ['Ton cerveau est passé sous 40 HP. Viens résoudre le puzzle du jour', 'Mkhayakh demande de l’aide : un petit puzzle et il respire', 'Tes HP chutent. Le puzzle du jour t’en rend un peu'],
-      roast: ['Ton cerveau fond dans le scroll. Ferme et sauve-le avec un puzzle', 'Mkhayakh va tourner au yaourt. Un puzzle et il respire', 'Sors des reels, viens faire un puzzle avant qu’il soit trop tard'],
+      roast: ['Ton cerveau fond dans le scroll. Ferme et sauve-le avec un puzzle', 'Mkhayakh va tourner au yaourt. Un puzzle et il respire', 'Assez de reels, viens faire un puzzle avant qu’il soit trop tard'],
     },
     streakRisk: ['80 % et {n} jours sous la limite. Ne casse pas la série !', '{n} jours d’affilée… ne les perds pas maintenant', 'Encore un peu. Garde tes {n} jours'],
     over: ['{n} minutes au-delà de la limite. Mkhayakh fond', 'Tu as dépassé la limite de {n} minutes. Ferme maintenant', '{n} minutes de trop… Mkhayakh n’en peut plus'],

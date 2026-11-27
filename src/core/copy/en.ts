@@ -302,13 +302,13 @@ export const en = {
     weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
   },
   nudges: {
-    checkin: ['Haven’t seen you today. Come check if Mkhayakh is still alive', 'Mkhayakh is waiting, one minute to see how it’s doing', 'Hey! Come see today’s HP'],
+    checkin: ['Haven’t seen you today. Come check if Mkhayakh is still alive', 'Mkhayakh is waiting, come check on it for a minute', 'Hey! Come see today’s HP'],
     comeback: ['{days} days without checking on Mkhayakh. You OK?', 'Mkhayakh has been alone for {days} days… drop by', '{days} days away. Your brain misses you'],
-    lastCall: ['These reminders don’t work, so I’ll stop. Mkhayakh is still here, slowly turning into yogurt', 'OK, no more pings. When you want to come back, Mkhayakh is waiting', 'Last message: Mkhayakh is here whenever you want'],
+    lastCall: ['Looks like the reminders don’t work, so I won’t bother you anymore. Mkhayakh is here, turning into yogurt', 'OK, no more pings. When you want to come back, Mkhayakh is waiting', 'Last message: Mkhayakh is here whenever you want'],
     puzzle: {
       praise: ['Mkhayakh is a bit tired. Today’s puzzle heals it, two minutes', 'Good day so far, but your brain would love a small puzzle', 'The “Neighborhood Brains” puzzle is waiting, Mkhayakh gets its breath back'],
       neutral: ['Your brain dropped under 40 HP. Come solve today’s puzzle', 'Mkhayakh asks for help: one small puzzle and it breathes again', 'HP is falling. Today’s puzzle gives some back'],
-      roast: ['Your brain is melting in the scroll. Close it and save it with a puzzle', 'Mkhayakh is about to turn into yogurt. One puzzle and it breathes', 'Leave the reels, come solve a puzzle before it’s too late'],
+      roast: ['Your brain is melting in the scroll. Close it and save it with a puzzle', 'Mkhayakh is about to turn into yogurt. One puzzle and it breathes', 'Enough reels, come solve a puzzle before it’s too late'],
     },
     streakRisk: ['80% and {n} days under your limit. Don’t break the streak!', '{n} days in a row… don’t lose them now', 'Almost there. Keep your {n} days'],
     over: ['{n} minutes past your limit. Mkhayakh is melting', 'You went {n} minutes over your limit. Close it now', '{n} minutes too many… Mkhayakh can’t take it'],
