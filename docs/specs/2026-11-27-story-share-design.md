@@ -10,8 +10,8 @@ Users post their brain of the day to their Instagram story, the way people post 
 Duolingo streaks. Every story is an ad for Mkhayakh. Good days brag, bad days roast; both are fun
 to post, and the bad ones are the funnier ones.
 
-Success: a user can go from the 21:00 notification to a posted story in three taps
-(notification → «حطّها في الستوري» → Instagram's «Your story»).
+Success: a user can go from the evening card on home to a posted story in three taps
+(evening card → «حطّها في الستوري» → Instagram's «Your story»).
 
 Out of scope (v1): video or animated stories, a weekly or monthly card, a clickable link inside the
 story (Meta does not honour it for apps like ours), any count of shares (no analytics, AGENTS.md).
@@ -150,7 +150,7 @@ The notification text stays static (D-017 item 7). Home shows the evening card f
   `roastOn` false → gentle lines, same line all day for one date, all three languages).
 - Render: sticker and background for each mood; snapshot of chips.
 - Screen: «نهارك» with the mock `StoryShare`: Instagram present / absent, toggle remembered, unknown
-  usage hides buttons, notification route opens the screen.
+  usage hides buttons, evening card from 21:00 opens the screen.
 - `npm test`, `npm run typecheck`, `npm run lint` pass.
 - Device spike (needs the owner's App ID, a real iPhone and an Android phone or emulator with
   Instagram): the sticker and background arrive in the story editor; Arabic text and fonts render in
