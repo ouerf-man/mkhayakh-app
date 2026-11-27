@@ -67,7 +67,7 @@ export default function ShareDay() {
       await scene.downloadAsync();
       if (!sticker || !scene.localUri) { setFailed(true); return; }
       await share.shareToInstagramStory({ backgroundUri: scene.localUri, stickerUri: sticker, topColor: SCENES[card.scene].top, bottomColor: SCENES[card.scene].bottom });
-    } finally { setBusy(false); }
+    } catch { setFailed(true); } finally { setBusy(false); }
   };
 
   const send = async () => {
@@ -77,12 +77,20 @@ export default function ShareDay() {
       const flat = await capture(flatRef, 1080, 1920);
       if (!flat) { setFailed(true); return; }
       await share.shareImage({ uri: flat, message: fill(copy.share.shareText, { link: LINKS.site }) });
-    } finally { setBusy(false); }
+    } catch { setFailed(true); } finally { setBusy(false); }
   };
 
   const title = app.now().getHours() >= EVENING_HOUR ? copy.share.title : copy.share.titleEarly;
 
   return (
+    <View style={{ flex: 1 }}>
+      {card && (
+        <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: -(STORY_SIZE.width + 100) }}>
+          {/* Full-size capture views, laid out off to the side (view-shot needs them mounted and laid out, outside the scroll view). */}
+          <View ref={flatRef} collapsable={false}><StoryBackground card={card}><StorySticker card={card} rtl={rtl} /></StoryBackground></View>
+          <View ref={stickerRef} collapsable={false} style={{ alignSelf: 'flex-start' }}><StorySticker card={card} rtl={rtl} /></View>
+        </View>
+      )}
     <Screen>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 8 }}>
         <Text style={[type.display, { color: colors.ink }]} accessibilityRole="header">{title}</Text>
@@ -90,11 +98,6 @@ export default function ShareDay() {
       </View>
       {card && (
         <View style={{ gap: 16, paddingHorizontal: 20, paddingTop: 12 }}>
-          {/* Full-size capture views, behind the preview (view-shot needs them laid out and on screen). */}
-          <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, zIndex: -1 }}>
-            <View ref={flatRef} collapsable={false}><StoryBackground card={card}><StorySticker card={card} rtl={rtl} /></StoryBackground></View>
-            <View ref={stickerRef} collapsable={false} style={{ alignSelf: 'flex-start' }}><StorySticker card={card} rtl={rtl} /></View>
-          </View>
           <View accessible accessibilityLabel={fill(copy.share.previewA11y, { mood: card.moodName, hp: card.hp, line: card.line })}
             style={{ alignSelf: 'center', width: STORY_SIZE.width * PREVIEW_SCALE, height: STORY_SIZE.height * PREVIEW_SCALE, borderRadius: 18, overflow: 'hidden', backgroundColor: colors.bg }}>
             <View style={{ transform: [{ scale: PREVIEW_SCALE }], transformOrigin: 'top left' }}>
@@ -112,5 +115,6 @@ export default function ShareDay() {
         </View>
       )}
     </Screen>
+    </View>
   );
 }
