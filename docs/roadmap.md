@@ -29,7 +29,7 @@ Ordered by rough priority. Move an item into a spec before building it.
 
 - [ ] **Android version** — in progress: full iOS parity with blocking (D-050, spec `docs/specs/2026-11-21-android-parity-design.md`).
 - [ ] **Android fake call** — full-screen overlay where مخيّخ "calls" you while scrolling. Needs `SYSTEM_ALERT_WINDOW` or a user-granted full-screen intent (Android 14+). iOS can't do this.
-- [ ] **Home-screen widget** — mascot + HP. Needs a WidgetKit (Swift) extension on iOS.
+- [ ] **Home-screen widget** — mascot + HP. Needs a WidgetKit (Swift) extension on iOS. Built (D-060), with the camera bar (D-064, Dynamic Island / Live Update) on `claude/brain-widget-island-b2985a`; waits for a real-phone test and a release.
 - [ ] **Shareable weekly "brain report" card** — image for Instagram stories. Free marketing.
 - [ ] **Darija voice clips** — recorded by a Tunisian voice actor; used as notification sounds (≤30 s on iOS) and on the shield.
 - [x] **Brain gym** — four short offline games with thresholds, records and capped healing (D-021, D-024).

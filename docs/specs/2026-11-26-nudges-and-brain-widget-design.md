@@ -129,5 +129,5 @@ The HP formula lives in TypeScript (`src/core/score`). The widget must not have 
 ## Later (roadmap)
 
 - Streak freeze earned by a solved puzzle.
-- Live Activity on the lock screen while a tracked app is open past 80 %.
+- ~~Live Activity on the lock screen while a tracked app is open past 80 %.~~ Designed and built as the camera bar: D-064, `docs/specs/2026-11-27-mood-live-activity-design.md`.
 - Name your مخيّخ (already in Later), used in nudges.

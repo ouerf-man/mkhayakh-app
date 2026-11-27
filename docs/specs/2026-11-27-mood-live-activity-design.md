@@ -37,7 +37,7 @@ When مخيّخ's mood changes, show it next to the camera: in the Dynamic Islan
 
 80 % is the moment the existing 80 % alert already fires («قربت توصل للحدّ») and the moment the user is most likely to open the app. Bounding it to the end of the day keeps it a task with an end («the rest of today»), not an ambient display.
 
-**When it ends.** At local midnight (`dismissalPolicy: .after(midnight)`), when the user turns the switch off, or when iOS ends it (8 h / 12 h caps). On the next open after a new day, any activity left over is ended.
+**When it ends.** On the first app run after midnight (an open or a background refresh), when the user turns the switch off, when a new limit puts today under 80 % again, or when iOS ends it (8 h / 12 h caps). The app can't run at midnight itself, so `staleDate` is capped at midnight: from then until the next app run it shows the stale look, never yesterday's number as if fresh.
 
 **What it shows.** The data is the same minutes→HP table as the widget. The state holds `hp`, `mood`, `minutesLeft` (negative when over), `updatedAt` and the texts.
 - **Compact (island, two sides):** leading: مخيّخ's face in today's mood (the widget art, 36 pt). Trailing: `72` + `HP` small; red-pink when over.
@@ -118,6 +118,14 @@ The notification is re-posted only when what it shows changes: the mood band, th
 3. **Switch on by default** (proposed), or off?
 4. **New Android monochrome mood icons**: OK to draw them? Otherwise the chip uses the current `mk_notify` icon for every mood.
 5. **Widget + camera bar in the same release** (proposed: 1.0.4, after a real-phone test), or the widget alone first?
+
+## Built (2026-11-27, branch `claude/brain-widget-island-b2985a`)
+
+- Widget ported from `650f8a3` onto 1.0.3 (`67e876a`). `afterRefresh` now also gets today's `HealLog`.
+- Core: `src/core/live/live.ts` (`liveFrom`, `livePayload`, `chipText`). The widget payload has a `live` block. Setting `liveOn`. Copy `live.*` and `settings.live*`.
+- iOS: `modules/activity-report/ios/MkBrainLive.swift` (state + `MkBrainAttributes`, copied into `targets/BrainWidget`), `MkLiveLogic.swift` (pure rules, `npm run test:swift`), `MkLiveActivity.swift` (ActivityKit + `BGAppRefreshTask`), `MkLiveAppDelegate.swift`. JS `syncLive()` runs right after the widget table is written. The UI is in `targets/BrainWidget/BrainLiveActivity.swift` (a `WidgetBundle` with the home widget), with 32 pt `island-<mood>` art from `npm run widget:art`.
+- Android: `LiveNote.kt` (pure, `LiveNoteTest`), `Notifier.ongoing(plan, live)` and `refreshOngoing` called by `GuardService` on each check, `LiveDismissReceiver`, `mk_notify_<mood>` vector icons from `identity/logo/notify-<mood>.svg`.
+- Not built in Xcode or Gradle and not run on a device (disk). Checklist: `docs/qa/live-activity-device-checklist.md`.
 
 ## Owner answers (2026-11-27)
 
