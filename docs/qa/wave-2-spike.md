@@ -25,6 +25,10 @@ Run the spike checks after the owner's team can sign all four App IDs and regist
 - The provisioning request returned transient network errors after caching the profiles. A direct Xcode build for the iPhone with the cached profiles succeeded. Verified the signed app and its three embedded extensions with `codesign`, including Family Controls and the App Group on all four.
 - Expo installed the verified signed debug build on the iPhone using `--binary`. CoreDevice confirmed the app launched, Metro served the iOS bundle, and the owner confirmed the onboarding screen was visible. Current checkout validation: 51 suites, 353 tests, typecheck and lint passed.
 
+### Task 2 diagnostic screen
+
+The temporary `/dev/spike` route is enabled only in a development build on a physical iPhone. It uses the installed selection metadata API (which can return undefined), asks for the separate notification permission, copies its PNG from the existing shield asset, and stops only its own monitors on cleanup. The JavaScript tests verify the guard and monitor configuration. The route still needs the real-device measurements below before Task 2 is complete.
+
 ## Counters — pending
 
 On device verify mk.min.<today> = 10 after ten minutes of tracked use, and mk.back.<today> / mk.extra.<today> = 1 after one tap each. Midnight attribution and night windows remain unverified.

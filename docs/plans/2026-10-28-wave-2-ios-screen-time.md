@@ -127,7 +127,7 @@ Verified 2026-11-18 on iPhone 16 (iOS 26.6.2): Xcode generated the four developm
 
 This task answers spec §9's open questions on the real phone. **Gate:** if any check marked ★ fails, stop after writing the spike report and ask the owner; the rest of the plan depends on them.
 
-- [ ] **Step 1: Spike screen** (dev text in English is fine; it never ships)
+- [x] **Step 1: Spike screen** (dev text in English is fine; it never ships)
 
 ```tsx
 import * as RNDA from 'react-native-device-activity';
@@ -201,7 +201,7 @@ export default function Spike() {
 }
 ```
 
-Before button 6, put any PNG into the App Group folder: in a temporary line, `RNDA.copyFile(<local png path>, RNDA.getAppGroupFileDirectory() + '/spike-icon.png', true)` (Task 6 does this properly with `expo-asset`). If the types in the installed package differ from this code, follow the package types and note the difference in the spike report.
+In the implemented route, button 1 also requests notification permission separately (D-019); button 2 verifies the selection with `activitySelectionMetadata({ activitySelectionToken })`, which can return undefined. Button 6 copies the existing tired PNG with `expo-asset`, preserving the App Group URL scheme. Button 7 stops only the four spike monitors and unblocks the selection. Button 8 logs just the five date-keyed counter families. Gate the route to a development build on a physical iPhone; test the route guard and monitor setup. Remove the temporary test and `arSpike` copy with the route in Task 10.
 
 Open it with `npx expo run:ios --device`, then navigate to `/dev/spike` (deep link `mkhayakh://dev/spike`).
 

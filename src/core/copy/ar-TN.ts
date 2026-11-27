@@ -440,3 +440,10 @@ export const ar = {
     noExtra: 'كمّلت الدقايق الزايدة متاع اليوم. من توّا، كل 5 دقايق أخرين بـ −10 HP.',
   },
 };
+
+// Temporary copy for the Wave 2 device spike. Remove with the spike route.
+export const arSpike = {
+  notification: 'تجربة: دقيقتين تيك توك',
+  subtitle: 'تجربة',
+  extra: '5 دقايق زادة',
+};
