@@ -392,6 +392,20 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Users already stuck get out on their next «دقايق أخرين» tap or at midnight once they have the update; opening the app alone does not clear it.
 - Shipped as: iOS 1.0.2 (11), replacing 1.0.2 (10) in App Review (owner: "send build 11").
 
+## D-059 — Duolingo-style nudges
+- Date: 2026-11-26 · Status: active (owner answered the spec's questions in chat) · Supersedes: «no nag notifications» in D-048, for one low-HP puzzle nudge a day. D-017 item 7 (evening notification) is kept.
+- Decision: local notifications scheduled by the app on every open: `checkin` at the user's usual first-open hour when the app was not opened today; `puzzle` when HP drops below 40 while today's puzzle is unsolved (a `lowhp` threshold event placed by the app; fires inside a tracked app); the 21:00 evening notification stays; a `comeback` ladder on days 2–3 and one `lastCall` on day 4, then silence. At most 2 nudges a day, only between 09:00 and 22:00 (quiet hours for nudges only; the limit alerts stay as D-017 item 8 says). New `streakRisk` variant of the 80 % alert and `over30`/`over60` alerts after extra time. Later: on-device template picking (Thompson sampling, nothing leaves the phone).
+- Why: Duolingo's reminders work through habit timing, streak loss aversion, a mascot voice and back-off. Each nudge pulls the user into Mkhayakh for under a minute (check the brain, play the puzzle), never into a feed.
+- Design: `docs/specs/2026-11-26-nudges-and-brain-widget-design.md`.
+
+## D-060 — Rotting brain widget and opt-in mood icon
+- Date: 2026-11-26 · Status: active (owner: "a way to change icon on the outside when the brain rots"; the changing icon is "worth it")
+- Decision: a home-screen and lock-screen widget (iOS WidgetKit target `targets/BrainWidget`, Android app widget) that shows مخيّخ in today's mood with HP. The app writes a minutes→HP/mood lookup table so the widget never copies the score; the monitor extension (iOS) and `GuardService` (Android) reload it only when the mood band changes. Opt-in alternate app icon on iOS only (happy / tired / rotting, new art from `identity/logo/` masters), changed at most once a day when the app opens.
+- Why not a background icon change: iOS allows `setAlternateIconName` only while the app is open and always shows a system alert; Android's `activity-alias` swap kills the app process (our blocking service) and some launchers drop the icon. The widget is what can rot on the outside.
+- Design: `docs/specs/2026-11-26-nudges-and-brain-widget-design.md`.
+- Built on branch `claude/nudges-widget-icon` (2026-11-26): see the spec's "Built" section. Not yet checked on a real iPhone or Android phone. Darija drafts (reminders, puzzle, streak, over-limit lines, widget gallery text) wait for owner review (D-025); the tired/rotting icon art waits for owner approval.
+- Copy review (2026-11-27, owner in chat on https://claude.ai/artifact/CRxc4wyUczJuTf1GGZwh31): C2, L1, PP3 and PR3 rewritten by the owner («ايجا دقيقة شوف حالو», «ماعادش باش نكلّمك راو… قاعد يولّي ياغورتة», «باش مخيّخ يرجعلو النفس», «يزّي من الريلز»); the streak line kept as written. Owner then approved all other lines as drafted. Not on the review page and still unreviewed: the widget gallery name and description in `targets/BrainWidget/*.lproj` and Android `values*/mk_widget_strings.xml`.
+
 ## D-061 — Healing counts from 0, and nothing is granted at 100 HP
 - Date: 2026-11-26 · Status: active (owner approved in chat 2026-11-26: games did nothing on a heavy day, and at 100 HP the app still said «+5 HP»)
 - Supersedes: the order in the healing spec §4 / D-020 consequence (`hp = clamp(round(previous formula + healPoints(heal)), 0, 100)`). D-020's +15/day cap and the rest of D-020/D-021 stay.
@@ -407,3 +421,8 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Decision: the tired and rotting icon art (`identity/logo/app-icon-{tired,rotting}.svg`) is approved. The opt-in mood icon (iOS only, settings row «الأيقونة تتبدّل مع مخّك», off by default) ships with 1.0.3 on branch `claude/mood-icon`, built on `release/1.0.3-12`. With the switch on, the icon follows yesterday's final mood (tired; rotting for rotting and yogurt; happy and ok keep the main icon), at most one change a day; iOS shows its own alert on each change.
 - Not in 1.0.3: the reminders (D-059) and the brain widget (D-060) stay on `claude/nudges-widget-icon` until the owner reviews the reminder texts and they are checked on a real phone.
 - How: `expo-alternate-app-icons` through `plugins/withMoodIcons.js`, which uses only the library's iOS config plugin (its Android half would move the launcher to activity-aliases).
+
+## D-063 — Reminders join 1.0.3; the brain widget waits
+- Date: 2026-11-27 · Status: active (owner in chat: "lets include the notifications in the the new builds", then chose "Reminders only") · Amends: D-062
+- Decision: 1.0.3 ships the D-059 reminders (check-in, comeback, last call, low-HP puzzle alert, streak line, over-limit alerts, settings switch «تذكير مخيّخ») with the owner-approved lines, on top of the heal fixes (D-061) and the mood icon (D-062). Branch `claude/release-1.0.3-reminders`. The brain widget (D-060) stays on `claude/nudges-widget-icon` for a later release.
+- Risk accepted by the owner: the reminders have not been checked on a real phone (`docs/qa/nudges-device-checklist.md`).
