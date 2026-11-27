@@ -887,7 +887,7 @@ git commit -m "feat(tea): daily schedule, learning puzzles, extras and stored pr
 - Produces: `copy.tea.{rule, marks, tip, lessonTips[3], cell, locked, state.{empty,tea,coffee}, mark.{same,diff}, conflict, why.{wrong,pair,mark,last,half,blocks}}`. `why.*` (except `wrong`) take `{drink}` (the value placed) and `{other}` (the opposite drink), both from `state`.
 - `GameId`-keyed entries (`games.names/rules/blurbs/score`, `games.result.line`) are added in Task 6, together with the `GameId` change, because those maps are typed by `GameId`.
 
-- [ ] **Step 1: Add to `ar-TN.ts`** right after the `hood: { … },` block:
+- [x] **Step 1: Add to `ar-TN.ts`** right after the `hood: { … },` block:
 
 ```ts
   // «تاي ولا قهوة» (D-067). Shared puzzle words (لغز اليوم، رجّع، عاوني…) stay in `hood`.
@@ -916,7 +916,7 @@ git commit -m "feat(tea): daily schedule, learning puzzles, extras and stored pr
   },
 ```
 
-- [ ] **Step 2: Add to `fr.ts`** after its `hood` block:
+- [x] **Step 2: Add to `fr.ts`** after its `hood` block:
 
 ```ts
   tea: {
@@ -946,7 +946,7 @@ git commit -m "feat(tea): daily schedule, learning puzzles, extras and stored pr
 
 (Match the apostrophe and the space before `:` that `fr.ts` already uses; change `’` / ` :` here if the file differs.)
 
-- [ ] **Step 3: Add to `en.ts`** after its `hood` block:
+- [x] **Step 3: Add to `en.ts`** after its `hood` block:
 
 ```ts
   tea: {
@@ -974,9 +974,9 @@ git commit -m "feat(tea): daily schedule, learning puzzles, extras and stored pr
   },
 ```
 
-- [ ] **Step 4: Run** `npm test && npm run typecheck && npm run lint` → PASS (parity test checks all three have the same keys).
+- [x] **Step 4: Run** `npm test && npm run typecheck && npm run lint` → PASS (parity test checks all three have the same keys).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/core/copy/ar-TN.ts src/core/copy/fr.ts src/core/copy/en.ts docs/plans/2026-11-27-tea-or-coffee.md
