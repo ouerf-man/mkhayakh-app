@@ -30,3 +30,12 @@ test('a failing Live Activity never breaks the refresh', async () => {
   expect(() => createBrainSurface({ isIosDevice: true }).publish(payload)).not.toThrow();
   await Promise.resolve();
 });
+
+test('dev simulator: same as iOS, plus today\'s mock minutes; never on a real device', () => {
+  createBrainSurface({ isIosDevice: false, isIosSimDev: true }).publish(payload, { date: '2026-11-27', minutes: 50 });
+  expect(RNDA.userDefaultsSet).toHaveBeenCalledWith('mk.min.2026-11-27', 50);
+  expect(report.syncLive).toHaveBeenCalled();
+  jest.clearAllMocks();
+  createBrainSurface({ isIosDevice: true }).publish(payload, { date: '2026-11-27', minutes: 50 });
+  expect(RNDA.userDefaultsSet).not.toHaveBeenCalledWith('mk.min.2026-11-27', 50);
+});
