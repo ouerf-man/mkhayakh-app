@@ -21,7 +21,7 @@ export interface TeaStep {
   reason: TeaStepReason;
   /** The line (or the two marked cells) the step is about: tinted blue. */
   unit: number[];
-  /** The cells that prove it: blue ring. */
+  /** The filled cells that prove it: blue ring (never an empty cell). */
   because: number[];
 }
 export type TeaHint = { kind: 'wrong'; cell: number } | { kind: 'step'; step: TeaStep };
@@ -157,7 +157,7 @@ export function nextStep(n: number, marks: TeaMark[], known: Cell[]): TeaStep | 
       const k = cells.indexOf(i);
       for (const v of [TEA, COFFEE] as const) {
         if (!fits.some((p) => p[k] === v)) {
-          return { cells: [i], value: other(v), reason: 'blocks', unit: cells, because: empty.filter((j) => j !== i) };
+          return { cells: [i], value: other(v), reason: 'blocks', unit: cells, because: cells.filter((j) => known[j] !== EMPTY) };
         }
       }
     }

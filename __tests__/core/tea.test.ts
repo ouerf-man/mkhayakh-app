@@ -78,6 +78,8 @@ test('blocks: reached only after easier steps run out, and always right', () => 
   expect(step!.cells).toHaveLength(1);
   expect(step!.value).toBe(p.solution[step!.cells[0]!]);
   expect(step!.because.length).toBeGreaterThan(0);
+  expect(step!.because.every((j) => board[j] !== EMPTY)).toBe(true);
+  expect(step!.because.every((j) => step!.unit.includes(j))).toBe(true);
 });
 
 describe('board state', () => {
