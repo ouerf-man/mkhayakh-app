@@ -23,6 +23,16 @@ test('lists the daily puzzle first, then the 3 games with best scores, and opens
   expect(mockPush).toHaveBeenCalledWith('/game/hood');
 });
 
+test('the tea card opens the tea puzzle and shows its first learning puzzle (D-067)', async () => {
+  const store = createMemoryStore();
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04' });
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={() => new Date(2026, 9, 28, 10)}><HealPicker /></AppProvider>);
+  await waitFor(() => expect(screen.getByText(`${fill(ar.hood.starter, { n: 1, total: 3 })} · ${fill(ar.hood.size, { n: 4 })}`)).toBeTruthy());
+  mockPush.mockClear();
+  await fireEvent.press(screen.getByText(ar.games.names.tea));
+  expect(mockPush).toHaveBeenCalledWith('/game/tea');
+});
+
 function seeded(extras: number) {
   const store = createMemoryStore();
   const repo = new HistoryRepo(store);

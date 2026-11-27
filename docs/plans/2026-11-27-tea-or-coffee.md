@@ -1204,7 +1204,7 @@ One commit: the route cannot compile with `tea` in `GameId` until it handles it.
 - Consumes: everything above.
 - Produces: `GameId` gains `'tea'`; `GAME_IDS = ['hood', 'tea', 'focus', 'memory', 'odd']`; `HEAL_THRESHOLD.tea = 0`; `GameResult.tea?: { spec: PuzzleSpec; solve: PuzzleSolve }`; `TeaGame({ spec, showTip, onEnd })`; `teaTitle(spec)`; `isPuzzle(game): game is 'hood' | 'tea'` in `rules.ts`.
 
-- [ ] **Step 1: Types and rules.**
+- [x] **Step 1: Types and rules.**
   - `src/core/types.ts:74` → `export type GameId = 'focus' | 'memory' | 'odd' | 'hood' | 'tea';`
   - `src/core/games/rules.ts`:
 
@@ -1239,7 +1239,7 @@ export function earnsHeal(r: GameResult): boolean {
     - `games.score.tea`: same text as `games.score.hood` in each language.
     - `games.result.line.tea`: same text as `games.result.line.hood` in each language.
 
-- [ ] **Step 2: Write the failing UI test** `__tests__/ui/teaGame.test.tsx`
+- [x] **Step 2: Write the failing UI test** `__tests__/ui/teaGame.test.tsx`
 
 ```tsx
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
@@ -1294,9 +1294,9 @@ test('solving ends with finished, time, stars and hints', async () => {
 });
 ```
 
-- [ ] **Step 3: Run, expect FAIL** — "Cannot find module '@/src/ui/games/TeaGame'".
+- [x] **Step 3: Run, expect FAIL** — "Cannot find module '@/src/ui/games/TeaGame'".
 
-- [ ] **Step 4: Create `src/ui/games/TeaGame.tsx`**
+- [x] **Step 4: Create `src/ui/games/TeaGame.tsx`**
 
 ```tsx
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -1453,7 +1453,7 @@ export function TeaGame({ spec, showTip, onEnd }: { spec: PuzzleSpec; showTip: b
 
 `GameFrame` shows `copy.games.rules[game]` under the header if it does today for hood; check `grep -n "rules\[" src/ui/games/GameFrame.tsx`. If it does, the tea rule line comes from `games.rules.tea` (Step 1) and nothing else is needed.
 
-- [ ] **Step 5: Route `app/game/[id].tsx`.** Replace the hood-only parts:
+- [x] **Step 5: Route `app/game/[id].tsx`.** Replace the hood-only parts:
 
 ```tsx
 import { formatClock, untilMidnight, type PuzzleProgress, type PuzzleSpec } from '@/src/core/games/puzzleDaily';
@@ -1546,7 +1546,7 @@ and the game branch:
       ) : null}
 ```
 
-- [ ] **Step 6: Result view `src/ui/games/GameResultView.tsx`.** Change the import `formatClock` to come from `../../core/games/puzzleDaily`, add `import { teaTitle } from './TeaGame';`, and replace `const puzzle = result.hood;` and the `line` with:
+- [x] **Step 6: Result view `src/ui/games/GameResultView.tsx`.** Change the import `formatClock` to come from `../../core/games/puzzleDaily`, add `import { teaTitle } from './TeaGame';`, and replace `const puzzle = result.hood;` and the `line` with:
 
 ```tsx
   const puzzle = result.hood ?? result.tea;
@@ -1558,7 +1558,7 @@ and the game branch:
 
 Also in `GameFrame.tsx` change the `formatClock` import to `../../core/games/puzzleDaily` (the hoodDaily re-export works too; this keeps tea independent of hood).
 
-- [ ] **Step 7: Picker `app/heal.tsx`.** Replace the hood status block and `gameCard` puzzle branch so both puzzles use one helper:
+- [x] **Step 7: Picker `app/heal.tsx`.** Replace the hood status block and `gameCard` puzzle branch so both puzzles use one helper:
 
 ```tsx
 import { HOOD_EXTRAS_PER_DAY, nextHood } from '@/src/core/games/hoodDaily';
@@ -1605,7 +1605,7 @@ test('the tea card opens the tea puzzle and shows its first learning puzzle (D-0
 
 (If the hood starter label also matches `getByText` for a 4×4 string, it will not: hood's first lesson is 5×5.)
 
-- [ ] **Step 8: Preview `src/ui/games/GamePreview.tsx`.** Add `import { Fenjen, TeaGlass } from './TeaIcons';` and:
+- [x] **Step 8: Preview `src/ui/games/GamePreview.tsx`.** Add `import { Fenjen, TeaGlass } from './TeaIcons';` and:
 
 ```tsx
 const PREVIEW_TEA = [1, 2, 2, 1, 2, 1, 0, 2, 0, 2, 1, 0, 2, 0, 2, 1]; // 1 tea, 2 coffee, 0 empty
@@ -1632,11 +1632,11 @@ function TeaPreview() {
 
 and `{game === 'tea' && <TeaPreview />}` next to the hood line.
 
-- [ ] **Step 9: Route test** `__tests__/screens/gameRouteTea.test.tsx` — copy `__tests__/screens/gameRouteHood.test.tsx`'s first test with these changes: `useLocalSearchParams: () => ({ id: 'tea' })`; mock `@/src/ui/games/TeaGame` (export `TeaGame`, keep `teaTitle` from `jest.requireActual`) instead of `HoodGame`; expect `mockSpec` `toMatchObject({ kind: 'starter', lesson: 1, size: 4, grade: 'easy' })`; end with `{ game: 'tea', score: 30, finished: true, tea: { spec: mockSpec, solve: { seconds: 30, stars: 3, hints: 0 } } }`; assert `+5 HP` shows, `new HistoryRepo(store).getTea('2026-11-23').solved === 1`, `getHood(...).solved === 0`, heal log `{ games: 1, breaks: 0 }`, share text contains `ar.games.names.tea` and `★★★`, and the again button reads `fill(ar.hood.starter, { n: 2, total: 3 })`.
+- [x] **Step 9: Route test** `__tests__/screens/gameRouteTea.test.tsx` — copy `__tests__/screens/gameRouteHood.test.tsx`'s first test with these changes: `useLocalSearchParams: () => ({ id: 'tea' })`; mock `@/src/ui/games/TeaGame` (export `TeaGame`, keep `teaTitle` from `jest.requireActual`) instead of `HoodGame`; expect `mockSpec` `toMatchObject({ kind: 'starter', lesson: 1, size: 4, grade: 'easy' })`; end with `{ game: 'tea', score: 30, finished: true, tea: { spec: mockSpec, solve: { seconds: 30, stars: 3, hints: 0 } } }`; assert `+5 HP` shows, `new HistoryRepo(store).getTea('2026-11-23').solved === 1`, `getHood(...).solved === 0`, heal log `{ games: 1, breaks: 0 }`, share text contains `ar.games.names.tea` and `★★★`, and the again button reads `fill(ar.hood.starter, { n: 2, total: 3 })`.
 
-- [ ] **Step 10: Run everything** — `npm test && npm run typecheck && npm run lint` → PASS. Fix any other `Record<GameId, …>` the compiler flags by adding a `tea` entry that mirrors `hood`'s.
+- [x] **Step 10: Run everything** — `npm test && npm run typecheck && npm run lint` → PASS. Fix any other `Record<GameId, …>` the compiler flags by adding a `tea` entry that mirrors `hood`'s.
 
-- [ ] **Step 11: Commit**
+- [x] **Step 11: Commit**
 
 ```bash
 git add src/core/types.ts src/core/games/rules.ts src/core/copy src/ui/games app/game app/heal.tsx __tests__ docs/plans/2026-11-27-tea-or-coffee.md

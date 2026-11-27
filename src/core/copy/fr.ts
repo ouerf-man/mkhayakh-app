@@ -49,15 +49,16 @@ export const fr = {
     quitYes: 'Oui, je quitte',
     quitNo: 'Non, je continue',
     secondsLeft: 'Encore {n} secondes',
-    names: { focus: 'Concentre-toi', memory: 'Mémoire', odd: 'L’intrus', hood: 'Cerveaux du quartier' },
+    names: { focus: 'Concentre-toi', memory: 'Mémoire', odd: 'L’intrus', hood: 'Cerveaux du quartier', tea: 'Thé ou café' },
     rules: {
       focus: 'Touche la couleur de l’encre, pas le mot',
       memory: 'Regarde les cases qui s’allument, puis refais le même ordre',
       odd: 'Un visage n’est pas comme les autres. Trouve-le vite',
       hood: 'Un cerveau par ligne, par colonne et par maison. Ils ne se touchent jamais, même en diagonale',
+      tea: 'Remplis chaque case de thé ou de café. Jamais 3 pareils côte à côte, et chaque ligne et colonne est moitié thé, moitié café.',
     },
-    blurbs: { focus: 'Touche la couleur de l’encre, pas le mot', memory: 'Regarde l’ordre et refais-le', odd: 'Trouve le visage qui n’est pas comme les autres', hood: 'Un cerveau par ligne, colonne et maison' },
-    score: { focus: 'Justes : {n}', memory: 'Manche {n}', odd: 'Trouvés : {n}', hood: 'Grille {n}' },
+    blurbs: { focus: 'Touche la couleur de l’encre, pas le mot', memory: 'Regarde l’ordre et refais-le', odd: 'Trouve le visage qui n’est pas comme les autres', hood: 'Un cerveau par ligne, colonne et maison', tea: 'Moitié thé, moitié café, jamais 3 pareils' },
+    score: { focus: 'Justes : {n}', memory: 'Manche {n}', odd: 'Trouvés : {n}', hood: 'Grille {n}', tea: 'Grille {n}' },
     colors: { red: 'Rouge', blue: 'Bleu', black: 'Noir', purple: 'Violet' },
     tile: 'Case {n}',
     face: 'Visage {n}',
@@ -66,7 +67,7 @@ export const fr = {
     result: {
       healedTitle: 'Bravo, ton cerveau respire !',
       playedTitle: 'Belle partie !',
-      line: { focus: '{n} bonnes réponses', memory: '{n} manches réussies', odd: '{n} visages trouvés', hood: 'Résolu en {n}' },
+      line: { focus: '{n} bonnes réponses', memory: '{n} manches réussies', odd: '{n} visages trouvés', hood: 'Résolu en {n}', tea: 'Résolu en {n}' },
       plus: '+{n} HP',
       belowMin: 'Minimum pas atteint ({n})',
       capped: 'Soins terminés pour aujourd’hui',
@@ -120,7 +121,6 @@ export const fr = {
     again: 'Grille bonus ({n} restantes)',
   },
   tea: {
-    rule: 'Remplis chaque case de thé ou de café. Jamais 3 pareils côte à côte, et chaque ligne et colonne est moitié thé, moitié café.',
     marks: '= pareil · ≠ différent',
     tip: 'Touche une fois : thé. Deux fois : café. Trois fois : vide. Les cases foncées sont fixes.',
     lessonTips: [

@@ -49,15 +49,16 @@ export const en = {
     quitYes: 'Yes, quit',
     quitNo: 'No, keep playing',
     secondsLeft: '{n} seconds left',
-    names: { focus: 'Focus', memory: 'Remember', odd: 'Odd one out', hood: 'Neighborhood Brains' },
+    names: { focus: 'Focus', memory: 'Remember', odd: 'Odd one out', hood: 'Neighborhood Brains', tea: 'Tea or Coffee' },
     rules: {
       focus: 'Tap the ink color, not the word',
       memory: 'Watch the tiles light up, then repeat the same order',
       odd: 'One face isn’t like the others. Find it fast',
       hood: 'One brain in every row, column and house. They never touch, not even diagonally',
+      tea: 'Fill every cell with tea or coffee. Never 3 alike side by side, and every row and column is half tea, half coffee.',
     },
-    blurbs: { focus: 'Tap the ink color, not the word', memory: 'Watch the order and repeat it', odd: 'Find the face that’s different', hood: 'One brain per row, column and house' },
-    score: { focus: '{n} correct', memory: 'Round {n}', odd: '{n} found', hood: 'Puzzle {n}' },
+    blurbs: { focus: 'Tap the ink color, not the word', memory: 'Watch the order and repeat it', odd: 'Find the face that’s different', hood: 'One brain per row, column and house', tea: 'Half tea, half coffee, never 3 alike' },
+    score: { focus: '{n} correct', memory: 'Round {n}', odd: '{n} found', hood: 'Puzzle {n}', tea: 'Puzzle {n}' },
     colors: { red: 'Red', blue: 'Blue', black: 'Black', purple: 'Purple' },
     tile: 'Tile {n}',
     face: 'Face {n}',
@@ -66,7 +67,7 @@ export const en = {
     result: {
       healedTitle: 'Well done, your brain can breathe!',
       playedTitle: 'Nice game!',
-      line: { focus: '{n} correct answers', memory: '{n} rounds done', odd: '{n} faces found', hood: 'Solved in {n}' },
+      line: { focus: '{n} correct answers', memory: '{n} rounds done', odd: '{n} faces found', hood: 'Solved in {n}', tea: 'Solved in {n}' },
       plus: '+{n} HP',
       belowMin: 'Below the minimum ({n})',
       capped: 'Healing done for today',
@@ -120,7 +121,6 @@ export const en = {
     again: 'Bonus puzzle ({n} left)',
   },
   tea: {
-    rule: 'Fill every cell with tea or coffee. Never 3 alike side by side, and every row and column is half tea, half coffee.',
     marks: '= same · ≠ different',
     tip: 'Tap once: tea. Twice: coffee. Three times: empty. Dark cells are fixed.',
     lessonTips: [

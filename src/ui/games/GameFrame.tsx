@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
-import { formatClock } from '../../core/games/hoodDaily';
+import { formatClock } from '../../core/games/puzzleDaily';
 import { fill } from '../../core/copy/copy';
 import type { GameId } from '../../core/types';
 import { Screen, ScreenHeading } from '../components/Screen';

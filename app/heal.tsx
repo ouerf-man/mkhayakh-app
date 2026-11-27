@@ -2,7 +2,10 @@ import { useRouter } from 'expo-router';
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill, formatHp } from '@/src/core/copy/copy';
-import { HOOD_EXTRAS_PER_DAY, nextHood, untilMidnight } from '@/src/core/games/hoodDaily';
+import { HOOD_EXTRAS_PER_DAY, nextHood } from '@/src/core/games/hoodDaily';
+import { untilMidnight, type PuzzleProgress, type PuzzleSpec } from '@/src/core/games/puzzleDaily';
+import { isPuzzle } from '@/src/core/games/rules';
+import { TEA_EXTRAS_PER_DAY, nextTea } from '@/src/core/games/teaDaily';
 import { healState } from '@/src/core/heal/heal';
 import type { GameId } from '@/src/core/types';
 import { useApp } from '@/src/state/AppProvider';
@@ -12,7 +15,21 @@ import { Screen, ScreenHeading } from '@/src/ui/components/Screen';
 import { GamePreview } from '@/src/ui/games/GamePreview';
 import { hoodTitle } from '@/src/ui/games/HoodGame';
 import { Stars } from '@/src/ui/games/Stars';
+import { teaTitle } from '@/src/ui/games/TeaGame';
 import { colors, radius, type } from '@/src/ui/theme';
+
+/** What a puzzle card says today (D-048, D-067). */
+function puzzleCard(p: PuzzleProgress, next: PuzzleSpec | null, extrasPerDay: number, today: string, title: (s: PuzzleSpec) => string) {
+  const solved = p.day.date === today ? p.day.daily : null;
+  const extrasLeft = solved ? extrasPerDay - p.day.extras : 0;
+  const status = solved
+    ? (extrasLeft > 1 ? fill(copy.hood.extrasMany, { n: extrasLeft }) : extrasLeft === 1 ? copy.hood.extrasOne
+      : fill(copy.hood.comeBack, { t: fill(copy.hood.inTime, untilMidnight(new Date())) }))
+    : next?.kind === 'starter' ? `${title(next)} · ${fill(copy.hood.size, { n: next.size })}`
+      : fill(copy.hood.size, { n: next?.size ?? 6 });
+  const badge = !solved && next?.kind === 'daily' ? fill(copy.hood.daily, { n: next.number }) : null;
+  return { solved, status, badge, disabled: next === null };
+}
 
 export default function HealPicker() {
   const { fontScale, width } = useWindowDimensions();
@@ -20,25 +37,20 @@ export default function HealPicker() {
   const router = useRouter();
   const app = useApp();
   const st = healState(app.healToday);
-  // «مخاخ الحومة» is the daily puzzle and leads the list (D-048).
-  const hoodNext = nextHood(app.hood, app.today);
-  const hoodSolved = app.hood.day.date === app.today ? app.hood.day.daily : null;
-  const extrasLeft = hoodSolved ? HOOD_EXTRAS_PER_DAY - app.hood.day.extras : 0;
-  const hoodStatus = hoodSolved
-    ? (extrasLeft > 1 ? fill(copy.hood.extrasMany, { n: extrasLeft }) : extrasLeft === 1 ? copy.hood.extrasOne
-      : fill(copy.hood.comeBack, { t: fill(copy.hood.inTime, untilMidnight(new Date())) }))
-    : hoodNext?.kind === 'starter' ? `${hoodTitle(hoodNext)} · ${fill(copy.hood.size, { n: hoodNext.size })}`
-      : fill(copy.hood.size, { n: hoodNext?.size ?? 6 });
-  const hoodBadge = !hoodSolved && hoodNext?.kind === 'daily' ? fill(copy.hood.daily, { n: hoodNext.number }) : null;
+  // The two daily puzzles lead the list (D-048, D-067).
+  const cards = {
+    hood: puzzleCard(app.hood, nextHood(app.hood, app.today), HOOD_EXTRAS_PER_DAY, app.today, hoodTitle),
+    tea: puzzleCard(app.tea, nextTea(app.tea, app.today), TEA_EXTRAS_PER_DAY, app.today, teaTitle),
+  };
 
   const gameCard = (game: GameId, wide: boolean) => {
-    const hood = game === 'hood';
+    const puzzle = isPuzzle(game) ? cards[game] : null;
     const best = app.best[game];
-    const picked = hood;
+    const picked = !!puzzle && !puzzle.solved;
     const side = wide && !large;
-    const record = hood ? (hoodSolved ? `${copy.hood.solvedToday} · ${hoodStatus}` : hoodStatus)
+    const record = puzzle ? (puzzle.solved ? `${copy.hood.solvedToday} · ${puzzle.status}` : puzzle.status)
       : best === null ? copy.games.neverPlayed : fill(copy.games.best, { n: best });
-    const disabled = hood && hoodNext === null;
+    const disabled = !!puzzle && puzzle.disabled;
     return (
       <Pressable key={game} accessibilityRole="button" accessibilityLabel={copy.games.names[game]} accessibilityState={{ disabled }} disabled={disabled}
         accessibilityHint={`${copy.games.blurbs[game]}. ${record}`} onPress={() => router.push(`/game/${game}`)}
@@ -49,18 +61,18 @@ export default function HealPicker() {
         <View style={{ flexShrink: 1, flexGrow: side ? 1 : 0, gap: 2 }}>
           <Text style={type.cardTitle}>{copy.games.names[game]}</Text>
           <Text style={[type.label, { color: colors.ink2 }]}>{copy.games.blurbs[game]}</Text>
-          {hood ? (
+          {puzzle ? (
             <>
-              {hoodSolved && (
+              {puzzle.solved && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <Stars n={hoodSolved.stars} size={18} />
+                  <Stars n={puzzle.solved.stars} size={18} />
                   <Text style={[type.label, { color: colors.blue }]}>{copy.hood.solvedToday}</Text>
                 </View>
               )}
-              <Text style={[type.label, { color: colors.ink }]}>{hoodStatus}</Text>
-              {hoodBadge && (
+              <Text style={[type.label, { color: colors.ink }]}>{puzzle.status}</Text>
+              {puzzle.badge && (
                 <View style={{ alignSelf: 'flex-start', paddingHorizontal: 7, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.sun }}>
-                  <Text style={type.micro}>{hoodBadge}</Text>
+                  <Text style={type.micro}>{puzzle.badge}</Text>
                 </View>
               )}
             </>
@@ -88,6 +100,7 @@ export default function HealPicker() {
         </Text>
         <View style={{ flexDirection: large ? 'column' : 'row', flexWrap: large ? 'nowrap' : 'wrap', gap: 8 }}>
           {gameCard('hood', true)}
+          {gameCard('tea', true)}
           {gameCard('focus', false)}
           {gameCard('memory', false)}
           {gameCard('odd', true)}
