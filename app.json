@@ -2,13 +2,13 @@
   "expo": {
     "name": "Mkhayakh",
     "slug": "mkhayakh",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./store/logo/app-icon-1024-store.png",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.raedouerfelli.mkhayakh",
-      "buildNumber": "11",
+      "buildNumber": "12",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
@@ -23,7 +23,7 @@
     },
     "android": {
       "package": "com.raedouerfelli.mkhayakh",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#1D5C9E",
         "foregroundImage": "./assets/android-icon-foreground.png",

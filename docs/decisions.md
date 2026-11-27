@@ -400,4 +400,4 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Accepted side effect: scrolling after healing from 0 can't take the heal back that day (the floor stays under the healing).
 - Stats receipt: when the scrolling parts go under 0, the floor line «ما ينزلش تحت 0» comes before the heal line, so the lines still add up to the HP.
 - At 100 HP (owner: "when it's 100, don't put the user that he won +5. Just tell him that he cannot add more"): a game or break grants nothing, so no daily slot is used and nothing is banked for later. The game result shows `heal.full` («مخّك فُل، ما تنجمش تزيد», darija draft pending the owner's review) instead of «+5 HP» and the healed title; the break button reads «عملتها» without «(+3 HP)», and its result shows the same line. Best scores and «مخاخ الحومة» solves/stars are still saved. A day with no record yet is not treated as full.
-
+- Shipped as: iOS 1.0.3 (12) and Android 1.0.3 (versionCode 3), one release from `release/1.0.3-12` that also carries the Android app-picker loader (6957da8, D-050). Owner chose a new version 1.0.3; iOS 1.0.2 (11) stays in App Review.
