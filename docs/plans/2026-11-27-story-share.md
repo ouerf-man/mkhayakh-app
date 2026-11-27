@@ -41,7 +41,7 @@ The spec (§2.1 item 1, §4.4) says tapping the 21:00 notification opens «نه�
 | `src/platform/StoryShare.ts` | create | interface |
 | `src/platform/share/NativeStoryShare.ts` | create | `react-native-share` impl |
 | `src/platform/share/MockStoryShare.ts` | create | test/dev impl |
-| `src/platform/storyShare.ts` | create | `getStoryShare()` singleton |
+| (in `src/platform/StoryShare.ts`) | | `getStoryShare()` singleton; a separate `storyShare.ts` collides with it on macOS (case-insensitive) |
 | `src/ui/mascot/Mascot.tsx` | modify | `still` prop (no breathing) for capture |
 | `src/ui/share/StorySticker.tsx`, `StoryBackground.tsx`, `StoryStars.tsx` | create | the two story layers |
 | `app/share-day.tsx` | create | «نهارك» screen |
@@ -458,7 +458,7 @@ git commit -m "feat(share): 9:16 Sidi Bou scenes for the story background (D-062
 
 **Files:**
 - Modify: `package.json`, `package-lock.json` (deps), `app.json` (plugin + `extra.metaAppId`), `jest.setup.ts` (mocks)
-- Create: `src/platform/StoryShare.ts`, `src/platform/share/NativeStoryShare.ts`, `src/platform/share/MockStoryShare.ts`, `src/platform/storyShare.ts`
+- Create: `src/platform/StoryShare.ts`, `src/platform/share/NativeStoryShare.ts`, `src/platform/share/MockStoryShare.ts` (the `getStoryShare()` singleton lives in `StoryShare.ts`: a separate `storyShare.ts` would collide on macOS)
 - Test: `__tests__/platform/storyShare.test.ts`
 
 **Interfaces:**
@@ -471,18 +471,18 @@ export interface StoryShare {
   shareToInstagramStory(o: { backgroundUri: string; stickerUri: string; topColor: string; bottomColor: string }): Promise<boolean>;
   shareImage(o: { uri: string; message: string }): Promise<boolean>;
 }
-export function getStoryShare(): StoryShare;   // src/platform/storyShare.ts
+export function getStoryShare(): StoryShare;   // src/platform/StoryShare.ts
 export class MockStoryShare implements StoryShare { instagram: boolean; calls: { method: string; args: unknown }[] }
 ```
 
-- [ ] **Step 1: Install the libraries**
+- [x] **Step 1: Install the libraries**
 
 ```bash
 npx expo install react-native-view-shot
 npm install react-native-share@12.3.1
 ```
 
-- [ ] **Step 2: Native config**
+- [x] **Step 2: Native config**
 
 In `app.json` `expo.plugins`, add:
 
@@ -492,7 +492,7 @@ In `app.json` `expo.plugins`, add:
 
 and in `expo.extra` add `"metaAppId": ""` (the owner fills it; empty string means Instagram Stories is unavailable and the screen falls back to the share sheet). Do not edit `ios/` or `android/`.
 
-- [ ] **Step 3: Write the failing tests**
+- [x] **Step 3: Write the failing tests**
 
 `__tests__/platform/storyShare.test.ts`:
 
@@ -549,12 +549,12 @@ test('mock records calls', async () => {
 });
 ```
 
-- [ ] **Step 4: Run them to see them fail**
+- [x] **Step 4: Run them to see them fail**
 
 Run: `npx jest __tests__/platform/storyShare.test.ts`
 Expected: FAIL, modules not found.
 
-- [ ] **Step 5: Implement**
+- [x] **Step 5: Implement**
 
 `src/platform/StoryShare.ts`:
 
@@ -626,7 +626,7 @@ export class MockStoryShare implements StoryShare {
 }
 ```
 
-`src/platform/storyShare.ts`:
+`getStoryShare()` goes into `src/platform/StoryShare.ts` (same file as the interface):
 
 ```ts
 // storyShare.ts — the app's StoryShare. Tests replace this module with jest.mock.
@@ -648,15 +648,15 @@ jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn(async () => '/t
 jest.mock('react-native-share', () => ({ __esModule: true, default: { shareSingle: jest.fn(), open: jest.fn(), isPackageInstalled: jest.fn(async () => ({ isInstalled: false })) }, Social: { InstagramStories: 'instagramstories' } }));
 ```
 
-- [ ] **Step 6: Run the tests**
+- [x] **Step 6: Run the tests**
 
 Run: `npx jest __tests__/platform/storyShare.test.ts && npm run typecheck && npm run lint`
 Expected: PASS. Also run `npx expo prebuild --no-install --clean` into a temp copy only if you need to confirm the plugin writes `LSApplicationQueriesSchemes`; do not commit `ios/`/`android/`.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
-git add package.json package-lock.json app.json jest.setup.ts src/platform/StoryShare.ts src/platform/share src/platform/storyShare.ts __tests__/platform/storyShare.test.ts
+git add package.json package-lock.json app.json jest.setup.ts src/platform/StoryShare.ts src/platform/share __tests__/platform/storyShare.test.ts
 git commit -m "feat(share): StoryShare interface on react-native-share with Instagram Stories and share sheet (D-062)"
 ```
 
@@ -890,7 +890,7 @@ import { AppProvider } from '@/src/state/AppProvider';
 import ShareDay from '@/app/share-day';
 
 const mockShare = new MockStoryShare({ instagram: true });
-jest.mock('@/src/platform/storyShare', () => ({ getStoryShare: () => mockShare }));
+jest.mock('@/src/platform/StoryShare', () => ({ getStoryShare: () => mockShare }));
 jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn() }) }));
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadAsync: jest.fn(async () => undefined), localUri: '/tmp/scene.png', uri: '' })) } }));
 
@@ -979,7 +979,7 @@ import { dailyNumber } from '@/src/core/games/hoodDaily';
 import { streaks } from '@/src/core/insights/insights';
 import { LINKS } from '@/src/core/links';
 import { buildStoryCard } from '@/src/core/share/card';
-import { getStoryShare } from '@/src/platform/storyShare';
+import { getStoryShare } from '@/src/platform/StoryShare';
 import { useApp } from '@/src/state/AppProvider';
 import { Button } from '@/src/ui/components/Button';
 import { CloseButton } from '@/src/ui/components/CloseButton';

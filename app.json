@@ -72,6 +72,18 @@
           "copyToTargetFolder": false
         }
       ],
+      [
+        "react-native-share",
+        {
+          "ios": [
+            "instagram",
+            "instagram-stories"
+          ],
+          "android": [
+            "com.instagram.android"
+          ]
+        }
+      ],
       "expo-asset",
       "expo-notifications",
       "./plugins/withExtensionBuildNumbers",
@@ -81,6 +93,9 @@
       "ar": "./locales/ar.json",
       "fr": "./locales/fr.json",
       "en": "./locales/en.json"
+    },
+    "extra": {
+      "metaAppId": ""
     }
   }
 }
