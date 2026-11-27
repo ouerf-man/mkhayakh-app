@@ -41,7 +41,7 @@ Prototype measured on Node (scratch copy of Task 2's code, 40 seeds per case): e
 **Interfaces:**
 - Produces: `PuzzleSpec`, `PuzzleSolve`, `PuzzleDay`, `PuzzleProgress`, `PuzzleSchedule`, `PuzzleGrade`, `formatClock`, `untilMidnight`, `hashSeed`, `dayNumber(s, date)`, `daySize(s, date)`, `dayGrade(s, date)`, `emptyPuzzleDay(date)`, `emptyPuzzleProgress(date)`, `nextPuzzle(s, p, date)`, `recordPuzzle(s, p, date, spec, solve)`, `parsePuzzleDay(s, value, today)`. `hoodDaily.ts` keeps every export it has today (names and types) plus `HOOD: PuzzleSchedule`. `HistoryRepo.getPuzzle(s, today)` / `putPuzzle(s, p)`.
 
-- [ ] **Step 1: Write the failing test** `__tests__/core/puzzleDaily.test.ts`
+- [x] **Step 1: Write the failing test** `__tests__/core/puzzleDaily.test.ts`
 
 ```ts
 import {
@@ -84,9 +84,9 @@ test('daily, then extras, then nothing; broken stored days start fresh', () => {
 });
 ```
 
-- [ ] **Step 2: Run it, expect FAIL** — `npx jest __tests__/core/puzzleDaily.test.ts` → "Cannot find module '@/src/core/games/puzzleDaily'".
+- [x] **Step 2: Run it, expect FAIL** — `npx jest __tests__/core/puzzleDaily.test.ts` → "Cannot find module '@/src/core/games/puzzleDaily'".
 
-- [ ] **Step 3: Create `src/core/games/puzzleDaily.ts`**
+- [x] **Step 3: Create `src/core/games/puzzleDaily.ts`**
 
 ```ts
 // puzzleDaily.ts — what daily logic puzzle to play today, shared by «مخاخ الحومة» (D-048, D-051) and «تاي ولا قهوة» (D-067).
@@ -192,7 +192,7 @@ export function parsePuzzleDay(s: PuzzleSchedule, value: unknown, today: DateKey
 }
 ```
 
-- [ ] **Step 4: Replace `src/core/games/hoodDaily.ts`** (same exports as before, now thin wrappers)
+- [x] **Step 4: Replace `src/core/games/hoodDaily.ts`** (same exports as before, now thin wrappers)
 
 ```ts
 // hoodDaily.ts — which «مخاخ الحومة» puzzle to play today (D-048, spec §3; difficulty curve D-051). Logic: puzzleDaily.ts.
@@ -238,7 +238,7 @@ export const recordHood = (p: HoodProgress, date: DateKey, spec: HoodSpec, solve
 export const parseHoodDay = (value: unknown, today: DateKey) => parsePuzzleDay(HOOD, value, today);
 ```
 
-- [ ] **Step 5: Generalise the repo.** In `src/core/history/repo.ts` replace the import on line 4 with `import { HOOD, type HoodProgress } from '../games/hoodDaily';` and `import { parsePuzzleDay, type PuzzleProgress, type PuzzleSchedule } from '../games/puzzleDaily';`, delete the `HOOD_DAY_KEY` / `HOOD_SOLVED_KEY` constants, and replace `getHood` / `putHood` with:
+- [x] **Step 5: Generalise the repo.** In `src/core/history/repo.ts` replace the import on line 4 with `import { HOOD, type HoodProgress } from '../games/hoodDaily';` and `import { parsePuzzleDay, type PuzzleProgress, type PuzzleSchedule } from '../games/puzzleDaily';`, delete the `HOOD_DAY_KEY` / `HOOD_SOLVED_KEY` constants, and replace `getHood` / `putHood` with:
 
 ```ts
   /** A daily puzzle's progress for `today` (D-048, D-067); broken values fall back to a fresh day (D-031).
@@ -258,9 +258,9 @@ export const parseHoodDay = (value: unknown, today: DateKey) => parsePuzzleDay(H
   putHood(p: HoodProgress): void { this.putPuzzle(HOOD, p); }
 ```
 
-- [ ] **Step 6: Run everything** — `npm test && npm run typecheck && npm run lint` → all PASS, including the untouched `hoodDaily.test.ts`, `repo.test.ts` and `gameRouteHood.test.tsx` (proof that hood's seeds, numbers and keys did not change).
+- [x] **Step 6: Run everything** — `npm test && npm run typecheck && npm run lint` → all PASS, including the untouched `hoodDaily.test.ts`, `repo.test.ts` and `gameRouteHood.test.tsx` (proof that hood's seeds, numbers and keys did not change).
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/core/games/puzzleDaily.ts src/core/games/hoodDaily.ts src/core/history/repo.ts __tests__/core/puzzleDaily.test.ts docs/plans/2026-11-27-tea-or-coffee.md

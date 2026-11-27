@@ -1,14 +1,13 @@
 import { addDays, daysBetween } from '../dates';
 import { MAX_LIMIT, MIN_LIMIT } from '../limit/limit';
 import { countIn, dateKey, object, parse, safeHeal, validDay } from './validation';
-import { parseHoodDay, type HoodProgress } from '../games/hoodDaily';
+import { HOOD, type HoodProgress } from '../games/hoodDaily';
+import { parsePuzzleDay, type PuzzleProgress, type PuzzleSchedule } from '../games/puzzleDaily';
 import type { DateKey, DayRecord, GameId, HealLog, HistoryMap, Settings } from '../types';
 import type { KeyValueStore } from './store';
 
 const HEAL_PREFIX = 'heal.';
 const BEST_PREFIX = 'best.';
-const HOOD_DAY_KEY = 'hood.day';
-const HOOD_SOLVED_KEY = 'hood.solved';
 const OPENS_KEY = 'nudge.opens';
 const MAX_OPENS = 14;
 
@@ -106,17 +105,21 @@ export class HistoryRepo {
     return countIn(score, 0, Number.MAX_SAFE_INTEGER) ? score : null;
   }
 
-  /** «مخاخ الحومة» progress for `today` (D-048); broken values fall back to a fresh day (D-031). */
-  getHood(today: DateKey): HoodProgress {
-    const raw = this.kv.getString(HOOD_SOLVED_KEY);
+  /** A daily puzzle's progress for `today` (D-048, D-067); broken values fall back to a fresh day (D-031).
+   *  Keys: `<id>.day` and `<id>.solved` (hood: `hood.day`, `hood.solved`, unchanged). */
+  getPuzzle(s: PuzzleSchedule, today: DateKey): PuzzleProgress {
+    const raw = this.kv.getString(`${s.id}.solved`);
     const solved = raw === undefined || raw.trim() === '' ? NaN : Number(raw);
-    return { day: parseHoodDay(parse(this.kv.getString(HOOD_DAY_KEY)), today), solved: countIn(solved, 0, Number.MAX_SAFE_INTEGER) ? solved : 0 };
+    return { day: parsePuzzleDay(s, parse(this.kv.getString(`${s.id}.day`)), today), solved: countIn(solved, 0, Number.MAX_SAFE_INTEGER) ? solved : 0 };
   }
 
-  putHood(p: HoodProgress): void {
-    this.kv.set(HOOD_DAY_KEY, JSON.stringify(p.day));
-    this.kv.set(HOOD_SOLVED_KEY, String(p.solved));
+  putPuzzle(s: PuzzleSchedule, p: PuzzleProgress): void {
+    this.kv.set(`${s.id}.day`, JSON.stringify(p.day));
+    this.kv.set(`${s.id}.solved`, String(p.solved));
   }
+
+  getHood(today: DateKey): HoodProgress { return this.getPuzzle(HOOD, today); }
+  putHood(p: HoodProgress): void { this.putPuzzle(HOOD, p); }
 
   /** First app open of each recent day (D-059 reminder hour), oldest first. Broken entries are dropped. */
   getFirstOpens(): Date[] {
