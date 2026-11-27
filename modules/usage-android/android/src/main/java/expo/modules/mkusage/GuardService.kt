@@ -70,7 +70,7 @@ class GuardService : Service() {
     try {
       val n = if (plan != null) {
         Notifier.channels(this, plan)
-        Notifier.ongoing(this, plan)
+        Notifier.ongoing(this, plan, Notifier.liveNow(this))
       } else {
         val label = applicationInfo.loadLabel(packageManager).toString()
         Notifier.fallback(this, label)
@@ -116,6 +116,7 @@ class GuardService : Service() {
 
     thresholds(plan, day, minutes)
     BrainWidget.update(this, minutes) // no-op unless what the widget shows changed (D-060)
+    Notifier.refreshOngoing(this, plan, minutes) // camera bar (D-064): same rule, own key
     catchUp = false
     if (Day.hour(now) in 21..22 && store.markSent("evening")) plan.pick(plan.eveningTexts, day, "evening")?.let { Notifier.alert(this, plan.appName, it, 4210) }
 

@@ -36,6 +36,14 @@ class Store(ctx: Context) {
   fun widgetShown(day: String): String? = if (p.getString("w.shownDay", null) == day) p.getString("w.shown", null) else null
   fun setWidgetShown(day: String, key: String) { p.edit().putString("w.shownDay", day).putString("w.shown", key).apply() }
 
+  /** What the guard notification last showed today (D-064), so identical re-posts are skipped. */
+  fun liveShown(day: String): String? = if (p.getString("l.shownDay", null) == day) p.getString("l.shown", null) else null
+  fun setLiveShown(day: String, key: String) { p.edit().putString("l.shownDay", day).putString("l.shown", key).apply() }
+
+  /** The user swiped the guard notification away today: leave it alone until tomorrow. */
+  fun liveDismissed(day: String): Boolean = p.getString("l.dismissed", null) == day
+  fun setLiveDismissed(day: String) { p.edit().putString("l.dismissed", day).apply() }
+
   fun picked(): List<Pair<String, String>> {
     val arr = JSONArray(p.getString("picked", "[]"))
     return (0 until arr.length()).map { arr.getJSONObject(it).let { o -> o.getString("packageName") to o.optString("label") } }

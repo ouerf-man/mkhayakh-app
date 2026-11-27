@@ -73,12 +73,12 @@ class BrainWidget : AppWidgetProvider() {
   }
 }
 
-enum class BrainMood(val drawable: Int) {
-  HAPPY(R.drawable.mk_widget_happy),
-  OK(R.drawable.mk_widget_ok),
-  TIRED(R.drawable.mk_widget_tired),
-  ROTTING(R.drawable.mk_widget_rotting),
-  YOGURT(R.drawable.mk_widget_yogurt);
+enum class BrainMood(val drawable: Int, val notifyIcon: Int) {
+  HAPPY(R.drawable.mk_widget_happy, R.drawable.mk_notify_happy),
+  OK(R.drawable.mk_widget_ok, R.drawable.mk_notify_ok),
+  TIRED(R.drawable.mk_widget_tired, R.drawable.mk_notify_tired),
+  ROTTING(R.drawable.mk_widget_rotting, R.drawable.mk_notify_rotting),
+  YOGURT(R.drawable.mk_widget_yogurt, R.drawable.mk_notify_yogurt);
 
   companion object {
     fun of(hp: Int): BrainMood = when {

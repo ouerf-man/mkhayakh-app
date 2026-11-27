@@ -3,6 +3,8 @@
   <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
   <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- Android 16+ Live Update: the guard notification shows as a status-bar chip from 80 % (D-064). Normal permission. -->
+  <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -23,6 +25,7 @@
           android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
           android:value="Digital wellbeing: checks which app the user picked is in front to enforce the user's own daily limit" />
     </service>
+    <receiver android:name="expo.modules.mkusage.LiveDismissReceiver" android:exported="false" />
     <receiver android:name="expo.modules.mkusage.BootReceiver" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.BOOT_COMPLETED" />

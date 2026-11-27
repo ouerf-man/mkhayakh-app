@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -65 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Android status-bar / Live Update icon, rotting (D-064). Outline and fold from glyph-mono.svg; only the face changes. -->
+  <path stroke-width="6" d="M-34 -24 A22 22 0 0 1 -6 -44 A24 24 0 0 1 28 -32 A22 22 0 0 1 46 4 A22 22 0 0 1 20 36 A22 22 0 0 1 -20 36 A22 22 0 0 1 -46 4 A22 22 0 0 1 -34 -24 Z"/>
+  <path stroke-width="4" d="M0 -44 C-6 -30 6 -22 0 -12"/>
+  <path stroke-width="4" d="M-16 1 l10 4 M16 1 l-10 4 M-10 22 q10 -10 20 0"/>
+</svg>
