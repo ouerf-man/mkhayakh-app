@@ -1,6 +1,6 @@
 # «تاي ولا قهوة» — second daily logic puzzle
 
-- Date: 2026-11-27 · Status: approved by the owner in chat (game, placement, rules, all three design sections) · Decision: D-067
+- Date: 2026-11-27 · Status: approved by the owner in chat (game, placement, rules, all three design sections); built 2026-11-27 on branch `feat/tea-or-coffee` · Decision: D-067
 - Builds on: «مخاخ الحومة» (D-048, difficulty curve D-051, spec `2026-11-21-hood-puzzle-design.md`). Everything not
   written here works like hood.
 - Mockup: `design/mockups/tea/` (png + source), made and approved by the owner **before** any code.

@@ -1375,7 +1375,8 @@ export function TeaGame({ spec, showTip, onEnd }: { spec: PuzzleSpec; showTip: b
 
   const change = (next: Cell[]) => {
     if (solved) return;
-    setHistory((h) => [...h.slice(-99), boardRef.current]);
+    const before = boardRef.current; // read now: the updater below runs after setBoard moves the ref
+    setHistory((h) => [...h.slice(-99), before]);
     setNote(null);
     setBoard(next);
     if (isSolved(puzzle, next)) { tapWin(); setSolved(true); }
@@ -1653,11 +1654,11 @@ git commit -m "feat(tea): playable «تاي ولا قهوة» in the picker, rou
 - Create: `docs/qa/tea-simulator-checklist.md`, screenshots in `docs/qa/tea-screenshots/`
 - Modify: `docs/decisions.md` (D-067 validation line), `docs/specs/2026-11-27-tea-or-coffee-design.md` (status), `AGENTS.md` (plans row), `docs/roadmap.md` (tea built)
 
-- [ ] **Step 1:** Build and run the iOS simulator (the project's normal dev build). In darija: open «تمرين مخّ», check the tea card (preview, «لغز التعلّم 1/3 · 4×4», blue border), play learning puzzle 1 to the result, use «عاوني» once, check a conflict outline, share sheet text, «+5 HP», then «لغز التعلّم 2/3». Screenshot each step into `docs/qa/tea-screenshots/` (`01-picker.png`, `02-board.png`, `03-hint.png`, `04-conflict.png`, `05-result.png`).
-- [ ] **Step 2:** Same flow with large text (Accessibility → Larger Text, max) and dark mode; screenshot the board in each (`06-large.png`, `07-dark.png`). Check VoiceOver reads a cell («صف 1، عمود 2: فارغة · موش كيف صف 1، عمود 3»).
-- [ ] **Step 3:** Write `docs/qa/tea-simulator-checklist.md` with one checkbox line per check above and the screenshot names; list anything not checked (French/English on the simulator, 8×8 Sunday board, real-phone haptics, real solve times for par).
-- [ ] **Step 4:** Docs: D-067 gets `- Validation: …` (tests + what the simulator showed + what is not checked); spec status line gets "built 2026-MM-DD (the day you finish)"; `AGENTS.md` table row `| [Tea or coffee](docs/plans/2026-11-27-tea-or-coffee.md) | D-067 second daily puzzle: spec …, mockup design/mockups/tea/. |`; roadmap line 25 says «تاي ولا قهوة» built in D-067. Note for the release session in D-067: move `TEA_EPOCH` to the App Store release day of this game, and update `store/*/listing.md` to mention two daily puzzles.
-- [ ] **Step 5: Commit**
+- [x] **Step 1:** Build and run the iOS simulator (the project's normal dev build). In darija: open «تمرين مخّ», check the tea card (preview, «لغز التعلّم 1/3 · 4×4», blue border), play learning puzzle 1 to the result, use «عاوني» once, check a conflict outline, share sheet text, «+5 HP», then «لغز التعلّم 2/3». Screenshot each step into `docs/qa/tea-screenshots/` (`01-picker.png`, `02-board.png`, `03-hint.png`, `04-conflict.png`, `05-result.png`).
+- [x] **Step 2:** (done in part: the app has no dark theme; large text and VoiceOver not checked, see the checklist) Same flow with large text (Accessibility → Larger Text, max) and dark mode; screenshot the board in each (`06-large.png`, `07-dark.png`). Check VoiceOver reads a cell («صف 1، عمود 2: فارغة · موش كيف صف 1، عمود 3»).
+- [x] **Step 3:** Write `docs/qa/tea-simulator-checklist.md` with one checkbox line per check above and the screenshot names; list anything not checked (French/English on the simulator, 8×8 Sunday board, real-phone haptics, real solve times for par).
+- [x] **Step 4:** Docs: D-067 gets `- Validation: …` (tests + what the simulator showed + what is not checked); spec status line gets "built 2026-MM-DD (the day you finish)"; `AGENTS.md` table row `| [Tea or coffee](docs/plans/2026-11-27-tea-or-coffee.md) | D-067 second daily puzzle: spec …, mockup design/mockups/tea/. |`; roadmap line 25 says «تاي ولا قهوة» built in D-067. Note for the release session in D-067: move `TEA_EPOCH` to the App Store release day of this game, and update `store/*/listing.md` to mention two daily puzzles.
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/qa/tea-simulator-checklist.md docs/qa/tea-screenshots docs/decisions.md docs/specs/2026-11-27-tea-or-coffee-design.md AGENTS.md docs/roadmap.md docs/plans/2026-11-27-tea-or-coffee.md
