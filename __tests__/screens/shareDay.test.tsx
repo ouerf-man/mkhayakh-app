@@ -1,0 +1,73 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { ar } from '@/src/core/copy/ar-TN';
+import { fill } from '@/src/core/copy/copy';
+import { createMemoryStore } from '@/src/core/history/store';
+import { defaultSettings, HistoryRepo } from '@/src/core/history/repo';
+import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
+import { MockStoryShare } from '@/src/platform/share/MockStoryShare';
+import { AppProvider } from '@/src/state/AppProvider';
+import ShareDay from '@/app/share-day';
+
+const mockShare = new MockStoryShare({ instagram: true });
+jest.mock('@/src/platform/StoryShare', () => ({ getStoryShare: () => mockShare }));
+jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn() }) }));
+jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadAsync: jest.fn(async () => undefined), localUri: '/tmp/scene.png', uri: '' })) } }));
+
+const minutesChip = fill(ar.share.minutes, { n: 18 });
+
+async function setup(o: { minutes?: number; auth?: 'granted' | 'denied'; hour?: number; instagram?: boolean } = {}) {
+  mockShare.calls = []; mockShare.instagram = o.instagram ?? true;
+  const store = createMemoryStore();
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-11-01', baselineEndsOn: '2026-11-08', limitMinutes: 60, limitSetOn: '2026-11-08' });
+  const source = new MockUsageSource(o.auth ? { auth: o.auth } : {});
+  source.setUsage({ date: '2026-11-27', totalMinutes: o.minutes ?? 18, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 10, 27, o.hour ?? 22)}><ShareDay /></AppProvider>);
+  return store;
+}
+
+test('evening: title, preview and both buttons', async () => {
+  await setup();
+  await waitFor(() => expect(screen.getByText(ar.share.title)).toBeTruthy());
+  expect(screen.getByText(ar.share.toStory)).toBeTruthy();
+  expect(screen.getByText(ar.share.send)).toBeTruthy();
+  expect(screen.getAllByTestId('mascot-happy').length).toBeGreaterThan(0);
+});
+
+test('before 21:00 the title says so far', async () => {
+  await setup({ hour: 15 });
+  await waitFor(() => expect(screen.getByText(ar.share.titleEarly)).toBeTruthy());
+});
+
+test('story button sends scene and captured sticker to Instagram', async () => {
+  await setup();
+  await waitFor(() => expect(screen.getByText(ar.share.toStory)).toBeTruthy());
+  await act(async () => { await fireEvent.press(screen.getByText(ar.share.toStory)); });
+  expect(mockShare.calls[0]).toEqual({ method: 'shareToInstagramStory', args: { backgroundUri: '/tmp/scene.png', stickerUri: '/tmp/capture.png', topColor: expect.any(String), bottomColor: expect.any(String) } });
+});
+
+test('send button shares the flattened picture with the ask and site link', async () => {
+  await setup();
+  await waitFor(() => expect(screen.getByText(ar.share.send)).toBeTruthy());
+  await act(async () => { await fireEvent.press(screen.getByText(ar.share.send)); });
+  expect(mockShare.calls[0]).toEqual({ method: 'shareImage', args: { uri: '/tmp/capture.png', message: expect.stringContaining('https://') } });
+});
+
+test('without Instagram only the send button shows', async () => {
+  await setup({ instagram: false });
+  await waitFor(() => expect(screen.getByText(ar.share.send)).toBeTruthy());
+  expect(screen.queryByText(ar.share.toStory)).toBeNull();
+});
+
+test('hide minutes removes the chip and is remembered', async () => {
+  const store = await setup();
+  await waitFor(() => expect(screen.getAllByText(minutesChip).length).toBeGreaterThan(0));
+  await act(async () => { await fireEvent(screen.getByLabelText(ar.share.hideMinutes), 'valueChange', true); });
+  await waitFor(() => expect(screen.queryByText(minutesChip)).toBeNull());
+  expect(new HistoryRepo(store).getSettings().shareHideMinutes).toBe(true);
+});
+
+test('unknown usage shows no card and no share buttons', async () => {
+  await setup({ auth: 'denied' });
+  await waitFor(() => expect(screen.queryByText(ar.share.send)).toBeNull());
+  expect(screen.queryByText(ar.share.toStory)).toBeNull();
+});

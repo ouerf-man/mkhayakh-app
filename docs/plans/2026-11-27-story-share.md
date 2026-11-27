@@ -875,7 +875,7 @@ git commit -m "feat(share): story sticker and background views from the approved
 - Consumes: `useApp()` (`todayRecord`, `today`, `settings`, `history`, `hood`, `updateSettings`); `streaks` from `src/core/insights/insights.ts`; `dailyNumber` from `src/core/games/hoodDaily.ts`; `buildStoryCard`; `StorySticker`, `StoryBackground`, `STICKER_WIDTH`, `STORY_SIZE`; `SCENES`; `getStoryShare()`; `captureRef` from `react-native-view-shot`; `Asset` from `expo-asset`; `LINKS.site` from `src/core/links.ts`; `copy`, `getLanguage`, `isRtl` from `src/core/copy`; `Button`, `CloseButton`, `Screen` from `src/ui/components`.
 - Produces: route `/share-day`; `now(): Date` on `useApp()` (the provider's clock, so tests control the hour).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `__tests__/screens/shareDay.test.tsx`:
 
@@ -957,12 +957,12 @@ test('unknown usage shows no card and no share buttons', async () => {
 });
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [x] **Step 2: Run them to see them fail**
 
 Run: `npx jest __tests__/screens/shareDay.test.tsx`
 Expected: FAIL, cannot find `@/app/share-day`.
 
-- [ ] **Step 3: Implement the screen**
+- [x] **Step 3: Implement the screen**
 
 `app/share-day.tsx`:
 
@@ -1094,20 +1094,20 @@ Notes for the implementer:
 - `Screen` may scroll; if the preview plus buttons overflow on iPhone SE, reduce `PREVIEW_SCALE` to 0.55 there via `useWindowDimensions`.
 - If `type.display` does not exist, use the heading style the other screens use (`ScreenHeading`).
 
-- [ ] **Step 3b: Expose the provider clock**
+- [x] **Step 3b: Expose the provider clock**
 
 In `src/state/AppProvider.tsx` add `now(): Date;` to `AppActions`, define `const nowFn = useCallback(() => nowRef.current(), []);` and add `now: nowFn` to the `useMemo` value (and its dependency list). Tests already pass `now` to `AppProvider`.
 
-- [ ] **Step 4: Register the route**
+- [x] **Step 4: Register the route**
 
 If `app/_layout.tsx` lists stack screens explicitly, add `share-day` as a modal like `break`/`heal` (`presentation: 'modal'`). Otherwise expo-router picks it up.
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `npx jest __tests__/screens/shareDay.test.tsx && npm test && npm run typecheck && npm run lint`
 Expected: PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add app/share-day.tsx src/state/AppProvider.tsx __tests__/screens/shareDay.test.tsx
