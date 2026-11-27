@@ -108,3 +108,26 @@ test('iOS capture sizes are in points, so the picture comes out 1080 px wide wha
   expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 264 });
   ratio.mockRestore();
 });
+
+test('Android capture sizes are pixels: story 1080×1920, sticker 3× its laid-out size', async () => {
+  const { PixelRatio, Platform } = jest.requireActual('react-native') as typeof import('react-native');
+  const os = Platform.OS;
+  Platform.OS = 'android';
+  const ratio = jest.spyOn(PixelRatio, 'get').mockReturnValue(2.625);
+  const { captureRef } = jest.requireMock('react-native-view-shot') as { captureRef: jest.Mock };
+  try {
+    captureRef.mockClear();
+    await setup();
+    fireEvent.press(await screen.findByText(ar.share.send));
+    await waitFor(() => expect(mockShare.calls.length).toBe(1));
+    expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 1080, height: 1920 });
+    await act(async () => { await fireEvent(screen.getByTestId('sticker-capture'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 264, height: 363 } } }); });
+    captureRef.mockClear();
+    fireEvent.press(screen.getByText(ar.share.toStory));
+    await waitFor(() => expect(mockShare.calls.length).toBe(2));
+    expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 792, height: 1089 });
+  } finally {
+    Platform.OS = os;
+    ratio.mockRestore();
+  }
+});

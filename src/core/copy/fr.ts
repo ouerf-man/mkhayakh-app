@@ -311,6 +311,8 @@ export const fr = {
     ask: 'Et toi, combien de HP aujourd’hui ?',
     minutes: '{n} min de scroll',
     streak: '{n} jours sous la limite',
+    streakOne: '1 jour sous la limite',
+    quote: '«{line}»',
     puzzle: 'Cerveaux du quartier #{n}',
     stores: 'sur l’App Store et Play',
     shareText: 'Et toi, combien de HP aujourd’hui ? {link}',

@@ -319,6 +319,8 @@ export const ar = {
     ask: 'و إنتي، قدّاش HP متاعك اليوم؟',
     minutes: '{n} دقيقة سكرول',
     streak: '{n} أيّام تحت الحدّ',
+    streakOne: 'نهار واحد تحت الحدّ',
+    quote: '«{line}»',
     puzzle: 'مخاخ الحومة #{n}',
     stores: 'في App Store و Play',
     shareText: 'و إنتي، قدّاش HP متاعك اليوم؟ {link}',

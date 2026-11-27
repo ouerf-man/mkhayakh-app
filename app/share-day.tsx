@@ -34,6 +34,7 @@ export default function ShareDay() {
   const [instagram, setInstagram] = useState(false);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [stickerHeight, setStickerHeight] = useState(0);
 
   useEffect(() => { void share.canShareToInstagram().then(setInstagram); }, [share]);
 
@@ -65,7 +66,8 @@ export default function ShareDay() {
     if (!card || busy) return;
     setBusy(true); setFailed(false);
     try {
-      const sticker = await capture(stickerRef, STICKER_WIDTH * 3);
+      // Height too: view-shot on Android ignores `width` alone, so the sticker came out at screen density.
+      const sticker = await capture(stickerRef, STICKER_WIDTH * 3, stickerHeight ? stickerHeight * 3 : undefined);
       const scene = Asset.fromModule(SCENES[card.scene].image);
       await scene.downloadAsync();
       if (!sticker || !scene.localUri) { setFailed(true); return; }
@@ -91,7 +93,8 @@ export default function ShareDay() {
         <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: -(STORY_SIZE.width + 100) }}>
           {/* Full-size capture views, laid out off to the side (view-shot needs them mounted and laid out, outside the scroll view). */}
           <View ref={flatRef} collapsable={false}><StoryBackground card={card}><StorySticker card={card} rtl={rtl} /></StoryBackground></View>
-          <View ref={stickerRef} collapsable={false} style={{ alignSelf: 'flex-start' }}><StorySticker card={card} rtl={rtl} /></View>
+          <View ref={stickerRef} testID="sticker-capture" collapsable={false} style={{ alignSelf: 'flex-start' }}
+            onLayout={(e) => setStickerHeight(e.nativeEvent.layout.height)}><StorySticker card={card} rtl={rtl} /></View>
         </View>
       )}
     <Screen>
