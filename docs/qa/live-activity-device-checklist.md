@@ -67,6 +67,6 @@ Set a limit of 10 min, so 80 % = 8 min. Settings → «مخيّخ قدّام ا�
 
 ## 4. Owner review
 
-- [ ] Darija (D-025): `live.title` «مخيّخ: {hp} HP», `live.stale` «حلّ باش نحدّث», `live.updated` «تحدّث», chips «{n}د» / «+{n}د», settings row «مخيّخ قدّام الكاميرا» and its two bodies. French and English too.
-- [ ] Android status-bar icons `identity/logo/notify-<mood>.svg` (preview `docs/qa/img/android-notify-moods.png`). At 24 dp the faces are small: check that the moods are readable in the real status bar.
+- [x] (owner, 2026-11-27, D-065) Darija (D-025): `live.title` «مخيّخ: {hp} HP», `live.stale` «حلّ باش نحدّث», `live.updated` «تحدّث», chips «{n}د» / «+{n}د», settings row «مخيّخ قدّام الكاميرا» and its two bodies. French and English too.
+- [x] (owner, 2026-11-27, D-065) Android status-bar icons `identity/logo/notify-<mood>.svg` (preview `docs/qa/img/android-notify-moods.png`). At 24 dp the faces are small: check that the moods are readable in the real status bar.
 - [ ] The island art: the 32 pt `island-<mood>` images (from `npm run widget:art`) are sharp in the compact view.
