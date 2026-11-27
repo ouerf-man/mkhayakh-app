@@ -90,9 +90,9 @@ export default function Home() {
         )}
         <HealCard log={app.healToday} low={low} dark={dark} onPlay={() => router.push('/heal')} onRest={() => router.push('/break')} />
         {showScore && evening && (
-          <Card style={{ gap: 8 }}>
-            <Text style={type.title}>{copy.share.eveningTitle}</Text>
-            <Text style={[type.body, { color: colors.ink2 }]}>{copy.share.eveningBody}</Text>
+          <Card testID="evening-card" style={{ gap: 8, backgroundColor: palette.card, borderColor: palette.border }}>
+            <Text style={[type.title, { color: palette.ink }]}>{copy.share.eveningTitle}</Text>
+            <Text style={[type.body, { color: palette.ink2 }]}>{copy.share.eveningBody}</Text>
             <Button label={copy.share.homeButton} onPress={() => router.push('/share-day')} />
           </Card>
         )}

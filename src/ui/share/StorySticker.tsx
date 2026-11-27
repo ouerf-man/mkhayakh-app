@@ -24,21 +24,23 @@ function Chip({ chip, fill }: { chip: StoryChip; fill: string }) {
 export function StorySticker({ card, rtl }: { card: StoryCard; rtl: boolean }) {
   const mc = moodColors[card.mood];
   const dir = rtl ? 'rtl' : 'ltr';
+  // Own layout direction: rows follow `dir` whatever I18nManager says (no 'row-reverse', which
+  // flipped RTL twice because the darija app already runs RTL).
   return (
-    <View collapsable={false} style={{ width: STICKER_WIDTH, paddingTop: OVERLAP, backgroundColor: 'transparent' }}>
+    <View testID="story-sticker" collapsable={false} style={{ direction: dir, width: STICKER_WIDTH, paddingTop: OVERLAP, backgroundColor: 'transparent' }}>
       <View style={{ backgroundColor: colors.bg, borderRadius: 28, paddingTop: MASCOT - OVERLAP + 8, paddingHorizontal: 18, paddingBottom: 12, alignItems: 'center' }}>
-        <View style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'baseline', gap: 10 }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 22, lineHeight: 28, color: mc.stroke, writingDirection: dir }}>{card.moodName}</Text>
+        <View testID="story-head" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: 10, rowGap: 4 }}>
+          <Text style={{ fontFamily: fonts.display, fontSize: 22, color: mc.stroke, writingDirection: dir }}>{card.moodName}</Text>
           <Text style={{ fontFamily: fonts.display, fontSize: 22, lineHeight: 28, color: colors.ink, backgroundColor: mc.fill, borderRadius: 12, paddingHorizontal: 10, overflow: 'hidden' }}>{`${card.hp} HP`}</Text>
         </View>
         <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 28, color: colors.ink, textAlign: 'center', marginTop: 6, marginBottom: 12, writingDirection: dir }}>{`«${card.line}»`}</Text>
         {card.chips.length > 0 && (
-          <View style={{ flexDirection: rtl ? 'row-reverse' : 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 }}>
             {card.chips.map((chip) => <Chip key={chip.kind} chip={chip} fill={mc.fill} />)}
           </View>
         )}
         <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 20, color: colors.blue, marginTop: 10, writingDirection: dir }}>{card.ask}</Text>
-        <View style={{ alignSelf: 'stretch', borderTopWidth: 1, borderTopColor: colors.border, marginTop: 10, paddingTop: 9, flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <View style={{ alignSelf: 'stretch', borderTopWidth: 1, borderTopColor: colors.border, marginTop: 10, paddingTop: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
           <Image source={require('../../../store/logo/png/app-icon-128.png')} style={{ width: 26, height: 26, borderRadius: 7 }} />
           <Text style={{ fontFamily: fonts.display, fontSize: 16, lineHeight: 18, color: colors.blue }}>{copy.appName}</Text>
           <Text style={{ fontFamily: fonts.bodyMedium, fontSize: 11, lineHeight: 14, color: colors.ink2, writingDirection: dir }}>{card.stores}</Text>

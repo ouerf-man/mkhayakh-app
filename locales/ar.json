@@ -1,6 +1,7 @@
 {
   "ios": {
-    "CFBundleDisplayName": "Mkhayakh"
+    "CFBundleDisplayName": "Mkhayakh",
+    "NSPhotoLibraryAddUsageDescription": "مخيّخ يسجّل صورة نهارك في الصور متاعك."
   },
   "android": {
     "app_name": "Mkhayakh"

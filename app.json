@@ -17,7 +17,8 @@
           "fr",
           "en"
         ],
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryAddUsageDescription": "مخيّخ يسجّل صورة نهارك في الصور متاعك."
       },
       "appleTeamId": "V97T4V7LTZ"
     },

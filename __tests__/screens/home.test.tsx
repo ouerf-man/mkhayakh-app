@@ -127,3 +127,16 @@ test('no evening card before 21:00 and no share button with unknown usage', asyn
   expect(screen.queryByText(ar.share.homeButton)).toBeNull();
   expect(screen.queryByText(ar.share.eveningTitle)).toBeNull();
 });
+
+test('evening card uses the night palette on a rotting or yogurt day', async () => {
+  const { StyleSheet } = jest.requireActual('react-native') as typeof import('react-native');
+  const { night } = jest.requireActual('@/src/ui/theme') as typeof import('@/src/ui/theme');
+  const store = createMemoryStore();
+  new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-10-28', baselineEndsOn: '2026-11-04', limitMinutes: 60, limitSetOn: '2026-10-28' });
+  const source = new MockUsageSource();
+  source.setUsage({ date: '2026-10-28', totalMinutes: 400, nightMinutes: 0 });
+  await render(<AppProvider source={source} store={store} now={() => new Date(2026, 9, 28, 21, 5)}><Home /></AppProvider>);
+  const card = await screen.findByTestId('evening-card');
+  expect(StyleSheet.flatten(card.props.style)).toMatchObject({ backgroundColor: night.card, borderColor: night.border });
+  expect(StyleSheet.flatten(screen.getByText(ar.share.eveningTitle).props.style).color).toBe(night.ink);
+});
