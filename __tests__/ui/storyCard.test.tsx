@@ -22,7 +22,7 @@ test('sticker shows mascot, mood, HP, line, chips, ask and footer', async () => 
   expect(screen.getByTestId('mascot-happy')).toBeTruthy();
   expect(screen.getByText(ar.moods.happy)).toBeTruthy();
   expect(screen.getByText('92 HP')).toBeTruthy();
-  expect(screen.getByText(`«${card.line}»`)).toBeTruthy();
+  expect(screen.getByText(fill(ar.share.quote, { line: card.line }))).toBeTruthy();
   expect(screen.getByText(fill(ar.share.minutes, { n: 18 }))).toBeTruthy();
   expect(screen.getByText(fill(ar.share.streak, { n: 6 }))).toBeTruthy();
   expect(screen.getByText(fill(ar.share.puzzle, { n: 7 }))).toBeTruthy();
@@ -66,4 +66,11 @@ test('the sticker sets its own layout direction and uses plain rows, so RTL is n
 test('mood name keeps Baloo native line metrics so iOS does not clip the shadda', async () => {
   await render(<StorySticker card={buildStoryCard(input, ar)} rtl />);
   expect(StyleSheet.flatten(screen.getByText(ar.moods.happy).props.style).lineHeight).toBeUndefined();
+});
+
+test('the line is quoted the way each language quotes', async () => {
+  const { en } = jest.requireActual('@/src/core/copy/en') as typeof import('@/src/core/copy/en');
+  const card = buildStoryCard(input, en);
+  await render(<StorySticker card={card} rtl={false} />);
+  expect(screen.getByText(`“${card.line}”`)).toBeTruthy();
 });

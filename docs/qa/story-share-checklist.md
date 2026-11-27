@@ -19,7 +19,7 @@ sticker file; the real Instagram hand-off is part of the device spike.
 | 6 | iOS, French: one good and one bad mood, reads left to right | Pass after F4 (mood name + HP overflowed the card) | `ios-fr-stories.jpg` |
 | 7 | iOS, English: one good and one bad mood, reads left to right | Pass | `ios-en-screen-and-stories.jpg` |
 | 8 | Android emulator: 2 moods, off-screen capture views not blank | Pass: happy and rotting pictures are 1080×1920 and full; no on-screen fallback needed | `android-ar-screen-and-stories.jpg` |
-| 9 | Android: sticker PNG transparent around the card | Pass (corners alpha 0). Sticker is 693 px wide (264 dp × 2.625): view-shot on Android ignores `width` without `height`; fine for a sticker | `android-ar-sticker-rotting-transparent.png` |
+| 9 | Android: sticker PNG transparent around the card | Pass (corners alpha 0). Sticker was 693 px wide (264 dp × 2.625) because view-shot on Android ignores `width` without `height`; review round 1 passes the measured height too, so it is 3× on both platforms (unit test; not re-run on the emulator) | `android-ar-sticker-rotting-transparent.png` |
 | 10 | Darija review page | Written as `docs/qa/story-share-copy-review.md` (controller shows it to the owner); owner column empty | — |
 | 11 | Puzzle chip in RTL (extra 1) | Correct as built: with the sticker's own `direction`, a plain `row` puts the text first (right) and the stars after it (left), like the mockup. Not seen on screen (needs a solved puzzle); the same rule is visible on the minutes/streak chips and footer | `ios-ar-stories-5-moods.jpg` |
 | 12 | App icon in the sticker loads under Metro (extra 2) | Pass (iOS and Android), no copy to `assets/` needed | any story picture |

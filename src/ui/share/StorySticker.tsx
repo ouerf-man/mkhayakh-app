@@ -33,7 +33,7 @@ export function StorySticker({ card, rtl }: { card: StoryCard; rtl: boolean }) {
           <Text style={{ fontFamily: fonts.display, fontSize: 22, color: mc.stroke, writingDirection: dir }}>{card.moodName}</Text>
           <Text style={{ fontFamily: fonts.display, fontSize: 22, lineHeight: 28, color: colors.ink, backgroundColor: mc.fill, borderRadius: 12, paddingHorizontal: 10, overflow: 'hidden' }}>{`${card.hp} HP`}</Text>
         </View>
-        <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 28, color: colors.ink, textAlign: 'center', marginTop: 6, marginBottom: 12, writingDirection: dir }}>{`«${card.line}»`}</Text>
+        <Text style={{ fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 28, color: colors.ink, textAlign: 'center', marginTop: 6, marginBottom: 12, writingDirection: dir }}>{card.quotedLine}</Text>
         {card.chips.length > 0 && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 }}>
             {card.chips.map((chip) => <Chip key={chip.kind} chip={chip} fill={mc.fill} />)}

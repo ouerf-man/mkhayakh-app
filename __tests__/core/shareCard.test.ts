@@ -48,3 +48,14 @@ test('works in English', () => {
   expect(card.chips[0]).toEqual({ kind: 'minutes', text: fill(en.share.minutes, { n: 18 }) });
   expect(en.share.lines.happy).toContain(card.line);
 });
+
+test('a 1-day streak uses the singular line in every language', () => {
+  const { fr } = jest.requireActual('@/src/core/copy/fr') as typeof import('@/src/core/copy/fr');
+  for (const c of [ar, fr, en]) {
+    const chip = buildStoryCard({ ...base, streak: 1 }, c).chips.find((x) => x.kind === 'streak');
+    expect(chip?.text).toBe(c.share.streakOne);
+  }
+  expect(ar.share.streakOne).not.toContain('{n}');
+  expect(en.share.streakOne).toBe('1 day under the limit');
+  expect(buildStoryCard({ ...base, streak: 2 }, en).chips.find((x) => x.kind === 'streak')?.text).toBe(fill(en.share.streak, { n: 2 }));
+});

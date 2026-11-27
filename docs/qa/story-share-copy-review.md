@@ -30,6 +30,8 @@ are the new fourth line of each 21:00 notification tone.
 | `share.minutes` | {n} دقيقة سكرول | {n} min de scroll | {n} min of scrolling |  |
 | `share.streak` | {n} أيّام تحت الحدّ | {n} jours sous la limite | {n} days under the limit |  |
 | `share.puzzle` | مخاخ الحومة #{n} | Cerveaux du quartier #{n} | Neighborhood Brains #{n} |  |
+| `share.streakOne` | نهار واحد تحت الحدّ | 1 jour sous la limite | 1 day under the limit |  |
+| `share.quote` | «{line}» | «{line}» | “{line}” |  |
 | `share.stores` | في App Store و Play | sur l’App Store et Play | on the App Store and Play |  |
 | `share.shareText` | و إنتي، قدّاش HP متاعك اليوم؟ {link} | Et toi, combien de HP aujourd’hui ? {link} | And you, how much HP today? {link} |  |
 | `share.captureFailed` | ما نجّمتش نحضّر الصورة، عاود | Impossible de préparer l’image. Réessaie. | Couldn’t make the picture. Try again. |  |
@@ -68,9 +70,9 @@ access) only when the app declares why it adds photos. It is the text of the iOS
 
 ## Found in the simulator check (owner decides)
 
-1. `share.streak` with 1: «1 أيّام تحت الحدّ», «1 jours sous la limite», «1 days under the limit».
-   A singular form for 1 (e.g. «نهار تحت الحدّ») needs a new key and a small code change; not done.
-2. English and French lines are wrapped in «» by the sticker (`«${card.line}»`). French is right;
-   English would normally use “ ”. Keep «» as a brand mark, or switch English to “ ”?
-3. Mood names come from the existing `moods.*` copy: «مخ فرحان» on the card has no shadda
-   (the mockup wrote «مخّ فرحان»). This is the app-wide mood name, not a new line.
+1. Fixed in review round 1: a 1-day streak now uses `share.streakOne` («نهار واحد تحت الحدّ»,
+   «1 jour sous la limite», «1 day under the limit»). Please check the darija.
+2. Fixed in review round 1: the quote marks around the line are copy (`share.quote`): «» in darija
+   and French, “ ” in English.
+3. The shadda of the mood name («مخّ فرحان», «ولّى ياغورت») was clipped on iOS; fixed in code
+   (Task 8), no copy change.

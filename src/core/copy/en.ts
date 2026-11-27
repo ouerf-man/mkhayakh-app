@@ -327,6 +327,8 @@ export const en = {
     ask: 'And you, how much HP today?',
     minutes: '{n} min of scrolling',
     streak: '{n} days under the limit',
+    streakOne: '1 day under the limit',
+    quote: '“{line}”',
     puzzle: 'Neighborhood Brains #{n}',
     stores: 'on the App Store and Play',
     shareText: 'And you, how much HP today? {link}',
