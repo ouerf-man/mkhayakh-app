@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.raedouerfelli.mkhayakh",
-      "buildNumber": "12",
+      "buildNumber": "13",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
@@ -31,7 +31,7 @@
     },
     "android": {
       "package": "com.raedouerfelli.mkhayakh",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#1D5C9E",
         "foregroundImage": "./assets/android-icon-foreground.png",

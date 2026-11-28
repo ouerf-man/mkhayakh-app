@@ -435,7 +435,7 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Built on branch `claude/brain-widget-island-b2985a` (2026-11-27) together with the widget port (D-060): see the spec's "Built" section and `docs/qa/live-activity-device-checklist.md`. Not compiled in Xcode/Gradle yet (disk below 15 GB during the 1.0.3 builds); Swift typechecked with swiftc, Android APIs checked against the platform jar.
 
 ## D-065 — Widget and camera bar go to 1.0.4, after 1.0.3 is approved
-- Date: 2026-11-27 · Status: active (owner in chat after the simulator demo: "delete build, merge code, lets send it for review if all good", then chose the answers below) · Amends: D-063 (widget waits), D-064
+- Date: 2026-11-27 · Status: superseded by D-069 (owner in chat after the simulator demo: "delete build, merge code, lets send it for review if all good", then chose the answers below) · Amends: D-063 (widget waits), D-064
 - Decision: the brain widget (D-060) and the camera bar (D-064) ship as 1.0.4 on both stores. Builds are prepared now; they are submitted only after 1.0.3 (iOS build 12, Android versionCode 3) is approved, since Apple allows one version in review and the owner does not want to restart 1.0.3's review. Local `main` is fast-forwarded to the widget branch (it was still at the wave-3 commit); nothing is pushed.
 - Copy: the owner approved the `live.*` lines, the settings row «مخيّخ قدّام الكاميرا» and its two bodies, the widget lines (`widget.*`) and the five Android status-bar icons (`identity/logo/notify-<mood>.svg`) as drafted. Not shown to the owner: the widget gallery name/description («مخيّخ», «شوف حالة مخّك اليوم: الـHP وقدّاش باقيلك.»).
 - Risk accepted by the owner: not tested on a real phone (`docs/qa/live-activity-device-checklist.md`).
@@ -462,3 +462,9 @@ Append-only. Newest at the bottom. To change a decision, add a new entry with
 - Design: `docs/specs/2026-11-27-story-share-design.md`. Mockup: `design/mockups/story/`.
 - Owner steps: create a Meta developer app and send its App ID; review the new darija lines; approve Codex's 9:16 versions of the four scenes.
 - Validation: unit, view and screen tests, typecheck and lint pass; iOS simulator check in darija, French and English and Android emulator check with screenshots in `docs/qa/story-share-checklist.md` (seven layout/capture fixes made there, and a Photos usage string so iOS offers «Save Image»). The 21:00 notification does not open the screen: the evening card on home from 21:00 does (plan Task 7). Not checked yet: Instagram's story editor with the real App ID on an iPhone and an Android phone, the sticker inside Instagram, iOS 16.4, a notification route to `/share-day`, the iPhone SE layout on screen.
+
+## D-069 — Everything ships now: the in-review 1.0.3 build is replaced
+- Date: 2026-11-28 · Status: active (owner in chat: "lets have everything in main … build and send to apple and google and replace in apple the build in review, its weekend so we can ship these with the changes") · Supersedes: D-065 (widget and camera bar waited for 1.0.4 after 1.0.3's approval)
+- Decision: `main` gets the tea puzzle (D-067), the story share (D-068), the reminders (D-059), the brain widget (D-060) and the camera bar (D-064), plus the owner's `heal.full` darija (D-061). After a per-feature review and a final QA, one build goes to both stores: iOS 1.0.3 build 13 replaces build 12 in App Review (same version, so the review is restarted, not a second version); Android 1.0.3 versionCode 4 replaces versionCode 3 on the closed test «Alpha».
+- Story share ships without a Meta App ID (`extra.metaAppId` empty): the Instagram Stories button stays hidden and the system share sheet is used, until the owner sends the ID.
+
