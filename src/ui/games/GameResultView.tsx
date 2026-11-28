@@ -1,7 +1,7 @@
 import { useWindowDimensions, Text, View } from 'react-native';
 import { copy } from '../../core/copy';
 import { fill, formatHp } from '../../core/copy/copy';
-import { formatClock } from '../../core/games/hoodDaily';
+import { formatClock } from '../../core/games/puzzleDaily';
 import { HEAL_THRESHOLD, type GameResult } from '../../core/games/rules';
 import { Button } from '../components/Button';
 import { HpSticker } from '../components/HpBadge';
@@ -12,8 +12,9 @@ import { Mascot } from '../mascot/Mascot';
 import { colors, radius, type } from '../theme';
 import { hoodTitle } from './HoodGame';
 import { Stars } from './Stars';
+import { teaTitle } from './TeaGame';
 
-/** For «مخاخ الحومة» (D-048): the label of the next puzzle today (null = none left) and the time until tomorrow's. */
+/** For the daily puzzles (D-048, D-067): the label of the next puzzle today (null = none left) and the time until tomorrow's. */
 export interface HoodResultExtras { againLabel: string | null; nextIn: string; onShare(): void }
 
 /** `full`: today's HP was already 100, so nothing could be added (D-061). */
@@ -25,9 +26,10 @@ export function GameResultView({ result, gained, capped, full = false, best, isN
   const large = fontScale > 1.3 || width < 360;
   const r = copy.games.result;
   const mood = gained > 0 || full ? 'happy' : 'ok';
-  const puzzle = result.hood;
+  const puzzle = result.hood ?? result.tea;
+  const title = puzzle ? (result.tea ? teaTitle(puzzle.spec) : hoodTitle(puzzle.spec)) : '';
   const line = puzzle
-    ? `${hoodTitle(puzzle.spec)} · ${fill(r.line.hood, { n: formatClock(puzzle.solve.seconds) })} · ${puzzle.solve.hints === 0 ? copy.hood.noHint : fill(copy.hood.withHints, { n: puzzle.solve.hints })}`
+    ? `${title} · ${fill(r.line[result.game], { n: formatClock(puzzle.solve.seconds) })} · ${puzzle.solve.hints === 0 ? copy.hood.noHint : fill(copy.hood.withHints, { n: puzzle.solve.hints })}`
     : `${copy.games.names[result.game]} · ${fill(r.line[result.game], { n: result.score })}`;
   const footer = (
     <View style={{ alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 }}>

@@ -122,6 +122,16 @@ test('revocation over midnight clears yesterday from today’s record', async ()
   expect(api.todayRecord).toBeNull();
   expect(api.accessLost).toBe(true);
 });
+test('saveTea stores tea progress apart from hood (D-067)', async () => {
+  const store = createMemoryStore();
+  await render(<AppProvider source={new MockUsageSource()} store={store} now={now}><Probe /></AppProvider>);
+  await waitFor(() => expect(api.status).toBe('ready'));
+  expect(api.tea.solved).toBe(0);
+  await act(() => { api.saveTea({ kind: 'starter', number: 0, size: 4, grade: 'easy', seed: 1, lesson: 1 }, { seconds: 20, stars: 3, hints: 0 }); });
+  await waitFor(() => expect(api.tea.solved).toBe(1));
+  expect(api.hood.solved).toBe(0);
+  expect(new HistoryRepo(store).getTea('2026-10-28').solved).toBe(1);
+});
 
 test('missing app selection requires repicking and does not manufacture zero use', async () => {
   const source = new MockUsageSource();

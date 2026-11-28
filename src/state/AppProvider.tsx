@@ -4,6 +4,8 @@ import { buildInterventionPlan } from '../core/copy/plan';
 import { addDays, toDateKey } from '../core/dates';
 import { defaultSettings, HistoryRepo } from '../core/history/repo';
 import type { KeyValueStore } from '../core/history/store';
+import { emptyPuzzleProgress, type PuzzleProgress, type PuzzleSolve, type PuzzleSpec } from '../core/games/puzzleDaily';
+import { recordTea } from '../core/games/teaDaily';
 import { emptyHoodProgress, recordHood, type HoodProgress, type HoodSolve, type HoodSpec } from '../core/games/hoodDaily';
 import { GAME_IDS } from '../core/games/rules';
 import { copy } from '../core/copy';
@@ -21,6 +23,7 @@ interface AppStateShape {
   healToday: HealLog;
   best: Record<GameId, number | null>;
   hood: HoodProgress;
+  tea: PuzzleProgress;
   status: 'loading' | 'ready';
   onboarded: boolean;
   accessLost: boolean;
@@ -38,6 +41,7 @@ interface AppActions {
   heal(kind: 'game' | 'break'): Promise<number>;
   saveBest(game: GameId, score: number): boolean;
   saveHood(spec: HoodSpec, solve: HoodSolve): HoodProgress;
+  saveTea(spec: PuzzleSpec, solve: PuzzleSolve): PuzzleProgress;
   refresh(): Promise<void>;
   finishOnboarding(minutes: number): Promise<boolean>;
   answerReview(accept: boolean): Promise<void>;
@@ -65,10 +69,11 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
     let settings = defaultSettings(); let healToday = emptyHeal();
     let best = Object.fromEntries(GAME_IDS.map(g => [g, null])) as Record<GameId, number | null>;
     let hood = emptyHoodProgress(toDateKey(now()));
+    let tea = emptyPuzzleProgress(toDateKey(now()));
     let syncError = false;
-    try { settings = repo.getSettings(); healToday = repo.getHeal(toDateKey(now())); best = readBest(repo); hood = repo.getHood(toDateKey(now())); } catch { syncError = true; }
+    try { settings = repo.getSettings(); healToday = repo.getHeal(toDateKey(now())); best = readBest(repo); hood = repo.getHood(toDateKey(now())); tea = repo.getTea(toDateKey(now())); } catch { syncError = true; }
     return {
-      healToday, best, hood, syncError, needsApps: false,
+      healToday, best, hood, tea, syncError, needsApps: false,
       status: 'loading', onboarded: settings.onboardedAt !== null, accessLost: false, today: toDateKey(now()),
       settings, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 },
     };
@@ -86,10 +91,10 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
     let healToday: HealLog | undefined;
     try {
       stored = repo.getSettings();
-      healToday = repo.getHeal(today); const best = readBest(repo); const hood = repo.getHood(today);
+      healToday = repo.getHeal(today); const best = readBest(repo); const hood = repo.getHood(today); const tea = repo.getTea(today);
       if (!stored.onboardedAt) {
         if (isCurrent()) setState(s => ({ ...s, status: 'ready', onboarded: false, accessLost: false, needsApps: false, syncError: false,
-          today, settings: stored!, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 }, healToday: healToday!, best, hood }));
+          today, settings: stored!, history: {}, todayRecord: null, limitSuggestion: null, mood: 'happy', trend: { direction: 'none', diff: 0 }, healToday: healToday!, best, hood, tea }));
         return;
       }
       let authorization = await source.authorizationStatus();
@@ -102,16 +107,17 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
         const history = repo.getAll(); const todayRecord = history[today] ?? null;
         setState(s => ({ ...s, status: 'ready', onboarded: true, accessLost: authorization !== 'granted', needsApps: authorization === 'granted' && !picked,
           syncError: false, today, settings: stored!, history, todayRecord, limitSuggestion: null, mood: moodFor(todayRecord?.hp ?? 100), trend: computeTrend(history, today),
-          healToday: healToday!, best, hood }));
+          healToday: healToday!, best, hood, tea }));
         return;
       }
       const { settings, history, limitSuggestion } = await syncHistory({ source, repo, settings: stored, today, isCurrent });
       if (!isCurrent()) return;
       const todayRecord = history[today] ?? null; const tr = computeTrend(history, today);
       stored = settings;
-      const heal = repo.getHeal(today); const hoodNow = repo.getHood(today);
+      const heal = repo.getHeal(today); const hoodNow = repo.getHood(today); const teaNow = repo.getTea(today);
+      const solvedToday = (p: PuzzleProgress) => p.day.date === today && !!p.day.daily;
       if (settings.limitMinutes !== null) {
-        const puzzleOpen = !(hoodNow.day.date === today && hoodNow.day.daily) && healState(heal).gamesLeft > 0;
+        const puzzleOpen = !solvedToday(hoodNow) && !solvedToday(teaNow) && healState(heal).gamesLeft > 0;
         const lowHpMinutes = todayRecord && puzzleOpen && settings.notificationsOn
           ? lowHpMinute({ usage: todayRecord.usage, taps: todayRecord.taps, limitMinutes: todayRecord.limitMinutes, heal, freeExtras: settings.extraTapsPerDay })
           : null;
@@ -123,7 +129,7 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
       await hooks?.scheduleNudges?.(planNudges({ now: clock, opens: repo.recordOpen(clock), on: settings.notificationsOn && settings.nudgesOn, copy: copy.nudges }));
       await hooks?.afterRefresh?.({ today, settings, history, heal: repo.getHeal(today) });
       if (!isCurrent()) return;
-      setState({ healToday: repo.getHeal(today), best: readBest(repo), hood: repo.getHood(today), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
+      setState({ healToday: repo.getHeal(today), best: readBest(repo), hood: repo.getHood(today), tea: repo.getTea(today), status: 'ready', onboarded: true, accessLost: false, needsApps: false,
         syncError: false, today, settings, history, todayRecord, limitSuggestion, mood: moodFor(todayRecord?.hp ?? 100), trend: tr });
     } catch {
       if (isCurrent()) setState(s => ({ ...s, status: 'ready', today, syncError: true, limitSuggestion: null,
@@ -212,9 +218,20 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
     } catch { reportFailure(); return recordHood(emptyHoodProgress(today), today, spec, solve); }
   }, [repo, refresh, reportFailure]);
 
+  const saveTea = useCallback((spec: PuzzleSpec, solve: PuzzleSolve) => {
+    const today = toDateKey(nowRef.current());
+    try {
+      const next = recordTea(repo.getTea(today), today, spec, solve);
+      repo.putTea(next);
+      setState((s) => ({ ...s, tea: next }));
+      void refresh(); // drops the low-HP puzzle alert (D-059)
+      return next;
+    } catch { reportFailure(); return recordTea(emptyPuzzleProgress(today), today, spec, solve); }
+  }, [repo, refresh, reportFailure]);
+
   const value = useMemo(
-    () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, source }),
-    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, source],
+    () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, saveTea, source }),
+    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, saveTea, source],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

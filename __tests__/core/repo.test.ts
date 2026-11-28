@@ -166,3 +166,12 @@ describe('first opens (D-059)', () => {
     expect(new HistoryRepo(kv).getFirstOpens()).toHaveLength(1);
   });
 });
+
+test('tea progress is stored apart from hood and survives a round trip (D-067)', () => {
+  const repo = new HistoryRepo(createMemoryStore());
+  const day = { date: '2026-11-30', daily: { seconds: 60, stars: 2 as const, hints: 0 }, extras: 1 };
+  repo.putTea({ day, solved: 4 });
+  expect(repo.getTea('2026-11-30')).toEqual({ day, solved: 4 });
+  expect(repo.getHood('2026-11-30').solved).toBe(0);
+  expect(repo.getTea('2026-12-01')).toEqual({ day: { date: '2026-12-01', daily: null, extras: 0 }, solved: 4 });
+});

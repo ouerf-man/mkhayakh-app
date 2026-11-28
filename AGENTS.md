@@ -15,10 +15,11 @@ are the shared memory between them — keep them current.
 | `docs/decisions.md` | Every product/tech decision made so far, with the reason. Source of truth. |
 | `docs/roadmap.md` | MVP scope, the "later" backlog, and what is explicitly not planned. |
 | `docs/research.md` | Competitor review, iOS/Android platform limits, research behind the score. |
-| `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md`, `2026-11-03-healing-design.md` and `2026-11-05-wave-3-release-design.md` and `2026-11-21-android-parity-design.md` (D-050, Android) and `2026-11-22-stats-insights-design.md` (D-052, stats) and `2026-11-27-mood-live-activity-design.md` (D-064, camera bar). |
+| `docs/specs/` | Design specs (one file per spec, dated). Current: `2026-10-28-mkhayakh-mvp-design.md`, `2026-11-03-healing-design.md` and `2026-11-05-wave-3-release-design.md` and `2026-11-21-android-parity-design.md` (D-050, Android) and `2026-11-22-stats-insights-design.md` (D-052, stats) and `2026-11-27-mood-live-activity-design.md` (D-064, camera bar). Next: `2026-11-27-tea-or-coffee-design.md` (D-067, second daily puzzle). |
 | `docs/plans/` | Done: wave 1, healing, and `2026-11-05-wave-3-release-prep.md` (simulator prep; owner-only public publishing step remains open). Current: `2026-10-28-wave-2-ios-screen-time.md` real-device gates and `docs/qa/launch-checklist.md` (paid team, iPhone, Inspector, publishing/submission). |
 | [Limit from day 1](docs/plans/2026-11-18-limit-from-day-1.md) | D-038 implementation and simulator checks. |
 | [Daily puzzle](docs/plans/2026-11-21-hood-puzzle.md) | D-048 «مخاخ الحومة»: spec `docs/specs/2026-11-21-hood-puzzle-design.md`, mockup `design/mockups/puzzle/`. |
+| [Tea or coffee](docs/plans/2026-11-27-tea-or-coffee.md) | D-067 «تاي ولا قهوة», second daily puzzle: spec `docs/specs/2026-11-27-tea-or-coffee-design.md`, mockup `design/mockups/tea/`. Built on `feat/tea-or-coffee`; simulator check `docs/qa/tea-simulator-checklist.md`. |
 | [Android parity](docs/plans/2026-11-21-android-parity.md) | Current. D-050: built and emulator-checked; owner Play steps in `store/google-play/README.md` and `docs/qa/launch-checklist.md` § Android. |
 | `docs/qa/` | Test checklists and spike reports (simulator, device). |
 | `targets/` | Our iOS extension Swift (copied once from react-native-device-activity, then ours). `ios/` is generated: never edit it. |

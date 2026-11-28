@@ -6,6 +6,7 @@ import { MEMORY_TILES } from '../../core/games/memory';
 import type { GameId } from '../../core/types';
 import { colors, houseFills, radius, type } from '../theme';
 import { MiniFace } from './MiniFace';
+import { Fenjen, TeaGlass } from './TeaIcons';
 
 const highlighted = [1, 3, 8];
 const PREVIEW_HOUSES = [0, 0, 1, 1, 0, 2, 2, 1, 3, 2, 2, 1, 3, 3, 2, 1];
@@ -21,6 +22,27 @@ function HoodPreview() {
             return (
               <View key={col} style={{ width: 20, height: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: houseFills[PREVIEW_HOUSES[i]!] }}>
                 {PREVIEW_BRAINS.includes(i) && <MiniFace size={18} />}
+              </View>
+            );
+          })}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const PREVIEW_TEA = [1, 2, 2, 1, 2, 1, 0, 2, 0, 2, 1, 0, 2, 0, 2, 1]; // 1 tea, 2 coffee, 0 empty
+
+function TeaPreview() {
+  return (
+    <View style={{ direction: 'ltr', borderRadius: 8, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card }}>
+      {[0, 1, 2, 3].map((row) => (
+        <View key={row} style={{ flexDirection: 'row' }}>
+          {[0, 1, 2, 3].map((col) => {
+            const v = PREVIEW_TEA[row * 4 + col];
+            return (
+              <View key={col} style={{ width: 22, height: 22, alignItems: 'center', justifyContent: 'center', borderRightWidth: col < 3 ? 1 : 0, borderBottomWidth: row < 3 ? 1 : 0, borderColor: colors.border }}>
+                {v === 1 ? <TeaGlass size={18} /> : v === 2 ? <Fenjen size={18} /> : null}
               </View>
             );
           })}
@@ -62,6 +84,7 @@ export function GamePreview({ game, side }: { game: GameId; side: boolean }) {
         <Text maxFontSizeMultiplier={1} style={[type.tip, { color: colors.focusRed }]}>{copy.games.colors.blue}</Text>
       )}
       {game === 'hood' && <HoodPreview />}
+      {game === 'tea' && <TeaPreview />}
       {game === 'memory' && <MemoryPreview />}
       {game === 'odd' && (
         <View>

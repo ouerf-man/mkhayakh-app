@@ -83,7 +83,7 @@ export interface UsageSource {
   applyPlan(plan: InterventionPlan): Promise<void>;
 }
 
-export type GameId = 'focus' | 'memory' | 'odd' | 'hood';
+export type GameId = 'focus' | 'memory' | 'odd' | 'hood' | 'tea';
 
 /** Healing earned today (D-020, D-021). Stored per day in HistoryRepo under `heal.<date>`. */
 export interface HealLog {

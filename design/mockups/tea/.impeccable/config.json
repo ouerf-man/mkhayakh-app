@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "/Users/raedouerfelli/Developer/Mkhayakh/design/mockups/tea/index.html"
+        ],
+        "createdAt": "2026-11-27T18:11:32.722Z",
+        "reason": "brand token: identity/colors.md defines bg #FBF6EE 'Jasmine cream' as the app page background; mockup must match it"
+      }
+    ]
+  }
+}

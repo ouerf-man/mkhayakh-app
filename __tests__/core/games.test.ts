@@ -18,14 +18,14 @@ describe('rng', () => {
 });
 
 describe('rules', () => {
-  test('thresholds from the spec', () => expect(HEAL_THRESHOLD).toEqual({ focus: 10, memory: 2, odd: 6, hood: 0 }));
+  test('thresholds from the spec', () => expect(HEAL_THRESHOLD).toEqual({ focus: 10, memory: 2, odd: 6, hood: 0, tea: 0 }));
   test('heals only when finished and at the threshold', () => {
     expect(earnsHeal({ game: 'focus', score: 10, finished: true })).toBe(true);
     expect(earnsHeal({ game: 'focus', score: 9, finished: true })).toBe(false);
     expect(earnsHeal({ game: 'focus', score: 30, finished: false })).toBe(false);
   });
   test('the daily puzzle leads the list (D-048)', () => {
-    expect(GAME_IDS).toEqual(['hood', 'focus', 'memory', 'odd']);
+    expect(GAME_IDS).toEqual(['hood', 'tea', 'focus', 'memory', 'odd']);
     expect(earnsHeal({ game: 'hood', score: 75, finished: true })).toBe(true);
     expect(earnsHeal({ game: 'hood', score: 0, finished: false })).toBe(false);
   });
