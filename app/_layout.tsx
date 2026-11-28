@@ -34,6 +34,7 @@ export default function RootLayout() {
           sheetCornerRadius: 28, contentStyle: { backgroundColor: colors.bg },
         }} />
         <Stack.Screen name="break" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="share-day" options={{ presentation: 'modal' }} />
         <Stack.Screen name="sources" options={{ presentation: 'modal' }} />
         <Stack.Screen name="game/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
       </Stack>

@@ -10,6 +10,8 @@ import { AppProvider } from '@/src/state/AppProvider';
 import Stats from '@/app/(tabs)/stats';
 import { isolateHp } from '@/src/ui/stats/hpText';
 
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
+
 // Every day 60 min with 30 at night → 88 HP under the limit.
 // 10-12 has 0 min → 100 HP, the one unique best day.
 async function setup() {

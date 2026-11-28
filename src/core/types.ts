@@ -45,6 +45,8 @@ export interface Settings {
   moodIcon: boolean;
   /** مخيّخ next to the camera from 80 % of the limit: iOS Live Activity, Android Live Update (D-064). On by default. */
   liveOn: boolean;
+  /** «خبّي الدقايق» on the «نهارك» story (D-068). */
+  shareHideMinutes: boolean;
 }
 
 export type TrendDirection = 'up' | 'down' | 'flat' | 'none';

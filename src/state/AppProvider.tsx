@@ -48,6 +48,8 @@ interface AppActions {
   changeLimit(delta: number): Promise<void>;
   updateSettings(patch: Partial<Settings>): Promise<void>;
   source: UsageSource;
+  /** The provider's clock, so screens and tests agree on the hour. */
+  now(): Date;
 }
 
 const readBest = (repo: HistoryRepo): Record<GameId, number | null> =>
@@ -229,9 +231,10 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
     } catch { reportFailure(); return recordTea(emptyPuzzleProgress(today), today, spec, solve); }
   }, [repo, refresh, reportFailure]);
 
+  const nowFn = useCallback(() => nowRef.current(), []);
   const value = useMemo(
-    () => ({ ...state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, saveTea, source }),
-    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, saveTea, source],
+    () => ({ ...state, now: nowFn, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, saveTea, source }),
+    [state, refresh, finishOnboarding, answerReview, changeLimit, updateSettings, heal, saveBest, saveHood, saveTea, source, nowFn],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

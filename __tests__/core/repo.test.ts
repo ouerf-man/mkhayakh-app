@@ -175,3 +175,16 @@ test('tea progress is stored apart from hood and survives a round trip (D-067)',
   expect(repo.getHood('2026-11-30').solved).toBe(0);
   expect(repo.getTea('2026-12-01')).toEqual({ day: { date: '2026-12-01', daily: null, extras: 0 }, solved: 4 });
 });
+
+test('shareHideMinutes defaults to false and round-trips', () => {
+  const repo = new HistoryRepo(createMemoryStore());
+  expect(repo.getSettings().shareHideMinutes).toBe(false);
+  repo.saveSettings({ ...defaultSettings(), shareHideMinutes: true });
+  expect(repo.getSettings().shareHideMinutes).toBe(true);
+});
+
+test('a broken shareHideMinutes falls back to false', () => {
+  const store = createMemoryStore();
+  store.set('settings', JSON.stringify({ ...defaultSettings(), shareHideMinutes: 'yes' }));
+  expect(new HistoryRepo(store).getSettings().shareHideMinutes).toBe(false);
+});
