@@ -12,7 +12,8 @@ export type StoryChip =
 export interface StoryCard { mood: Mood; hp: number; scene: SceneName; moodName: string; line: string; quotedLine: string; chips: StoryChip[]; ask: string; stores: string }
 export interface StoryInput {
   date: DateKey; hp: number; minutes: number; streak: number;
-  puzzle: { number: number; stars: 1 | 2 | 3 } | null;
+  /** Today's daily puzzle solve; `game` picks the chip's title (default «مخاخ الحومة»). */
+  puzzle: { game?: 'hood' | 'tea'; number: number; stars: 1 | 2 | 3 } | null;
   hideMinutes: boolean; roastOn: boolean;
 }
 
@@ -30,6 +31,6 @@ export function buildStoryCard(input: StoryInput, c: Copy): StoryCard {
   const chips: StoryChip[] = [];
   if (!input.hideMinutes) chips.push({ kind: 'minutes', text: fill(c.share.minutes, { n: input.minutes }) });
   if (input.streak >= 1) chips.push({ kind: 'streak', text: input.streak === 1 ? c.share.streakOne : fill(c.share.streak, { n: input.streak }) });
-  if (input.puzzle) chips.push({ kind: 'puzzle', text: fill(c.share.puzzle, { n: input.puzzle.number }), stars: input.puzzle.stars });
+  if (input.puzzle) chips.push({ kind: 'puzzle', text: fill(input.puzzle.game === 'tea' ? c.share.puzzleTea : c.share.puzzle, { n: input.puzzle.number }), stars: input.puzzle.stars });
   return { mood, hp: input.hp, scene: sceneFor(mood), moodName: c.moods[mood], line, quotedLine: fill(c.share.quote, { line }), chips, ask: c.share.ask, stores: c.share.stores };
 }

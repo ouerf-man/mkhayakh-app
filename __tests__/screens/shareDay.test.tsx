@@ -7,6 +7,9 @@ import { MockUsageSource } from '@/src/platform/mock/MockUsageSource';
 import { MockStoryShare } from '@/src/platform/share/MockStoryShare';
 import { AppProvider } from '@/src/state/AppProvider';
 import ShareDay from '@/app/share-day';
+import { dailyNumber } from '@/src/core/games/hoodDaily';
+import { dayNumber } from '@/src/core/games/puzzleDaily';
+import { TEA } from '@/src/core/games/teaDaily';
 
 const mockShare = new MockStoryShare({ instagram: true });
 jest.mock('@/src/platform/StoryShare', () => ({ getStoryShare: () => mockShare }));
@@ -15,10 +18,14 @@ jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn(() => ({ downloadA
 
 const minutesChip = fill(ar.share.minutes, { n: 18 });
 
-async function setup(o: { minutes?: number; auth?: 'granted' | 'denied'; hour?: number; instagram?: boolean } = {}) {
+type Solve = { seconds: number; stars: 1 | 2 | 3; hints: number };
+async function setup(o: { minutes?: number; auth?: 'granted' | 'denied'; hour?: number; instagram?: boolean; hood?: Solve; tea?: Solve } = {}) {
   mockShare.calls = []; mockShare.storyResult = true; mockShare.instagram = o.instagram ?? true;
   const store = createMemoryStore();
   new HistoryRepo(store).saveSettings({ ...defaultSettings(), onboardedAt: '2026-11-01', baselineEndsOn: '2026-11-08', limitMinutes: 60, limitSetOn: '2026-11-08' });
+  const repo = new HistoryRepo(store);
+  if (o.hood) repo.putHood({ day: { date: '2026-11-27', daily: o.hood, extras: 0 }, solved: 1 });
+  if (o.tea) repo.putTea({ day: { date: '2026-11-27', daily: o.tea, extras: 0 }, solved: 1 });
   const source = new MockUsageSource(o.auth ? { auth: o.auth } : {});
   source.setUsage({ date: '2026-11-27', totalMinutes: o.minutes ?? 18, nightMinutes: 0 });
   await render(<AppProvider source={source} store={store} now={() => new Date(2026, 10, 27, o.hour ?? 22)}><ShareDay /></AppProvider>);
@@ -81,6 +88,26 @@ test('unknown usage shows no card and no share buttons', async () => {
   await waitFor(() => expect(screen.getByText(ar.share.title)).toBeTruthy());
   await waitFor(() => expect(screen.queryByText(ar.share.send)).toBeNull());
   expect(screen.queryByText(ar.share.toStory)).toBeNull();
+  expect(screen.getByTestId('share-no-card')).toBeTruthy();
+  expect(screen.getByText(ar.stats.noData)).toBeTruthy();
+});
+
+const teaChip = () => fill(ar.share.puzzleTea, { n: dayNumber(TEA, '2026-11-27') });
+
+test('only tea solved: the chip shows the tea puzzle', async () => {
+  await setup({ tea: { seconds: 60, stars: 2, hints: 0 } });
+  await waitFor(() => expect(screen.getAllByText(teaChip()).length).toBeGreaterThan(0));
+});
+
+test('both solved: the better stars win', async () => {
+  await setup({ hood: { seconds: 60, stars: 1, hints: 2 }, tea: { seconds: 60, stars: 3, hints: 0 } });
+  await waitFor(() => expect(screen.getAllByText(teaChip()).length).toBeGreaterThan(0));
+});
+
+test('both solved with equal stars: the hood puzzle stays', async () => {
+  await setup({ hood: { seconds: 60, stars: 2, hints: 0 }, tea: { seconds: 60, stars: 2, hints: 0 } });
+  await waitFor(() => expect(screen.getAllByText(fill(ar.share.puzzle, { n: dailyNumber('2026-11-27') })).length).toBeGreaterThan(0));
+  expect(screen.queryByText(teaChip())).toBeNull();
 });
 
 test('preview scales the story around its center, so RTL layout cannot shift it', async () => {
@@ -101,7 +128,7 @@ test('iOS capture sizes are in points, so the picture comes out 1080 px wide wha
   await setup();
   fireEvent.press(await screen.findByText(ar.share.send));
   await waitFor(() => expect(mockShare.calls.length).toBe(1));
-  expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 360, height: 640 });
+  expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 360, height: 640, result: 'tmpfile' });
   captureRef.mockClear();
   fireEvent.press(screen.getByText(ar.share.toStory));
   await waitFor(() => expect(mockShare.calls.length).toBe(2));
@@ -120,7 +147,7 @@ test('Android capture sizes are pixels: story 1080×1920, sticker 3× its laid-o
     await setup();
     fireEvent.press(await screen.findByText(ar.share.send));
     await waitFor(() => expect(mockShare.calls.length).toBe(1));
-    expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 1080, height: 1920 });
+    expect(captureRef.mock.calls[0][1]).toMatchObject({ width: 1080, height: 1920, result: 'data-uri' });
     await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // let the busy guard release
     await act(async () => { await fireEvent(screen.getByTestId('sticker-capture', { hidden: true }), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 264, height: 363 } } }); });
     captureRef.mockClear();

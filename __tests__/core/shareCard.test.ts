@@ -25,6 +25,13 @@ test('good day: mood, line from the mood list, all three chips in order', () => 
   expect(card.ask).toBe(ar.share.ask);
 });
 
+test('a tea solve titles the chip with its own game name', () => {
+  for (const c of [ar, en]) {
+    const chip = buildStoryCard({ ...base, puzzle: { game: 'tea', number: 3, stars: 2 } }, c).chips.find((x) => x.kind === 'puzzle');
+    expect(chip).toEqual({ kind: 'puzzle', text: fill(c.share.puzzleTea, { n: 3 }), stars: 2 });
+  }
+});
+
 test('hide minutes, zero streak and no puzzle drop those chips', () => {
   const card = buildStoryCard({ ...base, hideMinutes: true, streak: 0, puzzle: null }, ar);
   expect(card.chips).toEqual([]);

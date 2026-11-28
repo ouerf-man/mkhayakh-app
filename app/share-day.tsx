@@ -6,7 +6,9 @@ import { PixelRatio, Platform, Switch, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { copy, getLanguage, isRtl } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
-import { dailyNumber } from '@/src/core/games/hoodDaily';
+import { HOOD } from '@/src/core/games/hoodDaily';
+import { dayNumber, type PuzzleProgress } from '@/src/core/games/puzzleDaily';
+import { TEA } from '@/src/core/games/teaDaily';
 import { streaks } from '@/src/core/insights/insights';
 import { LINKS } from '@/src/core/links';
 import { buildStoryCard } from '@/src/core/share/card';
@@ -42,22 +44,30 @@ export default function ShareDay() {
   const r = app.todayRecord;
   const card = useMemo(() => {
     if (!r) return null;
-    const solve = app.hood.day.date === app.today ? app.hood.day.daily : null;
+    // One chip: today's daily puzzle with more stars; a tie keeps «مخاخ الحومة» (the older game).
+    const solved = (p: PuzzleProgress) => (p.day.date === app.today ? p.day.daily : null);
+    const hood = solved(app.hood);
+    const tea = solved(app.tea);
+    const puzzle = tea && (!hood || tea.stars > hood.stars)
+      ? { game: 'tea' as const, number: dayNumber(TEA, app.today), stars: tea.stars }
+      : hood ? { game: 'hood' as const, number: dayNumber(HOOD, app.today), stars: hood.stars } : null;
     return buildStoryCard({
       date: app.today, hp: r.hp, minutes: r.usage.totalMinutes,
       streak: streaks(app.history, app.today)?.current ?? 0,
-      puzzle: solve ? { number: dailyNumber(app.today), stars: solve.stars } : null,
-      hideMinutes: app.settings.shareHideMinutes, roastOn: app.settings.roastOn,
+      puzzle, hideMinutes: app.settings.shareHideMinutes, roastOn: app.settings.roastOn,
     }, copy);
-  }, [r, app.today, app.history, app.hood, app.settings.shareHideMinutes, app.settings.roastOn]);
+  }, [r, app.today, app.history, app.hood, app.tea, app.settings.shareHideMinutes, app.settings.roastOn]);
 
+  // Android captures a data URI: view-shot's tmpfile can land in getExternalCacheDir(), which
+  // react-native-share's FileProvider paths don't cover (image silently dropped). NativeStoryShare
+  // passes useInternalStorage so the library writes it to getCacheDir()/Download, which they do.
   // width/height are output pixels. view-shot on iOS reads them as points and multiplies by the
   // screen scale (a 1080 request gave a 3240×5760, 20 MB PNG), so divide there; Android uses pixels.
   const capture = async (ref: RefObject<ViewHandle | null>, width: number, height?: number): Promise<string | null> => {
     const unit = Platform.OS === 'ios' ? PixelRatio.get() : 1;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        return await captureRef(ref, { format: 'png', result: 'tmpfile', width: width / unit, ...(height ? { height: height / unit } : {}) });
+        return await captureRef(ref, { format: 'png', result: Platform.OS === 'android' ? 'data-uri' : 'tmpfile', width: width / unit, ...(height ? { height: height / unit } : {}) });
       } catch { await new Promise((res) => setTimeout(res, 300)); }
     }
     return null;
@@ -104,6 +114,12 @@ export default function ShareDay() {
         <Text style={[type.display, { color: colors.ink }]} accessibilityRole="header">{title}</Text>
         <CloseButton onPress={() => router.back()} />
       </View>
+      {!card && (
+        // Day rolled over or the sync failed: say why instead of an empty screen.
+        <Text testID="share-no-card" style={[type.body, { color: colors.ink, paddingHorizontal: 20, paddingTop: 12 }]}>
+          {app.syncError ? copy.recovery.sync : copy.stats.noData}
+        </Text>
+      )}
       {card && (
         <View style={{ gap: 16, paddingHorizontal: 20, paddingTop: 12 }}>
           <View accessible accessibilityLabel={fill(copy.share.previewA11y, { mood: card.moodName, hp: card.hp, line: card.line })}

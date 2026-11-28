@@ -3,7 +3,10 @@ import { Linking, Platform } from 'react-native';
 import Share, { Social } from 'react-native-share';
 import type { StoryShare } from '../StoryShare';
 
-const fileUri = (p: string) => (p.startsWith('file://') || p.startsWith('content://') || p.startsWith('http') ? p : `file://${p}`);
+const fileUri = (p: string) => (/^(file|content|https?|data):/.test(p) ? p : `file://${p}`);
+/** Android: the library writes data-URI images to getCacheDir()/Download (covered by its FileProvider
+ *  `cache-path`) instead of getExternalCacheDir() (not covered). iOS ignores the option. */
+const storage = () => (Platform.OS === 'android' ? { useInternalStorage: true } : {});
 
 export class NativeStoryShare implements StoryShare {
   constructor(private readonly appId: string) {}
@@ -27,6 +30,7 @@ export class NativeStoryShare implements StoryShare {
         stickerImage: fileUri(o.stickerUri),
         backgroundTopColor: o.topColor,
         backgroundBottomColor: o.bottomColor,
+        ...storage(),
       });
       return true;
     } catch {
@@ -36,7 +40,7 @@ export class NativeStoryShare implements StoryShare {
 
   async shareImage(o: { uri: string; message: string }): Promise<boolean> {
     try {
-      await Share.open({ url: fileUri(o.uri), type: 'image/png', message: o.message, failOnCancel: true });
+      await Share.open({ url: fileUri(o.uri), type: 'image/png', message: o.message, failOnCancel: true, ...storage() });
       return true;
     } catch {
       return false;

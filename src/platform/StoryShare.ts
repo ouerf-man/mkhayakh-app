@@ -5,7 +5,7 @@ import { NativeStoryShare } from './share/NativeStoryShare';
 
 export interface StoryShare {
   canShareToInstagram(): Promise<boolean>;
-  /** Resolves false when the user backs out. Paths may be plain paths or file:// URIs. */
+  /** Resolves false when the user backs out. Paths may be plain paths, file:// or data: URIs (Android captures data URIs). */
   shareToInstagramStory(o: { backgroundUri: string; stickerUri: string; topColor: string; bottomColor: string }): Promise<boolean>;
   shareImage(o: { uri: string; message: string }): Promise<boolean>;
 }

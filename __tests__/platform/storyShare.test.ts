@@ -29,12 +29,29 @@ test('Android checks the Instagram package', async () => {
 });
 
 test('story share passes the App ID, both layers as file URIs and the colors', async () => {
+  Platform.OS = 'ios';
   const ok = await new NativeStoryShare('123').shareToInstagramStory({ backgroundUri: '/tmp/bg.png', stickerUri: 'file:///tmp/st.png', topColor: '#CFE3F5', bottomColor: '#F3EDE4' });
   expect(ok).toBe(true);
   expect(Share.shareSingle).toHaveBeenCalledWith({
     social: 'instagramstories', appId: '123', backgroundImage: 'file:///tmp/bg.png', stickerImage: 'file:///tmp/st.png',
     backgroundTopColor: '#CFE3F5', backgroundBottomColor: '#F3EDE4',
   });
+});
+
+test('Android keeps data URIs and asks for internal storage, which the library FileProvider covers', async () => {
+  Platform.OS = 'android';
+  try {
+    await new NativeStoryShare('123').shareToInstagramStory({ backgroundUri: '/data/cache/bg.png', stickerUri: 'data:image/png;base64,AAAA', topColor: '#000', bottomColor: '#fff' });
+    expect(Share.shareSingle).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: 'file:///data/cache/bg.png', stickerImage: 'data:image/png;base64,AAAA', useInternalStorage: true }));
+    await new NativeStoryShare('123').shareImage({ uri: 'data:image/png;base64,BBBB', message: 'hi' });
+    expect(Share.open).toHaveBeenCalledWith(expect.objectContaining({ url: 'data:image/png;base64,BBBB', useInternalStorage: true }));
+  } finally { Platform.OS = 'ios'; }
+});
+
+test('iOS share sheet gets a file URI and no storage option', async () => {
+  Platform.OS = 'ios';
+  await new NativeStoryShare('123').shareImage({ uri: '/tmp/x.png', message: 'hi' });
+  expect(Share.open).toHaveBeenCalledWith({ url: 'file:///tmp/x.png', type: 'image/png', message: 'hi', failOnCancel: true });
 });
 
 test('a cancelled share sheet is not an error', async () => {
