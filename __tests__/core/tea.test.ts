@@ -33,14 +33,14 @@ test.each(cases)('%i×%i %s: valid, one solution, logic-solvable, fits its grade
   }
 });
 
-test('8×8 generation stays fast (worst of 20 under 150 ms in Node)', () => {
-  let worst = 0;
+// Each try costs a fixed n² + n solver checks, so tries is the work. Observed: 1 try for every seed.
+test('8×8 generation stays cheap: at most 3 tries per seed (20 seeds, no clock)', () => {
   for (let s = 1; s <= 20; s++) {
-    const t = Date.now();
-    generateTea(createRng(s * 104729), 8, 'medium');
-    worst = Math.max(worst, Date.now() - t);
+    const stats = { tries: 0 };
+    generateTea(createRng(s * 104729), 8, 'medium', stats);
+    expect(stats.tries).toBeGreaterThanOrEqual(1);
+    expect(stats.tries).toBeLessThanOrEqual(3);
   }
-  expect(worst).toBeLessThan(150);
 });
 
 // A hand-made 4×4: row 0 = T T _ _  → `pair` says cell 2 is coffee.

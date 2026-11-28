@@ -20,7 +20,7 @@ Comment ça marche ?
 • À la limite, un écran te propose de revenir en arrière ou de prendre quelques minutes de plus, selon ta limite. Après ta réserve du jour, chaque rallonge de 5 minutes coûte −10 HP.
 
 Une petite pause pour ton cerveau
-Quatre jeux courts hors ligne : calcul, mémoire, attention et intrus. Termine un jeu avec le score minimum pour gagner +5 HP. Une pause hors de l’app rapporte +3 HP, deux fois par jour au maximum. Le total est limité à +15 HP par jour. Cela ne débloque pas les apps et ne rallonge pas ton budget.
+Trois jeux courts : Concentre-toi, Mémoire et L’intrus, plus deux nouvelles grilles logiques chaque jour : « Cerveaux du quartier » et « Thé ou café ». Tout marche hors ligne. Termine un jeu avec le score minimum, ou résous une grille, pour gagner +5 HP. Une pause hors de l’app rapporte +3 HP, deux fois par jour au maximum. Le total est limité à +15 HP par jour. Cela ne débloque pas les apps et ne rallonge pas ton budget.
 
 Ta vie reste privée
 Utilisation, points et réglages restent sur ton téléphone. Aucun compte, serveur pour l’app, publicité ou suivi. Si tu supprimes l’app, nous n’avons pas de copie de ton historique à restaurer.

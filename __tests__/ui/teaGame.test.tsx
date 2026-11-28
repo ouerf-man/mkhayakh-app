@@ -16,9 +16,21 @@ const name = (v: number) => (v === TEA ? ar.tea.state.tea : v === COFFEE ? ar.te
 const cellLabel = (i: number, v: number) => new RegExp(`^${fill(ar.tea.cell, { r: Math.floor(i / n) + 1, c: (i % n) + 1, state: name(v) })}`);
 const free = puzzle.givens.map((v, i) => (v === EMPTY ? i : -1)).filter((i) => i >= 0);
 const locked = puzzle.givens.findIndex((v) => v !== EMPTY);
+/** The board is drawn after the first frame (Sunday's 8×8 is slow on old phones). */
+const ready = () => act(async () => { jest.advanceTimersByTime(100); });
+
+test('shows a loading state first, then the board', async () => {
+  await render(<TeaGame spec={spec} showTip onEnd={jest.fn()} />);
+  expect(screen.getByLabelText(ar.tea.loading)).toBeTruthy();
+  expect(screen.queryByTestId('tea-board')).toBeNull();
+  await ready();
+  expect(screen.queryByTestId('tea-loading')).toBeNull();
+  expect(screen.getByTestId('tea-board')).toBeTruthy();
+});
 
 test('tap cycles empty → tea → coffee → empty; locked cells do not change; undo works', async () => {
   await render(<TeaGame spec={spec} showTip onEnd={jest.fn()} />);
+  await ready();
   expect(screen.getByText(`${fill(ar.hood.daily, { n: 4 })} · ${fill(ar.hood.size, { n: 6 })}`)).toBeTruthy();
   const i = free[0]!;
   await fireEvent.press(screen.getByLabelText(cellLabel(i, EMPTY)));
@@ -33,6 +45,7 @@ test('tap cycles empty → tea → coffee → empty; locked cells do not change;
 
 test('hint shows a step card with rings', async () => {
   await render(<TeaGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+  await ready();
   await fireEvent.press(screen.getByLabelText(ar.hood.hint));
   expect(screen.getAllByTestId('tea-result').length).toBeGreaterThan(0);
 });
@@ -40,6 +53,7 @@ test('hint shows a step card with rings', async () => {
 test('solving ends with finished, time, stars and hints', async () => {
   const onEnd = jest.fn();
   await render(<TeaGame spec={spec} showTip={false} onEnd={onEnd} />);
+  await ready();
   for (const i of free) {
     const want = puzzle.solution[i]!;
     await fireEvent.press(screen.getByLabelText(cellLabel(i, EMPTY)));

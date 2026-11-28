@@ -213,9 +213,11 @@ const GRADE_TRIES = 400;
  * (cells, then marks) while the puzzle stays unique, logic-solvable and not over the grade's ceiling;
  * 4) keep it if it reaches the grade's floor, else try again (closest after `GRADE_TRIES`).
  */
-export function generateTea(rng: Rng, n: number, grade?: TeaGrade): TeaPuzzle {
+/** `stats.tries`, when given, counts the boards drawn (tests check it instead of a clock). */
+export function generateTea(rng: Rng, n: number, grade?: TeaGrade, stats?: { tries: number }): TeaPuzzle {
   let best: { puzzle: TeaPuzzle; miss: number } | null = null;
   for (let tries = 1; tries <= GRADE_TRIES; tries++) {
+    if (stats) stats.tries = tries;
     const solution = solutions(n, Array(n * n).fill(EMPTY), [], 1, rng)[0]!;
     const all: TeaMark[] = [];
     for (let i = 0; i < n * n; i++) {

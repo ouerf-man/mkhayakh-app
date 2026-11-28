@@ -36,3 +36,25 @@ test('daily, then extras, then nothing; broken stored days start fresh', () => {
   expect(parsePuzzleDay(S, p.day, DAY)).toEqual(p.day);
   expect(parsePuzzleDay(S, { date: DAY, daily: null, extras: 9 }, DAY)).toEqual({ date: DAY, daily: null, extras: 0 });
 });
+
+test('a daily started before midnight and solved after counts as solved but leaves the new day untouched', () => {
+  const sun = '2026-11-29', mon = DAY;
+  const p = { ...emptyPuzzleProgress(sun), solved: 3 };
+  const late = nextPuzzle(S, p, sun)!;
+  expect(late).toMatchObject({ kind: 'daily', date: sun });
+  const after = recordPuzzle(S, p, mon, late, solve);
+  expect(after.solved).toBe(4);
+  expect(after.day).toEqual({ date: mon, daily: null, extras: 0 });
+  expect(nextPuzzle(S, after, mon)).toMatchObject({ kind: 'daily', date: mon, number: 3 });
+});
+
+test('a late extra from yesterday does not use up an extra today', () => {
+  const sun = '2026-11-29', mon = DAY;
+  let p = { ...emptyPuzzleProgress(sun), solved: 3 };
+  p = recordPuzzle(S, p, sun, nextPuzzle(S, p, sun)!, solve);
+  const extra = nextPuzzle(S, p, sun)!;
+  expect(extra).toMatchObject({ kind: 'extra', date: sun });
+  const monDone = recordPuzzle(S, { ...p, day: { date: mon, daily: solve, extras: 0 } }, mon, extra, solve);
+  expect(monDone.day).toEqual({ date: mon, daily: solve, extras: 0 });
+  expect(monDone.solved).toBe(p.solved + 1);
+});

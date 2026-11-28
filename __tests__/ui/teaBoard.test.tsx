@@ -30,4 +30,5 @@ test('hint rings: blue for why, yellow for the answer, pink for a wrong cell', a
   expect(screen.getAllByTestId('tea-result')).toHaveLength(1);
   await rerender(<TeaBoard puzzle={puzzle} board={board} conflicts={new Set([5])} celebrate={false} onTap={jest.fn()} mark={null} />);
   expect(screen.getAllByTestId('tea-wrong')).toHaveLength(1);
+  expect(screen.getByLabelText(`${fill(ar.tea.cell, { r: 2, c: 2, state: ar.tea.state.tea })} · ${ar.tea.conflictCell}`)).toBeTruthy();
 });

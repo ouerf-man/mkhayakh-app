@@ -44,6 +44,7 @@ export function TeaBoard({ puzzle, board, conflicts, mark, celebrate, onTap }: {
     const state = v === TEA ? copy.tea.state.tea : v === COFFEE ? copy.tea.state.coffee : copy.tea.state.empty;
     const parts = [fill(copy.tea.cell, { r: r + 1, c: c + 1, state })];
     if (puzzle.givens[i] !== EMPTY) parts.push(copy.tea.locked);
+    if (conflicts.has(i)) parts.push(copy.tea.conflictCell);
     for (const m of puzzle.marks) {
       if (m.a !== i && m.b !== i) continue;
       const o = m.a === i ? m.b : m.a;

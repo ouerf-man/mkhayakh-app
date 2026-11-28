@@ -10,6 +10,8 @@ export type PuzzleKind = 'starter' | 'daily' | 'extra';
 export interface PuzzleSpec {
   kind: PuzzleKind; number: number; size: number; grade: PuzzleGrade; seed: number;
   extra?: number;
+  /** The day a `daily` or `extra` puzzle belongs to: a solve that lands on a later day counts for nothing on that day. */
+  date?: DateKey;
   /** Learning puzzle 1..lessons.length, for `starter` only. */
   lesson?: number;
 }
@@ -72,14 +74,16 @@ export function nextPuzzle(s: PuzzleSchedule, p: PuzzleProgress, date: DateKey):
   }
   const day = dayFor(p, date);
   const number = dayNumber(s, date);
-  if (!day.daily) return { kind: 'daily', number, size: daySize(s, date), grade: dayGrade(s, date), seed: hashSeed(`${s.id}:${date}`) };
+  if (!day.daily) return { kind: 'daily', number, size: daySize(s, date), grade: dayGrade(s, date), seed: hashSeed(`${s.id}:${date}`), date };
   if (day.extras >= s.extrasPerDay) return null;
   const extra = day.extras + 1;
-  return { kind: 'extra', number, size: s.extra.size, grade: s.extra.grade, seed: hashSeed(`${s.id}:${date}:extra:${extra}`), extra };
+  return { kind: 'extra', number, size: s.extra.size, grade: s.extra.grade, seed: hashSeed(`${s.id}:${date}:extra:${extra}`), extra, date };
 }
 
 export function recordPuzzle(s: PuzzleSchedule, p: PuzzleProgress, date: DateKey, spec: PuzzleSpec, solve: PuzzleSolve): PuzzleProgress {
   const day = dayFor(p, date);
+  // Started before midnight, solved after: it still counts as solved, but must not use up the new day's puzzles.
+  if (spec.kind !== 'starter' && spec.date !== undefined && spec.date !== date) return { day, solved: p.solved + 1 };
   const next: PuzzleDay =
     spec.kind === 'daily' ? { ...day, daily: day.daily ?? solve }
     : spec.kind === 'extra' ? { ...day, extras: Math.min(s.extrasPerDay, day.extras + 1) }

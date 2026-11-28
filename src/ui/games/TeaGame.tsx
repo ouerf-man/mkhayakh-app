@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import type { PuzzleSpec } from '../../core/games/puzzleDaily';
 import { createRng } from '../../core/games/rng';
 import type { GameResult } from '../../core/games/rules';
-import { COFFEE, EMPTY, TEA, conflicts as findConflicts, generateTea, hint as findHint, isSolved, startBoard, teaStars, type Cell } from '../../core/games/tea';
+import { COFFEE, EMPTY, TEA, conflicts as findConflicts, generateTea, hint as findHint, isSolved, startBoard, teaStars, type Cell, type TeaPuzzle } from '../../core/games/tea';
 import { TEA_LESSONS } from '../../core/games/teaDaily';
 import { tapBad, tapGood, tapSoft, tapWin } from '../haptics';
 import { colors, fonts, radius, type } from '../theme';
@@ -40,11 +40,38 @@ function tipText(spec: PuzzleSpec): string {
 
 const drinkName = (v: number) => (v === TEA ? copy.tea.state.tea : copy.tea.state.coffee);
 
-/** «تاي ولا قهوة» (D-067): no countdown; finishing means solving. Quitting reports `finished: false`. */
+/**
+ * «تاي ولا قهوة» (D-067): no countdown; finishing means solving. Quitting reports `finished: false`.
+ * The board is drawn after the first frame: Sunday's 8×8 can take a while on a slow phone.
+ */
 export function TeaGame({ spec, showTip, onEnd }: { spec: PuzzleSpec; showTip: boolean; onEnd(r: GameResult): void }) {
+  const key = `${spec.seed}:${spec.size}:${spec.grade}`;
+  const [made, setMade] = useState<{ key: string; puzzle: TeaPuzzle } | null>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => setMade({ key, puzzle: generateTea(createRng(spec.seed), spec.size, spec.grade) }), 0);
+    });
+    return () => { cancelAnimationFrame(frame); if (timer) clearTimeout(timer); };
+  }, [key, spec.seed, spec.size, spec.grade]);
+  const puzzle = made?.key === key ? made.puzzle : null;
+  if (!puzzle) {
+    return (
+      <GameFrame game="tea" elapsed={0} onQuit={() => onEnd({ game: 'tea', score: 0, finished: false })}>
+        <View testID="tea-loading" accessible accessibilityLabel={copy.tea.loading} accessibilityLiveRegion="polite"
+          style={{ minHeight: 240, alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+          <ActivityIndicator size="large" color={colors.blue} />
+          <Text style={[type.caption, { color: colors.ink2, textAlign: 'center' }]}>{copy.tea.loading}</Text>
+        </View>
+      </GameFrame>
+    );
+  }
+  return <TeaPlay key={key} spec={spec} puzzle={puzzle} showTip={showTip} onEnd={onEnd} />;
+}
+
+function TeaPlay({ spec, puzzle, showTip, onEnd }: { spec: PuzzleSpec; puzzle: TeaPuzzle; showTip: boolean; onEnd(r: GameResult): void }) {
   const large = useWindowDimensions().fontScale > 1.3;
   const reduced = useReducedMotion();
-  const puzzle = useMemo(() => generateTea(createRng(spec.seed), spec.size, spec.grade), [spec.seed, spec.size, spec.grade]);
   const [board, setBoardState] = useState<Cell[]>(() => startBoard(puzzle));
   const boardRef = useRef(board);
   const setBoard = (next: Cell[]) => { boardRef.current = next; setBoardState(next); };
