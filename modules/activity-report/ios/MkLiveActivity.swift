@@ -19,10 +19,21 @@ enum MkLiveActivity {
       ? MkLiveLogic.desired(json: store?.string(forKey: "mk.widget"), date: today,
                             minutes: store?.integer(forKey: "mk.min.\(today)") ?? 0, now: now)
       : nil
+    // A face the user swiped away stays away for the rest of the day (keys use the same
+    // yyyy-MM-dd day as mk.min). Ones this code ended itself are not the user's dismissal.
+    let dismissedKey = "mk.live.dismissed.\(today)"
+    let endedKey = "mk.live.ended.\(today)"
     var running = false
     for activity in Activity<MkBrainAttributes>.activities {
+      if activity.attributes.day == today, activity.activityState == .dismissed,
+         store?.string(forKey: endedKey) != activity.id {
+        store?.set(true, forKey: dismissedKey)
+      }
       guard let next, activity.attributes.day == today, !running,
             activity.activityState == .active || activity.activityState == .stale else {
+        if activity.attributes.day == today, activity.activityState != .dismissed {
+          store?.set(activity.id, forKey: endedKey)
+        }
         await activity.end(nil, dismissalPolicy: .immediate)
         continue
       }
@@ -31,7 +42,7 @@ enum MkLiveActivity {
         await activity.update(ActivityContent(state: next, staleDate: MkLiveLogic.staleDate(now: now)))
       }
     }
-    guard let next, !running, canStart else { return }
+    guard let next, !running, canStart, store?.bool(forKey: dismissedKey) != true else { return }
     do {
       _ = try Activity.request(attributes: MkBrainAttributes(day: today),
                                content: ActivityContent(state: next, staleDate: MkLiveLogic.staleDate(now: now)),

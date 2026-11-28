@@ -103,14 +103,26 @@ enum MkCounters {
     return 4
   }
 
-  /// Asks WidgetKit to redraw the brain widget only when today's mood band changes (a few times a
-  /// day at most, inside the reload budget). No table from the app: the widget shows its "open the
-  /// app" state, which minutes don't change, so nothing is reloaded.
+  /// What the widget draws that minutes can change: `band * 2 + 1` once the day's limit is reached
+  /// (the «باقيلك N د» line turns into the over line), else `band * 2`. nil without a table for `date`.
+  static func widgetState(json: String?, date: String, minutes: Int) -> Int? {
+    guard let band = widgetBand(json: json, date: date, minutes: minutes) else { return nil }
+    let root = json?.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+    // Same lookup as BrainWidget.swift: the day's own limit, else the table's "limit".
+    let limit = (((root?["limits"] as? [String: Any])?[date] ?? root?["limit"]) as? NSNumber)?.intValue ?? 0
+    return band * 2 + (minutes >= limit ? 1 : 0)
+  }
+
+  /// Asks WidgetKit to redraw the brain widget only when today's mood band or the over-limit line
+  /// changes (a few times a day at most, inside the reload budget). No table from the app: the
+  /// widget shows its "open the app" state, which minutes don't change, so nothing is reloaded.
   static func reloadWidgetIfMoodChanged(now: Date = Date()) {
     guard let store = userDefaults else { return }
     let date = formatter.string(from: now)
-    guard let next = widgetBand(json: store.string(forKey: "mk.widget"), date: date,
-                                minutes: store.integer(forKey: key("mk.min", now))) else { return }
+    guard let next = widgetState(json: store.string(forKey: "mk.widget"), date: date,
+                                 minutes: store.integer(forKey: key("mk.min", now))) else { return }
+    // Holds widgetState (band and over bit); older builds stored the bare band, so the first
+    // check after an update may reload once.
     let bandKey = "mk.widget.band.\(date)"
     if store.object(forKey: bandKey) as? Int == next { return }
     store.set(next, forKey: bandKey)

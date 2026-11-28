@@ -5,7 +5,12 @@ import type { DateKey, DayRecord, HealLog, Settings } from '../types';
 
 export interface WidgetText { hp: string; left: string; over: string; empty: string }
 export interface WidgetPayload {
-  v: 1; days: Record<DateKey, [number, number][]>; text: WidgetText; limit: number | null; rtl: boolean; url: string;
+  v: 1; days: Record<DateKey, [number, number][]>; text: WidgetText;
+  /** Today's limit. Older native readers use only this. */
+  limit: number | null;
+  /** Each day's own limit (a taper's pendingLimit starts tomorrow); readers fall back to `limit`. */
+  limits: Record<DateKey, number | null>;
+  rtl: boolean; url: string;
   /** Camera bar (D-064): iOS Live Activity and Android Live Update read the same table. */
   live: LivePayload;
 }
@@ -40,7 +45,7 @@ export function widgetPayload(o: {
       [today]: rows(todayRecord ?? blank(today, settings.limitMinutes), heal, settings.extraTapsPerDay),
       [tomorrow]: rows(blank(tomorrow, tomorrowLimit), undefined, settings.extraTapsPerDay),
     },
-    text, limit: settings.limitMinutes, rtl, url: 'mkhayakh://',
+    text, limit: settings.limitMinutes, limits: { [today]: settings.limitMinutes, [tomorrow]: tomorrowLimit }, rtl, url: 'mkhayakh://',
     live: livePayload({ on: settings.liveOn, limitMinutes: settings.limitMinutes, text: liveText }),
   };
 }

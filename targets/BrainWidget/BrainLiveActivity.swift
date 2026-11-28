@@ -19,7 +19,7 @@ struct BrainLiveActivity: Widget {
       let stale = context.isStale
       return DynamicIsland {
         DynamicIslandExpandedRegion(.leading) {
-          LiveFace(mood: state.mood, size: 52, stale: stale)
+          LiveFace(mood: state.mood, size: 52, stale: stale, image: "mood-\(state.mood)")
         }
         DynamicIslandExpandedRegion(.trailing) {
           LiveHp(state: state, stale: stale, size: 30)
@@ -41,14 +41,17 @@ struct BrainLiveActivity: Widget {
   }
 }
 
-/// The mascot face. Island images are 32 pt (`island-<mood>`), so they never exceed the presentation.
+/// The mascot face. Island images are 32 pt (`island-<mood>`), so they never exceed the compact and
+/// minimal presentations; bigger faces (Lock Screen, expanded island) use the 72 pt `mood-<mood>`
+/// art so they stay sharp. `image` overrides the pick.
 struct LiveFace: View {
   let mood: String
   let size: CGFloat
   let stale: Bool
+  var image: String? = nil
 
   var body: some View {
-    Image("island-\(mood)")
+    Image(image ?? (size > 32 ? "mood-\(mood)" : "island-\(mood)"))
       .resizable()
       .scaledToFit()
       .frame(width: size, height: size)
@@ -120,7 +123,7 @@ struct LiveLockView: View {
 
   var body: some View {
     HStack(spacing: 12) {
-      LiveFace(mood: state.mood, size: 56, stale: stale)
+      LiveFace(mood: state.mood, size: 56, stale: stale, image: "mood-\(state.mood)")
       VStack(alignment: .leading, spacing: 6) {
         LiveHp(state: state, stale: stale, size: 28, color: Palette.blue, overColor: Palette.pinkDeep)
         LiveDetails(state: state, stale: stale, dark: false)

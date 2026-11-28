@@ -85,7 +85,8 @@ enum BrainData {
       hp = h
     }
     hp = min(100, max(0, hp))
-    let limit = (root["limit"] as? NSNumber)?.intValue ?? 0
+    // Each day's own limit (a taper's new limit starts tomorrow); older tables have only "limit".
+    let limit = (((root["limits"] as? [String: Any])?[day] ?? root["limit"]) as? NSNumber)?.intValue ?? 0
     let left = limit - minutes
     let line = left > 0
       ? (text["left"] as? String ?? "{n}").replacingOccurrences(of: "{n}", with: String(left))

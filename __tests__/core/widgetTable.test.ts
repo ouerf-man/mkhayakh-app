@@ -23,6 +23,8 @@ test('tomorrow is a fresh day with tomorrow’s limit', () => {
   expect(p.days['2026-11-27']![0]).toEqual([0, 100]);
   expect(p.days['2026-11-27']!.find(([m]) => m === 50)![1]).toBe(computeHp({ date: '2026-11-27', totalMinutes: 50, nightMinutes: 0 }, { back: 0, extra: 0 }, 45));
   expect(p.days['2026-11-26']![0]).toEqual([0, 100]);
+  expect(p.limit).toBe(60);
+  expect(p.limits).toEqual({ '2026-11-26': 60, '2026-11-27': 45 });
 });
 
 

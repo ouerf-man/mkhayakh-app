@@ -123,7 +123,10 @@ data class BrainState(
         hp = row.optInt(1, hp)
       }
       hp = hp.coerceIn(0, 100)
-      val left = root.optInt("limit", 0) - minutes
+      // Each day's own limit (a taper's new limit starts tomorrow); older tables have only "limit".
+      val limits = root.optJSONObject("limits")
+      val limit = if (limits != null && limits.has(day)) limits.optInt(day, 0) else root.optInt("limit", 0)
+      val left = limit - minutes
       val line = if (left > 0) text.optString("left", "{n}").replace("{n}", left.toString()) else text.optString("over", "")
       return BrainState(hp, BrainMood.of(hp), hpLabel, line, left <= 0, url)
     }

@@ -31,6 +31,14 @@ assert(userDefaults!.integer(forKey: MkCounters.key("mk.extra")) == 2)
 assert(MkCounters.minutes("wrong", prefix: "m") == nil)
 assert(MkCounters.minutes("mno", prefix: "m") == nil)
 assert(MkCounters.key("mk.min").count == 17)
+let table = #"{"days":{"2026-11-26":[[0,100],[30,70]],"2026-11-27":[[0,100]]},"limit":60,"limits":{"2026-11-26":60,"2026-11-27":45}}"#
+assert(MkCounters.widgetState(json: table, date: "2026-11-26", minutes: 59) == 2)
+assert(MkCounters.widgetState(json: table, date: "2026-11-26", minutes: 60) == 3)
+assert(MkCounters.widgetState(json: table, date: "2026-11-27", minutes: 45) == 1)
+assert(MkCounters.widgetState(json: table, date: "2026-11-27", minutes: 44) == 0)
+let oldTable = #"{"days":{"2026-11-26":[[0,100]]},"limit":60}"#
+assert(MkCounters.widgetState(json: oldTable, date: "2026-11-26", minutes: 61) == 1)
+assert(MkCounters.widgetState(json: oldTable, date: "2026-11-25", minutes: 61) == nil)
 userDefaults!.removePersistentDomain(forName: "mkhayakh.counter-test")
 print("Swift counter checks passed")
 `;
