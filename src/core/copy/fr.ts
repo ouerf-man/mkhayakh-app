@@ -133,6 +133,8 @@ export const fr = {
     state: { empty: 'vide', tea: 'thé', coffee: 'café' },
     mark: { same: 'pareil que ligne {r}, colonne {c}', diff: 'différent de ligne {r}, colonne {c}' },
     conflict: 'Trois pareils côte à côte, une ligne avec plus de la moitié, ou un signe non respecté',
+    conflictCell: 'enfreint une règle',
+    loading: 'Préparation de la grille…',
     why: {
       wrong: 'Cette case n’est pas à sa place',
       pair: 'Deux {other} (en bleu) et jamais 3 : la case en jaune est forcément {drink}',
@@ -329,14 +331,14 @@ export const fr = {
     comeback: ['{days} jours sans nouvelles de Mkhayakh. Ça va ?', 'Mkhayakh est seul depuis {days} jours… passe le voir', '{days} jours d’absence. Ton cerveau t’attend'],
     lastCall: ['On dirait que les rappels ne marchent pas, je ne te parle plus. Mkhayakh est là, en train de tourner au yaourt', 'D’accord, je ne te dérange plus. Quand tu veux revenir, Mkhayakh t’attend', 'Dernier message : Mkhayakh t’attend quand tu veux'],
     puzzle: {
-      praise: ['Mkhayakh est un peu fatigué. Le puzzle du jour le soigne, deux minutes', 'Belle journée, mais ton cerveau aimerait un petit puzzle', 'Le puzzle « Cerveaux du quartier » t’attend, Mkhayakh va respirer'],
+      praise: ['Mkhayakh est un peu fatigué. Le puzzle du jour le soigne, deux minutes', 'Belle journée, mais ton cerveau aimerait un petit puzzle', 'Le puzzle du jour t’attend, Mkhayakh va respirer'],
       neutral: ['Ton cerveau est passé sous 40 HP. Viens résoudre le puzzle du jour', 'Mkhayakh demande de l’aide : un petit puzzle et il respire', 'Tes HP chutent. Le puzzle du jour t’en rend un peu'],
       roast: ['Ton cerveau fond dans le scroll. Ferme et sauve-le avec un puzzle', 'Mkhayakh va tourner au yaourt. Un puzzle et il respire', 'Assez de reels, viens faire un puzzle avant qu’il soit trop tard'],
     },
     streakRisk: ['80 % et {n} jours sous la limite. Ne casse pas la série !', '{n} jours d’affilée… ne les perds pas maintenant', 'Encore un peu. Garde tes {n} jours'],
     over: ['{n} minutes au-delà de la limite. Mkhayakh fond', 'Tu as dépassé la limite de {n} minutes. Ferme maintenant', '{n} minutes de trop… Mkhayakh n’en peut plus'],
   },
-  live: { title: 'Mkhayakh : {hp} HP', stale: 'Ouvre pour mettre à jour', updated: 'Mis à jour', chipLeft: '{n} min', chipOver: '+{n} min' },
+  live: { title: 'Mkhayakh : {hp} HP', stale: 'Ouvre pour mettre à jour', updated: 'Mis à jour', chipLeft: '{n} min', chipOver: '+{n}min' },
   widget: { left: 'Encore {n} min', over: 'Limite dépassée', empty: 'Ouvre Mkhayakh' },
   share: {
     title: 'Ta journée',
@@ -353,6 +355,7 @@ export const fr = {
     streakOne: '1 jour sous la limite',
     quote: '« {line} »',
     puzzle: 'Cerveaux du quartier #{n}',
+    puzzleTea: 'Thé ou café #{n}',
     stores: 'sur l’App Store et Play',
     shareText: 'Et toi, combien de HP aujourd’hui ? {link}',
     captureFailed: 'Impossible de préparer l’image. Réessaie.',

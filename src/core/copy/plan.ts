@@ -28,6 +28,8 @@ export function buildInterventionPlan(o: {
       over60: copy.nudges.over.map((s) => fill(s, { n: 60 })),
     },
     lowHpMinutes,
+    day: today,
+    at80ForDay: streak >= 3,
     shield: {
       fact: fill(copy.shield.factLine, { fact: pickVariant(copy.facts, `${today}:fact`) }),
       // one variant per day (seeded), so the shield doesn't change text between taps

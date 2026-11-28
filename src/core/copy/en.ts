@@ -133,6 +133,8 @@ export const en = {
     state: { empty: 'empty', tea: 'tea', coffee: 'coffee' },
     mark: { same: 'same as row {r}, column {c}', diff: 'different from row {r}, column {c}' },
     conflict: 'Three alike side by side, a line with more than half, or a sign broken',
+    conflictCell: 'breaks a rule',
+    loading: 'Setting up the board…',
     why: {
       wrong: 'This cell is wrong',
       pair: 'Two {other} (blue) and never 3: the yellow cell must be {drink}',
@@ -329,7 +331,7 @@ export const en = {
     comeback: ['{days} days without checking on Mkhayakh. You OK?', 'Mkhayakh has been alone for {days} days… drop by', '{days} days away. Your brain misses you'],
     lastCall: ['Looks like the reminders don’t work, so I won’t bother you anymore. Mkhayakh is here, turning into yogurt', 'OK, no more pings. When you want to come back, Mkhayakh is waiting', 'Last message: Mkhayakh is here whenever you want'],
     puzzle: {
-      praise: ['Mkhayakh is a bit tired. Today’s puzzle heals it, two minutes', 'Good day so far, but your brain would love a small puzzle', 'The “Neighborhood Brains” puzzle is waiting, Mkhayakh gets its breath back'],
+      praise: ['Mkhayakh is a bit tired. Today’s puzzle heals it, two minutes', 'Good day so far, but your brain would love a small puzzle', 'Today’s puzzle is waiting, Mkhayakh gets its breath back'],
       neutral: ['Your brain dropped under 40 HP. Come solve today’s puzzle', 'Mkhayakh asks for help: one small puzzle and it breathes again', 'HP is falling. Today’s puzzle gives some back'],
       roast: ['Your brain is melting in the scroll. Close it and save it with a puzzle', 'Mkhayakh is about to turn into yogurt. One puzzle and it breathes', 'Enough reels, come solve a puzzle before it’s too late'],
     },
@@ -353,6 +355,7 @@ export const en = {
     streakOne: '1 day under the limit',
     quote: '“{line}”',
     puzzle: 'Neighborhood Brains #{n}',
+    puzzleTea: 'Tea or Coffee #{n}',
     stores: 'on the App Store and Play',
     shareText: 'And you, how much HP today? {link}',
     captureFailed: 'Couldn’t make the picture. Try again.',

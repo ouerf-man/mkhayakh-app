@@ -242,3 +242,87 @@ test('at 100 HP heal grants nothing and uses no slot (D-061)', async () => {
   expect(gained).toBe(0);
   expect(new HistoryRepo(store).getHeal('2026-10-28')).toEqual({ games: 0, breaks: 0 });
 });
+
+describe('reminders (D-059)', () => {
+  const onboarded = async (o: { minutes?: number; hooks?: Parameters<typeof AppProvider>[0]['hooks']; clock?: () => Date } = {}) => {
+    const source = new MockUsageSource();
+    source.setUsage({ date: '2026-10-28', totalMinutes: o.minutes ?? 30, nightMinutes: 0 });
+    const store = createMemoryStore();
+    const app = await render(<AppProvider source={source} store={store} now={o.clock ?? now} hooks={o.hooks}><Probe /></AppProvider>);
+    await waitFor(() => expect(api.status).toBe('ready'));
+    await act(() => api.finishOnboarding(60));
+    return { source, store, app };
+  };
+
+  test('the reminders switch (nudgesOn) also turns off the low-HP puzzle alert', async () => {
+    const { source } = await onboarded();
+    expect(source.lastPlan?.lowHpMinutes).not.toBeNull();
+    await act(() => api.updateSettings({ nudgesOn: false }));
+    expect(source.lastPlan?.lowHpMinutes).toBeNull();
+  });
+
+  test('one puzzle alert a day: after its minute passed, a heal does not place a later one', async () => {
+    const { source } = await onboarded();
+    const first = source.lastPlan!.lowHpMinutes!;
+    expect(first).toBeGreaterThan(30);
+    source.setUsage({ date: '2026-10-28', totalMinutes: first + 5, nightMinutes: 0 });
+    await act(() => api.refresh());
+    await act(async () => { await api.heal('game'); });
+    expect(api.todayRecord!.hp).toBeGreaterThanOrEqual(40);
+    expect(source.lastPlan?.lowHpMinutes).toBeNull();
+  });
+
+  test('a puzzle alert still ahead today can move', async () => {
+    const { source } = await onboarded();
+    const first = source.lastPlan!.lowHpMinutes!;
+    await act(async () => { await api.heal('game'); }); // HP was 100: nothing granted, same minute
+    source.setUsage({ date: '2026-10-28', totalMinutes: 80, nightMinutes: 0 });
+    await act(() => api.refresh());
+    expect(source.lastPlan?.lowHpMinutes).not.toBeNull();
+    expect(source.lastPlan!.lowHpMinutes).toBeLessThanOrEqual(first);
+  });
+
+  test('turned off while access is lost, apps are missing or sync fails: pending reminders are cancelled', async () => {
+    const scheduleNudges = jest.fn(async () => {});
+    const hooks = { scheduleNudges };
+    const { source } = await onboarded({ hooks });
+    await act(() => api.updateSettings({ nudgesOn: false }));
+    scheduleNudges.mockClear();
+    source.setAuth('denied');
+    await act(() => api.refresh());
+    expect(scheduleNudges).toHaveBeenCalledWith([]);
+    source.setAuth('granted');
+    scheduleNudges.mockClear();
+    const picked = jest.spyOn(source, 'hasPickedApps').mockResolvedValueOnce(false);
+    await act(() => api.refresh());
+    expect(scheduleNudges).toHaveBeenCalledWith([]);
+    picked.mockRestore();
+    scheduleNudges.mockClear();
+    jest.spyOn(source, 'getUsage').mockRejectedValueOnce(new Error('offline'));
+    await act(() => api.refresh());
+    expect(api.syncError).toBe(true);
+    expect(scheduleNudges).toHaveBeenCalledWith([]);
+  });
+
+  test('access lost with reminders on: nothing new is scheduled', async () => {
+    const scheduleNudges = jest.fn(async () => {});
+    const hooks = { scheduleNudges };
+    const { source } = await onboarded({ hooks });
+    scheduleNudges.mockClear();
+    source.setAuth('denied');
+    await act(() => api.refresh());
+    expect(scheduleNudges).not.toHaveBeenCalled();
+  });
+
+  test('Home re-renders at 21:00 for the evening card', async () => {
+    jest.useFakeTimers();
+    let clock = new Date(2026, 9, 28, 20, 59, 59);
+    const { app } = await onboarded({ clock: () => clock });
+    const before = api;
+    clock = new Date(2026, 9, 28, 21, 0, 0);
+    await act(async () => { jest.advanceTimersByTime(1000); });
+    expect(api).not.toBe(before);
+    expect(api.now().getHours()).toBe(21);
+    await app.unmount(); jest.useRealTimers();
+  });
+});

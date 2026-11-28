@@ -8,6 +8,8 @@ export interface NudgeCopy { checkin: readonly string[]; comeback: readonly stri
 /** Nudges fire only in this window (D-059). */
 export const WINDOW = { start: 9 * 60, end: 21 * 60 + 30 } as const;
 const DEFAULT_MINUTE = 19 * 60;
+/** The daily evening notification fires at 21:00 (D-017): a reminder due 20:30–21:30 moves to 20:30 instead. */
+const BEFORE_EVENING = 20 * 60 + 30;
 
 /** Usual first-open time (minutes after midnight): median of the last 7, 19:00 until there are 3. */
 export function usualMinute(firstOpens: readonly Date[]): number {
@@ -28,7 +30,7 @@ const LADDER: { day: number; kind: NudgeKind }[] = [
 export function planNudges(o: { now: Date; opens: readonly Date[]; on: boolean; copy: NudgeCopy }): Nudge[] {
   if (!o.on) return [];
   const today = toDateKey(o.now);
-  const minute = usualMinute(o.opens);
+  const minute = Math.min(usualMinute(o.opens), BEFORE_EVENING);
   return LADDER.map(({ day, kind }) => {
     const date = addDays(today, day);
     const fireAt = fromDateKey(date);

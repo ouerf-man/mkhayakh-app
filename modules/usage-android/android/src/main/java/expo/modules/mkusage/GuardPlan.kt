@@ -17,6 +17,8 @@ data class GuardPlan(
   // D-059 (absent in older plans): low-HP puzzle nudge and over-limit alerts.
   val lowHp: Int? = null, val puzzleTexts: List<String> = emptyList(),
   val over30Texts: List<String> = emptyList(), val over60Texts: List<String> = emptyList(),
+  // The day the plan was built for (absent in older plans): the puzzle and a streak at80 line are for that day only.
+  val day: String? = null, val at80ForDay: Boolean = false,
 ) {
   fun shield(id: String?): Shield = shields[id] ?: shields.getValue(firstShieldId)
 
@@ -47,6 +49,7 @@ data class GuardPlan(
           o.getString("firstShieldId"), shields, ongoing.getString("title"), ongoing.getString("body"),
           if (o.isNull("lowHp") || !o.has("lowHp")) null else o.getInt("lowHp"),
           optStrings(m, "puzzle"), optStrings(m, "over30"), optStrings(m, "over60"),
+          if (o.isNull("day")) null else o.getString("day"), o.optBoolean("at80ForDay", false),
         )
       }
     } catch (e: Exception) { null }

@@ -13,6 +13,7 @@ import { emptyHeal, grantHeal, healState, isFullHp } from '../core/heal/heal';
 import { streaks } from '../core/insights/insights';
 import { lowHpMinute } from '../core/nudges/lowHp';
 import { planNudges, type Nudge } from '../core/nudges/plan';
+import { placePuzzleMinute } from '../core/nudges/puzzleMark';
 import { answerLimitReview, overrideLimit } from '../core/limit/limit';
 import { moodFor } from '../core/score/score';
 import { completeOnboarding, syncHistory } from '../core/sync';
@@ -84,6 +85,11 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
   useEffect(() => { nowRef.current = now; }, [now]);
   const refreshId = useRef(0);
   const reportFailure = useCallback(() => setState(s => ({ ...s, status: 'ready', syncError: true })), []);
+  // Paths that skip the normal reschedule still honour «تذكير مخيّخ» off: cancel what is pending, never add new ones.
+  const cancelNudgesIfOff = useCallback((s: Settings | undefined) => {
+    if (!s || (s.notificationsOn && s.nudgesOn)) return;
+    try { hooks?.scheduleNudges?.([])?.catch(() => {}); } catch { /* best effort */ }
+  }, [hooks]);
 
   const refresh = useCallback(async () => {
     const id = ++refreshId.current;
@@ -110,6 +116,7 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
         setState(s => ({ ...s, status: 'ready', onboarded: true, accessLost: authorization !== 'granted', needsApps: authorization === 'granted' && !picked,
           syncError: false, today, settings: stored!, history, todayRecord, limitSuggestion: null, mood: moodFor(todayRecord?.hp ?? 100), trend: computeTrend(history, today),
           healToday: healToday!, best, hood, tea }));
+        cancelNudgesIfOff(stored);
         return;
       }
       const { settings, history, limitSuggestion } = await syncHistory({ source, repo, settings: stored, today, isCurrent });
@@ -120,8 +127,10 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
       const solvedToday = (p: PuzzleProgress) => p.day.date === today && !!p.day.daily;
       if (settings.limitMinutes !== null) {
         const puzzleOpen = !solvedToday(hoodNow) && !solvedToday(teaNow) && healState(heal).gamesLeft > 0;
-        const lowHpMinutes = todayRecord && puzzleOpen && settings.notificationsOn
-          ? lowHpMinute({ usage: todayRecord.usage, taps: todayRecord.taps, limitMinutes: todayRecord.limitMinutes, heal, freeExtras: settings.extraTapsPerDay })
+        // The puzzle alert is one of the «تذكير مخيّخ» reminders (spec § Settings), and comes once a day.
+        const lowHpMinutes = todayRecord && puzzleOpen && settings.notificationsOn && settings.nudgesOn
+          ? placePuzzleMinute(store, { today, totalMinutes: todayRecord.usage.totalMinutes,
+              next: lowHpMinute({ usage: todayRecord.usage, taps: todayRecord.taps, limitMinutes: todayRecord.limitMinutes, heal, freeExtras: settings.extraTapsPerDay }) })
           : null;
         const streak = streaks(history, addDays(today, -1))?.current ?? 0;
         await source.applyPlan(buildInterventionPlan({ settings, trend: tr, today, streak, lowHpMinutes }));
@@ -136,8 +145,9 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
     } catch {
       if (isCurrent()) setState(s => ({ ...s, status: 'ready', today, syncError: true, limitSuggestion: null,
         ...(stored ? { settings: stored, onboarded: stored.onboardedAt !== null } : {}), todayRecord: s.today === today ? s.todayRecord : null, healToday: healToday ?? (s.today === today ? s.healToday : emptyHeal()) }));
+      if (isCurrent()) cancelNudgesIfOff(stored);
     }
-  }, [repo, source, hooks]);
+  }, [repo, store, source, hooks, cancelNudgesIfOff]);
 
   const cancelRefresh = useCallback(() => { refreshId.current++; }, []);
   useEffect(() => {
@@ -154,6 +164,16 @@ export function AppProvider({ source, store, now = () => new Date(), hooks, chil
     const timer = setTimeout(() => { void refresh(); }, Math.max(1000, midnight.getTime() - clock.getTime()));
     return () => clearTimeout(timer);
   }, [refresh, state.today]);
+
+  // Home shows the evening card («نهارك حاضر») from 21:00 (D-068) and reads the hour on render: re-render then.
+  useEffect(() => {
+    const clock = nowRef.current();
+    const evening = new Date(clock);
+    evening.setHours(21, 0, 0, 0);
+    if (clock.getTime() >= evening.getTime()) return;
+    const timer = setTimeout(() => setState(s => ({ ...s })), evening.getTime() - clock.getTime());
+    return () => clearTimeout(timer);
+  }, [state.today]);
 
   const finishOnboarding = useCallback(async (minutes: number) => {
     try {

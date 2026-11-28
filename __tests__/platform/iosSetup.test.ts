@@ -229,4 +229,14 @@ describe('D-059 alerts on minute events', () => {
   test('the monitors do not restart for a new low-HP minute', () => {
     expect(build(p).restartKey).toBe(build({ ...p, lowHpMinutes: 100 }).restartKey);
   });
+
+  test('day-bound alerts carry the plan day, so the extension skips them on other days', () => {
+    const puzzle = actionsFor(build({ ...p, day: '2026-10-28' }), 'mkday', 'eventDidReachThreshold', 'm245')[0]!;
+    expect(puzzle).toMatchObject({ type: 'sendNotification', mkOnlyOn: '2026-10-28' });
+    const over = actionsFor(build(p), 'mkday', 'eventDidReachThreshold', 'm90')[0]!;
+    expect(over).not.toHaveProperty('mkOnlyOn');
+    // The 80 % alert is day-bound only when it carries the streak line.
+    expect(actionsFor(build({ ...p, at80ForDay: true }), 'mkday', 'eventDidReachThreshold', 'l80')[0]).toMatchObject({ mkOnlyOn: '2026-10-28' });
+    expect(actionsFor(build(p), 'mkday', 'eventDidReachThreshold', 'l80')[0]).not.toHaveProperty('mkOnlyOn');
+  });
 });

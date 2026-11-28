@@ -70,3 +70,12 @@ test('carries the low-HP minute and the D-059 lines', () => {
   expect(g.messages.over30.every((s) => s.includes('30'))).toBe(true);
   expect(buildGuardPlan({ ...p, lowHpMinutes: undefined }, true)!.lowHp).toBeNull();
 });
+
+test('carries the plan day and whether the 80 % line is the day-bound streak text', () => {
+  const settings = { ...defaultSettings(), limitMinutes: 45 };
+  const trend = { direction: 'flat' as const, diff: 0 };
+  const streak = buildGuardPlan(buildInterventionPlan({ settings, trend, today: '2026-11-26', streak: 4 }), true)!;
+  expect(streak.day).toBe('2026-11-26');
+  expect(streak.at80ForDay).toBe(true);
+  expect(buildGuardPlan(buildInterventionPlan({ settings, trend, today: '2026-11-26' }), true)!.at80ForDay).toBe(false);
+});

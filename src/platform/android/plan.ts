@@ -12,6 +12,8 @@ export interface GuardPlan {
   v: 1; rtl: boolean; appName: string; limitMinutes: number; at50: number; at80: number;
   /** D-059: minutes where HP drops below 40 (puzzle nudge), or null. */
   lowHp: number | null;
+  /** The day the plan was built for; GuardService skips the puzzle and a day-bound at80 (streak line) on other days. */
+  day: string | null; at80ForDay: boolean;
   messages: { at50: string[]; at80: string[]; at100: string[]; evening: string[]; puzzle: string[]; over30: string[]; over60: string[] };
   firstShieldId: string; shields: GuardShield[]; ongoing: { title: string; body: string };
 }
@@ -45,6 +47,7 @@ export function buildGuardPlan(plan: InterventionPlan, rtl: boolean): GuardPlan 
     v: 1, rtl, appName: copy.appName, limitMinutes: limit,
     at50: Math.max(1, Math.ceil(limit * 0.5)), at80: Math.max(1, Math.ceil(limit * 0.8)),
     lowHp: plan.lowHpMinutes ?? null,
+    day: plan.day ?? null, at80ForDay: !!plan.at80ForDay,
     messages: {
       at50: texts(plan.messages.at50), at80: texts(plan.messages.at80), at100: texts(plan.messages.at100), evening: texts(plan.messages.evening),
       puzzle: texts(plan.messages.puzzle ?? []), over30: texts(plan.messages.over30 ?? []), over60: texts(plan.messages.over60 ?? []),

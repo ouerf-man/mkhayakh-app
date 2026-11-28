@@ -70,7 +70,9 @@ class GuardService : Service() {
     try {
       val n = if (plan != null) {
         Notifier.channels(this, plan)
-        Notifier.ongoing(this, plan, Notifier.liveNow(this))
+        // Swiped away today (D-064): keep the plain line, like refreshOngoing does.
+        val dismissed = store.liveDismissed(Day.key(System.currentTimeMillis()))
+        Notifier.ongoing(this, plan, if (dismissed) null else Notifier.liveNow(this))
       } else {
         val label = applicationInfo.loadLabel(packageManager).toString()
         Notifier.fallback(this, label)
@@ -143,10 +145,13 @@ class GuardService : Service() {
 
   /** After a fresh count, 50 % and 80 % already passed stay silent; 100 % still speaks (iOS quietUntil). */
   private fun thresholds(plan: GuardPlan, day: String, minutes: Int) {
+    // A plan from an earlier day (app not opened since): its puzzle minute and streak count are stale.
+    val stale = plan.day != null && plan.day != day
+    val at80Texts = if (stale && plan.at80ForDay) emptyList() else plan.at80Texts
     val slots = listOfNotNull(
-      Triple("at50", plan.at50, plan.at50Texts), Triple("at80", plan.at80, plan.at80Texts), Triple("at100", plan.limitMinutes, plan.at100Texts),
+      Triple("at50", plan.at50, plan.at50Texts), Triple("at80", plan.at80, at80Texts), Triple("at100", plan.limitMinutes, plan.at100Texts),
       // D-059: low-HP puzzle nudge and over-limit alerts (iOS puts them on the 5-minute events).
-      plan.lowHp?.let { Triple("puzzle", it, plan.puzzleTexts) },
+      plan.lowHp?.takeIf { !stale }?.let { Triple("puzzle", it, plan.puzzleTexts) },
       Triple("over30", plan.limitMinutes + 30, plan.over30Texts), Triple("over60", plan.limitMinutes + 60, plan.over60Texts),
     )
     for ((slot, at, texts) in slots) {

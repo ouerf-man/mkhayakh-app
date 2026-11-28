@@ -1,6 +1,8 @@
 import { computeHp } from '@/src/core/score/score';
 import { lowHpMinute } from '@/src/core/nudges/lowHp';
 import { planNudges, usualMinute, type NudgeCopy } from '@/src/core/nudges/plan';
+import { placePuzzleMinute, readPuzzleMark } from '@/src/core/nudges/puzzleMark';
+import { createMemoryStore } from '@/src/core/history/store';
 import type { DailyUsage } from '@/src/core/types';
 
 const usage = (totalMinutes: number, nightMinutes = 0): DailyUsage => ({ date: '2026-11-26', totalMinutes, nightMinutes });
@@ -72,5 +74,36 @@ describe('planNudges', () => {
 
   test('the same day gives the same text', () => {
     expect(planNudges({ now, opens, on: true, copy: C })).toEqual(planNudges({ now: at('2026-11-26T18:00:00'), opens, on: true, copy: C }));
+  });
+});
+
+describe('planNudges near the evening notification', () => {
+  const now = at('2026-11-26T10:00:00');
+  const opensAt = (t: string) => [0, 1, 2].map((i) => at(`2026-11-2${3 + i}T${t}:00`));
+
+  test.each(['20:30', '20:45', '21:00', '21:30'])('a usual %s open fires at 20:30, before the 21:00 evening line', (t) => {
+    const list = planNudges({ now, opens: opensAt(t), on: true, copy: C });
+    expect(list.every((n) => n.fireAt.getHours() === 20 && n.fireAt.getMinutes() === 30)).toBe(true);
+  });
+
+  test('earlier opens keep their minute', () => {
+    const [first] = planNudges({ now, opens: opensAt('20:25'), on: true, copy: C });
+    expect([first!.fireAt.getHours(), first!.fireAt.getMinutes()]).toEqual([20, 25]);
+  });
+});
+
+describe('placePuzzleMinute', () => {
+  test('saves the placed minute and blocks a second alert once it is reached today', () => {
+    const kv = createMemoryStore();
+    expect(placePuzzleMinute(kv, { today: '2026-11-26', totalMinutes: 30, next: 245 })).toBe(245);
+    expect(readPuzzleMark(kv)).toEqual({ date: '2026-11-26', minute: 245 });
+    expect(placePuzzleMinute(kv, { today: '2026-11-26', totalMinutes: 200, next: 230 })).toBe(230); // still ahead: may move
+    expect(placePuzzleMinute(kv, { today: '2026-11-26', totalMinutes: 235, next: 270 })).toBeNull();
+  });
+
+  test('yesterday’s mark does not block today', () => {
+    const kv = createMemoryStore();
+    placePuzzleMinute(kv, { today: '2026-11-25', totalMinutes: 30, next: 100 });
+    expect(placePuzzleMinute(kv, { today: '2026-11-26', totalMinutes: 150, next: 245 })).toBe(245);
   });
 });

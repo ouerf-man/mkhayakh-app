@@ -73,6 +73,11 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     if let actions = userDefaults?.array(forKey: triggeredBy) {
       actions.forEach { actionRaw in
         if let action = actionRaw as? [String: Any] {
+          // Mkhayakh: an alert placed for one day (`mkOnlyOn`, yyyy-MM-dd, src/platform/ios/setup.ts)
+          // stays quiet on later days, when the app was not opened to replace it.
+          if let onlyOn = action["mkOnlyOn"] as? String, MkCounters.key("d") != "d.\(onlyOn)" {
+            return
+          }
           let skipIfAlreadyTriggeredAfter = action["skipIfAlreadyTriggeredAfter"] as? Double
           let skipIfLargerEventRecordedAfter = action["skipIfLargerEventRecordedAfter"] as? Double
           let skipIfAlreadyTriggeredWithinMS = action["skipIfAlreadyTriggeredWithinMS"] as? Double

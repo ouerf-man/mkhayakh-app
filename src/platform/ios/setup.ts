@@ -22,7 +22,8 @@ type RGB = { red: number; green: number; blue: number; alpha?: number };
 export interface EventSpec { eventName: string; familyActivitySelection: string; threshold: DC; includesPastActivity?: boolean }
 export interface ActivitySpec { name: string; schedule: { intervalStart: DC; intervalEnd: DC; repeats: boolean }; events: EventSpec[] }
 export type ActionSpecItem =
-  | { type: 'sendNotification'; payload: { title: string; body: string }; neverTriggerBefore?: Date }
+  // `mkOnlyOn` (date key): our extension copy (targets/ActivityMonitorExtension) skips the alert on any other day.
+  | { type: 'sendNotification'; payload: { title: string; body: string }; neverTriggerBefore?: Date; mkOnlyOn?: DateKey }
   | { type: 'blockSelection'; familyActivitySelectionId: string; shieldId: string }
   | { type: 'resetBlocks' }
   | { type: 'startMonitoring'; activityName: string; deviceActivityEvents: EventSpec[]; intervalStartDelayMs: number; intervalEndDelayMs: number }
@@ -82,11 +83,14 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
   const { plan, selection, today, quietUntil } = o;
   const limit = plan.limitMinutes;
   const total = plan.extraTapsPerDay;
-  const notify = (list: string[], slot: string, quiet?: Date): ActionSpecItem[] =>
+  // Actions outlive the day they were placed for (until the next app open), so day-bound texts carry their day.
+  const day = plan.day ?? today;
+  const notify = (list: string[], slot: string, quiet?: Date, onlyToday = false): ActionSpecItem[] =>
     plan.notificationsOn && list.length
       ? [{
           type: 'sendNotification', payload: { title: copy.appName, body: pickVariant(list, `${today}:${slot}`) },
           ...(quiet ? { neverTriggerBefore: quiet } : {}),
+          ...(onlyToday ? { mkOnlyOn: day } : {}),
         }]
       : [];
   const block = (left: number, backPaid = false): ActionSpecItem =>
@@ -107,7 +111,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
     );
     actions.push(
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l50', actions: notify(plan.messages.at50, 'at50', quietUntil) },
-      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80', quietUntil) },
+      { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l80', actions: notify(plan.messages.at80, 'at80', quietUntil, !!plan.at80ForDay) },
       { activityName: ACT.day, callbackName: 'eventDidReachThreshold', eventName: 'l100', actions: [...notify(plan.messages.at100, 'at100'), block(total)] },
     );
     // Each extra-time tap (native mkExtraStart) takes the next timer slot and stores the shield that comes back;
@@ -124,7 +128,7 @@ export function buildMonitoringSetup(o: { plan: InterventionPlan; selection: str
     if (m === null || m === undefined || m % STEP !== 0 || m < STEP || m > DAY_MAX || !items.length) return;
     onMinute.set(m, [...(onMinute.get(m) ?? []), ...items]);
   };
-  at(plan.lowHpMinutes, notify(plan.messages.puzzle ?? [], 'puzzle', quietUntil));
+  at(plan.lowHpMinutes, notify(plan.messages.puzzle ?? [], 'puzzle', quietUntil, true));
   if (limit !== null) {
     at(limit + 30, notify(plan.messages.over30 ?? [], 'over30', quietUntil));
     at(limit + 60, notify(plan.messages.over60 ?? [], 'over60', quietUntil));

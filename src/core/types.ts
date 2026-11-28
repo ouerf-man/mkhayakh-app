@@ -67,6 +67,10 @@ export interface InterventionPlan {
   };
   /** Tracked minutes where HP drops below 40 today (D-059); null/absent = no puzzle nudge. */
   lowHpMinutes?: number | null;
+  /** The day this plan was built for. Day-bound alerts (puzzle, streak line) stay quiet on other days. */
+  day?: DateKey;
+  /** True when `messages.at80` is the streak line, which names that day's streak (D-052). */
+  at80ForDay?: boolean;
   shield: { title: string; subtitle: string; fact: string; back: string; backPaid: string; extra: string; extraLate: string; noExtra: string };
   quietHours: { start: string; end: string };
   notificationsOn: boolean;
