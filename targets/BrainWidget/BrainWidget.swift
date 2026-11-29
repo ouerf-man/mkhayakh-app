@@ -18,6 +18,10 @@ enum Palette {
   // Dark theme values (src/ui/theme), for the black Dynamic Island.
   static let blueLight = Color(red: 0x8D / 255, green: 0xB8 / 255, blue: 0xEE / 255)
   static let pink = Color(red: 0xF4 / 255, green: 0xA6 / 255, blue: 0xC1 / 255)
+  // "Tunis night" (identity/colors.md): the home-screen widget follows the phone's dark mode.
+  static let nightCard = Color(red: 0x1C / 255, green: 0x24 / 255, blue: 0x40 / 255)
+  static let nightInk = Color(red: 0xF5 / 255, green: 0xEE / 255, blue: 0xE6 / 255)
+  static let nightInk2 = Color(red: 0xB4 / 255, green: 0xA9 / 255, blue: 0xB0 / 255)
 }
 
 enum BrainMood: String {
@@ -118,6 +122,7 @@ struct BrainProvider: TimelineProvider {
 
 struct BrainWidgetView: View {
   @Environment(\.widgetFamily) private var family
+  @Environment(\.colorScheme) private var scheme
   let entry: BrainEntry
 
   var body: some View {
@@ -138,29 +143,35 @@ struct BrainWidgetView: View {
     VStack(spacing: 2) {
       Image(entry.mood.imageName)
         .resizable()
+        .keepColourWhenTinted()
         .scaledToFit()
         .frame(maxWidth: 72, maxHeight: 72)
         .accessibilityHidden(true)
       HStack(alignment: .firstTextBaseline, spacing: 3) {
         Text(String(entry.hp))
           .font(.system(size: 34, weight: .heavy, design: .rounded))
-          .foregroundColor(Palette.blue)
+          .foregroundColor(dark ? Palette.blueLight : Palette.blue)
+          .widgetAccentable()
         Text(entry.hpLabel)
           .font(.system(size: 14, weight: .bold, design: .rounded))
-          .foregroundColor(Palette.ink2)
+          .foregroundColor(dark ? Palette.nightInk2 : Palette.ink2)
       }
       .environment(\.layoutDirection, .leftToRight) // "72 HP" reads the same in every language
       if !entry.line.isEmpty {
         Text(entry.line)
           .font(.system(size: 13, weight: .semibold))
-          .foregroundColor(entry.over ? Palette.pinkDeep : Palette.ink)
+          .foregroundColor(entry.over ? (dark ? Palette.pink : Palette.pinkDeep) : (dark ? Palette.nightInk : Palette.ink))
           .lineLimit(1)
           .minimumScaleFactor(0.7)
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .widgetBackground(Palette.cream)
+    // Clear and Tinted home screens (iOS 18/26 glass) drop this background and tint the text;
+    // the mascot keeps its colour, since its colour is the mood.
+    .widgetBackground(dark ? Palette.nightCard : Palette.cream)
   }
+
+  private var dark: Bool { scheme == .dark }
 
   private var circular: some View {
     Gauge(value: Double(entry.hp), in: 0...100) {
@@ -193,6 +204,17 @@ struct BrainWidgetView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .widgetBackground(Color.clear)
+  }
+}
+
+private extension Image {
+  /// In accented (Tinted / Clear) home screens iOS would flatten the mascot to one tint.
+  @ViewBuilder func keepColourWhenTinted() -> some View {
+    if #available(iOS 18.0, *) {
+      widgetAccentedRenderingMode(.fullColor)
+    } else {
+      self
+    }
   }
 }
 

@@ -30,7 +30,7 @@ export function defaultSettings(): Settings {
     notificationsOn: true,
     roastOn: true,
     nudgesOn: true,
-    moodIcon: false,
+    moodIcon: true, // D-070: on by default
     liveOn: true,
     shareHideMinutes: false,
   };

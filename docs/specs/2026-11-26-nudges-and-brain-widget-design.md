@@ -101,7 +101,7 @@ The HP formula lives in TypeScript (`src/core/score`). The widget must not have 
 
 ## Alternate app icon (opt-in, phase C)
 
-- **iOS:** 3 icons (happy, tired, rotting), exported from new master SVGs in `identity/logo/` (D-027; the owner approves the art). Settings row «الأيقونة تتبدّل مع مخّك», off by default. When the app becomes active and yesterday's final mood band differs from the current icon, call `setAlternateIconName`. iOS shows its own "you changed the icon" alert each time and only allows the change while the app is open; the settings row says so. At most one change a day.
+- **iOS:** 3 icons (happy, tired, rotting), exported from new master SVGs in `identity/logo/` (D-027; the owner approves the art). Settings row «الأيقونة تتبدّل مع مخّك», on by default since D-070 (was off). When the app becomes active and yesterday's final mood band differs from the current icon, call `setAlternateIconName`. iOS shows its own "you changed the icon" alert each time and only allows the change while the app is open; the settings row says so. At most one change a day.
 - **Android:** not planned. Switching an `activity-alias` kills the app process (and with it our blocking service) and some launchers drop the icon from the home screen. The widget covers Android.
 
 ## Phases

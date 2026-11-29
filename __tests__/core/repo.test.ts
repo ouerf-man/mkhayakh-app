@@ -30,13 +30,13 @@ describe('HistoryRepo', () => {
     kv.set('settings', JSON.stringify({ roastOn: false }));
     expect(new HistoryRepo(kv).getSettings()).toEqual({ ...defaultSettings(), roastOn: false });
   });
-  test('reminders on and mood icon off by default; both persist (D-059, D-060)', () => {
+  test('reminders and mood icon on by default; both persist (D-059, D-070)', () => {
     const kv = createMemoryStore();
-    expect(defaultSettings()).toMatchObject({ nudgesOn: true, moodIcon: false });
+    expect(defaultSettings()).toMatchObject({ nudgesOn: true, moodIcon: true });
     kv.set('settings', JSON.stringify({ nudgesOn: false, moodIcon: true }));
     expect(new HistoryRepo(kv).getSettings()).toMatchObject({ nudgesOn: false, moodIcon: true });
     kv.set('settings', JSON.stringify({ nudgesOn: 'no', moodIcon: 1 }));
-    expect(new HistoryRepo(kv).getSettings()).toMatchObject({ nudgesOn: true, moodIcon: false });
+    expect(new HistoryRepo(kv).getSettings()).toMatchObject({ nudgesOn: true, moodIcon: true });
   });
 });
 
@@ -138,13 +138,13 @@ test.each([[undefined, 60, true], [undefined, null, false], ['yes', 60, false], 
   },
 );
 
-test('mood icon is off by default and persists (D-060)', () => {
+test('mood icon is on by default and persists (D-070)', () => {
   const kv = createMemoryStore();
-  expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(false);
-  kv.set('settings', JSON.stringify({ moodIcon: true }));
   expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(true);
-  kv.set('settings', JSON.stringify({ moodIcon: 1 }));
+  kv.set('settings', JSON.stringify({ moodIcon: false }));
   expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(false);
+  kv.set('settings', JSON.stringify({ moodIcon: 1 }));
+  expect(new HistoryRepo(kv).getSettings().moodIcon).toBe(true);
 });
 
 describe('first opens (D-059)', () => {
