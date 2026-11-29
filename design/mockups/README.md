@@ -62,7 +62,7 @@ The share screen (`app/share-day.tsx`, a modal) opens from three places, all wit
 | Where | When | How it looks | Screenshot |
 |---|---|---|---|
 | Home, «نهارك حاضر» card under the healing card | 21:00 to midnight | Card with title, one line and a full-width primary button | `docs/qa/story-share/ios-ar-home-yogurt-evening-card.jpg` |
-| Home, under the score | Before 21:00, once today has a score | Small ghost button | not captured yet |
-| Stats → «اليوم» | Any time | Small ghost button under the day view (`src/ui/stats/DayView.tsx`) | not captured yet |
+| Home, under the healing row | Before 21:00, once today has a score | Small ghost button | `docs/qa/story-share/ios-ar-home-share-button.png` |
+| Stats → «اليوم» | Any time | Small ghost button under the day view (`src/ui/stats/DayView.tsx`) | `docs/qa/story-share/ios-ar-stats-share-button.png` |
 
 The screen itself: story preview, «خبّي الدقايق» switch, «حطّها في الستوري» (hidden while there is no Meta App ID, D-069) and «ابعثها» (system share sheet): `docs/qa/story-share/ios-ar-screen-happy.jpg`. Story outputs for every mood: `ios-ar-stories-5-moods.jpg`; fr/en: `ios-fr-stories.jpg`, `ios-en-screen-and-stories.jpg`; Android: `android-ar-screen-and-stories.jpg`.
