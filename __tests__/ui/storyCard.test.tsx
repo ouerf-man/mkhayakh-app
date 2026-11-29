@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react-native';
 import { ar } from '@/src/core/copy/ar-TN';
 import { fill } from '@/src/core/copy/copy';
 import { buildStoryCard } from '@/src/core/share/card';
-import { StorySticker } from '@/src/ui/share/StorySticker';
+import { StorySticker, keepWawWithNext } from '@/src/ui/share/StorySticker';
 import { StyleSheet } from 'react-native';
 import { STORY_SIZE, StoryBackground } from '@/src/ui/share/StoryBackground';
 
@@ -73,4 +73,12 @@ test('the line is quoted the way each language quotes', async () => {
   const card = buildStoryCard(input, en);
   await render(<StorySticker card={card} rtl={false} />);
   expect(screen.getByText(`“${card.line}”`)).toBeTruthy();
+});
+
+test('waw stays on the line of the word it joins (no-break space after it)', () => {
+  const W = '\u0648', NB = '\u00A0';
+  expect(keepWawWithNext(`a, ${W} b c`)).toBe(`a, ${W}${NB}b c`);
+  expect(keepWawWithNext(`${W} b`)).toBe(`${W}${NB}b`);
+  expect(keepWawWithNext(`«${W} b`)).toBe(`«${W}${NB}b`);
+  expect(keepWawWithNext(`${W}x ${W} b`)).toBe(`${W}x ${W}${NB}b`);
 });
