@@ -22,8 +22,10 @@ function Chip({ chip, fill }: { chip: StoryChip; fill: string }) {
 }
 
 /** Darija writes waw (and) as its own word; a no-break space keeps it on the line of the word it joins. */
+const WAW = String.fromCharCode(0x648);
+const LONE_WAW = new RegExp(`(^|[\\s\u00AB])${WAW} `, 'g');
 export function keepWawWithNext(text: string): string {
-  return text.replace(/(^|[\s\u00AB])\u0648 /g, '$1\u0648\u00A0');
+  return text.replace(LONE_WAW, `$1${WAW}\u00A0`);
 }
 
 export function StorySticker({ card, rtl }: { card: StoryCard; rtl: boolean }) {

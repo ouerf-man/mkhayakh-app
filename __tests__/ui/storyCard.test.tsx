@@ -76,7 +76,7 @@ test('the line is quoted the way each language quotes', async () => {
 });
 
 test('waw stays on the line of the word it joins (no-break space after it)', () => {
-  const W = '\u0648', NB = '\u00A0';
+  const W = String.fromCharCode(0x648), NB = '\u00A0';
   expect(keepWawWithNext(`a, ${W} b c`)).toBe(`a, ${W}${NB}b c`);
   expect(keepWawWithNext(`${W} b`)).toBe(`${W}${NB}b`);
   expect(keepWawWithNext(`«${W} b`)).toBe(`«${W}${NB}b`);
