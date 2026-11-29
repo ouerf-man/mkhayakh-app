@@ -113,6 +113,18 @@ describe('board touches (the board owns the finger, so the screen never scrolls 
     expect(board.props.onResponderTerminationRequest()).toBe(false);
   });
 
+  test('turns the screen scroll off while a finger is on the board (iOS native pan would win otherwise)', async () => {
+    await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
+    const board = screen.getByTestId('hood-board');
+    expect(screen.getByTestId('screen-scroll').props.scrollEnabled).toBe(true);
+    await act(() => { board.props.onTouchStart(at(0)); });
+    expect(screen.getByTestId('screen-scroll').props.scrollEnabled).toBe(false);
+    await act(() => { board.props.onTouchEnd(at(0)); });
+    expect(screen.getByTestId('screen-scroll').props.scrollEnabled).toBe(true);
+    await act(() => { board.props.onTouchStart(at(0)); board.props.onTouchCancel(at(0)); });
+    expect(screen.getByTestId('screen-scroll').props.scrollEnabled).toBe(true);
+  });
+
   test('a touch that does not move is a tap', async () => {
     await render(<HoodGame spec={spec} showTip={false} onEnd={jest.fn()} />);
     const board = screen.getByTestId('hood-board');

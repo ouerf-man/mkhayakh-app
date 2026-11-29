@@ -6,6 +6,7 @@ import { copy } from '../../core/copy';
 import { fill } from '../../core/copy/copy';
 import { BRAIN, DOT, type Cell, type HoodPuzzle } from '../../core/games/hood';
 import { colors, houseFills, terrace } from '../theme';
+import { useScrollLock } from '../components/Screen';
 import { MiniFace } from './MiniFace';
 
 /** A hint on the board: `because` cells get a blue ring (the reason), `cells` a yellow one (the result), `unit` a blue tint. */
@@ -37,6 +38,7 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
   const boardWidth = Math.min(width - 40, 380);
   const cell = (boardWidth - 8) / n;
   const ref = useRef<ComponentRef<typeof View>>(null);
+  const lockScroll = useScrollLock();
   const drag = useRef({ x0: 0, y0: 0, ox: 0, oy: 0, start: -1, last: -1, erase: false, moved: false });
 
   const at = (x: number, y: number) => {
@@ -44,12 +46,14 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
     return row >= 0 && row < n && col >= 0 && col < n ? row * n + col : -1;
   };
   const measure = () => ref.current?.measureInWindow?.((x, y) => { drag.current.ox = x; drag.current.oy = y; });
-  // The board takes every touch from the first moment and blocks the native scroller (grant returns true),
-  // so a drag never scrolls the screen. A touch that stays put is a tap; one that moves paints dots
+  // The board takes every touch from the first moment, and turns the screen's scroll off while a finger is
+  // on it (the JS responder alone loses a vertical drag to iOS's native scroll pan), so a drag never scrolls. A touch that stays put is a tap; one that moves paints dots
   // (or erases them when it started on a dot). VoiceOver and tests still reach the cells' onPress.
   const handlers = {
     onLayout: measure,
-    onTouchStart: measure,
+    onTouchStart: () => { lockScroll(true); measure(); },
+    onTouchEnd: () => lockScroll(false),
+    onTouchCancel: () => lockScroll(false),
     onStartShouldSetResponderCapture: () => true,
     onMoveShouldSetResponderCapture: () => true,
     onResponderTerminationRequest: () => false,
@@ -73,7 +77,9 @@ export function HoodBoard({ puzzle, board, conflicts, mark, celebrate, onTap, on
       d.last = i;
       onPaint(i, d.erase, false);
     },
+    onResponderTerminate: () => lockScroll(false),
     onResponderRelease: () => {
+      lockScroll(false);
       const d = drag.current;
       if (!d.moved && d.start >= 0) onTap(d.start);
     },
