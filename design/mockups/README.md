@@ -40,3 +40,29 @@ Screenshots of these boards are smaller (about 234 × 504) than the ones above; 
 | `GameOdd.png` | `GameOdd.dc.html` | «الغريب» | 4×4 mascot faces, one with different eyes |
 | `GameResult.png` | `GameResult.dc.html` | Game result | «+5 HP», best score, healed today |
 | `Break.png` | `Break.dc.html` | Break, countdown finished | Interactive in the canvas: 10 s countdown, «بدّل الاقتراح», «عملتها (+3 HP)» |
+
+## Features after the MVP: where to look
+
+One row per feature: the approved mockup (if any) and the simulator screenshots of what was built. Screenshots are the shipped look; the mockup is the reference when they disagree with the spec.
+
+| Feature | Decision | Mockup | Built screens (screenshots) |
+|---|---|---|---|
+| Home / picker / stats refresh (Sidi Bou terrace) | v3 | `v3/png/` (`day`, `night`, `tired`, `yogurt`, `picker`, `stats`, …) | `docs/qa/ui-refresh-screenshots/` (`home-*.png`, `picker.png`, `stats.png`, `settings.png`, fr/en) |
+| Stats «اليوم» per-app card and HP receipt | D-052 | — | `docs/qa/stats-insights-screenshots/` (`ar-day.jpg`, `ar-all.jpg`) |
+| «مخاخ الحومة» daily puzzle | D-048, D-051 | `puzzle/mockup.png` | `docs/qa/hood-screenshots/` (picker, playing, hint, result, share) |
+| «تاي ولا قهوة» second daily puzzle | D-067 | `tea/mockup.png` | `docs/qa/tea-screenshots/` (`01-picker` … `07-lesson2-6x6`) |
+| «نهارك» Instagram story share | D-068 | `story/index.html` (sticker + scenes) | `docs/qa/story-share/` (see below) |
+| Camera bar (Live Activity / Dynamic Island) | D-064 | — | `docs/qa/live-activity-screenshots/` (`compact.png`, `expanded.png`) |
+| Reminders (nudges) | D-059 | — | Lines only: `docs/qa/nudges-copy-review.html` |
+
+### «نهارك»: where the share button is
+
+The share screen (`app/share-day.tsx`, a modal) opens from three places, all with the label «شارك نهارك» (`copy.share.homeButton`):
+
+| Where | When | How it looks | Screenshot |
+|---|---|---|---|
+| Home, «نهارك حاضر» card under the healing card | 21:00 to midnight | Card with title, one line and a full-width primary button | `docs/qa/story-share/ios-ar-home-yogurt-evening-card.jpg` |
+| Home, under the score | Before 21:00, once today has a score | Small ghost button | not captured yet |
+| Stats → «اليوم» | Any time | Small ghost button under the day view (`src/ui/stats/DayView.tsx`) | not captured yet |
+
+The screen itself: story preview, «خبّي الدقايق» switch, «حطّها في الستوري» (hidden while there is no Meta App ID, D-069) and «ابعثها» (system share sheet): `docs/qa/story-share/ios-ar-screen-happy.jpg`. Story outputs for every mood: `ios-ar-stories-5-moods.jpg`; fr/en: `ios-fr-stories.jpg`, `ios-en-screen-and-stories.jpg`; Android: `android-ar-screen-and-stories.jpg`.
