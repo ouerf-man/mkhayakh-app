@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Share } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill } from '@/src/core/copy/copy';
-import { HOOD_EXTRAS_PER_DAY, nextHood } from '@/src/core/games/hoodDaily';
+import { nextHood } from '@/src/core/games/hoodDaily';
 import { formatClock, untilMidnight, type PuzzleProgress, type PuzzleSpec } from '@/src/core/games/puzzleDaily';
 import { earnsHeal, GAME_IDS, isPuzzle, type GameResult } from '@/src/core/games/rules';
-import { TEA_EXTRAS_PER_DAY, nextTea } from '@/src/core/games/teaDaily';
+import { nextTea } from '@/src/core/games/teaDaily';
 import { healState, isFullHp } from '@/src/core/heal/heal';
 import { LINKS } from '@/src/core/links';
 import type { GameId } from '@/src/core/types';
@@ -23,8 +23,8 @@ import { TeaGame, teaTitle } from '@/src/ui/games/TeaGame';
 const TIMED = { focus: FocusGame, memory: MemoryGame, odd: OddGame } as const;
 
 const PUZZLES = {
-  hood: { next: nextHood, extras: HOOD_EXTRAS_PER_DAY, title: hoodTitle },
-  tea: { next: nextTea, extras: TEA_EXTRAS_PER_DAY, title: teaTitle },
+  hood: { next: nextHood, title: hoodTitle },
+  tea: { next: nextTea, title: teaTitle },
 } as const;
 
 const solved = (result: GameResult) => result.hood ?? result.tea;
@@ -41,12 +41,12 @@ function shareMessage(result: GameResult): string {
   });
 }
 
-/** What the result's "again" button offers: the next learning puzzle (D-051), today's daily one, a bonus one, or nothing (D-048). */
+/** What the result's "again" button offers: the next learning puzzle (D-051), today's daily one, or a bonus one (unlimited, D-071). */
 function againLabel(game: 'hood' | 'tea', p: PuzzleProgress, today: string): string | null {
   const next = PUZZLES[game].next(p, today);
   if (!next) return null;
   if (next.kind !== 'extra') return PUZZLES[game].title(next);
-  return fill(copy.hood.again, { n: PUZZLES[game].extras - (p.day.date === today ? p.day.extras : 0) });
+  return copy.hood.again;
 }
 
 export default function GameRoute() {

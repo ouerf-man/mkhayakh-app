@@ -14,7 +14,6 @@ export type HoodDay = PuzzleDay;
 export type HoodProgress = PuzzleProgress;
 
 export const HOOD_EPOCH: DateKey = '2026-11-21';
-export const HOOD_EXTRAS_PER_DAY = 2;
 /** The first plays ever (D-051): each learning puzzle adds one new kind of step. */
 export const HOOD_LESSONS: readonly { size: number; grade: HoodGrade }[] = [
   { size: 5, grade: 'easy' },
@@ -23,7 +22,7 @@ export const HOOD_LESSONS: readonly { size: number; grade: HoodGrade }[] = [
 ];
 
 export const HOOD: PuzzleSchedule = {
-  id: 'hood', epoch: HOOD_EPOCH, extrasPerDay: HOOD_EXTRAS_PER_DAY, extra: { size: 6, grade: 'medium' },
+  id: 'hood', epoch: HOOD_EPOCH, extra: { size: 6, grade: 'medium' },
   /** Sunday first: Mon 5, Tue 6, Wed 6, Thu 7, Fri 6 (relief), Sat 7, Sun 8. */
   sizeByWeekday: [8, 5, 6, 6, 7, 6, 7],
   /** Sunday first (D-051): Mon easy → Sat hard; Fri is the relief day; Sun is big but medium. */

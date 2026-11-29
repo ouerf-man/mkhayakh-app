@@ -24,7 +24,6 @@ export interface PuzzleSchedule {
   id: 'hood' | 'tea';
   /** Daily puzzle #1. */
   epoch: DateKey;
-  extrasPerDay: number;
   extra: { size: number; grade: PuzzleGrade };
   /** Sunday first (Date#getDay). */
   sizeByWeekday: readonly number[];
@@ -59,12 +58,16 @@ export const dayNumber = (s: PuzzleSchedule, date: DateKey): number => daysBetwe
 export const daySize = (s: PuzzleSchedule, date: DateKey): number => s.sizeByWeekday[fromDateKey(date).getDay()]!;
 export const dayGrade = (s: PuzzleSchedule, date: DateKey): PuzzleGrade => s.gradeByWeekday[fromDateKey(date).getDay()]!;
 
+/** Extras are unlimited (D-071); the count only feeds seeds, so it is bounded for storage checks. */
+const MAX_EXTRAS = 10_000;
+
 export const emptyPuzzleDay = (date: DateKey): PuzzleDay => ({ date, daily: null, extras: 0 });
 export const emptyPuzzleProgress = (date: DateKey): PuzzleProgress => ({ day: emptyPuzzleDay(date), solved: 0 });
 
 const dayFor = (p: PuzzleProgress, date: DateKey): PuzzleDay => (p.day.date === date ? p.day : emptyPuzzleDay(date));
 
-/** The next puzzle to offer, or null when today's daily one and its extras are done. */
+/** The next puzzle to offer: a learning one, today's daily one, then as many extras as the player wants (D-071).
+ * Null is kept in the type for callers, but no schedule returns it any more. */
 export function nextPuzzle(s: PuzzleSchedule, p: PuzzleProgress, date: DateKey): PuzzleSpec | null {
   const learning = s.lessons[p.solved];
   if (learning) {
@@ -75,7 +78,6 @@ export function nextPuzzle(s: PuzzleSchedule, p: PuzzleProgress, date: DateKey):
   const day = dayFor(p, date);
   const number = dayNumber(s, date);
   if (!day.daily) return { kind: 'daily', number, size: daySize(s, date), grade: dayGrade(s, date), seed: hashSeed(`${s.id}:${date}`), date };
-  if (day.extras >= s.extrasPerDay) return null;
   const extra = day.extras + 1;
   return { kind: 'extra', number, size: s.extra.size, grade: s.extra.grade, seed: hashSeed(`${s.id}:${date}:extra:${extra}`), extra, date };
 }
@@ -86,7 +88,7 @@ export function recordPuzzle(s: PuzzleSchedule, p: PuzzleProgress, date: DateKey
   if (spec.kind !== 'starter' && spec.date !== undefined && spec.date !== date) return { day, solved: p.solved + 1 };
   const next: PuzzleDay =
     spec.kind === 'daily' ? { ...day, daily: day.daily ?? solve }
-    : spec.kind === 'extra' ? { ...day, extras: Math.min(s.extrasPerDay, day.extras + 1) }
+    : spec.kind === 'extra' ? { ...day, extras: Math.min(MAX_EXTRAS, day.extras + 1) }
     : day;
   return { day: next, solved: p.solved + 1 };
 }
@@ -100,6 +102,6 @@ function parseSolve(value: unknown): PuzzleSolve | null {
 /** Today's stored day, or a fresh one when the value is broken or from another date (D-031). */
 export function parsePuzzleDay(s: PuzzleSchedule, value: unknown, today: DateKey): PuzzleDay {
   const d = object(value);
-  if (!d || !dateKey(d.date) || d.date !== today || !countIn(d.extras, 0, s.extrasPerDay)) return emptyPuzzleDay(today);
+  if (!d || !dateKey(d.date) || d.date !== today || !countIn(d.extras, 0, MAX_EXTRAS)) return emptyPuzzleDay(today);
   return { date: today, daily: d.daily === null ? null : parseSolve(d.daily), extras: d.extras };
 }

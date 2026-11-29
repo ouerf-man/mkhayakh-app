@@ -21,8 +21,12 @@ test('low HP: blue outline', async () => {
   expect(screen.getByTestId('heal-play-ring')).toHaveStyle({ borderColor: colors.blue, borderWidth: 2 });
 });
 
-test('done: message, no buttons', async () => {
-  await render(<HealCard log={{ games: 3, breaks: 0 }} low={false} onPlay={noop} onRest={noop} />);
+test('done: message, and games stay open for fun with no break button (D-071)', async () => {
+  const onPlay = jest.fn();
+  await render(<HealCard log={{ games: 3, breaks: 0 }} low={false} onPlay={onPlay} onRest={noop} />);
   expect(screen.getByText(ar.heal.done)).toBeTruthy();
-  expect(screen.queryByText(ar.heal.play)).toBeNull();
+  expect(screen.getByText(ar.games.pickerFun)).toBeTruthy();
+  expect(screen.queryByText(ar.heal.rest)).toBeNull();
+  await fireEvent.press(screen.getByText(ar.heal.play));
+  expect(onPlay).toHaveBeenCalled();
 });

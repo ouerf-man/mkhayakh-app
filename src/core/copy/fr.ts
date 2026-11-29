@@ -84,8 +84,7 @@ export const fr = {
     extra: 'Grille bonus',
     size: '{n}×{n}',
     solvedToday: 'Grille du jour résolue',
-    extrasOne: 'Encore 1 grille bonus aujourd’hui',
-    extrasMany: 'Encore {n} grilles bonus aujourd’hui',
+    extrasOpen: 'D’autres grilles quand tu veux',
     comeBack: 'Reviens demain : prochaine grille dans {t}',
     inTime: '{h} h {m} min',
     undo: 'Annuler',
@@ -118,7 +117,7 @@ export const fr = {
     stars: '{n} étoiles sur 3',
     share: 'Envoie-la à un ami',
     shareText: 'Mkhayakh · {title} ({size})\n{stars} · {time} · {help}\n{link}',
-    again: 'Grille bonus ({n} restantes)',
+    again: 'Grille bonus',
   },
   tea: {
     marks: '= pareil · ≠ différent',

@@ -2,10 +2,10 @@ import { useRouter } from 'expo-router';
 import { useWindowDimensions, Pressable, Text, View } from 'react-native';
 import { copy } from '@/src/core/copy';
 import { fill, formatHp } from '@/src/core/copy/copy';
-import { HOOD_EXTRAS_PER_DAY, nextHood } from '@/src/core/games/hoodDaily';
-import { untilMidnight, type PuzzleProgress, type PuzzleSpec } from '@/src/core/games/puzzleDaily';
+import { nextHood } from '@/src/core/games/hoodDaily';
+import type { PuzzleProgress, PuzzleSpec } from '@/src/core/games/puzzleDaily';
 import { isPuzzle } from '@/src/core/games/rules';
-import { TEA_EXTRAS_PER_DAY, nextTea } from '@/src/core/games/teaDaily';
+import { nextTea } from '@/src/core/games/teaDaily';
 import { healState } from '@/src/core/heal/heal';
 import type { GameId } from '@/src/core/types';
 import { useApp } from '@/src/state/AppProvider';
@@ -19,12 +19,10 @@ import { teaTitle } from '@/src/ui/games/TeaGame';
 import { colors, radius, type } from '@/src/ui/theme';
 
 /** What a puzzle card says today (D-048, D-067). */
-function puzzleCard(p: PuzzleProgress, next: PuzzleSpec | null, extrasPerDay: number, today: string, title: (s: PuzzleSpec) => string) {
+function puzzleCard(p: PuzzleProgress, next: PuzzleSpec | null, today: string, title: (s: PuzzleSpec) => string) {
   const solved = p.day.date === today ? p.day.daily : null;
-  const extrasLeft = solved ? extrasPerDay - p.day.extras : 0;
-  const status = solved
-    ? (extrasLeft > 1 ? fill(copy.hood.extrasMany, { n: extrasLeft }) : extrasLeft === 1 ? copy.hood.extrasOne
-      : fill(copy.hood.comeBack, { t: fill(copy.hood.inTime, untilMidnight(new Date())) }))
+  // Extras never run out (D-071): only healing is capped.
+  const status = solved ? copy.hood.extrasOpen
     : next?.kind === 'starter' ? `${title(next)} · ${fill(copy.hood.size, { n: next.size })}`
       : fill(copy.hood.size, { n: next?.size ?? 6 });
   const badge = !solved && next?.kind === 'daily' ? fill(copy.hood.daily, { n: next.number }) : null;
@@ -39,8 +37,8 @@ export default function HealPicker() {
   const st = healState(app.healToday);
   // The two daily puzzles lead the list (D-048, D-067).
   const cards = {
-    hood: puzzleCard(app.hood, nextHood(app.hood, app.today), HOOD_EXTRAS_PER_DAY, app.today, hoodTitle),
-    tea: puzzleCard(app.tea, nextTea(app.tea, app.today), TEA_EXTRAS_PER_DAY, app.today, teaTitle),
+    hood: puzzleCard(app.hood, nextHood(app.hood, app.today), app.today, hoodTitle),
+    tea: puzzleCard(app.tea, nextTea(app.tea, app.today), app.today, teaTitle),
   };
 
   const gameCard = (game: GameId, wide: boolean) => {

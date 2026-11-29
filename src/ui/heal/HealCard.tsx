@@ -37,13 +37,17 @@ export function HealCard({ log, low, onPlay, onRest, dark = false }: {
   return (
     <View testID="heal-card" style={{ gap: 8 }}>
       {done ? (
-        <View style={{ flexDirection: 'row', minHeight: 76, alignItems: 'center', gap: 10, borderRadius: radius.lg, padding: 12, backgroundColor: palette.card }}>
-          <Sticker name="mechmoum" size={52} />
-          <View style={{ flex: 1 }}>
-            <Text style={[type.cardTitle, { color: palette.ink }]}>{copy.heal.done}</Text>
-            <Text style={[type.label, { color: palette.ink2 }]}>{copy.heal.tomorrow}</Text>
+        <>
+          <View style={{ flexDirection: 'row', minHeight: 76, alignItems: 'center', gap: 10, borderRadius: radius.lg, padding: 12, backgroundColor: palette.card }}>
+            <Sticker name="mechmoum" size={52} />
+            <View style={{ flex: 1 }}>
+              <Text style={[type.cardTitle, { color: palette.ink }]}>{copy.heal.done}</Text>
+              <Text style={[type.label, { color: palette.ink2 }]}>{copy.heal.tomorrow}</Text>
+            </View>
           </View>
-        </View>
+          {/* Games stay open all day (D-071); only the HP they give is capped. */}
+          <View style={{ flexDirection: 'row' }}>{button(copy.heal.play, copy.games.pickerFun, 'gym', onPlay, false)}</View>
+        </>
       ) : (
         <View style={{ flexDirection: large ? 'column' : 'row', gap: 10 }}>
           {button(copy.heal.play, copy.heal.gameReward, 'gym', onPlay, true)}

@@ -84,8 +84,7 @@ export const en = {
     extra: 'Bonus puzzle',
     size: '{n}×{n}',
     solvedToday: 'Today’s puzzle solved',
-    extrasOne: '1 bonus puzzle left today',
-    extrasMany: '{n} bonus puzzles left today',
+    extrasOpen: 'More puzzles anytime',
     comeBack: 'Come back tomorrow: next puzzle in {t}',
     inTime: '{h} h {m} min',
     undo: 'Undo',
@@ -118,7 +117,7 @@ export const en = {
     stars: '{n} stars out of 3',
     share: 'Send it to a friend',
     shareText: 'Mkhayakh · {title} ({size})\n{stars} · {time} · {help}\n{link}',
-    again: 'Bonus puzzle ({n} left)',
+    again: 'Bonus puzzle',
   },
   tea: {
     marks: '= same · ≠ different',

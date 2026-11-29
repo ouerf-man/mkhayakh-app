@@ -87,8 +87,7 @@ export const ar = {
     extra: 'لغز آخر',
     size: '{n}×{n}',
     solvedToday: 'حلّيت لغز اليوم',
-    extrasOne: 'باقيلك لغز آخر اليوم',
-    extrasMany: 'باقيلك {n} ألغاز أخرين اليوم',
+    extrasOpen: 'ألغاز أخرين وقت ما تحب',
     comeBack: 'ارجع غدوة: اللغز الجاي بعد {t}',
     inTime: '{h} س و {m} د',
     undo: 'رجّع',
@@ -122,7 +121,7 @@ export const ar = {
     stars: '{n} نجوم من 3',
     share: 'ابعثها لصاحبك',
     shareText: 'مخيّخ · {title} ({size})\n{stars} · {time} · {help}\n{link}',
-    again: 'لغز آخر (باقي {n})',
+    again: 'لغز آخر',
   },
   // «تاي ولا قهوة» (D-067). Shared puzzle words (لغز اليوم، رجّع، عاوني…) stay in `hood`.
   tea: {

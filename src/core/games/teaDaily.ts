@@ -5,7 +5,6 @@ import type { TeaGrade } from './tea';
 
 /** Daily puzzle #1. The release session moves it to the App Store release day of this game. */
 export const TEA_EPOCH: DateKey = '2026-11-28';
-export const TEA_EXTRAS_PER_DAY = 2;
 export const TEA_LESSONS: readonly { size: number; grade: TeaGrade }[] = [
   { size: 4, grade: 'easy' },
   { size: 6, grade: 'gentle' },
@@ -13,7 +12,7 @@ export const TEA_LESSONS: readonly { size: number; grade: TeaGrade }[] = [
 ];
 
 export const TEA: PuzzleSchedule = {
-  id: 'tea', epoch: TEA_EPOCH, extrasPerDay: TEA_EXTRAS_PER_DAY, extra: { size: 6, grade: 'medium' },
+  id: 'tea', epoch: TEA_EPOCH, extra: { size: 6, grade: 'medium' },
   /** Sunday first: sizes must be even; 6×6 all week, 8×8 on Sunday. */
   sizeByWeekday: [8, 6, 6, 6, 6, 6, 6],
   /** Sunday first: Mon easy → Sat hard (the peak), Fri relief, Sun big but medium. */

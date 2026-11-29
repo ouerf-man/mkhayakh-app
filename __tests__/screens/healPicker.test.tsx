@@ -41,18 +41,18 @@ function seeded(extras: number) {
   return store;
 }
 
-test('after today\'s puzzle: stars and the extras left (D-048)', async () => {
+test('after today\'s puzzle: stars and more puzzles anytime (D-048, D-071)', async () => {
   await render(<AppProvider source={new MockUsageSource()} store={seeded(1)} now={() => new Date(2026, 10, 23, 10)}><HealPicker /></AppProvider>);
-  await waitFor(() => expect(screen.getByText(ar.hood.extrasOne)).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(ar.hood.extrasOpen)).toBeTruthy());
   expect(screen.getByLabelText(fill(ar.hood.stars, { n: 2 }))).toBeTruthy();
 });
 
-test('after the extras: come back tomorrow, and the card is off', async () => {
-  await render(<AppProvider source={new MockUsageSource()} store={seeded(2)} now={() => new Date(2026, 10, 23, 10)}><HealPicker /></AppProvider>);
-  await waitFor(() => expect(screen.getByText(new RegExp(ar.hood.comeBack.split(':')[0]!))).toBeTruthy());
+test('many extras later the card still opens (D-071)', async () => {
+  await render(<AppProvider source={new MockUsageSource()} store={seeded(7)} now={() => new Date(2026, 10, 23, 10)}><HealPicker /></AppProvider>);
+  await waitFor(() => expect(screen.getByText(ar.hood.extrasOpen)).toBeTruthy());
   mockPush.mockClear();
   await fireEvent.press(screen.getByText(ar.games.names.hood));
-  expect(mockPush).not.toHaveBeenCalled();
+  expect(mockPush).toHaveBeenCalledWith('/game/hood');
 });
 
 test('before today\'s puzzle: the numbered daily badge', async () => {

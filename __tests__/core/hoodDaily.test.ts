@@ -1,7 +1,7 @@
 import { createRng } from '@/src/core/games/rng';
 import { difficulty, generateHood } from '@/src/core/games/hood';
 import {
-  HOOD_EPOCH, HOOD_EXTRAS_PER_DAY, HOOD_LESSONS, dailyGrade, dailyNumber, dailySize, emptyHoodProgress, nextHood,
+  HOOD_EPOCH, HOOD_LESSONS, dailyGrade, dailyNumber, dailySize, emptyHoodProgress, nextHood,
   parseHoodDay, recordHood, type HoodProgress, type HoodSpec,
 } from '@/src/core/games/hoodDaily';
 
@@ -44,18 +44,18 @@ describe('daily schedule', () => {
     expect(nextHood(p, MON)!.seed).not.toBe(a.seed);
   });
 
-  test('then two 6×6 medium extras, then nothing until tomorrow', () => {
+  test('then 6×6 medium extras with new seeds, as many as wanted (D-071)', () => {
     let p: HoodProgress = { ...emptyHoodProgress(MON), solved: HOOD_LESSONS.length };
     p = recordHood(p, MON, nextHood(p, MON)!, solve);
     const seeds = new Set<number>();
-    for (let k = 0; k < HOOD_EXTRAS_PER_DAY; k++) {
+    for (let k = 0; k < 4; k++) {
       const spec = nextHood(p, MON)!;
       expect(spec).toMatchObject({ kind: 'extra', size: 6, grade: 'medium', extra: k + 1, number: 3 });
       seeds.add(spec.seed);
       p = recordHood(p, MON, spec, solve);
     }
-    expect(seeds.size).toBe(HOOD_EXTRAS_PER_DAY);
-    expect(nextHood(p, MON)).toBeNull();
+    expect(seeds.size).toBe(4);
+    expect(nextHood(p, MON)).toMatchObject({ kind: 'extra', extra: 5 });
     expect(nextHood(p, '2026-11-24')).toMatchObject({ kind: 'daily', number: 4 });
   });
 
@@ -110,7 +110,7 @@ describe('parseHoodDay', () => {
   test('drops broken or old values', () => {
     expect(parseHoodDay(undefined, MON)).toEqual({ date: MON, daily: null, extras: 0 });
     expect(parseHoodDay({ date: SUN, daily: solve, extras: 1 }, MON)).toEqual({ date: MON, daily: null, extras: 0 });
-    expect(parseHoodDay({ date: MON, daily: { seconds: -1, stars: 3, hints: 0 }, extras: 9 }, MON)).toEqual({ date: MON, daily: null, extras: 0 });
+    expect(parseHoodDay({ date: MON, daily: { seconds: -1, stars: 3, hints: 0 }, extras: -1 }, MON)).toEqual({ date: MON, daily: null, extras: 0 });
     expect(parseHoodDay({ date: MON, daily: { seconds: 5, stars: 4, hints: 0 }, extras: 'x' }, MON)).toEqual({ date: MON, daily: null, extras: 0 });
   });
 });
