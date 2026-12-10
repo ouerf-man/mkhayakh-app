@@ -46,7 +46,12 @@ object Notifier {
       .setContentTitle(live.title)
       .setContentText(live.line)
       .setDeleteIntent(dismissed(ctx))
-    if (Build.VERSION.SDK_INT >= 36 && live.promote) promote(ctx, b, live)
+    if (Build.VERSION.SDK_INT >= 36 && live.promote) {
+      // Some Android 16 builds lack part of the Live Update API (setRequestPromotedOngoing is
+      // missing on them: Play Vitals, 1.0.3 vc6). Fall back to the plain mood notification there
+      // instead of crashing the guard service.
+      try { promote(ctx, b, live) } catch (e: LinkageError) { /* not promoted */ }
+    }
     return b.build()
   }
 
